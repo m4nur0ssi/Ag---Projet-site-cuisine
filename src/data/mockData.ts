@@ -2,11 +2,97 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 28/11/2026 12:53:59
- * Total: 891 recettes
+ * Dernière mise à jour: 29/11/2026 11:13:44
+ * Total: 892 recettes
  */
-export const exportSyncId = "1795870439255";
+export const exportSyncId = "1795950824409";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8335",
+        "title": "Jaune d'œuf croustillant, polenta crémeuse et champignons",
+        "description": "Un plat réconfortant et élégant, idéal pour l'automne, composé de jaunes d'œufs croustillants, de polenta crémeuse et de champignons.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7709923092755238176\" data-video-id=\"7709923092755238176\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7709923092755238176\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 jaunes d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥖\n             Chapelure"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             80 g de polenta"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             20 cL d'eau ou de bouillon de volaille"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             40 cL de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             30 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             40 g de parmesan (optionnel)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Champignons bruns"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile neutre pour friture"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Une noix de beurre pour les champignons"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Thym"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail"
+            }
+        ],
+        "steps": [
+            "Placez les œufs au congélateur pendant 15 minutes.",
+            "Séparez les blancs des jaunes. Enrobez les jaunes d'œufs de chapelure et placez-les au réfrigérateur pendant 10 minutes.",
+            "Pendant ce temps, faites chauffer l'eau (ou le bouillon de volaille) et le lait avec une pincée de sel. Versez la polenta en pluie fine en fouettant régulièrement. Retirez du feu et laissez gonfler environ 7 minutes. Quand la polenta épaissit, incorporez le beurre et le parmesan (si utilisé) pour un résultat bien crémeux.",
+            "Faites revenir les champignons coupés dans une noix de beurre. Assaisonnez de sel, de poivre, d'une gousse d'ail hachée et de thym.",
+            "Faites frire les jaunes d'œufs enrobés dans de l'huile neutre bien chaude pendant 30 secondes maximum, juste le temps d'obtenir une légère coloration et un cœur coulant optimal.",
+            "Dressez le plat en déposant la polenta au fond de l'assiette, puis les champignons et enfin le jaune d'œuf croustillant."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8333",
         "title": "Gravlax de saumon à la betterave",
