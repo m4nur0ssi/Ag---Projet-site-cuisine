@@ -72,6 +72,7 @@
  *   --fournisseurs a,b  ordre des fabricants d'image (défaut openai seul ;
  *                 « gemini » existe mais suppose la facturation Google activée)
  *   --fal         raccourci pour --fournisseurs fal (pleine définition, payant)
+ *   --peu-sature  consigne anti-saturation (couleurs réelles, désaturées)
  *   --max-payant N  au plus N images payées par exécution (défaut 5). Garde-fou
  *                 des lancements automatiques : une panne prolongée du gratuit
  *                 ne peut pas vider les crédits fal sans que personne ne voie.
@@ -1113,6 +1114,11 @@ function consigne(recette, descPlat) {
         // Dit explicitement : sans ça, un plat brun sur bois brun se noie.
         boisson ? '' : 'Strong tonal separation between the food and the surface beneath it.',
         `Lighting: ${lumiere}. ${palette}`,
+        // --peu-sature : les images trop vives (rouge, orange, jaune poussés) sont
+        // refaites avec des couleurs réelles et désaturées.
+        aOption('--peu-sature')
+            ? 'Muted, realistic colours, gently desaturated, no neon or oversaturated reds, oranges or yellows, natural daylight tones, soft film-like contrast.'
+            : '',
         boisson
             ? 'Camera at glass height, straight-on eye-level view, the glass sharp and the background softly blurred, natural colours.'
             : vue.camera,

@@ -6710,7 +6710,9 @@
 .heroTitleSplit { text-align: center; line-height: 1.08; }
 .heroActionsSplit { justify-content: center; }
 @media (max-width: 759px) {
-    .heroContent { padding-bottom: calc(var(--tv-hero-floor) - 12px); }
+    /* -48 px (au lieu de -12) : moins de noir entre les hashtags et la barre du
+       bas. La bande d'affiches (flex: 1) prend la place rendue : elles grandissent. */
+    .heroContent { padding-bottom: calc(var(--tv-hero-floor) - 48px); }
     .heroTitleSplit { font-size: clamp(20px, 6.2vw, 28px); }
     .heroInfoSlot {
         height: calc(31px + 3 * 1.08 * clamp(20px, 6.2vw, 28px) + 17px + 40px + 3 * 11px + 6px);

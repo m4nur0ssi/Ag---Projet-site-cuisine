@@ -759,9 +759,11 @@ function Hero({ recipes, total, onMenu }: { recipes: Recipe[]; total: number; on
  * Discret au repos (la barre s'efface), net au survol et le temps d'un
  * changement de section.
  */
-function SectionRail({ titres, index, ctl }: { titres: string[]; index: number; ctl: SnapController | null }) {
+function SectionRail({ titres, index, ctl, ouvrir }: { titres: string[]; index: number; ctl: SnapController | null; ouvrir?: (i: number) => boolean }) {
     const piste = useRef<HTMLDivElement>(null);
     const glisse = useRef(false);
+    // Clic simple (sans glissé) = ouvrir la catégorie ; glissé = parcourir.
+    const depart = useRef({ y: 0, bouge: false });
     // Réveil : l'ascenseur se montre franchement pendant qu'on change de rangée,
     // puis retourne à sa discrétion.
     const [eveille, setEveille] = useState(false);
@@ -795,18 +797,31 @@ function SectionRail({ titres, index, ctl }: { titres: string[]; index: number; 
                 ref={piste}
                 onPointerDown={(e) => {
                     glisse.current = true;
+                    depart.current = { y: e.clientY, bouge: false };
                     e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                    if (!glisse.current) return;
+                    if (!depart.current.bouge && Math.abs(e.clientY - depart.current.y) < 5) return;
+                    depart.current.bouge = true;
                     ctl?.goTo(viser(e.clientY), true);
                 }}
-                onPointerMove={(e) => { if (glisse.current) ctl?.goTo(viser(e.clientY), true); }}
-                onPointerUp={(e) => { glisse.current = false; e.currentTarget.releasePointerCapture(e.pointerId); }}
+                onPointerUp={(e) => {
+                    const etaitClic = glisse.current && !depart.current.bouge;
+                    glisse.current = false;
+                    e.currentTarget.releasePointerCapture(e.pointerId);
+                    if (!etaitClic) return;
+                    // Le pointeur est capturé par la piste : c'est elle qui reçoit le
+                    // clic, pas la graduation. On retrouve la rangée visée au point.
+                    const i = viser(e.clientY);
+                    if (!ouvrir?.(i)) ctl?.goTo(i);
+                }}
                 onPointerCancel={() => { glisse.current = false; }}
             >
                 {titres.map((t, i) => (
                     <button
                         key={`${t}-${i}`}
                         className={`${styles.railTick} ${i === index ? styles.railTickOn : ''}`}
-                        onClick={() => ctl?.goTo(i)}
                         aria-label={t}
                         aria-current={i === index}
                     >
@@ -904,6 +919,19 @@ export default function TVDesktopHome() {
         const off = ctl.subscribe((index, titres) => setRail({ index, titres }));
         return () => { off(); ctl.detach(); setSnap(null); };
     }, [accueilPlein]);
+
+    /**
+     * Clic sur un cran de l'ascenseur : ouvre la catégorie de la rangée (comme
+     * le titre « Les glaces › »). Même ordre que les crans : `[data-snap]`.
+     * Faux si la section n'a pas de titre cliquable (la une) : on défile alors.
+     */
+    const ouvrirRangee = (i: number): boolean => {
+        const sec = contentRef.current?.querySelectorAll<HTMLElement>('[data-snap]')[i];
+        const bouton = sec?.querySelector('h2')?.closest('button');
+        if (!bouton) return false;
+        bouton.click();
+        return true;
+    };
 
     // « Pour toi » : recommandations déduites en silence des favoris / vues / cuisinées.
     const [forYou, setForYou] = useState<Recipe[]>([]);
@@ -1304,10 +1332,14 @@ export default function TVDesktopHome() {
 
     // Groupe de filtres repliable (Catégories / Tendances / Pays) — même logique
     // que le volet mobile : replié, on ne montre que les filtres cochés.
-    const NavGroup = ({ title, items }: { title: string; items: { token: string; label: string }[] }) => {
-        const selCount = items.filter((it) => filters.includes(it.token)).length;
+    const NavGroup = ({ title, items, onPick }: { title: string; items: { token: string; label: string }[]; onPick?: (token: string, label: string) => void }) => {
+        // `onPick` : le groupe NAVIGUE (ex. Catégories → page de la catégorie)
+        // au lieu de cocher un filtre cumulatif. La ligne active est alors celle
+        // de la page ouverte (`nav`), et la liste reste dépliée pour changer.
+        const estOn = (tok: string) => onPick ? (!filters.length && nav === tok.slice(2)) : filters.includes(tok);
+        const selCount = items.filter((it) => estOn(it.token)).length;
         const expanded = !!openGroups[title];
-        const visible = expanded ? items : items.filter((it) => filters.includes(it.token));
+        const visible = expanded ? items : items.filter((it) => estOn(it.token));
         return (
             <>
                 <button
@@ -1327,8 +1359,9 @@ export default function TVDesktopHome() {
                             <button
                                 key={it.token}
                                 {...dragProps(it.token, it.label)}
-                                className={`${styles.navRow} ${styles.navRowSmall} ${styles.navDraggable} ${filters.includes(it.token) ? styles.navRowOn : ''}`}
+                                className={`${styles.navRow} ${styles.navRowSmall} ${styles.navDraggable} ${estOn(it.token) ? styles.navRowOn : ''}`}
                                 onClick={() => {
+                                    if (onPick) { onPick(it.token, it.label); return; }
                                     const etaitCoche = filters.includes(it.token);
                                     toggleFilter(it.token);
                                     // Choix fait : la liste se replie, seule la sélection reste.
@@ -1338,7 +1371,7 @@ export default function TVDesktopHome() {
                                 }}
                             >
                                 <span className={styles.navBullet} /><span>{it.label}</span>
-                                {filters.includes(it.token) && <Check />}
+                                {estOn(it.token) && <Check />}
                             </button>
                         ))}
                     </nav>
@@ -1443,7 +1476,7 @@ export default function TVDesktopHome() {
 
                 {/* Catégories / Tendances / Pays : un clic COCHE le filtre (cumulatif),
                     et l'élément reste déplaçable vers la Bibliothèque. */}
-                <NavGroup title="Catégories" items={CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label }))} />
+                <NavGroup title="Catégories" items={CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label }))} onPick={(tok, lbl) => goCategory(tok.slice(2), lbl)} />
                 <NavGroup title="Tendances" items={TRENDS.map((t) => ({ token: `t:${t.tag}`, label: t.title }))} />
                 <NavGroup title="Pays" items={COUNTRIES.map((c) => ({ token: `p:${c.tag}`, label: c.label }))} />
 
@@ -1587,7 +1620,7 @@ export default function TVDesktopHome() {
             </main>
 
             {/* ── Ascenseur par rangées (accueil seulement) ── */}
-            {accueilPlein && <SectionRail titres={rail.titres} index={rail.index} ctl={snap} />}
+            {accueilPlein && <SectionRail titres={rail.titres} index={rail.index} ctl={snap} ouvrir={ouvrirRangee} />}
 
             {/* ── Menu contextuel (clic droit / bouton +) ── */}
             <AnimatePresence>
