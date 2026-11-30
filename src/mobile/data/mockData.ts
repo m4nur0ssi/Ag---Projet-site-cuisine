@@ -145,7 +145,7 @@ export const mockRecipes: Recipe[] = [
         "id": "8335",
         "title": "Jaune d'œuf croustillant, polenta crémeuse et champignons",
         "description": "Un plat réconfortant et élégant, idéal pour l'automne, composé de jaunes d'œufs croustillants, de polenta crémeuse et de champignons.",
-        "image": "/images/recipe-placeholder.svg",
+        "image": "/recipes-ia/8335-carte.webp",
         "category": "entrees",
         "difficulty": "moyen",
         "prepTime": 15,
