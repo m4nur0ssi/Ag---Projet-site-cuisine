@@ -30,7 +30,10 @@
 // de 900 ms : passé ce délai, la copie en cache (si elle a moins de 3 jours)
 // s'affiche tout de suite et le réseau la rafraîchit en arrière-plan pour le
 // prochain lancement. Le nom du cache ne change pas : rien n'est purgé.
-const CACHE = 'recettes-magiques-v10';
+// v12 (2026-11-30) : purge des anciennes images de recettes (ex. 8283 : la
+// carte du planning affichait l'ancienne photo). Changer le nom purge les
+// caches précédents à l'activation.
+const CACHE = 'recettes-magiques-v11';
 /** Attente maximale du réseau avant d'ouvrir la copie en cache. */
 const DELAI_RESEAU_MS = 900;
 /** Au-delà, une copie est trop vieille pour être servie en raccourci. */
