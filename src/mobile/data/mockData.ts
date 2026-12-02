@@ -2,11 +2,80 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 02/12/2026 21:20:25
- * Total: 893 recettes
+ * Dernière mise à jour: 02/12/2026 21:48:55
+ * Total: 894 recettes
  */
-export const exportSyncId = "1796246425828";
+export const exportSyncId = "1796248135216";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8342",
+        "title": "Gâteau Castella au chocolat",
+        "description": "Un délicieux gâteau Castella au chocolat ultra moelleux, préparé avec une méthode de cuisson au bain-marie.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7606353708162551061\" data-video-id=\"7606353708162551061\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7606353708162551061\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             6 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             60 g d'huile"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             70 g de farine faible en protéines (farine à gâteau)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             20 g de cacao en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             6 blancs d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             80 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             6 g de jus de citron"
+            }
+        ],
+        "steps": [
+            "Tamisez la farine et le cacao en poudre dans un bol mélangeur.",
+            "Faites chauffer l'huile au micro-ondes pendant environ 50 à 60 secondes (environ 65-70 °C).",
+            "Ajoutez l'huile chaude à la farine et mélangez pour obtenir une pâte homogène.",
+            "Ajoutez le lait et les jaunes d'œufs, puis mélangez bien.",
+            "Montez les blancs d'œufs en neige avec le jus de citron à grande vitesse.",
+            "Ajoutez un tiers du sucre lorsque de grosses bulles apparaissent.",
+            "Continuez à battre et ajoutez un deuxième tiers de sucre lorsque la meringue forme des bulles plus fines.",
+            "Ajoutez le dernier tiers de sucre lorsque la meringue commence à marquer des lignes lors du fouettage.",
+            "Battez la meringue jusqu'à l'obtention de pics fermes à moyens.",
+            "Incorporez délicatement un tiers de la meringue à la pâte de jaunes d'œufs.",
+            "Reversez le tout dans le reste de la meringue et mélangez délicatement en soulevant la masse.",
+            "Versez la pâte dans un moule carré de 18 cm sur 18 cm.",
+            "Faites cuire à 150 °C pendant 1 heure 15 à 30 minutes en utilisant la méthode du bain-marie.",
+            "Retirez le gâteau du four et démoulez-le immédiatement."
+        ],
+        "tags": [
+            "Asie",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8340",
         "title": "Castella Cake Ultra Fluffy",
