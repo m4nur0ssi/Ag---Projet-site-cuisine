@@ -2,11 +2,124 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 02/12/2026 21:48:55
- * Total: 894 recettes
+ * Dernière mise à jour: 02/12/2026 22:44:11
+ * Total: 895 recettes
  */
-export const exportSyncId = "1796248135216";
+export const exportSyncId = "1796251451142";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8344",
+        "title": "Gâteau Nuage au Chocolat",
+        "description": "Un gâteau spectaculaire composé d'un pain de génoise au chocolat moelleux, d'un délicieux remplissage au brigadeiro et d'une crème nuage ultra-légère et aérienne.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713200525088460065\" data-video-id=\"7713200525088460065\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713200525088460065\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             300 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             400 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             100 g de cacao amaro (cacao amer)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             8 g de levure chimique pour desserts"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             6 g de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             2 gros œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             110 g d'huile végétale"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             240 g de café chaud"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             9 g d'extrait de vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             240 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             395 g de lait condensé (pour le brigadeiro)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200 g de crème (pour le brigadeiro)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             60 g de cacao à 50%"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de chocolat au lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             395 g de lait condensé froid (pour la crème nuage)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200 g de crème fraîche froide"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150 g de lait en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de lait condensé (pour l'imbibition)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200 ml de lait (pour l'imbibition)"
+            }
+        ],
+        "steps": [
+            "Mélanger la farine, le sucre, le cacao, la levure chimique et le sel dans un bol.",
+            "Dans un autre bol, mélanger les œufs, l'huile, la vanille, le lait et le café chaud.",
+            "Verser les ingrédients liquides dans les ingrédients secs et mélanger jusqu'à l'obtention d'une pâte homogène.",
+            "Verser dans un moule et cuire au four préchauffé jusqu'à cuisson complète.",
+            "Laisser refroidir complètement avant de couper.",
+            "Mettre le lait condensé, la crème et le cacao dans une casserole pour le brigadeiro.",
+            "Cuire à feu moyen en remuant continuellement.",
+            "Quand le mélange commence à bouillir, continuer à remuer pendant environ 7 à 9 minutes.",
+            "Retirer du feu.",
+            "Ajouter immédiatement 100 g de chocolat au lait et mélanger jusqu'à fonte complète, puis laisser refroidir complètement.",
+            "Pour la crème nuage, placer la crème froide, le lait condensé et le lait en poudre dans un bol.",
+            "Monter le tout avec des fouets électriques pendant au moins 15 à 20 minutes, jusqu'à l'obtention d'une crème très gonflée, compacte et stable.",
+            "Conserver au réfrigérateur jusqu'au moment de l'utilisation.",
+            "Préparer le sirop d'imbibition en mélangeant le lait condensé et le lait, puis imbiber le gâteau avant de le garnir."
+        ],
+        "tags": [
+            "Italie",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8342",
         "title": "Gâteau Castella au chocolat",
