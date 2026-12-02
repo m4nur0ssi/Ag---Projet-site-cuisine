@@ -2,11 +2,160 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 01/12/2026 20:07:53
- * Total: 892 recettes
+ * Dernière mise à jour: 02/12/2026 21:20:25
+ * Total: 893 recettes
  */
-export const exportSyncId = "1796155673210";
+export const exportSyncId = "1796246425828";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8340",
+        "title": "Castella Cake Ultra Fluffy",
+        "description": "Un gâteau éponge japonais extrêmement moelleux et aérien, léger comme un nuage, facile à réaliser grâce à une cuisson douce au bain-marie.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7692070359574613280\" data-video-id=\"7692070359574613280\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7692070359574613280\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             140 ml de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             100 ml d'huile de tournesol"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             140 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             8 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             140 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Jus de citron"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Extrait de vanille"
+            }
+        ],
+        "steps": [
+            "Séparez les jaunes et les blancs des œufs.",
+            "Dans un récipient, ajoutez le lait et l'huile de tournesol aux jaunes d'œufs, puis mélangez bien le tout.",
+            "Incorporez la farine tamisée et mélangez, puis ajoutez un peu d'extrait de vanille.",
+            "Montez les blancs en neige avec une pincée de sel et un peu de jus de citron, en ajoutant le sucre tout doucement jusqu'à ce qu'ils soient bien fermes.",
+            "Incorporez délicatement les jaunes d'œufs préparés aux blancs en neige à l'aide d'une maryse pour ne pas faire retomber la préparation.",
+            "Versez le tout dans un moule tapissé de papier cuisson, puis enveloppez l'extérieur du moule avec du papier aluminium.",
+            "Placez le moule dans une plaque remplie d'eau pour une cuisson au bain-marie à 160 °C pendant 1 heure.",
+            "Démoulez délicatement après cuisson."
+        ],
+        "tags": [
+            "Asie",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8335",
+        "title": "Jaune d'œuf croustillant, polenta crémeuse et champignons",
+        "description": "Un plat réconfortant et élégant, idéal pour l'automne, composé de jaunes d'œufs croustillants, de polenta crémeuse et de champignons.",
+        "image": "/recipes-ia/8335-carte.webp",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7709923092755238176\" data-video-id=\"7709923092755238176\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7709923092755238176\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 jaunes d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥖\n             Chapelure"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             80 g de polenta"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             20 cL d'eau ou de bouillon de volaille"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             40 cL de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             30 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             40 g de parmesan (optionnel)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Champignons bruns"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile neutre pour friture"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Une noix de beurre pour les champignons"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Thym"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail"
+            }
+        ],
+        "steps": [
+            "Placez les œufs au congélateur pendant 15 minutes.",
+            "Séparez les blancs des jaunes. Enrobez les jaunes d'œufs de chapelure et placez-les au réfrigérateur pendant 10 minutes.",
+            "Pendant ce temps, faites chauffer l'eau (ou le bouillon de volaille) et le lait avec une pincée de sel. Versez la polenta en pluie fine en fouettant régulièrement. Retirez du feu et laissez gonfler environ 7 minutes. Quand la polenta épaissit, incorporez le beurre et le parmesan (si utilisé) pour un résultat bien crémeux.",
+            "Faites revenir les champignons coupés dans une noix de beurre. Assaisonnez de sel, de poivre, d'une gousse d'ail hachée et de thym.",
+            "Faites frire les jaunes d'œufs enrobés dans de l'huile neutre bien chaude pendant 30 secondes maximum, juste le temps d'obtenir une légère coloration et un cœur coulant optimal.",
+            "Dressez le plat en déposant la polenta au fond de l'assiette, puis les champignons et enfin le jaune d'œuf croustillant."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8331",
         "title": "Rillettes de Saumon Anti-Gaspi",
@@ -136,92 +285,6 @@ export const mockRecipes: Recipe[] = [
         "tags": [
             "Noël",
             "Poissons et crustacés"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8335",
-        "title": "Jaune d'œuf croustillant, polenta crémeuse et champignons",
-        "description": "Un plat réconfortant et élégant, idéal pour l'automne, composé de jaunes d'œufs croustillants, de polenta crémeuse et de champignons.",
-        "image": "/recipes-ia/8335-carte.webp",
-        "category": "entrees",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7709923092755238176\" data-video-id=\"7709923092755238176\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7709923092755238176\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥚\n             4 jaunes d'œuf"
-            },
-            {
-                "quantity": "",
-                "name": "🥖\n             Chapelure"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             80 g de polenta"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             20 cL d'eau ou de bouillon de volaille"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             40 cL de lait"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             30 g de beurre"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             40 g de parmesan (optionnel)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Champignons bruns"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile neutre pour friture"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             Une noix de beurre pour les champignons"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Thym"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             Ail"
-            }
-        ],
-        "steps": [
-            "Placez les œufs au congélateur pendant 15 minutes.",
-            "Séparez les blancs des jaunes. Enrobez les jaunes d'œufs de chapelure et placez-les au réfrigérateur pendant 10 minutes.",
-            "Pendant ce temps, faites chauffer l'eau (ou le bouillon de volaille) et le lait avec une pincée de sel. Versez la polenta en pluie fine en fouettant régulièrement. Retirez du feu et laissez gonfler environ 7 minutes. Quand la polenta épaissit, incorporez le beurre et le parmesan (si utilisé) pour un résultat bien crémeux.",
-            "Faites revenir les champignons coupés dans une noix de beurre. Assaisonnez de sel, de poivre, d'une gousse d'ail hachée et de thym.",
-            "Faites frire les jaunes d'œufs enrobés dans de l'huile neutre bien chaude pendant 30 secondes maximum, juste le temps d'obtenir une légère coloration et un cœur coulant optimal.",
-            "Dressez le plat en déposant la polenta au fond de l'assiette, puis les champignons et enfin le jaune d'œuf croustillant."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "Pas cher",
-            "Végé"
         ],
         "isFeatured": false,
         "isFavorite": false,
