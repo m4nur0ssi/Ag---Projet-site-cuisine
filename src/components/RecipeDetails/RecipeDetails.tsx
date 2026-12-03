@@ -89,6 +89,9 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     const [entendu, setEntendu] = useState<{ phrase: string; ordre: string } | null>(null);
     const derniereCommandeRef = useRef(0);
     const [activeStepIndex, setActiveStepIndex] = useState(0);
+    const focusContentRef = useRef<HTMLDivElement>(null);
+    // Texte long : la zone défile ; on repart du haut à chaque nouvelle étape.
+    useEffect(() => { focusContentRef.current?.scrollTo({ top: 0 }); }, [activeStepIndex]);
     const [mounted, setMounted] = useState(false);
     const [authUser, setAuthUser] = useState<any>(null);
 
@@ -1595,7 +1598,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                         <div className={styles.focusProgressFill} style={{ width: `${progress}%` }} />
                     </div>
 
-                    <div className={styles.focusContent}>
+                    <div className={styles.focusContent} ref={focusContentRef}>
                       {/* Carte et tuile dans une même rangée : même hauteur, sans défilement. */}
                       <div className={styles.focusRow}>
                         <AnimatePresence mode="wait">

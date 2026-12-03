@@ -39,7 +39,8 @@ import { lireContrainteNote, appliquerContrainteNote } from '@/lib/contrainte-no
 import { loadAllRatingStats } from '@/mobile/lib/ratings';
 import { FILTER_GROUPS, type FilterGroup } from '@/lib/searchFilters';
 import { rechercheStricte, filtrerParDemande } from '@/lib/rechercheStricte';
-import { recetteExclue } from '@/lib/exclusions';
+import { recetteExclue, FAMILLES } from '@/lib/exclusions';
+import { ingredientCorrespond, familleDe } from '@/lib/ingredientFamilles';
 import { vocabulaireDe, motLePlusProche } from '@/lib/fuzzy';
 import { timingOf, totalMinutes, formatMinutes } from './timing';
 import { matchesTag } from './themes';
@@ -238,7 +239,7 @@ interface TVSpotlightProps {
 /** Ce qu'on propose d'exclure dès les premières lettres (régimes, allergènes, aliments courants). */
 const PROPOSITIONS_SANS = [
     'gluten', 'lactose', 'œufs', 'lait', 'arachides', 'fruits à coque', 'noix', 'soja', 'sésame',
-    'poisson', 'fruits de mer', 'crevettes', 'viande', 'porc', 'bœuf', 'poulet', 'agneau', 'canard', 'dinde', 'veau',
+    'poisson', 'fruits de mer', 'crevettes', 'viande', 'légumes', 'bacon', 'lardons', 'jambon', 'porc', 'bœuf', 'poulet', 'agneau', 'canard', 'dinde', 'veau',
     'alcool', 'vin', 'champignons', 'oignon', 'ail', 'tomate', 'chocolat', 'sucre', 'miel', 'céleri', 'moutarde',
     'fromage', 'beurre', 'crème', 'yaourt',
 ];
@@ -324,7 +325,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
     }, []);
     const enregistrerExclus = (next: string[]) => setExclus(next);
     const ajouterExclu = (choisi?: string) => {
-        const val = (choisi ?? exclusInput).trim().toLowerCase();
+        const val = (choisi ?? exclusEnCours ?? exclusInput).trim().toLowerCase();
         if (val && !exclus.includes(val)) enregistrerExclus([...exclus, val]);
         setExclusInput('');
     };
@@ -353,6 +354,28 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
         if (q.length >= 2) suggerer(exclusInput, 8).forEach(ajouter);
         return sortie.slice(0, 8);
     }, [exclusInput, exclusOuvert, exclus]);
+
+    /*
+     * « Sans » EN DIRECT : dès 3 lettres, la liste se met à jour sans attendre
+     * Entrée. La saisie est complétée par l'aliment proposé qui commence pareil
+     * (« baco » → bacon, « legu » → légumes) ; un mot déjà complet et connu
+     * (« lait ») reste tel quel, pour ne pas devenir « laitue ».
+     */
+    const exclusEnCours = useMemo<string | null>(() => {
+        const q = platSans(exclusInput);
+        if (!exclusOuvert || q.length < 3) return null;
+        const sing = (t: string) => (t.length > 3 && /[sx]$/.test(t) ? t.slice(0, -1) : t);
+        // Le libellé gardé est celui de la liste (« crème », avec son accent).
+        const exact = PROPOSITIONS_SANS.find((n) => platSans(n) === q);
+        if (exact) return exact.toLowerCase();
+        if (Object.keys(FAMILLES).some((k) => sing(platSans(k)) === sing(q))) return exclusInput.trim().toLowerCase();
+        const complete = propositionsSans.find((n) => { const p = platSans(n); return p.startsWith(q) && !p.includes(' '); });
+        return complete ? complete.toLowerCase() : exclusInput.trim().toLowerCase();
+    }, [exclusInput, exclusOuvert, propositionsSans]);
+    const exclusEffectifs = useMemo(
+        () => (exclusEnCours && !exclus.includes(exclusEnCours) ? [...exclus, exclusEnCours] : exclus),
+        [exclus, exclusEnCours],
+    );
 
     const [activeGroup, setActiveGroup] = useState<FilterGroup | null>(null);
     // Multi-filtres cumulatifs (catégorie + pays + tendance combinés en ET).
@@ -411,9 +434,16 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
         const base = filter ? mockRecipes.filter(filter) : mockRecipes;
         // Choisir une recette POUR le planificateur : on veut voir tout ce qui
         // convient au créneau, le régime « sans… » n'a pas à s'y inviter.
-        if (!exclus.length || filter) return base;
-        return base.filter((r) => !recetteExclue(r as any, exclus));
-    }, [filter, exclus]);
+        if (!exclusEffectifs.length || filter) return base;
+        return base.filter((r) => !recetteExclue(r as any, exclusEffectifs));
+    }, [filter, exclusEffectifs]);
+    const idsPool = useMemo(() => new Set(pool.map((r) => String(r.id))), [pool]);
+    /*
+     * Réponse de l'assistant TELLE QU'AFFICHÉE : elle suit le « Sans » en direct.
+     * Ajouter « sans bacon » après coup retire les recettes au bacon, sans
+     * reposer la question ; retirer l'exclusion les fait revenir.
+     */
+    const aiVisibles = useMemo(() => aiResults.filter((r) => idsPool.has(String(r.id))), [aiResults, idsPool]);
     const localSearch = (q: string) => smartLocalSearch(pool as any, q, 60) as Recipe[];
 
     const abortRef = useRef<AbortController | null>(null);
@@ -774,10 +804,15 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
             // « pâte(s) », « pasta » : on cherche des PÂTES. La sous-chaîne rendait
             // aussi la pâte brisée, la pâte à pizza et tout plat tagué « pates ».
             const veutDesPates = /^(pates?|pasta)s?$/.test(q);
+            // Terme générique (« poulet », « crème »…) : on regarde aussi les ingrédients,
+            // pour retrouver blanc, ailes, pilons… même si le titre n'en dit rien.
+            const generique = !!familleDe(q);
             pool2 = pool2.filter((r) => veutDesPates
                 ? estRecettePates(r)
                 : normalize(r.title).includes(q) ||
-                  (r.tags || []).some((t: string) => normalize(t).includes(q)));
+                  (r.tags || []).some((t: string) => normalize(t).includes(q)) ||
+                  (generique && (r.ingredients || []).some((i: any) =>
+                      ingredientCorrespond(typeof i === 'string' ? i : String(i?.name || ''), q))));
         }
         if (activeFilters.length === 0 && query.trim().length === 0) {
             const sorted = [...pool2].sort((a, b) => parseInt(b.id) - parseInt(a.id));
@@ -849,7 +884,8 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
             .filter((r) => r.category !== 'restaurant')
             .forEach((r) => {
                 const ingNames = r.ingredients.map((i) => i.name.toLowerCase());
-                const has = (tag: string) => ingNames.some((n) => normalize(n).includes(normalize(tag)));
+                // Terme générique (poulet, crème, viande…) : toute la famille compte.
+                const has = (tag: string) => ingNames.some((n) => ingredientCorrespond(n, tag));
                 const missing = tags.filter((t) => !has(t));
                 const matched = tags.length - missing.length;
                 if (matched === 0) return;
@@ -884,7 +920,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
     // Assistant : la réponse arrive après coup ; on ne ferme que lorsqu'elle
     // correspond bien au texte tapé (sinon on couperait la frappe suivante).
     useFermerClavierSurResultats(
-        aiQuery, mode === 'assistant' ? aiResults.length + aiWines.length : 0, inputRef,
+        aiQuery, mode === 'assistant' ? aiVisibles.length + aiWines.length : 0, inputRef,
         { actif: mode === 'assistant' && !aiBusy && aiQuery.trim() === lastExecutedQueryRef.current, delai: 250 },
     );
 
@@ -893,10 +929,10 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
      * C'est elle que la fiche fait défiler et elle que l'on partage.
      */
     const selection = useMemo<Recipe[]>(() => {
-        if (mode === 'assistant') return aiResults;
+        if (mode === 'assistant') return aiVisibles;
         if (mode === 'ingredients') return ingredientResults.map((x) => x.recipe);
         return query.trim() || activeFilters.length || filter ? filteredRecipes : filteredRecipes.slice(0, 10);
-    }, [mode, aiResults, ingredientResults, filteredRecipes, query, activeFilters, filter]);
+    }, [mode, aiVisibles, ingredientResults, filteredRecipes, query, activeFilters, filter]);
 
     /** Intitulé de la sélection partagée : « « tarte » · Desserts · Italie ». */
     const titreSelection = () => {
@@ -1208,7 +1244,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
         </button>
     ) : null);
 
-    const nbResultats = mode === 'recipe' ? filteredRecipes.length : mode === 'ingredients' ? ingredientResults.length : aiResults.length;
+    const nbResultats = mode === 'recipe' ? filteredRecipes.length : mode === 'ingredients' ? ingredientResults.length : aiVisibles.length;
     const compteur = (
         <div className={styles.spResultCount} role="status" aria-live="polite">
             <strong>{nbResultats}</strong>
@@ -1524,13 +1560,19 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                 {!aiBusy && isListening && !aiQuery && (
                                     <div className={styles.spHint}>🎙️ À l&apos;écoute… dis ce que tu aimerais cuisiner</div>
                                 )}
-                                {!aiBusy && aiMessage && <div className={styles.spAiMsg}>{aiMessage}</div>}
+                                {!aiBusy && aiMessage && (
+                                    <div className={styles.spAiMsg}>
+                                        {aiVisibles.length === aiResults.length ? aiMessage
+                                            : aiVisibles.length ? `${aiVisibles.length} recette${aiVisibles.length > 1 ? 's' : ''} sans ${exclusEffectifs.join(', ')}`
+                                            : `Les recettes trouvées contiennent toutes : ${exclusEffectifs.join(', ')}.`}
+                                    </div>
+                                )}
                                 {!aiBusy && aiError && <div className={styles.spEmpty}>{aiError}</div>}
-                                {!aiBusy && !isListening && !aiResults.length && !aiWines.length && !aiError && (
+                                {!aiBusy && !isListening && !aiVisibles.length && !aiWines.length && !aiError && (
                                     <div className={styles.spEmpty}>Décris ton envie (ou dicte) : « un dessert au chocolat sans gluten », « plat italien rapide », « un vin de ma cave pour du poulet »…</div>
                                 )}
                                 {aiWines.map((w) => <WineItem key={w.id} wine={w} />)}
-                                {aiResults.map((r) => <ResultItem key={r.id} recipe={r} meta={recipeMeta(r)} onPick={pick} />)}
+                                {aiVisibles.map((r) => <ResultItem key={r.id} recipe={r} meta={recipeMeta(r)} onPick={pick} />)}
                             </>
                         )}
 

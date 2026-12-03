@@ -22,6 +22,7 @@
 
 import { motLePlusProche, vocabulaireDe, type Vocabulaire } from './fuzzy';
 import { recetteExclue } from './exclusions';
+import { familleDe, ingredientCorrespond } from './ingredientFamilles';
 
 export interface RecetteRecherche {
     id: string | number;
@@ -167,6 +168,8 @@ export interface DemandeLue {
     types: string[];
     ingredients: string[];
     exclus: string[];
+    /** « un plat à… » : la catégorie Plats est imposée (pas de dessert pour « plat à la crème »). */
+    categorie?: string;
     /** Mots de la demande que le catalogue ne connaît pas (ni synonyme, ni faute corrigeable). */
     inconnus: string[];
     /** Au moins un mot de la demande désigne quelque chose que le catalogue connaît. */
@@ -186,7 +189,11 @@ export function lireDemande(recettes: RecetteRecherche[], query: string): Demand
         return ' ';
     });
 
-    const brut = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w)).map(singulier);
+    const mots = q.split(/[^a-z0-9]+/);
+    const brut = mots.filter((w) => w.length >= 3 && !STOP.has(w)).map(singulier);
+    // « plat » est un mot vide… sauf qu'il dit « pas un dessert ». Il ne rend la
+    // demande concrète que si un autre mot l'est (« plat réconfortant » → modèle).
+    const categorie = mots.some((w) => w === 'plat' || w === 'plats') ? 'plats' : undefined;
     const types: string[] = [];
     const ingredients: string[] = [];
     const inconnus: string[] = [];
@@ -206,7 +213,7 @@ export function lireDemande(recettes: RecetteRecherche[], query: string): Demand
         else if (sg) { if (!ingredients.includes(sg)) ingredients.push(sg); }
         else inconnus.push(w);
     }
-    return { types, ingredients, exclus, inconnus, concrete: types.length > 0 || ingredients.length > 0 || exclus.length > 0 };
+    return { types, ingredients, exclus, categorie, inconnus, concrete: types.length > 0 || ingredients.length > 0 || exclus.length > 0 };
 }
 
 /**
@@ -218,6 +225,7 @@ function noter(r: RecetteRecherche, d: DemandeLue): { score: number; exact: bool
     const m = meuleDe(r);
     if (m.cat === 'restaurant') return null;
     if (d.exclus.length && recetteExclue(r, d.exclus)) return null;
+    if (d.categorie && m.cat !== d.categorie) return null;
     if (!d.types.length && !d.ingredients.length) return { score: 0, exact: true };
 
     let score = 0;
@@ -234,6 +242,20 @@ function noter(r: RecetteRecherche, d: DemandeLue): { score: number; exact: bool
         else return null;
     }
     for (const ing of d.ingredients) {
+        /*
+         * Terme GÉNÉRIQUE (« poulet », « crème », « légumes », « viande »…) : même
+         * règle que l'onglet Recette — blanc, ailes, pilons sont du poulet ; crème
+         * liquide, fraîche, épaisse sont de la crème. Cherché dans le titre, les
+         * tags, puis TOUS les ingrédients (pas seulement les six premiers).
+         */
+        if (familleDe(ing)) {
+            const noms = (r.ingredients || []).map((i) => (typeof i === 'string' ? i : String(i?.name || '')));
+            if (ingredientCorrespond(r.title || '', ing)) score += 4;
+            else if ((r.tags || []).some((t) => ingredientCorrespond(t, ing))) score += 3;
+            else if (noms.some((n) => ingredientCorrespond(n, ing))) score += 2;
+            else return null;
+            continue;
+        }
         const variantes = SYNONYMES[ing] || [ing];
         const meilleur = (re: RegExp, txt: string) => variantes.some((v) => (v === ing ? re : mot(v)).test(txt));
         const rx = mot(ing);
@@ -253,7 +275,8 @@ function noter(r: RecetteRecherche, d: DemandeLue): { score: number; exact: bool
 export function rechercheStricte<T extends RecetteRecherche>(
     recettes: T[],
     query: string,
-    max = 40,
+    // Même ampleur que l'onglet Recette : « poulet » ne doit pas s'arrêter à 40.
+    max = 300,
 ): { recettes: T[]; message: string; exactes: number } | null {
     if (demandeDeRestaurant(query)) return null;
     const d = lireDemande(recettes, query);

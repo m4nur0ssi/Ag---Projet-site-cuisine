@@ -6927,6 +6927,25 @@
 .spTileLabel { font-size: var(--tl); }
 .spTileKicker { font-size: 11px; }
 .spTileFlag { font-size: calc(var(--ti) * .62); line-height: 1; }
+
+/* Le nom d'un filtre se lit EN ENTIER, barre de gauche ouverte ou non : il passe à la
+   ligne au lieu d'être coupé (« P.. », « I... »), et la grille suit la largeur réelle
+   du panneau (conteneur), pas celle de l'écran. */
+.spStage { container-type: inline-size; container-name: spstage; }
+.spTileText { min-width: 0; }
+.spTileLabel {
+    white-space: normal; overflow: visible; text-overflow: clip;
+    overflow-wrap: anywhere; hyphens: auto; line-height: 1.1;
+}
+@container spstage (max-width: 700px) {
+    .spStageGrid > .spTile { grid-column: span 6 !important; padding-right: 14px; gap: 12px; }
+    .spTileLabel { font-size: min(var(--tl), 22px); }
+    .spTileIcon { width: min(var(--ti), 44px); height: min(var(--ti), 44px); }
+    .spTileFlag { font-size: min(calc(var(--ti) * .62), 28px); }
+}
+@container spstage (max-width: 440px) {
+    .spStageGrid > .spTile { grid-column: 1 / -1 !important; }
+}
 @media (max-width: 999px) { .spStageHead { display: none; } }
 /* Icône posée directement sur la tuile : pas de vignette dans la vignette. */
 .spTileIcon { background: none; box-shadow: none; border-radius: 0; opacity: .95; }

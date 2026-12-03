@@ -2741,6 +2741,13 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     max-width: 1104px;
 }
 .focusRow .focusStepCard { flex: 1 1 auto; min-width: 0; }
+/* La rangée ne doit jamais dépasser la zone : sinon la carte et la tuile sont rognées
+   en haut et en bas (le kicker « Pour cette étape » disparaissait). La hauteur mini de
+   la carte suit donc la hauteur de la fenêtre, et la zone défile si vraiment trop petite. */
+.focusContent { min-height: 0; overflow-y: auto; flex-direction: column; justify-content: flex-start; }
+.focusRow { margin: auto 0; }
+.focusRow .focusStepCard { min-height: clamp(240px, 44vh, 480px); padding: clamp(24px, 4vh, 50px) 40px; }
+.focusIngFrontInner { overflow-y: auto; min-height: 0; }
 .focusIngTile {
     flex: 0 0 280px;
     width: 280px;
