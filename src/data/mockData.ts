@@ -2,11 +2,90 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 03/12/2026 01:17:15
- * Total: 896 recettes
+ * Dernière mise à jour: 03/12/2026 19:30:53
+ * Total: 897 recettes
  */
-export const exportSyncId = "1796260635244";
+export const exportSyncId = "1796326253272";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8348",
+        "title": "Bûche de Noël Forêt-Noire",
+        "description": "Une bûche de Noël revisitée façon Forêt-Noire, ultra gourmande, légère et facile à réaliser avec une génoise cacao, une chantilly au mascarpone et des cerises Amarena.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713245155037351201\" data-video-id=\"7713245155037351201\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713245155037351201\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             120 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             30 g de cacao en poudre non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             130 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à soupe de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             33 cL de crème à fouetter au mascarpone"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             25 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             150 g de cerises Amarena (ou griottes ou bigarreaux)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             Copeaux de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Sirop des cerises (pour imbiber)"
+            }
+        ],
+        "steps": [
+            "Réservez la crème à fouetter au mascarpone 15 à 20 minutes au congélateur. Fouettez-la ensuite jusqu'à ce qu'elle épaississe, puis ajoutez progressivement le sucre glace. Quand elle est bien ferme, réservez-la au réfrigérateur.",
+            "Séparez les blancs des jaunes d'œufs pour la génoise. Battez les jaunes avec 65 g de sucre pendant 3 à 4 minutes jusqu'à ce que le mélange blanchisse et forme un ruban.",
+            "Montez les blancs en neige. Lorsqu'ils sont presque fermes, ajoutez la moitié restante du sucre (65 g) en filet tout en continuant de fouetter.",
+            "Ajoutez un tiers des blancs en neige dans les jaunes pour assouplir la préparation, puis incorporez délicatement le reste à l'aide d'une maryse.",
+            "Tamisez ensemble la farine, le cacao, la levure chimique et le sel. Incorporez ces poudres progressivement en mélangeant délicatement de bas en haut.",
+            "Étalez la pâte de façon régulière sur une plaque recouverte de papier cuisson ou d'un tapis en silicone.",
+            "Faites cuire 10 à 12 minutes à 180 °C.",
+            "À la sortie du four, renversez la génoise sur un torchon propre et humide, puis retirez délicatement le papier ou le moule. Roulez-la immédiatement sur elle-même pendant qu'elle est chaude pour qu'elle prenne la forme, badigeonnez-la du sirop des cerises et laissez-la refroidir entièrement.",
+            "Étalez une partie de la crème fouettée sur le biscuit refroidi, répartissez les cerises un peu partout, puis roulez la bûche délicatement.",
+            "Recouvrez l'extérieur de la bûche avec le reste de crème fouettée, râpez du chocolat noir par-dessus pour faire des copeaux et décorez avec quelques cerises et des brins de romarin."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Glaces",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8346",
         "title": "Gaufres à la banane",
