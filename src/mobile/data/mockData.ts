@@ -2,11 +2,78 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 02/12/2026 22:44:11
- * Total: 895 recettes
+ * Dernière mise à jour: 03/12/2026 01:17:15
+ * Total: 896 recettes
  */
-export const exportSyncId = "1796251451142";
+export const exportSyncId = "1796260635244";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8346",
+        "title": "Gaufres à la banane",
+        "description": "De délicieuses gaufres croustillantes à l'extérieur et ultra fondantes à l'intérieur grâce à des morceaux de banane enrobés d'une pâte à pancake, idéales à servir avec de la Nutella.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714367584283512097\" data-video-id=\"7714367584283512097\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714367584283512097\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             100 g de farine 00"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             4 g (1 cuillère à café) de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             15 g (1 cuillère à soupe) de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             85 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             10 g (1 cuillère à soupe) d'huile"
+            },
+            {
+                "quantity": "",
+                "name": "🍌\n             3 bananes"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Nutella"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Granola de noisettes ou noisettes concassées"
+            }
+        ],
+        "steps": [
+            "Tamiser et mélanger les ingrédients secs dans un récipient.",
+            "Ajouter les ingrédients liquides et mélanger jusqu'à obtenir une pâte lisse.",
+            "Éplucher les bananes et les couper en quatre (en deux dans le sens de la longueur, puis en travers).",
+            "Tremper les morceaux de banane dans la pâte, les attraper un par un à l'aide de deux fourchettes et les laisser s'égoutter.",
+            "Les cuire dans un gaufrier ou une plaque chaude, un ou deux à la fois, pendant environ 2 minutes.",
+            "Servir avec de la Nutella et de la granula de noisettes."
+        ],
+        "tags": [
+            "Desserts",
+            "Italie",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8344",
         "title": "Gâteau Nuage au Chocolat",
