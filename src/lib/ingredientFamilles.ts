@@ -40,6 +40,15 @@ MOTIFS.viande = new RegExp(
     [MOTIFS.poulet.source, MOTIFS.boeuf.source, MOTIFS.porc.source,
         '\\bviandes?\\b|\\bagneaux?\\b|\\bveaux?\\b|\\bcanards?\\b|\\bdindes?\\b|\\blapins?\\b|\\bgigots?\\b|\\bmagrets?\\b|\\bescalopes?\\b|\\bcotelettes?\\b|\\bjarrets?\\b|\\bkeftas?\\b|\\bcharcuterie\\b'].join('|'));
 
+// « viande rouge » : bœuf, agneau, gibier (pas le porc, la volaille ni le veau, que la cuisine range en blanc).
+MOTIFS.viande_rouge = new RegExp(
+    [MOTIFS.boeuf.source,
+        '\\bagneaux?\\b|\\bmoutons?\\b|\\bgigots?\\b|\\bkeftas?\\b|\\bmerguez\\b|\\bgibiers?\\b|\\bcerfs?\\b|\\bsangliers?\\b|\\bbiches?\\b|\\bchevaux\\b|\\bcotes? de boeuf\\b'].join('|'));
+// « viande blanche » : volaille, porc, veau, lapin.
+MOTIFS.viande_blanche = new RegExp(
+    [MOTIFS.poulet.source, MOTIFS.porc.source,
+        '\\bveaux?\\b|\\blapins?\\b|\\bdindes?\\b|\\bpintades?\\b'].join('|'));
+
 // « légumes » : les légumes courants (les herbes et l'ail ne comptent pas).
 MOTIFS.legume = /\b(legumes?|carottes?|courgettes?|aubergines?|poivrons?|tomates?|oignons?|echalotes?|poireaux?|chous?|choux|chou fleur|brocolis?|epinards?|laitues?|roquette|mache|endives?|haricots verts?|petits pois|pommes? de terre|patates?|celeri|fenouils?|betteraves?|navets?|radis|concombres?|courges?|potirons?|potimarrons?|butternut|asperges?|artichauts?|mais|panais|topinambours?|blettes?|champignons?)\b/;
 
@@ -53,6 +62,8 @@ const ALIAS: Record<string, string> = {
     fromage: 'fromage', fromages: 'fromage',
     boeuf: 'boeuf', boeufs: 'boeuf',
     viande: 'viande', viandes: 'viande',
+    'viande rouge': 'viande_rouge', 'viandes rouges': 'viande_rouge',
+    'viande blanche': 'viande_blanche', 'viandes blanches': 'viande_blanche',
     legume: 'legume', legumes: 'legume',
     porc: 'porc', porcs: 'porc',
     poisson: 'poisson', poissons: 'poisson',
@@ -76,6 +87,16 @@ export function ingredientCorrespond(nomIngredient: string, terme: string): bool
         let texte = n
             .replace(/\b(bouillons?|fonds?|fumets?|jus|gelees?)( [a-z]+)? (de|d) (poulet|volaille|boeuf|veau|porc|poisson|legumes?)\b/g, ' ')
             .replace(/\b(epices?|assaisonnements?|aromates?) (a|pour) (la )?(volaille|poulet|viande|poisson)\b/g, ' ');
+        // Un « steak de thon / de chou-fleur / de soja » n'est pas un steak de bœuf.
+        texte = texte.replace(/\bsteaks? (de|d) (thon|saumon|poisson|cabillaud|chou|chou fleur|legumes?|soja|tofu|aubergines?|celeri|courge|betterave|champignons?|pommes? de terre|lentilles?|pois chiches?)\b/g, ' ');
+        if (famille === 'viande_rouge' || famille === 'boeuf') {
+            // La tomate « cœur de bœuf » n'est pas de la viande.
+            texte = texte.replace(/\bcoeurs? de boeuf\b/g, ' ');
+            // Un kefta de poulet ou de dinde est de la volaille.
+            texte = texte.replace(/\bkeftas? (de|d) (poulet|dinde|volaille)\b/g, ' ');
+            // « viande hachée (porc ou poulet) » : seule la mention de bœuf ou d'agneau compte.
+            texte = texte.replace(/\bviandes? hachees?\s*\([^)]*\)/g, (m) => (/boeuf|agneau/.test(m) ? ' boeuf ' : ' '));
+        }
         if (famille === 'legume') texte = texte.replace(/\bpates? a choux\b/g, ' ');
         return MOTIFS[famille].test(texte);
     }

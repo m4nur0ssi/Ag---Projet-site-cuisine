@@ -137,6 +137,21 @@ const TYPES: Record<string, { rx: RegExp; cats: string[] }> = {
     cocktail: { rx: /\bcocktails?\b/, cats: ['rafraichissements', 'cocktails'] },
 };
 
+/**
+ * Expressions à plusieurs mots qui désignent UN seul produit : « viande rouge »
+ * n'est pas « viande » ET « rouge ». Elles passent par les familles d'ingrédients.
+ */
+const EXPRESSIONS: [RegExp, string][] = [
+    [/\bviandes?\s+rouges?\b/g, 'viande rouge'],
+    [/\bviandes?\s+blanches?\b/g, 'viande blanche'],
+];
+
+/** Mot de la demande → catégorie du site : « une pâtisserie au chocolat » = catégorie Pâtisseries. */
+const CATEGORIES_MOTS: Record<string, string[]> = {
+    plat: ['plats'], dessert: ['desserts', 'patisserie'], patisserie: ['patisserie'],
+    entree: ['entrees'], aperitif: ['aperitifs'],
+};
+
 const echapper = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rxCache = new Map<string, RegExp>();
 /** Le mot entier, au singulier ou au pluriel : « pomme » trouve « pommes », jamais « pommedeterre ». */
@@ -168,8 +183,10 @@ export interface DemandeLue {
     types: string[];
     ingredients: string[];
     exclus: string[];
-    /** « un plat à… » : la catégorie Plats est imposée (pas de dessert pour « plat à la crème »). */
-    categorie?: string;
+    /** « un plat », « une pâtisserie » : catégories du site imposées (la demande en nomme au moins une). */
+    categories: string[];
+    /** « mais pas de tarte » : types de plat à écarter (cherchés dans le titre et les tags). */
+    typesExclus: string[];
     /** Mots de la demande que le catalogue ne connaît pas (ni synonyme, ni faute corrigeable). */
     inconnus: string[];
     /** Au moins un mot de la demande désigne quelque chose que le catalogue connaît. */
@@ -181,27 +198,40 @@ export interface DemandeLue {
 export const demandeDeRestaurant = (query: string) => /\b(restaurants?|resto|restos|terrasse|brasserie|bistrot|ou\s+manger|sortir)\b/.test(norm(query));
 
 export function lireDemande(recettes: RecetteRecherche[], query: string): DemandeLue {
-    let q = fusionner(query);
+    // « mais » (sans tréma) est une conjonction : « du maïs » garde son tréma et reste un produit.
+    let q = fusionner(query.replace(/\bmais\b/gi, ' '));
     const exclus: string[] = [];
-    // « sans fruits de mer », « sans noix de coco » : l'aliment peut tenir en plusieurs mots.
-    q = q.replace(/\bsans\s+(fruits\s+de\s+mer|fruits\s+a\s+coque|noix\s+de\s+coco|[a-z]+)/g, (_, w: string) => {
-        if (w.length > 2) exclus.push(w.trim());
+    const typesExclus: string[] = [];
+    const ingredients: string[] = [];
+    // « sans X », « pas de X », « ni X », « sauf X » : l'aliment peut tenir en plusieurs mots.
+    const ALIMENT = "(?:viandes?\\s+(?:rouges?|blanches?)|fruits\\s+de\\s+mer|fruits\\s+a\\s+coque|noix\\s+de\\s+coco|[a-z]+)";
+    const nier = (_: string, w: string) => {
+        w = w.trim().replace(/\s+/g, ' ');
+        if (w.length > 2) {
+            const sg = singulier(w);
+            if (TYPES[sg]) typesExclus.push(sg); else exclus.push(w);
+        }
         return ' ';
-    });
+    };
+    q = q.replace(new RegExp(`\\b(?:sans|ni|sauf|hors|excepte)\\s+(?:(?:de|du|des|la|le|les|l|d)['’\\s]\\s*)?(${ALIMENT})`, 'g'), nier);
+    q = q.replace(new RegExp(`\\bpas\\s+(?:de|du|des|la|le|les|l|d)['’\\s]\\s*(${ALIMENT})`, 'g'), nier);
+    for (const [rx, nom] of EXPRESSIONS) {
+        if (rx.test(q)) { if (!ingredients.includes(nom)) ingredients.push(nom); q = q.replace(rx, ' '); }
+    }
 
+    const categories: string[] = [];
     const mots = q.split(/[^a-z0-9]+/);
     const brut = mots.filter((w) => w.length >= 3 && !STOP.has(w)).map(singulier);
-    // « plat » est un mot vide… sauf qu'il dit « pas un dessert ». Il ne rend la
-    // demande concrète que si un autre mot l'est (« plat réconfortant » → modèle).
-    const categorie = mots.some((w) => w === 'plat' || w === 'plats') ? 'plats' : undefined;
+    const motsCategorie = new Set([...brut.filter((w) => CATEGORIES_MOTS[w]), ...mots.filter((w) => w === 'plat' || w === 'plats').map(() => 'plat')]);
+    for (const w of motsCategorie) for (const c of CATEGORIES_MOTS[w]) if (!categories.includes(c)) categories.push(c);
     const types: string[] = [];
-    const ingredients: string[] = [];
     const inconnus: string[] = [];
     let voc: Vocabulaire | null = null;
     const presente = (w: string) => recettes.some((r) => { const m = meuleDe(r); return mot(w).test(m.titre) || mot(w).test(m.tags) || mot(w).test(m.ings); });
 
     for (const w of brut) {
         if (ABSTRAITS.has(w)) continue;
+        if (CATEGORIES_MOTS[w] && !TYPES[w]) continue;
         if (TYPES[w]) { if (!types.includes(w)) types.push(w); continue; }
         if (SYNONYMES[w]) { if (!ingredients.includes(w)) ingredients.push(w); continue; }
         if (presente(w)) { if (!ingredients.includes(w)) ingredients.push(w); continue; }
@@ -213,7 +243,8 @@ export function lireDemande(recettes: RecetteRecherche[], query: string): Demand
         else if (sg) { if (!ingredients.includes(sg)) ingredients.push(sg); }
         else inconnus.push(w);
     }
-    return { types, ingredients, exclus, categorie, inconnus, concrete: types.length > 0 || ingredients.length > 0 || exclus.length > 0 };
+    return { types, ingredients, exclus, typesExclus, categories, inconnus, // Une catégorie seule (« un plat réconfortant ») reste une envie abstraite : c'est le modèle qui répond.
+    concrete: types.length > 0 || ingredients.length > 0 || exclus.length > 0 || typesExclus.length > 0 };
 }
 
 /**
@@ -225,7 +256,8 @@ function noter(r: RecetteRecherche, d: DemandeLue): { score: number; exact: bool
     const m = meuleDe(r);
     if (m.cat === 'restaurant') return null;
     if (d.exclus.length && recetteExclue(r, d.exclus)) return null;
-    if (d.categorie && m.cat !== d.categorie) return null;
+    if (d.categories.length && !d.categories.includes(m.cat)) return null;
+    if (d.typesExclus.some((t) => TYPES[t].rx.test(m.titre) || TYPES[t].rx.test(m.tags))) return null;
     if (!d.types.length && !d.ingredients.length) return { score: 0, exact: true };
 
     let score = 0;
