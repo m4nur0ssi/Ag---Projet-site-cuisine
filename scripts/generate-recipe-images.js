@@ -903,6 +903,29 @@ const SCENES_SPECIALES = [
     [/stea?ck? hach[ée]|steak hach|beef patty|steak farci/i,
      'a thick juicy beef patty of {T} on a plate, seared brown, cut open so melting cheese oozes from the centre, a '
      + 'little sauce and garnish alongside — a single stuffed beef patty, never diced or a bake'],
+    /*
+     * Trois gâteaux dont la vidéo TikTok n'a pas pu être lue par la vision
+     * (réponse « NONE »). Scènes écrites à la main d'après les 4 premières et
+     * 4 dernières secondes, regardées image par image (2026-12-03).
+     */
+    [/castella cake/i,
+     'a whole square {T} sitting on crumpled parchment paper on a checkered end-grain wooden board: a smooth '
+     + 'golden-brown domed top with a few fine cracks, pale yellow edges, one corner torn open to reveal an '
+     + 'extremely airy, springy, pale lemon-yellow crumb full of tiny even holes, a torn piece resting beside it — '
+     + 'plain sponge, no frosting, no cream, no toppings',
+     { sansIngredients: true }],
+    [/castella au chocolat/i,
+     'a tall square {T}, the WHOLE cake fully inside the frame and centred, never cropped by the edge, on a wooden board with a blue and white gingham cloth folded beside it and brown parchment '
+     + 'paper peeled down around its sides: a smooth domed deep-brown top dotted with small dimples and a few '
+     + 'visible dark chocolate chips, a fine-grained, very soft, moist dark chocolate sponge crumb along the cut '
+     + 'side, a cooling rack with a sheet of printed parchment nearby — plain sponge, no frosting, no cream',
+     { sansIngredients: true }],
+    [/nuage au chocolat/i,
+     'a round {T} on a plain round white plate on a dark slate surface: two dark chocolate sponge layers with a '
+     + 'dark filling, the whole cake smothered in a thick billowing cloud of white cream that pools in a glossy '
+     + 'skirt around the base, the top heavily dusted with powdered sugar so it looks snow-white and grainy, a '
+     + 'silver spoon resting beside the plate — a whole uncut cake, the white cream cloud clearly dominant',
+     { sansIngredients: true }],
     [/poire farcie|pomme farcie|fruits? farcis?/i,
      'halved {T}: fruit halves hollowed and stuffed with a savoury filling, baked until golden, arranged cut-side up '
      + 'on a plate so the filling shows, never a gratin of slices'],
