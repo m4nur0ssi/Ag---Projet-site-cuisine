@@ -908,6 +908,17 @@ const SCENES_SPECIALES = [
      * (réponse « NONE »). Scènes écrites à la main d'après les 4 premières et
      * 4 dernières secondes, regardées image par image (2026-12-03).
      */
+    /*
+     * Ganache au chocolat à 3 ingrédients (8356) : vision muette sur la vidéo.
+     * On y voit une ganache lisse et brillante dans un moule rond en métal,
+     * striée au dos d'une cuillère, et des carrés de chocolat dans un bol blanc.
+     */
+    [/ganache au chocolat/i,
+     'a round brushed-metal cake tin filled to the brim with {T}: a perfectly smooth, glossy, silky milk-chocolate '
+     + 'ganache with soft swirl marks left by the back of a spoon, a metal spoon resting in it; beside it a small '
+     + 'white square bowl of dark chocolate chunks, a loosely draped sheet of clear cling film, a pale wooden '
+     + 'coaster — only the ganache in its tin, never a cake, never a tart',
+     { sansIngredients: true }],
     [/castella cake/i,
      'a whole square {T} sitting on crumpled parchment paper on a checkered end-grain wooden board: a smooth '
      + 'golden-brown domed top with a few fine cracks, pale yellow edges, one corner torn open to reveal an '
