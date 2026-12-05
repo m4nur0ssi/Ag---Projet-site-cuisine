@@ -2,11 +2,324 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 05/12/2026 09:12:58
+ * Dernière mise à jour: 05/12/2026 09:27:09
  * Total: 900 recettes
  */
-export const exportSyncId = "1796461978031";
+export const exportSyncId = "1796462829546";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8348",
+        "title": "Bûche de Noël Forêt-Noire",
+        "description": "Une bûche de Noël revisitée façon Forêt-Noire, ultra gourmande, légère et facile à réaliser avec une génoise cacao, une chantilly au mascarpone et des cerises Amarena.",
+        "image": "/recipes-ia/8348-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713245155037351201\" data-video-id=\"7713245155037351201\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713245155037351201\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             120 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             30 g de cacao en poudre non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             130 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à soupe de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             33 cL de crème à fouetter au mascarpone"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             25 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             150 g de cerises Amarena (ou griottes ou bigarreaux)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             Copeaux de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Sirop des cerises (pour imbiber)"
+            }
+        ],
+        "steps": [
+            "Réservez la crème à fouetter au mascarpone 15 à 20 minutes au congélateur. Fouettez-la ensuite jusqu'à ce qu'elle épaississe, puis ajoutez progressivement le sucre glace. Quand elle est bien ferme, réservez-la au réfrigérateur.",
+            "Séparez les blancs des jaunes d'œufs pour la génoise. Battez les jaunes avec 65 g de sucre pendant 3 à 4 minutes jusqu'à ce que le mélange blanchisse et forme un ruban.",
+            "Montez les blancs en neige. Lorsqu'ils sont presque fermes, ajoutez la moitié restante du sucre (65 g) en filet tout en continuant de fouetter.",
+            "Ajoutez un tiers des blancs en neige dans les jaunes pour assouplir la préparation, puis incorporez délicatement le reste à l'aide d'une maryse.",
+            "Tamisez ensemble la farine, le cacao, la levure chimique et le sel. Incorporez ces poudres progressivement en mélangeant délicatement de bas en haut.",
+            "Étalez la pâte de façon régulière sur une plaque recouverte de papier cuisson ou d'un tapis en silicone.",
+            "Faites cuire 10 à 12 minutes à 180 °C.",
+            "À la sortie du four, renversez la génoise sur un torchon propre et humide, puis retirez délicatement le papier ou le moule. Roulez-la immédiatement sur elle-même pendant qu'elle est chaude pour qu'elle prenne la forme, badigeonnez-la du sirop des cerises et laissez-la refroidir entièrement.",
+            "Étalez une partie de la crème fouettée sur le biscuit refroidi, répartissez les cerises un peu partout, puis roulez la bûche délicatement.",
+            "Recouvrez l'extérieur de la bûche avec le reste de crème fouettée, râpez du chocolat noir par-dessus pour faire des copeaux et décorez avec quelques cerises et des brins de romarin."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Glaces",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8350",
+        "title": "Tartelettes riz au lait et caramel",
+        "description": "De délicieuses tartelettes composées d'une pâte croustillante, d'un praliné amande vanille, d'un biscuit madeleine, d'un caramel fondant et d'un riz au lait délicatement vanillé.",
+        "image": "/recipes-ia/8350-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7706596790073707808\" data-video-id=\"7706596790073707808\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7706596790073707808\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             180g de farine T55 (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             80g de beurre doux (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             68g de sucre glace (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             22g de poudre d'amande (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1,4g de sel (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             40g d'œuf (pâte sucrée)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             60g d'amandes (praliné amande vanille)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             30g de sucre (praliné amande vanille)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1/2 gousse de vanille (praliné amande vanille)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             0,6g de sel (praliné amande vanille)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             50g de praliné (croustillant praliné)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             25g de crêpes dentelle (croustillant praliné)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             65g de beurre demi sel (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             50g d'œuf (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             15g de sucre en poudre (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15g de vergeoise brune (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             5g de miel (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             65g de farine T45 (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             3g de levure chimique (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 gousse de vanille (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             20g de lait (biscuit madeleine)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             70g de sucre en poudre (caramel beurre salé)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             35g de beurre demi sel (caramel beurre salé)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             35g de crème liquide 30% MG (caramel beurre salé)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             260g de lait entier (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150g de crème liquide 30% MG (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             60g de riz rond (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             30g de cassonade (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 gousse de vanille (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             30g de lait entier (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             50g de crème gelachoc (riz au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             110g de crème liquide 30% MG (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1/2 gousse de vanille (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             25g de sucre (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             10g de chocolat blanc (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             3g de gélatine (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             135g de crème liquide 30% MG (crème gelachoc)"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             14g d'eau (crème gelachoc)"
+            }
+        ],
+        "steps": [
+            "Préparer la pâte sucrée avec les ingrédients indiqués et foncer les cercles à tarte.",
+            "Réaliser le praliné amande vanille et confectionner le croustillant praliné avec les crêpes dentelle.",
+            "Préparer le biscuit madeleine et le cuire.",
+            "Confectionner le caramel au beurre salé.",
+            "Préparer le riz au lait vanillé.",
+            "Réaliser la crème gelachoc.",
+            "Monter et assembler les tartelettes (pâte, praliné, biscuit, caramel et riz au lait)."
+        ],
+        "tags": [
+            "France",
+            "Glaces",
+            "pâtisserie",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8356",
+        "title": "Ganache au chocolat à 3 ingrédients",
+        "description": "Une ganache au chocolat parfaitement onctueuse, soyeuse et facile à réaliser avec seulement trois ingrédients, idéale pour napper ou garnir gâteaux, cupcakes, brownies et beignets.",
+        "image": "/recipes-ia/8356-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7693832322612776200\" data-video-id=\"7693832322612776200\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7693832322612776200\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             200 g de chocolat (au lait ou noir), coupé en petits morceaux"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250 g de crème entière (crème liquide à 35% de MG)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             42 g de beurre (3 cuillères à soupe)"
+            }
+        ],
+        "steps": [
+            "Méthode au micro-ondes : Coupez le chocolat en petits morceaux et placez-le dans un bol résistant à la chaleur.",
+            "Faites chauffer la crème entière au micro-ondes jusqu'à ce qu'elle soit chaude et fumeuse, sans la faire bouillir.",
+            "Versez la crème chaude sur le chocolat. Laissez reposer pendant 2 à 3 minutes.",
+            "Mélangez délicatement jusqu'à ce que le chocolat soit complètement fondu et lisse.",
+            "Ajoutez le beurre et mélangez jusqu'à ce qu'il soit entièrement fondu et brillant.",
+            "Couvrez la surface avec du film étirable en le pressant directement sur la ganache pour éviter qu'une croûte ne se forme.",
+            "Réfrigérez pendant 3 à 4 heures, ou jusqu'à l'obtention de la consistance souhaitée.",
+            "Méthode à la casserole : Coupez le chocolat en petits morceaux et placez-le dans un bol résistant à la chaleur.",
+            "Versez la crème entière dans une casserole et faites chauffer à feu doux-moyen jusqu'à ce qu'elle soit chaude et fumeuse, sans la faire bouillir.",
+            "Versez la crème chaude sur le chocolat et laissez reposer pendant 2 à 3 minutes.",
+            "Remuez délicatement jusqu'à ce que le chocolat soit complètement fondu et lisse.",
+            "Ajoutez le beurre et mélangez jusqu'à ce qu'il soit entièrement fondu et brillant.",
+            "Couvrez la surface avec du film étirable, en le pressant directement sur la ganache.",
+            "Réfrigérez pendant 3 à 4 heures, ou jusqu'à ce qu'elle soit figée."
+        ],
+        "tags": [
+            "Pas cher",
+            "pâtisserie",
+            "Sauces"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8358",
         "title": "Gâteau au chocolat croustillant",
@@ -82,56 +395,6 @@ export const mockRecipes: Recipe[] = [
             "Pas cher",
             "pâtisserie",
             "USA"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8356",
-        "title": "Ganache au chocolat à 3 ingrédients",
-        "description": "Une ganache au chocolat parfaitement onctueuse, soyeuse et facile à réaliser avec seulement trois ingrédients, idéale pour napper ou garnir gâteaux, cupcakes, brownies et beignets.",
-        "image": "/recipes-ia/8356-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7693832322612776200\" data-video-id=\"7693832322612776200\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7693832322612776200\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥛\n             200 g de chocolat (au lait ou noir), coupé en petits morceaux"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             250 g de crème entière (crème liquide à 35% de MG)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             42 g de beurre (3 cuillères à soupe)"
-            }
-        ],
-        "steps": [
-            "Méthode au micro-ondes : Coupez le chocolat en petits morceaux et placez-le dans un bol résistant à la chaleur.",
-            "Faites chauffer la crème entière au micro-ondes jusqu'à ce qu'elle soit chaude et fumeuse, sans la faire bouillir.",
-            "Versez la crème chaude sur le chocolat. Laissez reposer pendant 2 à 3 minutes.",
-            "Mélangez délicatement jusqu'à ce que le chocolat soit complètement fondu et lisse.",
-            "Ajoutez le beurre et mélangez jusqu'à ce qu'il soit entièrement fondu et brillant.",
-            "Couvrez la surface avec du film étirable en le pressant directement sur la ganache pour éviter qu'une croûte ne se forme.",
-            "Réfrigérez pendant 3 à 4 heures, ou jusqu'à l'obtention de la consistance souhaitée.",
-            "Méthode à la casserole : Coupez le chocolat en petits morceaux et placez-le dans un bol résistant à la chaleur.",
-            "Versez la crème entière dans une casserole et faites chauffer à feu doux-moyen jusqu'à ce qu'elle soit chaude et fumeuse, sans la faire bouillir.",
-            "Versez la crème chaude sur le chocolat et laissez reposer pendant 2 à 3 minutes.",
-            "Remuez délicatement jusqu'à ce que le chocolat soit complètement fondu et lisse.",
-            "Ajoutez le beurre et mélangez jusqu'à ce qu'il soit entièrement fondu et brillant.",
-            "Couvrez la surface avec du film étirable, en le pressant directement sur la ganache.",
-            "Réfrigérez pendant 3 à 4 heures, ou jusqu'à ce qu'elle soit figée."
-        ],
-        "tags": [
-            "Pas cher",
-            "pâtisserie",
-            "Sauces"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -444,269 +707,6 @@ export const mockRecipes: Recipe[] = [
             "Italie",
             "Pas cher",
             "Végé"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8350",
-        "title": "Tartelettes riz au lait et caramel",
-        "description": "De délicieuses tartelettes composées d'une pâte croustillante, d'un praliné amande vanille, d'un biscuit madeleine, d'un caramel fondant et d'un riz au lait délicatement vanillé.",
-        "image": "/recipes-ia/8350-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7706596790073707808\" data-video-id=\"7706596790073707808\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7706596790073707808\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🌾\n             180g de farine T55 (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             80g de beurre doux (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             68g de sucre glace (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             22g de poudre d'amande (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1,4g de sel (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             40g d'œuf (pâte sucrée)"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             60g d'amandes (praliné amande vanille)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             30g de sucre (praliné amande vanille)"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             1/2 gousse de vanille (praliné amande vanille)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             0,6g de sel (praliné amande vanille)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             50g de praliné (croustillant praliné)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             25g de crêpes dentelle (croustillant praliné)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             65g de beurre demi sel (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             50g d'œuf (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             15g de sucre en poudre (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             15g de vergeoise brune (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             5g de miel (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             65g de farine T45 (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             3g de levure chimique (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             1 gousse de vanille (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             20g de lait (biscuit madeleine)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             70g de sucre en poudre (caramel beurre salé)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             35g de beurre demi sel (caramel beurre salé)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             35g de crème liquide 30% MG (caramel beurre salé)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             260g de lait entier (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             150g de crème liquide 30% MG (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             60g de riz rond (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             30g de cassonade (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             1 gousse de vanille (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             30g de lait entier (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             50g de crème gelachoc (riz au lait)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             110g de crème liquide 30% MG (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             1/2 gousse de vanille (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             25g de sucre (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             10g de chocolat blanc (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             3g de gélatine (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             135g de crème liquide 30% MG (crème gelachoc)"
-            },
-            {
-                "quantity": "",
-                "name": "💧\n             14g d'eau (crème gelachoc)"
-            }
-        ],
-        "steps": [
-            "Préparer la pâte sucrée avec les ingrédients indiqués et foncer les cercles à tarte.",
-            "Réaliser le praliné amande vanille et confectionner le croustillant praliné avec les crêpes dentelle.",
-            "Préparer le biscuit madeleine et le cuire.",
-            "Confectionner le caramel au beurre salé.",
-            "Préparer le riz au lait vanillé.",
-            "Réaliser la crème gelachoc.",
-            "Monter et assembler les tartelettes (pâte, praliné, biscuit, caramel et riz au lait)."
-        ],
-        "tags": [
-            "France",
-            "Glaces",
-            "pâtisserie",
-            "tarte"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8348",
-        "title": "Bûche de Noël Forêt-Noire",
-        "description": "Une bûche de Noël revisitée façon Forêt-Noire, ultra gourmande, légère et facile à réaliser avec une génoise cacao, une chantilly au mascarpone et des cerises Amarena.",
-        "image": "/recipes-ia/8348-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713245155037351201\" data-video-id=\"7713245155037351201\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713245155037351201\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥚\n             4 œufs"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             120 g de farine"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             30 g de cacao en poudre non sucré"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             130 g de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1 cuillère à soupe de levure chimique"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Une pincée de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             33 cL de crème à fouetter au mascarpone"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             25 g de sucre glace"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             150 g de cerises Amarena (ou griottes ou bigarreaux)"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             Copeaux de chocolat noir"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Sirop des cerises (pour imbiber)"
-            }
-        ],
-        "steps": [
-            "Réservez la crème à fouetter au mascarpone 15 à 20 minutes au congélateur. Fouettez-la ensuite jusqu'à ce qu'elle épaississe, puis ajoutez progressivement le sucre glace. Quand elle est bien ferme, réservez-la au réfrigérateur.",
-            "Séparez les blancs des jaunes d'œufs pour la génoise. Battez les jaunes avec 65 g de sucre pendant 3 à 4 minutes jusqu'à ce que le mélange blanchisse et forme un ruban.",
-            "Montez les blancs en neige. Lorsqu'ils sont presque fermes, ajoutez la moitié restante du sucre (65 g) en filet tout en continuant de fouetter.",
-            "Ajoutez un tiers des blancs en neige dans les jaunes pour assouplir la préparation, puis incorporez délicatement le reste à l'aide d'une maryse.",
-            "Tamisez ensemble la farine, le cacao, la levure chimique et le sel. Incorporez ces poudres progressivement en mélangeant délicatement de bas en haut.",
-            "Étalez la pâte de façon régulière sur une plaque recouverte de papier cuisson ou d'un tapis en silicone.",
-            "Faites cuire 10 à 12 minutes à 180 °C.",
-            "À la sortie du four, renversez la génoise sur un torchon propre et humide, puis retirez délicatement le papier ou le moule. Roulez-la immédiatement sur elle-même pendant qu'elle est chaude pour qu'elle prenne la forme, badigeonnez-la du sirop des cerises et laissez-la refroidir entièrement.",
-            "Étalez une partie de la crème fouettée sur le biscuit refroidi, répartissez les cerises un peu partout, puis roulez la bûche délicatement.",
-            "Recouvrez l'extérieur de la bûche avec le reste de crème fouettée, râpez du chocolat noir par-dessus pour faire des copeaux et décorez avec quelques cerises et des brins de romarin."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "France",
-            "Glaces",
-            "Noël"
         ],
         "isFeatured": false,
         "isFavorite": false,
