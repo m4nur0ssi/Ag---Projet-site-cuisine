@@ -2,11 +2,91 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 04/12/2026 03:45:17
- * Total: 899 recettes
+ * Dernière mise à jour: 05/12/2026 09:12:58
+ * Total: 900 recettes
  */
-export const exportSyncId = "1796355917400";
+export const exportSyncId = "1796461978031";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8358",
+        "title": "Gâteau au chocolat croustillant",
+        "description": "Un gâteau au chocolat incroyablement moelleux nappé d'une ganache soyeuse et surmonté d'une épaisse couche de cornflakes enrobés de chocolat pour un croustillant irrésistible.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711895455738711326\" data-video-id=\"7711895455738711326\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711895455738711326\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             3 gros œufs à température ambiante"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             ¾ tasse de sirop d'érable"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             ½ tasse d'huile neutre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             ½ tasse de café infusé, de lait de coco ou de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             ¼ tasse (30 g) de cacao en poudre non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             1 ½ tasse de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 ½ tasse (355 ml) de crème entière à fouetter"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5 tasses de cornflakes nature"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à café d'huile de coco"
+            }
+        ],
+        "steps": [
+            "Préchauffez le four à 177 °C (350 °F) et huilez un moule de 23 x 33 cm (9 x 13 pouces).",
+            "Mixez les œufs, le sirop d'érable, l'huile et le café (ou le lait de votre choix) pendant moins de 30 secondes jusqu'à obtention d'un mélange homogène.",
+            "Ajoutez le cacao, la farine et le sel. Mélangez délicatement ou pulsez brièvement pour ne pas rendre la pâte dense.",
+            "Versez la préparation dans le moule et enfournez pendant 25 à 30 minutes, jusqu'à ce qu'un cure-dent inséré au centre en ressorte propre.",
+            "Pendant que le gâteau cuit, faites fondre la crème et le chocolat au four à micro-ondes par cycles de 30 secondes en remuant entre chaque fois, jusqu'à l'obtention d'une ganache lisse.",
+            "Pour le croustillant, faites fondre le chocolat et l'huile de coco par cycles de 30 secondes en remuant, puis versez sur les cornflakes et mélangez pour bien les enrober.",
+            "Laissez refroidir le gâteau 10 minutes, piquez-le partout avec une fourchette, versez la ganache par-dessus pour qu'elle pénètre, puis répartissez les cornflakes au chocolat.",
+            "Couvrez et réservez au réfrigérateur pendant quelques heures avant de couper et de déguster."
+        ],
+        "tags": [
+            "Pas cher",
+            "pâtisserie",
+            "USA"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8356",
         "title": "Ganache au chocolat à 3 ingrédients",
