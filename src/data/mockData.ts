@@ -11,7 +11,7 @@ export const mockRecipes: Recipe[] = [
         "id": "8363",
         "title": "Rôti de porc aux épices cajun et patate douce rôtie",
         "description": "Un délicieux rôti de porc parfumé aux épices cajun, relevé d'une touche de miel et servi avec une patate douce rôtie. Une recette simple et familiale qui se déguste aussi bien chaude que froide le lendemain.",
-        "image": "/images/recipe-placeholder.svg",
+        "image": "/recipes-ia/8363-carte.webp",
         "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
