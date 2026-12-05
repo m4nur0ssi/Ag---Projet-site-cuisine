@@ -1710,7 +1710,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                         {videoMonte && (
                                             <iframe
                                                 className={styles.focusIngVideoFrame}
-                                                src={`https://www.tiktok.com/player/v1/${tiktokId}?autoplay=1&loop=1&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&music_info=0&description=0&rel=0`}
+                                                src={`https://www.tiktok.com/player/v1/${tiktokId}?autoplay=1&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&music_info=0&description=0&rel=0`}
                                                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                                                 allowFullScreen
                                                 title={`Vidéo : ${decodeHtml(recipe.title)}`}

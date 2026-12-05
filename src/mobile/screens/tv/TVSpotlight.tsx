@@ -432,9 +432,9 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
      */
     const pool = useMemo(() => {
         const base = filter ? mockRecipes.filter(filter) : mockRecipes;
-        // Choisir une recette POUR le planificateur : on veut voir tout ce qui
-        // convient au créneau, le régime « sans… » n'a pas à s'y inviter.
-        if (!exclusEffectifs.length || filter) return base;
+        // Le régime « sans… » s'applique partout, y compris au choix d'une recette
+        // du planificateur (réaffiché à la demande de l'utilisateur).
+        if (!exclusEffectifs.length) return base;
         return base.filter((r) => !recetteExclue(r as any, exclusEffectifs));
     }, [filter, exclusEffectifs]);
     const idsPool = useMemo(() => new Set(pool.map((r) => String(r.id))), [pool]);
@@ -1412,9 +1412,6 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                 </button>
                             )}
                         </div>
-                        {/* Le compteur se tient À DROITE du bouton « + Sans… » (voir `compteur`).
-                            Sans ce bouton (recherche filtrée par l'extérieur), il reste ici. */}
-                        {filter && compteur}
                         {/* Partager la sélection affichée : à côté du compteur, sauf en mode Recette sur téléphone (il passe sous la croix). */}
                         {!(mode === 'recipe' && !embedded) && partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
                     </div>
@@ -1432,9 +1429,10 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                         </ul>
                     )}
 
-                    <div className={`${styles.spFilterRow} ${!filter ? styles.spFilterRowSans : ''}`}>
-                    {/* Régime : ce qu'on ne veut PAS voir, quel que soit le mode. */}
-                    {!filter && (
+                    <div className={`${styles.spFilterRow} ${styles.spFilterRowSans}`}>
+                    {/* Régime : ce qu'on ne veut PAS voir, quel que soit le mode.
+                        Le compteur se tient à droite du bouton « + Sans… ». */}
+                    {(
                         <div className={styles.spSans}>
                             {exclus.map((x) => (
                                 <button
