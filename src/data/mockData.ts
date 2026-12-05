@@ -2,11 +2,83 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 05/12/2026 11:23:35
- * Total: 900 recettes
+ * Dernière mise à jour: 05/12/2026 16:40:01
+ * Total: 901 recettes
  */
-export const exportSyncId = "1796469815056";
+export const exportSyncId = "1796488801290";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8363",
+        "title": "Rôti de porc aux épices cajun et patate douce rôtie",
+        "description": "Un délicieux rôti de porc parfumé aux épices cajun, relevé d'une touche de miel et servi avec une patate douce rôtie. Une recette simple et familiale qui se déguste aussi bien chaude que froide le lendemain.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7567056733353348374\" data-video-id=\"7567056733353348374\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7567056733353348374\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥓\n             1 rôti de porc (ou de veau) d'environ 1 kg"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 cuillères à café d'épices cajun"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             5 à 6 cuillères à soupe d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1/2 cuillère à café de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une grosse pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail en chemise"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 feuille de laurier"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             1 fond de vin blanc (ou d'eau)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 patate douce"
+            }
+        ],
+        "steps": [
+            "Mélangez les épices cajun avec l'huile d'olive, le sel et le miel, puis laissez infuser pendant 15 à 30 minutes.",
+            "Émincez l'oignon et disposez-le dans un plat de cuisson avec la gousse d'ail, la feuille de laurier et le fond de vin blanc.",
+            "Badigeonnez généreusement le rôti avec la marinade sur toutes ses faces, puis posez-le sur le lit d'oignons.",
+            "Enfournez à 180 °C en comptant environ 1 heure de cuisson pour une pièce de 1 kg.",
+            "Badigeonnez à nouveau le rôti avec la marinade restante toutes les 20 minutes pendant la cuisson.",
+            "Pour l'accompagnement, quadrillez la patate douce, arrosez-la d'huile d'olive, salez et poivrez, puis enfournez-la avec le rôti pour les 35 dernières minutes de cuisson."
+        ],
+        "tags": [
+            "barbecue",
+            "épicé",
+            "France",
+            "Pas cher",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8348",
         "title": "Bûche de Noël Forêt-Noire",
