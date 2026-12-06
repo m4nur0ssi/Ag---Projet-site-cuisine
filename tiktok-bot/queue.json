@@ -1,16 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4ytKjs/",
-      "country": "Noël",
-      "timestamp": "2026-12-06T21:05:29.943Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4yK2Tw/",
-      "country": "Noël",
-      "timestamp": "2026-12-06T21:07:04.926Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQUDKnF/",
