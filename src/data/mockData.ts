@@ -396,7 +396,7 @@ export const mockRecipes: Recipe[] = [
         "id": "8358",
         "title": "Gâteau au chocolat croustillant",
         "description": "Un gâteau au chocolat incroyablement moelleux nappé d'une ganache soyeuse et surmonté d'une épaisse couche de cornflakes enrobés de chocolat pour un croustillant irrésistible.",
-        "image": "/images/recipe-placeholder.svg",
+        "image": "/recipes-ia/8358-carte.webp",
         "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,

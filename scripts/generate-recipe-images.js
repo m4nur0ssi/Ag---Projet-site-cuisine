@@ -937,6 +937,19 @@ const SCENES_SPECIALES = [
      + 'skirt around the base, the top heavily dusted with powdered sugar so it looks snow-white and grainy, a '
      + 'silver spoon resting beside the plate — a whole uncut cake, the white cream cloud clearly dominant',
      { sansIngredients: true }],
+    /*
+     * Gâteau au chocolat croustillant (8358) : vision muette sur la vidéo. Plat réel vu
+     * aux 4 premières et 4 dernières secondes (2026-12-06) : un gâteau rectangulaire cuit
+     * dans un plat émaillé blanc à liseré bleu marine, nappé de ganache puis d'une épaisse
+     * couche de cornflakes enrobés de chocolat, une part levée à la cuillère dorée.
+     */
+    [/g[âa]teau au chocolat croustillant/i,
+     'a rectangular {T} still in its white enamel baking dish with a navy-blue rim, seen from above: the whole top '
+     + 'covered by a thick, craggy layer of chocolate-coated cornflakes, glossy dark brown and crunchy; one '
+     + 'rectangular portion lifted out with a gold spoon so the cut side shows a smooth dark ganache layer over a '
+     + 'soft, moist dark chocolate cake; the lifted portion rests on a small white plate with a gold spoon, beside '
+     + 'the dish on a grey marble surface — a rectangular tray cake, never a round cake',
+     { sansIngredients: true }],
     [/poire farcie|pomme farcie|fruits? farcis?/i,
      'halved {T}: fruit halves hollowed and stuffed with a savoury filling, baked until golden, arranged cut-side up '
      + 'on a plate so the filling shows, never a gratin of slices'],
