@@ -2,11 +2,491 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 06/12/2026 19:59:11
- * Total: 902 recettes
+ * Dernière mise à jour: 06/12/2026 21:17:56
+ * Total: 907 recettes
  */
-export const exportSyncId = "1796587151470";
+export const exportSyncId = "1796591876628";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8377",
+        "title": "Velouté de chou-fleur et œuf pochés",
+        "description": "Un délicieux velouté de chou-fleur onctueux surmonté d'un œuf poché, parsemé de ciboulette et de noisettes concassées.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7715129259060120865\" data-video-id=\"7715129259060120865\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7715129259060120865\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥬\n             450g de chou-fleur"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 cube de bouillon de volaille"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             25g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             15cl de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Ciboulette"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Noisettes concassées"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Vinaigre blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Eau"
+            }
+        ],
+        "steps": [
+            "Couper l'oignon et le faire légèrement revenir.",
+            "Ajouter le chou-fleur coupé en morceaux, le cube de bouillon de volaille et de l'eau à hauteur des ingrédients.",
+            "Cuire le tout pendant environ 20 à 25 minutes.",
+            "Une fois cuit, mettre le chou-fleur, l'oignon et les trois quarts du bouillon dans le blender avec la crème, du sel, du poivre et le beurre, puis mixer le tout.",
+            "Faire frémir de l'eau, ajouter un tout petit peu de vinaigre blanc, puis remuer avec un fouet pour former un tourbillon et faire cuire les œufs 2 minutes.",
+            "Dresser l'assiette avec le velouté, l'œuf poché, parsemer de ciboulette et de noisettes concassées."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël",
+            "Soupes",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8358",
+        "title": "Gâteau au chocolat croustillant",
+        "description": "Un gâteau au chocolat incroyablement moelleux nappé d'une ganache soyeuse et surmonté d'une épaisse couche de cornflakes enrobés de chocolat pour un croustillant irrésistible.",
+        "image": "/recipes-ia/8358-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711895455738711326\" data-video-id=\"7711895455738711326\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711895455738711326\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             3 gros œufs à température ambiante"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             ¾ tasse de sirop d'érable"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             ½ tasse d'huile neutre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             ½ tasse de café infusé, de lait de coco ou de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             ¼ tasse (30 g) de cacao en poudre non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             1 ½ tasse de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 ½ tasse (355 ml) de crème entière à fouetter"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5 tasses de cornflakes nature"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à café d'huile de coco"
+            }
+        ],
+        "steps": [
+            "Préchauffez le four à 177 °C (350 °F) et huilez un moule de 23 x 33 cm (9 x 13 pouces).",
+            "Mixez les œufs, le sirop d'érable, l'huile et le café (ou le lait de votre choix) pendant moins de 30 secondes jusqu'à obtention d'un mélange homogène.",
+            "Ajoutez le cacao, la farine et le sel. Mélangez délicatement ou pulsez brièvement pour ne pas rendre la pâte dense.",
+            "Versez la préparation dans le moule et enfournez pendant 25 à 30 minutes, jusqu'à ce qu'un cure-dent inséré au centre en ressorte propre.",
+            "Pendant que le gâteau cuit, faites fondre la crème et le chocolat au four à micro-ondes par cycles de 30 secondes en remuant entre chaque fois, jusqu'à l'obtention d'une ganache lisse.",
+            "Pour le croustillant, faites fondre le chocolat et l'huile de coco par cycles de 30 secondes en remuant, puis versez sur les cornflakes et mélangez pour bien les enrober.",
+            "Laissez refroidir le gâteau 10 minutes, piquez-le partout avec une fourchette, versez la ganache par-dessus pour qu'elle pénètre, puis répartissez les cornflakes au chocolat.",
+            "Couvrez et réservez au réfrigérateur pendant quelques heures avant de couper et de déguster."
+        ],
+        "tags": [
+            "Pas cher",
+            "pâtisserie",
+            "USA"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8374",
+        "title": "Bûche L'Intense Vanille et Praliné",
+        "description": "Une magnifique bûche de Noël composée d'une mousse vanille aérienne, d'un insert crémeux vanille, d'un praliné coulant, et d'un biscuit madeleine moelleux avec un croustillant chocolat blanc praliné.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7715489965332827425\" data-video-id=\"7715489965332827425\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7715489965332827425\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             120 ml de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 gousse de vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             2 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             30 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1,5 feuille de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250 ml de crème liquide entière à 30 % de MG"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             150 g de praliné craquant amandes/noisettes"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             50 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             2 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             25 ml de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 gousse de vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             140 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à café de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             60 ml d'huile de tournesol"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Spray velours blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Feuilles d'or"
+            }
+        ],
+        "steps": [
+            "Mélangez au fouet à la main les jaunes d'œufs et le sucre.",
+            "Dans une casserole, portez à ébullition le lait et la vanille (graines et gousse fendue). Versez le lait sur le mélange tout en fouettant, puis retirez la gousse.",
+            "Remettez le tout dans la casserole à feu doux et mélangez sans cesse jusqu'à atteindre 83°C au thermomètre. Retirez immédiatement du feu.",
+            "Faites ramollir la gélatine dans un bol d'eau froide, essorez-la et ajoutez-la dans la casserole avec la crème en fouettant pour la diluer.",
+            "Montez la crème liquide bien froide en chantilly ferme.",
+            "Prélevez deux bonnes cuillères à soupe de chantilly et ajoutez-les au mélange précédent pour le refroidir, puis incorporez délicatement le reste de la chantilly à l'aide d'une spatule.",
+            "Pour le montage inversé : versez la moitié de la mousse vanille dans le moule à bûche en remontant sur les parois.",
+            "Démoulez l'insert crémeux vanille congelé, placez-le à l'envers dans la mousse, puis recouvrez du restant de mousse.",
+            "Posez le biscuit madeleine sur la mousse en appuyant légèrement, puis placez le tout au congélateur pendant au moins 6 heures ou toute la nuit.",
+            "Le lendemain, démoulez la bûche, pulvérisez le spray velours blanc, décorez avec des feuilles d'or et laissez décongeler 2 heures au réfrigérateur.",
+            "Pour l'insert praliné : pochez le praliné en fine couche sur le dessous de l'insert crémeux vanille figé, puis replacez au congélateur.",
+            "Pour le biscuit madeleine : faites fondre le beurre. Dans un bol, fouettez les œufs et le sucre, puis ajoutez le lait, la vanille, la farine et la levure.",
+            "Ajoutez l'huile et le beurre fondu refroidi, puis mélangez jusqu'à l'obtention d'une pâte lisse.",
+            "Versez sur une plaque de cuisson recouverte de papier sulfurisé et étalez uniformément.",
+            "Enfournez à 180°C pendant 10 à 12 minutes jusqu'à ce qu'il soit doré, puis laissez refroidir et taillez-aux dimensions du moule à bûche."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8372",
+        "title": "Tartare de Saint-Jacques",
+        "description": "Un tartare de Saint-Jacques frais et raffiné, agrémenté de fruit de la passion, d'avocat et d'agrumes, idéal pour une entrée de fête.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713525320002932007\" data-video-id=\"7713525320002932007\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713525320002932007\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥜\n             8 à 10 noix de Saint-Jacques"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             2 citrons verts"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 fruits de la passion"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Un filet d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1/2 échalote"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Ciboulette fraîche"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Aneth fraîche"
+            },
+            {
+                "quantity": "",
+                "name": "🥑\n             1 avocat"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Graines de grenade fraîches"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Retirez le muscle latéral sur chaque noix de Saint-Jacques, puis coupez vos noix en petits cubes.",
+            "Dans un bol, mélangez les fruits de la passion, les Saint-Jacques, le zeste et le jus de citron vert, un filet d'huile d'olive, l'échalote finement ciselée, de la ciboulette, de l'aneth fraîche, du sel et du poivre.",
+            "Coupez l'avocat en petits cubes, puis assaisonnez-le avec du sel et du poivre.",
+            "Placez un emporte-pièce au milieu de l'assiette et déposez l'avocat au fond, puis ajoutez le tartare de Saint-Jacques par-dessus.",
+            "Retirez délicatement l'emporte-pièce et décorez avec du zeste de citron vert, un peu d'aneth fraîche, quelques graines de grenade et un filet d'huile d'olive."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Healthy",
+            "Noël",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8370",
+        "title": "Chouchous maison",
+        "description": "Des délicieuses cacahuètes pralinées croustillantes, parfumées à la fleur de sel, idéales à offrir ou à savourer pendant les fêtes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7716220302857981223\" data-video-id=\"7716220302857981223\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7716220302857981223\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥜\n             220 g de cacahuètes nature non salées (ou noix de pécan, amandes...)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             90 g de sucre blanc"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             2 cuillères à soupe d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             2 pincées de fleur de sel"
+            }
+        ],
+        "steps": [
+            "Versez le sucre et l'eau dans une poêle.",
+            "Faites chauffer à feu moyen jusqu'à ce que le sucre soit dissous et que le mélange commence à bouillonner.",
+            "Ajoutez les cacahuètes et mélangez continuellement pour bien les enrober.",
+            "Poursuivez la cuisson en remuant : le sucre va cristalliser et devenir sableux autour des cacahuètes.",
+            "Continuez de remuer délicatement pendant environ dix minutes jusqu'à ce que le sucre fonde à nouveau et forme une jolie couche caramélisée qui enrobe les fruits secs. Baissez le feu si nécessaire.",
+            "Ajoutez la fleur de sel, mélangez puis étalez le tout bien à plat sur une feuille de papier cuisson.",
+            "Séparez les cacahuètes et laissez-les refroidir complètement avant de les stocker ou de les offrir."
+        ],
+        "tags": [
+            "France",
+            "Noël",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8368",
+        "title": "Galettes croustillantes de pommes de terre, carpaccio de Saint-Jacques et crème au raifort",
+        "description": "Des bouchées festives et raffinées composées de galettes de pommes de terre croustillantes sans emporte-pièce, surmontées de délicates noix de Saint-Jacques en carpaccio et d'une crème fouettée au raifort.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7715859584904072487\" data-video-id=\"7715859584904072487\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7715859584904072487\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             350 à 400 g de pommes de terre à chair ferme (type Charlotte ou Amandine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail râpée"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             1 c. à soupe d'herbes fraîches ciselées (persil plat ou ciboulette)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre du moulin"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             1 filet d'huile neutre (ou beurre clarifié) pour la cuisson"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             15 cl de crème liquide entière bien froide (30 % MG)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 à 1,5 c. à café de raifort râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'1/2 citron vert"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             4 à 6 noix de Saint-Jacques bien fraîches"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Quelques pluches d'aneth frais"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le zeste d'1/2 citron vert"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 filet d'huile d'olive vierge extra"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Fleur de sel"
+            }
+        ],
+        "steps": [
+            "Épluchez et râpez les pommes de terre, puis pressez-les bien dans un torchon propre pour retirer un maximum d'eau. Mélangez-les dans un saladier avec l'œuf, l'ail râpé, les herbes ciselées, le sel et le poivre.",
+            "Faites chauffer un filet d'huile dans une poêle à feu moyen. Remplissez un petit ramequin de pommes de terre râpées, retournez-le dans la poêle chaude et tassez immédiatement avec le fond d'un verre pour former une galette fine et régulière.",
+            "Laissez dorer 3 à 4 minutes de chaque côté jusqu'à ce qu'elle soit bien croustillante, puis égouttez sur du papier absorbant.",
+            "Montez la crème liquide bien froide au fouet jusqu'à obtenir une chantilly souple. Incorporez le raifort râpé, le jus de citron vert et une pincée de sel, puis réservez au frais.",
+            "Ouvrez les coquilles, retirez les barbes et le corail, rincez rapidement les noix et épongez-les. Taillez-les dans l'épaisseur en fines lamelles de carpaccio.",
+            "Sur chaque galette encore tiède, disposez 3 lamelles de Saint-Jacques, pochez une noisette de crème au raifort par-dessus, ajoutez une pluche d'aneth, un peu de zeste de citron vert, un filet d'huile d'olive et une pointe de fleur de sel."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8366",
         "title": "Feuilletés coquillage au saumon fumé",
@@ -446,86 +926,6 @@ export const mockRecipes: Recipe[] = [
             "Pas cher",
             "pâtisserie",
             "Sauces"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8358",
-        "title": "Gâteau au chocolat croustillant",
-        "description": "Un gâteau au chocolat incroyablement moelleux nappé d'une ganache soyeuse et surmonté d'une épaisse couche de cornflakes enrobés de chocolat pour un croustillant irrésistible.",
-        "image": "/recipes-ia/8358-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711895455738711326\" data-video-id=\"7711895455738711326\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711895455738711326\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥚\n             3 gros œufs à température ambiante"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             ¾ tasse de sirop d'érable"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             ½ tasse d'huile neutre"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             ½ tasse de café infusé, de lait de coco ou de lait"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             ¼ tasse (30 g) de cacao en poudre non sucré"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             1 ½ tasse de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Une pincée de sel (facultatif)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             1 ½ tasse (355 ml) de crème entière à fouetter"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             5 tasses de cornflakes nature"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1 cuillère à café d'huile de coco"
-            }
-        ],
-        "steps": [
-            "Préchauffez le four à 177 °C (350 °F) et huilez un moule de 23 x 33 cm (9 x 13 pouces).",
-            "Mixez les œufs, le sirop d'érable, l'huile et le café (ou le lait de votre choix) pendant moins de 30 secondes jusqu'à obtention d'un mélange homogène.",
-            "Ajoutez le cacao, la farine et le sel. Mélangez délicatement ou pulsez brièvement pour ne pas rendre la pâte dense.",
-            "Versez la préparation dans le moule et enfournez pendant 25 à 30 minutes, jusqu'à ce qu'un cure-dent inséré au centre en ressorte propre.",
-            "Pendant que le gâteau cuit, faites fondre la crème et le chocolat au four à micro-ondes par cycles de 30 secondes en remuant entre chaque fois, jusqu'à l'obtention d'une ganache lisse.",
-            "Pour le croustillant, faites fondre le chocolat et l'huile de coco par cycles de 30 secondes en remuant, puis versez sur les cornflakes et mélangez pour bien les enrober.",
-            "Laissez refroidir le gâteau 10 minutes, piquez-le partout avec une fourchette, versez la ganache par-dessus pour qu'elle pénètre, puis répartissez les cornflakes au chocolat.",
-            "Couvrez et réservez au réfrigérateur pendant quelques heures avant de couper et de déguster."
-        ],
-        "tags": [
-            "Pas cher",
-            "pâtisserie",
-            "USA"
         ],
         "isFeatured": false,
         "isFavorite": false,
