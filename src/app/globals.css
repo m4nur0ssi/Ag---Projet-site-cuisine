@@ -695,3 +695,17 @@ html[data-retour-geste] *::after {
     transition-duration: 0.001ms !important;
     transition-delay: 0s !important;
 }
+
+/* ── Mode allégé (appareils anciens ou limités) ────────────────────────────
+   `data-lite` est posé en tête de page par src/lib/compatScript.ts : navigateur
+   sans « dvh » (Chrome < 108, Safari < 15.4), peu de mémoire, ou économie de
+   données. Le flou d'arrière-plan (backdrop-filter) est de loin le plus lourd :
+   on le coupe partout, les fonds translucides restent lisibles. On ne garde
+   que l'animation indispensable. */
+html[data-lite] *,
+html[data-lite] *::before,
+html[data-lite] *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    will-change: auto !important;
+}

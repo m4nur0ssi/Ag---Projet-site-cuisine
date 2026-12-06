@@ -79,6 +79,7 @@ export const viewport = {
 import AppShell from '@/components/AppShell'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import { Analytics } from '@vercel/analytics/react'
+import { COMPAT_SCRIPT } from '@/lib/compatScript'
 
 /* Identifiant de mesure Google Analytics 4 (propriété « Les Recettes Magiques »).
    Ce n'est pas un secret : il part dans le HTML de chaque page. Écrit ici pour
@@ -94,6 +95,8 @@ export default function RootLayout({
     return (
         <html lang="fr" suppressHydrationWarning>
             <head>
+                {/* Rattrapage des vieux appareils : en tout premier, avant tout autre script. */}
+                <script dangerouslySetInnerHTML={{ __html: COMPAT_SCRIPT }} />
                 {/* Google Consent Mode v2 — refus par défaut tant que l'utilisateur n'a pas consenti.
                     Aucun cookie de mesure/pub n'est autorisé avant le clic sur "Accepter". */}
                 <script

@@ -122,7 +122,7 @@
        carrousel (20), le titre sur deux lignes et son écart (63). L'en-tête
        se resserrant sur les écrans courts, la valeur est rendue plus généreuse
        dans la requête média plus bas. */
-    --carte-h: clamp(150px, calc(100dvh - 512px), 380px);
+    --carte-h: clamp(150px, calc(100vh - 512px), 380px); --carte-h: clamp(150px, calc(100dvh - 512px), 380px);
     --carte-l: calc(var(--carte-h) * 0.632);   /* garde le rapport 240/380 */
 }
 
@@ -244,7 +244,7 @@
     /* En-tête resserré : la carte peut reprendre une part de ces pixels, mais
        la réserve reste calculée sur un titre de DEUX lignes — c'est le cas qui
        débordait. */
-    .activeCardStage { --carte-h: clamp(150px, calc(100dvh - 470px), 380px); }
+    .activeCardStage { --carte-h: clamp(150px, calc(100vh - 470px), 380px); --carte-h: clamp(150px, calc(100dvh - 470px), 380px); }
     .iosFrame { padding-top: 34px; }
     .titleMagiques { font-size: 2.7rem; }
     .recipeCount { margin-top: 9px; }
