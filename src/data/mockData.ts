@@ -2,11 +2,70 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 06/12/2026 11:08:02
- * Total: 901 recettes
+ * Dernière mise à jour: 06/12/2026 19:59:11
+ * Total: 902 recettes
  */
-export const exportSyncId = "1796555282031";
+export const exportSyncId = "1796587151470";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8366",
+        "title": "Feuilletés coquillage au saumon fumé",
+        "description": "De petits feuilletés croustillants en forme de coquillage, garnis d'un mélange de fromage fouetté et de saumon fumé, surmontés d'un œuf de caille.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7715489231195491623\" data-video-id=\"7715489231195491623\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7715489231195491623\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             1 pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Environ 150 g de fromage fouetté"
+            },
+            {
+                "quantity": "",
+                "name": "🐟\n             100 g de saumon fumé en petits morceaux"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             1 c. à café de jus de citron"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf (pour la dorure)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 c. à soupe de lait (pour la dorure)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             Œufs de caille"
+            }
+        ],
+        "steps": [
+            "Préchauffez le four à 180°C.",
+            "Découpez des cercles dans la pâte à l'aide d'un emporte-pièce ondulé ou d'un moule à tartelette.",
+            "Pliez les bords comme dans la vidéo, badigeonnez de dorure puis tracez des stries avec un cure-dent ou la pointe d'un couteau.",
+            "Enfournez environ 15 minutes, jusqu'à ce que les feuilletés soient bien dorés, puis laissez-les refroidir.",
+            "Pendant ce temps, faites cuire les œufs de caille et écalez-les.",
+            "Mélangez le fromage fouetté, le saumon fumé et le jus de citron.",
+            "Ouvrez légèrement les feuilletés, garnissez-les du mélange et ajoutez un œuf de caille au centre."
+        ],
+        "tags": [
+            "Apéritifs",
+            "France",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8363",
         "title": "Rôti de porc aux épices cajun et patate douce rôtie",
