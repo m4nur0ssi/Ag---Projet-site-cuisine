@@ -1556,23 +1556,34 @@ async function decrireOpenai(recette, frames) {
     for (const f of frames) {
         contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64'), detail: 'low' } });
     }
-    try {
-        const rep = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
-            body: JSON.stringify({ model: process.env.OPENAI_VISION_MODEL || 'gpt-4o-mini', messages: [{ role: 'user', content: contenu }], max_tokens: 300 }),
-            signal: AbortSignal.timeout(60000),
-        });
-        if (!rep.ok) { console.log(`  👁 vision openai ${rep.status}`); return null; }
-        const d = await rep.json();
-        const txt = String(d?.choices?.[0]?.message?.content || '').replace(/\s+/g, ' ').trim();
-        console.log(`  👁 vision openai : « ${txt.slice(0, 120)} »`);
-        if (!txt || /^none\b/i.test(txt) || txt.length < 15) return null;
-        return txt.slice(0, 500);
-    } catch (e) {
-        console.log(`  👁 vision openai, erreur : ${e.message}`);
-        return null;
+    /*
+     * Deux modèles, le petit d'abord. gpt-4o-mini répondait NONE sur des vidéos où
+     * le plat est bien là (le gâteau au chocolat croustillant 8358 : un plat émaillé
+     * tenu à la cuillère, des cornflakes chocolatés) — et une recette en NONE n'a
+     * plus de photo tant que personne ne la refait à la main. Sur NONE, on repose
+     * la question UNE fois à un modèle plus fort, avec les images en haute définition.
+     */
+    const modeles = (process.env.OPENAI_VISION_MODEL || 'gpt-4o-mini,gpt-4o').split(',').map((m) => m.trim()).filter(Boolean);
+    for (let i = 0; i < modeles.length; i++) {
+        if (i > 0) for (const c of contenu) if (c.image_url) c.image_url.detail = 'high';
+        try {
+            const rep = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
+                body: JSON.stringify({ model: modeles[i], messages: [{ role: 'user', content: contenu }], max_tokens: 300 }),
+                signal: AbortSignal.timeout(60000),
+            });
+            if (!rep.ok) { console.log(`  👁 vision openai ${modeles[i]} ${rep.status}`); continue; }
+            const d = await rep.json();
+            const txt = String(d?.choices?.[0]?.message?.content || '').replace(/\s+/g, ' ').trim();
+            console.log(`  👁 vision openai ${modeles[i]} : « ${txt.slice(0, 120)} »`);
+            if (!txt || /^none\b/i.test(txt) || txt.length < 15) continue;
+            return txt.slice(0, 500);
+        } catch (e) {
+            console.log(`  👁 vision openai ${modeles[i]}, erreur : ${e.message}`);
+        }
     }
+    return null;
 }
 
 /** Regarde la vidéo et renvoie une description du plat, ou null si impossible. */
