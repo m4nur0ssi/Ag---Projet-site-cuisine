@@ -950,6 +950,19 @@ const SCENES_SPECIALES = [
      + 'soft, moist dark chocolate cake; the lifted portion rests on a small white plate with a gold spoon, beside '
      + 'the dish on a grey marble surface — a rectangular tray cake, never a round cake',
      { sansIngredients: true }],
+    /*
+     * Chouchous maison (8370) : vision muette sur la vidéo. Plat réel vu aux 4 premières
+     * et 4 dernières secondes (2026-12-07) : cacahuètes et noix de pécan caramélisées,
+     * ambrées et collantes, en tas sur du papier sulfurisé ; offertes en petits sachets
+     * transparents noués d'une ficelle rouge et blanche, sur un plan en bois.
+     */
+    [/chouchous/i,
+     'a generous heap of {T}: glossy amber sugar-glazed roasted peanuts and a few pecan halves, clustered and '
+     + 'sticky with a crackled caramel coating, spread on crumpled brown parchment paper; beside it two small clear '
+     + 'cellophane gift bags filled with the glazed nuts, tied with red-and-white baker\'s twine, on a warm '
+     + 'teak wooden board, a small pinch of flaky salt, a tiny pine cone — only the caramelised nuts, never a cake '
+     + 'or a dish of sauce',
+     { sansIngredients: true }],
     [/poire farcie|pomme farcie|fruits? farcis?/i,
      'halved {T}: fruit halves hollowed and stuffed with a savoury filling, baked until golden, arranged cut-side up '
      + 'on a plate so the filling shows, never a gratin of slices'],
