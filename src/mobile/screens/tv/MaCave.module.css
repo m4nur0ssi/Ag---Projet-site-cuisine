@@ -1018,6 +1018,11 @@
     /* Une largeur de lecture. Étirée à 1900 px, la grille passait à neuf
        colonnes et les bouteilles devenaient des timbres. */
     max-width: 1280px;
+    /* Centré dans le panneau : sans marges automatiques, la cave restait collée
+       à gauche et laissait un grand vide à droite quand le menu est replié. */
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
     padding-bottom: 72px;
 }
 
