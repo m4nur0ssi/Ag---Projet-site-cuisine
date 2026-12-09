@@ -2,11 +2,127 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 09/12/2026 17:41:12
- * Total: 918 recettes
+ * Dernière mise à jour: 09/12/2026 18:38:13
+ * Total: 920 recettes
  */
-export const exportSyncId = "1796838072338";
+export const exportSyncId = "1796841493337";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8412",
+        "title": "Mini-torsades à la mozzarella et à la pancetta",
+        "description": "De délicieuses mini-torsades croustillantes en pâte feuilletée garnies de mozzarella fondante et de pancetta, parfaites pour l'apéritif de Noël.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711065331648957698\" data-video-id=\"7711065331648957698\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711065331648957698\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             1 rouleau de pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             150 à 200 g de mozzarella râpée"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             80 g de tranches de pancetta"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf (pour badigeonner)"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail concassé"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil"
+            }
+        ],
+        "steps": [
+            "Préchauffer le four à 180 °C.",
+            "Couper la pâte feuilletée en deux dans le long.",
+            "Sur l'une des moitiés, répartir la mozzarella et disposer les tranches de pancetta en une seule couche.",
+            "Recouvrir avec l'autre moitié de pâte feuilletée.",
+            "Fariner le dessus et l'aplatir légèrement et délicatement au rouleau.",
+            "Couper en deux dans le sens de la longueur, puis tailler des bandes d'environ 2,5 cm de large.",
+            "Torsader chaque bande et les placer sur une plaque de cuisson recouverte de papier sulfurisé.",
+            "Badigeonner d'œuf battu et faire cuire au four pendant 19 à 21 minutes.",
+            "Badigeonner du mélange d'huile à l'ail dès la sortie du four (étape indispensable)."
+        ],
+        "tags": [
+            "apéritif",
+            "Apéritifs",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8410",
+        "title": "Burgers feuilletés au saumon et à l'avocat",
+        "description": "Une idée de dernière minute festive et gourmande pour Noël ou le Nouvel An, préparée avec de la pâte feuilletée, du saumon et de l'avocat.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7586770734433766678\" data-video-id=\"7586770734433766678\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7586770734433766678\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             1 pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥑\n             1/2 avocat"
+            },
+            {
+                "quantity": "",
+                "name": "🐟\n             2 à 3 tranches de saumon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             100 g de fromage frais"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Graines de sésame blanc"
+            }
+        ],
+        "steps": [
+            "Dérouler la pâte feuilletée et replier une moitié sur l'autre.",
+            "À l'aide d'un emporte-pièce, découper des cercles et les placer sur une plaque de cuisson.",
+            "Badigeonner les petits cercles de pâte avec l'œuf, parsemer de graines de sésame et cuire 10 minutes dans un four préchauffé à 200 °C en mode chaleur tournante.",
+            "Pendant ce temps, mélanger le fromage frais avec l'avocat coupé en dés et le saumon.",
+            "Couper les burgers feuilletés en deux, garnir une moitié avec environ une cuillère à café de la préparation, puis refermer avec l'autre moitié."
+        ],
+        "tags": [
+            "Apéritifs",
+            "C'est l'hiver",
+            "Noël",
+            "Poissons et crustacés",
+            "Sandwichs"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8408",
         "title": "Feuilleté apéritif de Noël",
