@@ -2,11 +2,68 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 09/12/2026 18:38:13
- * Total: 920 recettes
+ * Dernière mise à jour: 09/12/2026 19:07:53
+ * Total: 921 recettes
  */
-export const exportSyncId = "1796841493337";
+export const exportSyncId = "1796843273752";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8414",
+        "title": "Crêpes façon fête foraine",
+        "description": "De délicieuses crêpes moelleuses et parfumées comme à la fête foraine, parfaites pour les goûters d'automne.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7547421402278792470\" data-video-id=\"7547421402278792470\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7547421402278792470\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             500g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             60g de beurre noisette"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60g de sucre glace tamisé"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             200g de farine tamisée"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 pincée de cannelle (facultatif)"
+            }
+        ],
+        "steps": [
+            "Dans un récipient, mélanger la farine tamisée, le sucre glace tamisé, le sel et la cannelle.",
+            "Ajouter les œufs et incorporer progressivement le lait en remuant pour éviter les grumeaux.",
+            "Ajouter le beurre noisette tiédi et mélanger le tout jusqu'à obtenir une pâte homogène.",
+            "Faire cuire les crêpes dans une poêle chaude légèrement huilée ou beurrée jusqu'à ce qu'elles soient dorées des deux côtés."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8412",
         "title": "Mini-torsades à la mozzarella et à la pancetta",
