@@ -1,19 +1,12 @@
 {
   "queue": [
     {
-      "videoUrl": "https://vm.tiktok.com/ZGd4HVaCr/",
-      "country": "Apéritifs",
-      "timestamp": "2026-12-09T15:09:32.944Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4HqSJh/",
-      "country": "Apéritifs",
-      "timestamp": "2026-12-09T15:10:13.191Z"
-    },
-    {
       "videoUrl": "https://vm.tiktok.com/ZGd4HEGek/",
       "country": "Apéritifs",
-      "timestamp": "2026-12-09T15:11:52.085Z"
+      "timestamp": "2026-12-09T15:11:52.085Z",
+      "essais": 1,
+      "derniereRaison": "quota IA épuisé",
+      "derniereTentative": "2026-12-09T15:14:10.674Z"
     }
   ],
   "echecs": [
