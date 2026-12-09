@@ -1,11 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4HNC3C/",
-      "country": "Mexique",
-      "timestamp": "2026-12-09T14:56:15.550Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQUDKnF/",
@@ -144,6 +138,14 @@
       "derniereTentative": "2026-12-09T13:01:57.258Z",
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-09T14:55:10.057Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGd4HNC3C/",
+      "country": "Mexique",
+      "timestamp": "2026-12-09T14:56:15.550Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-09T14:57:12.484Z"
     }
   ]
 }
