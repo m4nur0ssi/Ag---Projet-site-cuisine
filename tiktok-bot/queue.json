@@ -1,19 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4HSCke/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-09T13:00:02.494Z",
-      "essais": 1,
-      "derniereRaison": "quota IA épuisé",
-      "derniereTentative": "2026-12-09T13:01:57.258Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4H2U2s/",
-      "country": "Mexique",
-      "timestamp": "2026-12-09T14:54:07.374Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQUDKnF/",
@@ -142,6 +128,16 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-04T09:40:12.158Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGd4HSCke/",
+      "country": "Pâtisserie",
+      "timestamp": "2026-12-09T13:00:02.494Z",
+      "essais": 2,
+      "derniereRaison": "quota IA épuisé",
+      "derniereTentative": "2026-12-09T13:01:57.258Z",
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-09T14:55:10.057Z"
     }
   ]
 }
