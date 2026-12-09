@@ -2,11 +2,108 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 09/12/2026 13:17:00
- * Total: 915 recettes
+ * Dernière mise à jour: 09/12/2026 15:07:34
+ * Total: 916 recettes
  */
-export const exportSyncId = "1796822220842";
+export const exportSyncId = "1796828854654";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8404",
+        "title": "Fajitas de poulet",
+        "description": "Des fajitas de poulet savoureuses et rapides, garnies de poivrons, d'oignons, de fromage fondu et d'une sauce crémeuse aux herbes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7663072440716725536\" data-video-id=\"7663072440716725536\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7663072440716725536\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             Poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivron"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             Oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile végétale"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             Oignon en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Piment"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Tortillas"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Fromage"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Yaourt grec"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             Mayonnaise"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Coriandre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Jus de lime"
+            }
+        ],
+        "steps": [
+            "Placer le poulet, le poivron et l'oignon sur une plaque de cuisson, arroser d'huile végétale et assaisonner avec l'ail en poudre, l'oignon en poudre, le paprika, le piment, le cumin, le sel et le poivre noir.",
+            "Bien mélanger le tout.",
+            "Cuire au four à 200°C pendant 15 minutes.",
+            "Placer une tortilla dans une poêle, ajouter du fromage et laisser fondre, puis ajouter la garniture cuite, plier et faire dorer pendant une minute supplémentaire.",
+            "Pour la sauce, mélanger le yaourt grec, la mayonnaise, l'ail en poudre, la coriandre, le jus de lime, le sel et le poivre."
+        ],
+        "tags": [
+            "épicé",
+            "Mexique",
+            "Sandwichs"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8402",
         "title": "Anneaux de pommes de terre croustillants au parmesan et à l'ail",
