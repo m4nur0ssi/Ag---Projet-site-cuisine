@@ -2,11 +2,113 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 09/12/2026 15:07:34
- * Total: 916 recettes
+ * Dernière mise à jour: 09/12/2026 15:40:52
+ * Total: 918 recettes
  */
-export const exportSyncId = "1796828854654";
+export const exportSyncId = "1796830852486";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8408",
+        "title": "Feuilleté apéritif de Noël",
+        "description": "Une idée d'apéritif simple et rapide pour les fêtes de fin d'année, réalisée avec une pâte feuilletée, de l'œuf et vos ingrédients préférés.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7450074942323887393\" data-video-id=\"7450074942323887393\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7450074942323887393\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             Pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             Œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Ingrédients de votre choix (garniture salée ou sucrée)"
+            }
+        ],
+        "steps": [
+            "Étaler la pâte feuilletée et la badigeonner d'œuf.",
+            "Couper la pâte et piquer la surface avec une fourchette.",
+            "Ajouter les ingrédients par-dessus.",
+            "Enfourner pendant 15 à 20 minutes jusqu'à ce que la pâte soit bien dorée."
+        ],
+        "tags": [
+            "Apéritifs",
+            "Noël",
+            "Pas cher",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8406",
+        "title": "Feuilleté tressé apéritif jambon et fromage",
+        "description": "Un feuilleté apéritif croustillant et fondant garni de fromage frais, de gouda et de jambon, parfait à partager.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7701021477302308128\" data-video-id=\"7701021477302308128\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7701021477302308128\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍝\n             2 pâtes feuilletées rectangulaires"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             250 g de fromage Philadelphia allégé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 tranches de gouda (ou Maasdam ou gruyère)"
+            },
+            {
+                "quantity": "",
+                "name": "🥓\n             4 tranches de jambon (de cochon ou de poulet)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             Un petit peu de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Graines de sésame"
+            }
+        ],
+        "steps": [
+            "Étalez la première pâte feuilletée rectangulaire.",
+            "Ajoutez une bonne dose de fromage Philadelphia sur la pâte.",
+            "Disposez par-dessus les tranches de gouda et les tranches de jambon.",
+            "Quadrillez le tout à l'aide d'un couteau bien aiguisé.",
+            "À l'aide d'un pinceau, badigeonnez la pâte feuilletée d'un mélange de jaune d'œuf et de lait.",
+            "Enfournez pendant 30 minutes à 180°C jusqu'à ce que le feuilleté soit bien doré."
+        ],
+        "tags": [
+            "Apéritifs",
+            "France",
+            "Healthy",
+            "Pas cher",
+            "tarte",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8404",
         "title": "Fajitas de poulet",
