@@ -2,10 +2,10 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 09/12/2026 19:07:53
+ * Dernière mise à jour: 10/12/2026 17:29:33
  * Total: 921 recettes
  */
-export const exportSyncId = "1796843273752";
+export const exportSyncId = "1796923773006";
 export const mockRecipes: Recipe[] = [
     {
         "id": "8414",
@@ -69219,8 +69219,11 @@ export const mockRecipes: Recipe[] = [
         "tags": [],
         "isFeatured": false,
         "isFavorite": false,
-        "address": "",
+        "address": "12 Rue de la Kan, 4880 Aubel",
         "restaurant": {
+            "address": "12 Rue de la Kan, 4880 Aubel",
+            "website": "https://www.leclubdescinq.be/#home",
+            "mapsUrl": "https://www.google.com/maps/search/?api=1&query=50.7054420,5.8647899",
             "mapsQuery": "Le club des cinq, Paris"
         }
     },
