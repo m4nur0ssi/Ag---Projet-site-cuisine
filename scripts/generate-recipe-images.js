@@ -1261,10 +1261,16 @@ function miniatureTiktok(id, dossier) {
     } catch { return null; }
 }
 
-function framesDeLaVideo(id, dossier) {
+/**
+ * `de`/`a` : la fenêtre lue, en secondes, au début ET à la fin de la vidéo.
+ * Premier passage 0→4 s ; si la vision ne reconnaît aucun plat, second passage
+ * 4→10 s (seulement les secondes pas encore vues). La vidéo n'est téléchargée
+ * qu'une fois : le second passage réutilise le v.mp4 du dossier.
+ */
+function framesDeLaVideo(id, dossier, de = 0, a = 4) {
     const env = { ...process.env, PATH: `${BIN}:${process.env.PATH}` };
     const mp4 = path.join(dossier, 'v.mp4');
-    try {
+    if (!fs.existsSync(mp4)) try {
         execSync(`yt-dlp --no-warnings -o ${JSON.stringify(mp4)} "https://www.tiktok.com/@t/video/${id}"`,
             { env, stdio: 'ignore', timeout: 90000 });
     } catch (e) {
@@ -1295,13 +1301,14 @@ function framesDeLaVideo(id, dossier) {
     // On lit les 4 PREMIÈRES et les 4 DERNIÈRES secondes de la vidéo : le plat fini
     // apparaît presque toujours dans l'une des deux. Le début passe en tête (souvent
     // un plan du plat dès l'ouverture) ; sinon la vision répond NONE et on prend la fin.
-    const temps = [
-        0.4, 1.4, 2.4, 3.4,                                  // 4 premières secondes
-        Math.max(0, dur - 0.3), dur - 1.3, dur - 2.3, dur - 3.3, // 4 dernières secondes
-    ].filter((t) => t >= 0 && t < dur);
+    // Une image par seconde de la fenêtre, au début puis à la fin.
+    const debut = [], fin = [];
+    for (let s = de; s < a; s++) { debut.push(s + 0.4); fin.push(Math.max(0, dur - s - 0.3)); }
+    const temps = [...debut, ...fin]
+        .filter((t, i, tous) => t >= 0 && t < dur && tous.findIndex((u) => Math.abs(u - t) < 0.5) === i);
     const frames = [];
     temps.forEach((t, i) => {
-        const out = path.join(dossier, `f${i}.jpg`);
+        const out = path.join(dossier, `f${de}-${i}.jpg`);
         try {
             execSync(`ffmpeg -loglevel error -ss ${t.toFixed(2)} -i ${JSON.stringify(mp4)} -frames:v 1 -vf scale=448:-1 ${JSON.stringify(out)} -y`,
                 { env, timeout: 30000 });
@@ -1605,7 +1612,29 @@ async function descriptionDepuisVideo(recette) {
     if (!id) return null;
     const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'recimg-'));
     try {
-        const frames = framesDeLaVideo(id, dossier);
+        // 4 premières + 4 dernières secondes ; rien de reconnu → on pousse à 10 s.
+        const premier = await decrireFrames(recette, framesDeLaVideo(id, dossier, 0, 4));
+        if (premier) return premier;
+        if (!fs.existsSync(path.join(dossier, 'v.mp4'))) return null; // miniature seule : rien de plus à lire
+        console.log(`  🎬 ${recette.id} : rien dans les 4 s, on pousse à 10 s`);
+        return await decrireFrames(recette, framesDeLaVideo(id, dossier, 4, 10));
+    } catch (e) {
+        /*
+         * Vision en panne ≠ vidéo muette. Dans le premier cas on ABANDONNE la
+         * recette : générer quand même donnerait une image tirée du seul titre,
+         * payée au même prix, qu'il faudrait refaire. On la repassera plus tard
+         * — c'est précisément ce que rattrape `--manquantes`.
+         */
+        if (/vision (fal|gemini|openai) indisponible/.test(e.message || '')) throw e;
+        return null;
+    } finally {
+        fs.rmSync(dossier, { recursive: true, force: true });
+    }
+}
+
+/** Fait décrire un lot de frames par la chaîne de vision. null = aucun plat reconnu. */
+async function decrireFrames(recette, frames) {
+    {
         if (!frames.length) return null;
         // fal en premier si demandé (retouche ponctuelle) ; sinon les deux
         // gratuits d'abord — Groq (capé à 200k tokens/jour) puis Gemini — et
@@ -1634,18 +1663,10 @@ async function descriptionDepuisVideo(recette) {
         // recette alors que le crédit OpenAI était là.
         const parOpenai = await decrireOpenai(recette, frames);
         if (parOpenai) return parOpenai;
-        return await decrireFal(recette, frames);
-    } catch (e) {
-        /*
-         * Vision en panne ≠ vidéo muette. Dans le premier cas on ABANDONNE la
-         * recette : générer quand même donnerait une image tirée du seul titre,
-         * payée au même prix, qu'il faudrait refaire. On la repassera plus tard
-         * — c'est précisément ce que rattrape `--manquantes`.
-         */
-        if (/vision (fal|gemini) indisponible/.test(e.message || '')) throw e;
+        // fal n'est plus payé (2026-09-14) : sans crédit, il répond 403 et la
+        // boucle d'attente bloquait le script de longues minutes par recette.
+        // Il ne sert plus que sur demande (--vision-fal, plus haut).
         return null;
-    } finally {
-        fs.rmSync(dossier, { recursive: true, force: true });
     }
 }
 
