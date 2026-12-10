@@ -6787,6 +6787,27 @@
 }
 .spCloseX:active { transform: scale(.92); opacity: .7; }
 .spSearchControls .spCloseX { margin-bottom: 14px; }
+/* Recherche ouverte depuis le planificateur : la croix en haut à droite de
+   la page, toujours visible même quand on fait défiler les résultats. */
+.spCloseHaut {
+    position: fixed;
+    top: max(24px, calc(env(safe-area-inset-top, 0px) + 16px));
+    right: 28px;
+    z-index: 5;
+    width: 46px; height: 46px;
+    margin: 0;
+    background: rgba(40, 40, 44, .82);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+/* Même croix, dans le panneau de droite du bureau (la barre latérale reste
+   à gauche) : posée dans le coin de l'en-tête, qui est en position relative. */
+.spCloseCoin {
+    position: absolute;
+    top: 0; right: 0;
+    z-index: 2;
+    width: 44px; height: 44px;
+    margin: 0;
+}
 
 /* Liste vidée : le message et le bouton pour la retrouver. */
 .courseVidee {

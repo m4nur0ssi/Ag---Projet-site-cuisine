@@ -221,6 +221,14 @@ interface TVSpotlightProps {
     panneau?: boolean;
     /** Consulter la fiche avant de confirmer le créneau du planificateur. */
     previewBeforeSelect?: boolean;
+    /**
+     * En `embedded` : une croix en haut à droite qui appelle onClose. Pour une
+     * recherche ouverte DANS une autre page (le choix d'une recette du
+     * planificateur), qui doit dire comment revenir à cette page.
+     */
+    fermable?: boolean;
+    /** Remplace le sur-titre / titre / sous-titre de l'en-tête « Recherche ». */
+    entete?: { surTitre?: string; titre?: string; sousTitre?: string };
 }
 
 /**
@@ -265,7 +273,7 @@ const ResultItem = memo(function ResultItem({ recipe, meta, note, onPick }: { re
     );
 });
 
-export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tagsInitiaux, hint, initialMode, autoVoice, initialQuery, initialIngredients, embedded = false, panneau = false, previewBeforeSelect = false, retainOnSelect = false, suspended = false }: TVSpotlightProps) {
+export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tagsInitiaux, hint, initialMode, autoVoice, initialQuery, initialIngredients, embedded = false, panneau = false, previewBeforeSelect = false, retainOnSelect = false, suspended = false, fermable = false, entete }: TVSpotlightProps) {
     const [query, setQuery] = useState('');
     const [mode, setMode] = useState<Mode>('recipe');
     const [ingTags, setIngTags] = useState<string[]>([]);
@@ -1258,9 +1266,23 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                     {/* En panneau : gros titre + sous-titre, comme Favoris. */}
                     {(embedded || panneau) && (
                         <div className={styles.spPanelHead}>
-                            <div className={styles.spPanelKicker}>Trouver une recette</div>
-                            <h1 className={styles.spPanelTitle}>Recherche</h1>
-                            <p className={styles.spPanelSub}>Par mot, par ingrédients, ou en décrivant ton envie.</p>
+                            <div className={styles.spPanelKicker}>{entete?.surTitre ?? 'Trouver une recette'}</div>
+                            <h1 className={styles.spPanelTitle}>{entete?.titre ?? 'Recherche'}</h1>
+                            <p className={styles.spPanelSub}>{entete?.sousTitre ?? 'Par mot, par ingrédients, ou en décrivant ton envie.'}</p>
+                            {/* Ouverte depuis une autre page (le planificateur) : la croix
+                                se met là où on la cherche, en haut à droite de la page. */}
+                            {((panneau && !embedded) || (embedded && fermable)) && (
+                                <button
+                                    type="button"
+                                    className={`${styles.spCloseX} ${embedded ? styles.spCloseCoin : styles.spCloseHaut}`}
+                                    onClick={() => { haptic(8); onClose(); }}
+                                    aria-label={hint || 'Fermer la recherche'}
+                                >
+                                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                                        <path d="M6 6l12 12M18 6L6 18" />
+                                    </svg>
+                                </button>
+                            )}
                         </div>
                     )}
 
@@ -1289,7 +1311,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                     {/* La croix : la carte de recherche s'ouvre par-dessus un écran
                         (le planificateur, l'accueil) et doit dire comment y revenir.
                         Le geste retour suffisait au bureau, pas au téléphone. */}
-                    {!embedded && (
+                    {!embedded && !panneau && (
                         <button
                             type="button"
                             className={styles.spCloseX}

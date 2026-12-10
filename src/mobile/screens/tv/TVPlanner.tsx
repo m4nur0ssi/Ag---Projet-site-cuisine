@@ -1298,6 +1298,40 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         );
     };
 
+    // Desktop : choisir une recette se fait EN PLACE dans le panneau, comme la
+    // page Recherche (barre latérale à gauche), pas en calque plein écran.
+    // La croix en haut à droite ramène au planificateur.
+    if (embedded && picker) {
+        const quoi = picker.side ? 'un accompagnement' : picker.meal === 'Plat' ? 'un plat' : 'une recette';
+        return (
+            <div className={`${styles.page} ${styles.embedded}`}>
+                <TVSpotlight
+                    embedded
+                    fermable
+                    open
+                    onClose={() => setPicker(null)}
+                    filter={pickerFilter}
+                    tagsInitiaux={picker.side && picker.saison ? [TAG_SAISON] : []}
+                    hint="Retour au planificateur"
+                    previewBeforeSelect
+                    entete={{
+                        surTitre: picker.day === JOUR_J ? 'Planificateur · Menu spécial' : `Planificateur · ${picker.day}`,
+                        titre: `Choisir ${quoi}`,
+                        sousTitre: `${picker.meal} — par mot, par ingrédients, ou en décrivant ton envie.`,
+                    }}
+                    onRecipeSelect={(r) => {
+                        if (picker.side) setSide(picker.day, picker.meal, r);
+                        else changerPlat(picker.day, picker.meal, r);
+                        setPicker(null);
+                    }}
+                />
+                {detail && (
+                    <RecipeSheet recipe={detail} isOpen={true} onClose={() => { setDetail(null); setFicheDuDeroule(false); }} />
+                )}
+            </div>
+        );
+    }
+
     // Desktop : le déroulé s'ouvre EN PLACE dans le panneau (sidebar conservée à
     // gauche), pas en modale plein écran. Même composant/interface que le mobile.
     if (embedded && showTimeline) {
@@ -1315,6 +1349,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 <div style={{ padding: '4px 4px 40px' }}>
                     <CookingTimeline items={timelineItems} onOpenRecipe={ouvrirRecetteDuDeroule} />
                 </div>
+                {/* La fiche ouverte depuis une étape du déroulé : ce rendu desktop
+                    sort avant celui du bas, il lui faut donc sa propre fiche. */}
+                {detail && (
+                    <RecipeSheet recipe={detail} isOpen={true} onClose={() => { setDetail(null); setFicheDuDeroule(false); }} />
+                )}
             </div>
         );
     }
@@ -1852,7 +1891,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
 
             {/* Le choix réutilise la loupe TV, restreinte à la bonne famille. */}
             <TVSpotlight
-                open={!!picker}
+                open={!!picker && !embedded}
                 onClose={() => setPicker(null)}
                 filter={pickerFilter}
                 tagsInitiaux={picker?.side && picker.saison ? [TAG_SAISON] : []}
