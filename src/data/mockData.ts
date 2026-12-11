@@ -11,7 +11,7 @@ export const mockRecipes: Recipe[] = [
         "id": "8427",
         "title": "Molly Cake",
         "description": "Découvrez le Molly Cake, un biscuit ultra-moelleux et aérien, idéal pour remplacer la génoise dans vos layer cakes, entremets ou gâteaux décorés.",
-        "image": "/images/recipe-placeholder.svg",
+        "image": "/recipes-ia/8427-carte.webp",
         "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,
