@@ -2,62 +2,55 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 11/12/2026 18:52:26
- * Total: 921 recettes
+ * Dernière mise à jour: 11/12/2026 21:21:08
+ * Total: 922 recettes
  */
-export const exportSyncId = "1797015146419";
+export const exportSyncId = "1797024068800";
 export const mockRecipes: Recipe[] = [
     {
-        "id": "8414",
-        "title": "Crêpes façon fête foraine",
-        "description": "De délicieuses crêpes moelleuses et parfumées comme à la fête foraine, parfaites pour les goûters d'automne.",
-        "image": "/recipes-ia/8414-carte.webp",
+        "id": "8427",
+        "title": "Molly Cake",
+        "description": "Découvrez le Molly Cake, un biscuit ultra-moelleux et aérien, idéal pour remplacer la génoise dans vos layer cakes, entremets ou gâteaux décorés.",
+        "image": "/images/recipe-placeholder.svg",
         "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7547421402278792470\" data-video-id=\"7547421402278792470\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7547421402278792470\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7534953502116826390\" data-video-id=\"7534953502116826390\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7534953502116826390\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥛\n             500g de lait"
+                "name": "🥚\n             125 g d'œufs entiers"
             },
             {
                 "quantity": "",
-                "name": "🥚\n             3 œufs"
+                "name": "🍯\n             200 g de sucre semoule"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             60g de beurre noisette"
+                "name": "🌾\n             200 g de farine T45"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             60g de sucre glace tamisé"
+                "name": "🥣\n             8 g de levure chimique"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             200g de farine tamisée"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 pincée de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1 pincée de cannelle (facultatif)"
+                "name": "🍯\n             200 g de crème chantilly (185 g de crème 30% + 15 g de sucre glace)"
             }
         ],
         "steps": [
-            "Dans un récipient, mélanger la farine tamisée, le sucre glace tamisé, le sel et la cannelle.",
-            "Ajouter les œufs et incorporer progressivement le lait en remuant pour éviter les grumeaux.",
-            "Ajouter le beurre noisette tiédi et mélanger le tout jusqu'à obtenir une pâte homogène.",
-            "Faire cuire les crêpes dans une poêle chaude légèrement huilée ou beurrée jusqu'à ce qu'elles soient dorées des deux côtés."
+            "Montez les œufs et le sucre à froid au batteur jusqu'à obtenir une texture de ruban souple et que le mélange blanchisse.",
+            "Tamisez la farine et la levure chimique directement au-dessus de la masse et incorporez délicatement à l'aide d'une maryse en plusieurs fois pour éviter les grumeaux et préserver la légèreté.",
+            "Montez la crème chantilly souple, puis ajoutez-la délicatement à la préparation pour un maximum de moelleux.",
+            "Versez et étalez la pâte de manière homogène sur une plaque à l'aide d'une spatule.",
+            "Enfournez pour 12 minutes à 180°C en chaleur tournante.",
+            "Laissez refroidir le biscuit, retournez-le puis décollez délicatement le papier sulfurisé."
         ],
         "tags": [
-            "C'est l'hiver",
             "France",
-            "Pas cher",
+            "Glaces",
             "pâtisserie"
         ],
         "isFeatured": false,
@@ -65,132 +58,16 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "8412",
-        "title": "Mini-torsades à la mozzarella et à la pancetta",
-        "description": "De délicieuses mini-torsades croustillantes en pâte feuilletée garnies de mozzarella fondante et de pancetta, parfaites pour l'apéritif de Noël.",
-        "image": "/recipes-ia/8412-carte.webp",
+        "id": "8394",
+        "title": "Mini Boules Feuilletées à la Mozzarella",
+        "description": "De délicieuses petites boules de pâte feuilletée garnies de mozzarella fondante et badigeonnées d'un mélange d'huile d'olive à l'ail et aux herbes.",
+        "image": "/recipes-ia/8394-carte.webp",
         "category": "aperitifs",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711065331648957698\" data-video-id=\"7711065331648957698\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711065331648957698\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🌾\n             1 rouleau de pâte feuilletée"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             150 à 200 g de mozzarella râpée"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             80 g de tranches de pancetta"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             1 œuf (pour badigeonner)"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             Ail concassé"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Persil"
-            }
-        ],
-        "steps": [
-            "Préchauffer le four à 180 °C.",
-            "Couper la pâte feuilletée en deux dans le long.",
-            "Sur l'une des moitiés, répartir la mozzarella et disposer les tranches de pancetta en une seule couche.",
-            "Recouvrir avec l'autre moitié de pâte feuilletée.",
-            "Fariner le dessus et l'aplatir légèrement et délicatement au rouleau.",
-            "Couper en deux dans le sens de la longueur, puis tailler des bandes d'environ 2,5 cm de large.",
-            "Torsader chaque bande et les placer sur une plaque de cuisson recouverte de papier sulfurisé.",
-            "Badigeonner d'œuf battu et faire cuire au four pendant 19 à 21 minutes.",
-            "Badigeonner du mélange d'huile à l'ail dès la sortie du four (étape indispensable)."
-        ],
-        "tags": [
-            "apéritif",
-            "Apéritifs",
-            "Noël"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8410",
-        "title": "Burgers feuilletés au saumon et à l'avocat",
-        "description": "Une idée de dernière minute festive et gourmande pour Noël ou le Nouvel An, préparée avec de la pâte feuilletée, du saumon et de l'avocat.",
-        "image": "/recipes-ia/8410-carte.webp",
-        "category": "aperitifs",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7586770734433766678\" data-video-id=\"7586770734433766678\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7586770734433766678\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🌾\n             1 pâte feuilletée"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             1 œuf"
-            },
-            {
-                "quantity": "",
-                "name": "🥑\n             1/2 avocat"
-            },
-            {
-                "quantity": "",
-                "name": "🐟\n             2 à 3 tranches de saumon"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             100 g de fromage frais"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Graines de sésame blanc"
-            }
-        ],
-        "steps": [
-            "Dérouler la pâte feuilletée et replier une moitié sur l'autre.",
-            "À l'aide d'un emporte-pièce, découper des cercles et les placer sur une plaque de cuisson.",
-            "Badigeonner les petits cercles de pâte avec l'œuf, parsemer de graines de sésame et cuire 10 minutes dans un four préchauffé à 200 °C en mode chaleur tournante.",
-            "Pendant ce temps, mélanger le fromage frais avec l'avocat coupé en dés et le saumon.",
-            "Couper les burgers feuilletés en deux, garnir une moitié avec environ une cuillère à café de la préparation, puis refermer avec l'autre moitié."
-        ],
-        "tags": [
-            "Apéritifs",
-            "C'est l'hiver",
-            "Noël",
-            "Poissons et crustacés",
-            "Sandwichs"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8408",
-        "title": "Feuilleté apéritif de Noël",
-        "description": "Une idée d'apéritif simple et rapide pour les fêtes de fin d'année, réalisée avec une pâte feuilletée, de l'œuf et vos ingrédients préférés.",
-        "image": "/recipes-ia/8408-carte.webp",
-        "category": "aperitifs",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7450074942323887393\" data-video-id=\"7450074942323887393\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7450074942323887393\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711755768852270369\" data-video-id=\"7711755768852270369\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711755768852270369\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
@@ -198,56 +75,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥚\n             Œuf"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Ingrédients de votre choix (garniture salée ou sucrée)"
-            }
-        ],
-        "steps": [
-            "Étaler la pâte feuilletée et la badigeonner d'œuf.",
-            "Couper la pâte et piquer la surface avec une fourchette.",
-            "Ajouter les ingrédients par-dessus.",
-            "Enfourner pendant 15 à 20 minutes jusqu'à ce que la pâte soit bien dorée."
-        ],
-        "tags": [
-            "Apéritifs",
-            "Noël",
-            "Pas cher",
-            "tarte"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8406",
-        "title": "Feuilleté tressé apéritif jambon et fromage",
-        "description": "Un feuilleté apéritif croustillant et fondant garni de fromage frais, de gouda et de jambon, parfait à partager.",
-        "image": "/recipes-ia/8406-carte.webp",
-        "category": "aperitifs",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7701021477302308128\" data-video-id=\"7701021477302308128\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7701021477302308128\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍝\n             2 pâtes feuilletées rectangulaires"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             250 g de fromage Philadelphia allégé"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             6 tranches de gouda (ou Maasdam ou gruyère)"
-            },
-            {
-                "quantity": "",
-                "name": "🥓\n             4 tranches de jambon (de cochon ou de poulet)"
+                "name": "🧀\n             Mozzarella"
             },
             {
                 "quantity": "",
@@ -255,192 +83,28 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             Un petit peu de lait"
+                "name": "🧄\n             1 gousse d'ail"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Graines de sésame"
+                "name": "🌿\n             Persil frais"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
             }
         ],
         "steps": [
-            "Étalez la première pâte feuilletée rectangulaire.",
-            "Ajoutez une bonne dose de fromage Philadelphia sur la pâte.",
-            "Disposez par-dessus les tranches de gouda et les tranches de jambon.",
-            "Quadrillez le tout à l'aide d'un couteau bien aiguisé.",
-            "À l'aide d'un pinceau, badigeonnez la pâte feuilletée d'un mélange de jaune d'œuf et de lait.",
-            "Enfournez pendant 30 minutes à 180°C jusqu'à ce que le feuilleté soit bien doré."
+            "Découper la pâte feuilletée en petits morceaux.",
+            "Garnir chaque morceau de pâte avec un morceau de mozzarella et former des boules.",
+            "Disposer les boules sur une plaque de cuisson et les badigeonner de jaune d'œuf.",
+            "Préparer un mélange d'huile d'olive, d'ail écrasé et de persil haché.",
+            "Badigeonner les boules avec le mélange à l'ail et aux herbes.",
+            "Enfourner jusqu'à ce qu'elles soient bien dorées et croustillantes."
         ],
         "tags": [
             "Apéritifs",
-            "France",
-            "Healthy",
             "Pas cher",
-            "tarte",
-            "pates"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8404",
-        "title": "Fajitas de poulet",
-        "description": "Des fajitas de poulet savoureuses et rapides, garnies de poivrons, d'oignons, de fromage fondu et d'une sauce crémeuse aux herbes.",
-        "image": "/recipes-ia/8404-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7663072440716725536\" data-video-id=\"7663072440716725536\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7663072440716725536\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍗\n             Poulet"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivron"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             Oignon"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Huile végétale"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             Ail en poudre"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             Oignon en poudre"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Paprika"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Piment"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Cumin"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre noir"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Tortillas"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Fromage"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Yaourt grec"
-            },
-            {
-                "quantity": "",
-                "name": "🥫\n             Mayonnaise"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Coriandre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Jus de lime"
-            }
-        ],
-        "steps": [
-            "Placer le poulet, le poivron et l'oignon sur une plaque de cuisson, arroser d'huile végétale et assaisonner avec l'ail en poudre, l'oignon en poudre, le paprika, le piment, le cumin, le sel et le poivre noir.",
-            "Bien mélanger le tout.",
-            "Cuire au four à 200°C pendant 15 minutes.",
-            "Placer une tortilla dans une poêle, ajouter du fromage et laisser fondre, puis ajouter la garniture cuite, plier et faire dorer pendant une minute supplémentaire.",
-            "Pour la sauce, mélanger le yaourt grec, la mayonnaise, l'ail en poudre, la coriandre, le jus de lime, le sel et le poivre."
-        ],
-        "tags": [
-            "épicé",
-            "Mexique",
-            "Sandwichs"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8402",
-        "title": "Anneaux de pommes de terre croustillants au parmesan et à l'ail",
-        "description": "De délicieux anneaux de pommes de terre écrasées, façonnés, panés et frits jusqu'à obtenir un croustillant doré parfait, accompagnés d'une sauce ranch crémeuse.",
-        "image": "/recipes-ia/8402-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7621590124500929805\" data-video-id=\"7621590124500929805\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7621590124500929805\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍎\n             5 pommes de terre Russet, cuites et écrasées"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1/4 de tasse de fécule de maïs"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             1/4 de tasse de fromage parmesan râpé"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             2 cuillères à soupe de persil haché"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             1 cuillère à café d'ail en poudre"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 cuillère à café de paprika fumé"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel et poivre selon le goût"
-            },
-            {
-                "quantity": "",
-                "name": "🥑\n             100 % pure huile d'avocat (pour la friture)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Sauce ranch classique"
-            }
-        ],
-        "steps": [
-            "Éplucher et faire bouillir les pommes de terre jusqu'à ce qu'elles soient tendres à la fourchette, puis les réduire en purée lisse (sans grumeaux). Laisser tiédir légèrement pour faciliter la manipulation.",
-            "Ajouter la fécule de maïs, le parmesan, le persil, l'ail en poudre, le paprika fumé, le sel et le poivre. Mélanger jusqu'à l'obtention d'une pâte. Elle doit être souple et malléable, mais pas collante.",
-            "Étaler le mélange sur environ 1,3 cm d'épaisseur. Utiliser un grand emporte-pièce pour le cercle extérieur et un plus petit pour couper le trou central.",
-            "Placer les anneaux sur un plateau et les congeler pendant 1 heure (c'est une étape clé pour éviter qu'ils ne se défont lors de la friture).",
-            "Chauffer l'huile d'avocat entre 175°C et 180°C. Faire frire par petits lots pendant 3 à 5 minutes jusqu'à ce qu'ils soient bien dorés et croustillants à l'extérieur.",
-            "Retirer, égoutter, puis saupoudrer immédiatement d'un peu de sel supplémentaire, de persil et de parmesan.",
-            "Tremper dans la sauce ranch classique et déguster chaud."
-        ],
-        "tags": [
-            "Accompagnements",
-            "épicé",
-            "USA",
             "Végé"
         ],
         "isFeatured": false,
@@ -448,48 +112,20 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "8400",
-        "title": "Pommes de terre croustillantes à la harissa et au miel",
-        "description": "Des pommes de terre croustillantes enrobées d'un mélange savoureux de harissa et de miel, servies sur un lit de yaourt crémeux au tahini.",
-        "image": "/recipes-ia/8400-carte.webp",
+        "id": "8396",
+        "title": "Pommes de terre rôties au chili, à l'ail et au miel",
+        "description": "Des pommes de terre rôties croustillantes nappées d'une sauce sucrée et épicée à l'ail, au piment et au miel.",
+        "image": "/recipes-ia/8396-carte.webp",
         "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7537756985467358486\" data-video-id=\"7537756985467358486\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7537756985467358486\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7345914440245726497\" data-video-id=\"7345914440245726497\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7345914440245726497\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍎\n             Pommes de terre"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile neutre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Pâte de harissa"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             Miel"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Yaourt grec"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Pâte de sésame ou tahini"
-            },
-            {
-                "quantity": "",
-                "name": "🍋\n             Citron"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             Ail"
+                "name": "🍎\n             1,5 kg de pommes de terre Maris Piper, pelées et coupées en morceaux réguliers"
             },
             {
                 "quantity": "",
@@ -497,27 +133,52 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             Beurre"
+                "name": "🥣\n             1/2 cuillère à café de bicarbonate de soude"
             },
             {
                 "quantity": "",
-                "name": "🌿\n             Ciboulette"
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 cuillère à soupe d'ail écrasé"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             3 cuillères à soupe de piment croustillant (type Lao Gan Ma)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à soupe et demie de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             1 cuillère à soupe et demie de sauce soja claire"
+            },
+            {
+                "quantity": "",
+                "name": "🍚\n             1 cuillère à soupe de vinaigre de riz"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             2 à 3 oignons nouveaux, finement émincés"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Une poignée de coriandre, finement émincée"
             }
         ],
         "steps": [
-            "Couper les pommes de terre en morceaux de la taille d'une bouchée et les faire bouillir jusqu'à ce qu'elles soient tendres à la fourchette (7 à 10 min).",
-            "Égoutter les pommes de terre et les secouer dans la casserole pour écorner les bords, ce qui les rendra plus croustillantes. Les laisser reposer quelques minutes pour évacuer l'humidité.",
-            "Pendant ce temps, préparer la sauce dans un bol en mélangeant 4 cuillères à soupe de yaourt grec, 1 grosse cuillère à soupe de tahini, une petite gousse d'ail, du jus de citron et du sel. Rectifier l'assaisonnement selon les goûts.",
-            "Ajouter une quantité généreuse d'huile neutre sur une plaque de cuisson et faire chauffer l'huile quelques minutes avant d'y déposer les pommes de terre.",
-            "Faire cuire les pommes de terre à 180°C jusqu'à ce qu'elles soient croustillantes à l'extérieur, environ 45 minutes, en remuant toutes les 15 minutes.",
-            "Une fois les pommes de terre cuites, faire chauffer une poêle à feu moyen avec de l'huile d'olive, du beurre et de l'ail émincé. Faire revenir 2 minutes puis ajouter 2 cuillères à soupe de harissa (selon la tolérance au piquant) et 1 cuillère à soupe de miel.",
-            "Mélanger le tout, ajouter les pommes de terre, puis dresser sur un lit de yaourt au tahini, parsemer de ciboulette et ajouter un filet de jus de citron."
+            "Préchauffez votre four à 190°C (chaleur tournante).",
+            "Plongez les pommes de terre dans une grande casserole d'eau froide. Ajoutez du sel, le bicarbonate de soude et portez à ébullition. Laissez bouillir jusqu'à ce qu'un couteau y pénètre facilement, soit environ 10 à 15 minutes. Égouttez-les et laissez-les sécher à la vapeur.",
+            "Versez une quantité généreuse d'huile dans une grande plaque de cuisson et placez-la au four pour la faire chauffer quelques minutes. Retirez-la, ajoutez les pommes de terre, du sel et mélangez pour bien les enrober d'huile. Faites rôtir pendant 50 à 60 minutes, en les retournant de temps en temps, jusqu'à ce qu'elles soient dorées et croustillantes.",
+            "Pendant ce temps, placez l'ail écrasé dans un bol. Faites chauffer le piment croustillant dans une casserole jusqu'à ce qu'il grésille (environ 130°C si vous utilisez un thermomètre). Versez-le sur l'ail et remuez. Laissez reposer une minute, puis ajoutez le miel, la sauce soja, le vinaigre, les oignons nouveaux et la coriandre. Mélangez et ajustez l'équilibre sucré/salé selon vos goûts.",
+            "Versez cette préparation sur les pommes de terre et remuez bien. Servez et régalez-vous !"
         ],
         "tags": [
             "Accompagnements",
+            "Asie",
             "épicé",
-            "Healthy",
-            "Orient",
             "Végé"
         ],
         "isFeatured": false,
@@ -682,20 +343,48 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "8396",
-        "title": "Pommes de terre rôties au chili, à l'ail et au miel",
-        "description": "Des pommes de terre rôties croustillantes nappées d'une sauce sucrée et épicée à l'ail, au piment et au miel.",
-        "image": "/recipes-ia/8396-carte.webp",
+        "id": "8400",
+        "title": "Pommes de terre croustillantes à la harissa et au miel",
+        "description": "Des pommes de terre croustillantes enrobées d'un mélange savoureux de harissa et de miel, servies sur un lit de yaourt crémeux au tahini.",
+        "image": "/recipes-ia/8400-carte.webp",
         "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7345914440245726497\" data-video-id=\"7345914440245726497\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7345914440245726497\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7537756985467358486\" data-video-id=\"7537756985467358486\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7537756985467358486\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍎\n             1,5 kg de pommes de terre Maris Piper, pelées et coupées en morceaux réguliers"
+                "name": "🍎\n             Pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile neutre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Pâte de harissa"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             Miel"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Yaourt grec"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Pâte de sésame ou tahini"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Citron"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail"
             },
             {
                 "quantity": "",
@@ -703,52 +392,27 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 cuillère à café de bicarbonate de soude"
+                "name": "🧈\n             Beurre"
             },
             {
                 "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             1 cuillère à soupe d'ail écrasé"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             3 cuillères à soupe de piment croustillant (type Lao Gan Ma)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             1 cuillère à soupe et demie de miel"
-            },
-            {
-                "quantity": "",
-                "name": "🥫\n             1 cuillère à soupe et demie de sauce soja claire"
-            },
-            {
-                "quantity": "",
-                "name": "🍚\n             1 cuillère à soupe de vinaigre de riz"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             2 à 3 oignons nouveaux, finement émincés"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Une poignée de coriandre, finement émincée"
+                "name": "🌿\n             Ciboulette"
             }
         ],
         "steps": [
-            "Préchauffez votre four à 190°C (chaleur tournante).",
-            "Plongez les pommes de terre dans une grande casserole d'eau froide. Ajoutez du sel, le bicarbonate de soude et portez à ébullition. Laissez bouillir jusqu'à ce qu'un couteau y pénètre facilement, soit environ 10 à 15 minutes. Égouttez-les et laissez-les sécher à la vapeur.",
-            "Versez une quantité généreuse d'huile dans une grande plaque de cuisson et placez-la au four pour la faire chauffer quelques minutes. Retirez-la, ajoutez les pommes de terre, du sel et mélangez pour bien les enrober d'huile. Faites rôtir pendant 50 à 60 minutes, en les retournant de temps en temps, jusqu'à ce qu'elles soient dorées et croustillantes.",
-            "Pendant ce temps, placez l'ail écrasé dans un bol. Faites chauffer le piment croustillant dans une casserole jusqu'à ce qu'il grésille (environ 130°C si vous utilisez un thermomètre). Versez-le sur l'ail et remuez. Laissez reposer une minute, puis ajoutez le miel, la sauce soja, le vinaigre, les oignons nouveaux et la coriandre. Mélangez et ajustez l'équilibre sucré/salé selon vos goûts.",
-            "Versez cette préparation sur les pommes de terre et remuez bien. Servez et régalez-vous !"
+            "Couper les pommes de terre en morceaux de la taille d'une bouchée et les faire bouillir jusqu'à ce qu'elles soient tendres à la fourchette (7 à 10 min).",
+            "Égoutter les pommes de terre et les secouer dans la casserole pour écorner les bords, ce qui les rendra plus croustillantes. Les laisser reposer quelques minutes pour évacuer l'humidité.",
+            "Pendant ce temps, préparer la sauce dans un bol en mélangeant 4 cuillères à soupe de yaourt grec, 1 grosse cuillère à soupe de tahini, une petite gousse d'ail, du jus de citron et du sel. Rectifier l'assaisonnement selon les goûts.",
+            "Ajouter une quantité généreuse d'huile neutre sur une plaque de cuisson et faire chauffer l'huile quelques minutes avant d'y déposer les pommes de terre.",
+            "Faire cuire les pommes de terre à 180°C jusqu'à ce qu'elles soient croustillantes à l'extérieur, environ 45 minutes, en remuant toutes les 15 minutes.",
+            "Une fois les pommes de terre cuites, faire chauffer une poêle à feu moyen avec de l'huile d'olive, du beurre et de l'ail émincé. Faire revenir 2 minutes puis ajouter 2 cuillères à soupe de harissa (selon la tolérance au piquant) et 1 cuillère à soupe de miel.",
+            "Mélanger le tout, ajouter les pommes de terre, puis dresser sur un lit de yaourt au tahini, parsemer de ciboulette et ajouter un filet de jus de citron."
         ],
         "tags": [
             "Accompagnements",
-            "Asie",
             "épicé",
+            "Healthy",
+            "Orient",
             "Végé"
         ],
         "isFeatured": false,
@@ -756,24 +420,197 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "8394",
-        "title": "Mini Boules Feuilletées à la Mozzarella",
-        "description": "De délicieuses petites boules de pâte feuilletée garnies de mozzarella fondante et badigeonnées d'un mélange d'huile d'olive à l'ail et aux herbes.",
-        "image": "/recipes-ia/8394-carte.webp",
+        "id": "8402",
+        "title": "Anneaux de pommes de terre croustillants au parmesan et à l'ail",
+        "description": "De délicieux anneaux de pommes de terre écrasées, façonnés, panés et frits jusqu'à obtenir un croustillant doré parfait, accompagnés d'une sauce ranch crémeuse.",
+        "image": "/recipes-ia/8402-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7621590124500929805\" data-video-id=\"7621590124500929805\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7621590124500929805\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             5 pommes de terre Russet, cuites et écrasées"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1/4 de tasse de fécule de maïs"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             1/4 de tasse de fromage parmesan râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             2 cuillères à soupe de persil haché"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 cuillère à café d'ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de paprika fumé"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel et poivre selon le goût"
+            },
+            {
+                "quantity": "",
+                "name": "🥑\n             100 % pure huile d'avocat (pour la friture)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Sauce ranch classique"
+            }
+        ],
+        "steps": [
+            "Éplucher et faire bouillir les pommes de terre jusqu'à ce qu'elles soient tendres à la fourchette, puis les réduire en purée lisse (sans grumeaux). Laisser tiédir légèrement pour faciliter la manipulation.",
+            "Ajouter la fécule de maïs, le parmesan, le persil, l'ail en poudre, le paprika fumé, le sel et le poivre. Mélanger jusqu'à l'obtention d'une pâte. Elle doit être souple et malléable, mais pas collante.",
+            "Étaler le mélange sur environ 1,3 cm d'épaisseur. Utiliser un grand emporte-pièce pour le cercle extérieur et un plus petit pour couper le trou central.",
+            "Placer les anneaux sur un plateau et les congeler pendant 1 heure (c'est une étape clé pour éviter qu'ils ne se défont lors de la friture).",
+            "Chauffer l'huile d'avocat entre 175°C et 180°C. Faire frire par petits lots pendant 3 à 5 minutes jusqu'à ce qu'ils soient bien dorés et croustillants à l'extérieur.",
+            "Retirer, égoutter, puis saupoudrer immédiatement d'un peu de sel supplémentaire, de persil et de parmesan.",
+            "Tremper dans la sauce ranch classique et déguster chaud."
+        ],
+        "tags": [
+            "Accompagnements",
+            "épicé",
+            "USA",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8404",
+        "title": "Fajitas de poulet",
+        "description": "Des fajitas de poulet savoureuses et rapides, garnies de poivrons, d'oignons, de fromage fondu et d'une sauce crémeuse aux herbes.",
+        "image": "/recipes-ia/8404-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7663072440716725536\" data-video-id=\"7663072440716725536\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7663072440716725536\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             Poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivron"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             Oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile végétale"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             Oignon en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Piment"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Tortillas"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Fromage"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Yaourt grec"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             Mayonnaise"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Coriandre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Jus de lime"
+            }
+        ],
+        "steps": [
+            "Placer le poulet, le poivron et l'oignon sur une plaque de cuisson, arroser d'huile végétale et assaisonner avec l'ail en poudre, l'oignon en poudre, le paprika, le piment, le cumin, le sel et le poivre noir.",
+            "Bien mélanger le tout.",
+            "Cuire au four à 200°C pendant 15 minutes.",
+            "Placer une tortilla dans une poêle, ajouter du fromage et laisser fondre, puis ajouter la garniture cuite, plier et faire dorer pendant une minute supplémentaire.",
+            "Pour la sauce, mélanger le yaourt grec, la mayonnaise, l'ail en poudre, la coriandre, le jus de lime, le sel et le poivre."
+        ],
+        "tags": [
+            "épicé",
+            "Mexique",
+            "Sandwichs"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8406",
+        "title": "Feuilleté tressé apéritif jambon et fromage",
+        "description": "Un feuilleté apéritif croustillant et fondant garni de fromage frais, de gouda et de jambon, parfait à partager.",
+        "image": "/recipes-ia/8406-carte.webp",
         "category": "aperitifs",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711755768852270369\" data-video-id=\"7711755768852270369\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711755768852270369\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7701021477302308128\" data-video-id=\"7701021477302308128\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7701021477302308128\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n             Pâte feuilletée"
+                "name": "🍝\n             2 pâtes feuilletées rectangulaires"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             Mozzarella"
+                "name": "🥣\n             250 g de fromage Philadelphia allégé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 tranches de gouda (ou Maasdam ou gruyère)"
+            },
+            {
+                "quantity": "",
+                "name": "🥓\n             4 tranches de jambon (de cochon ou de poulet)"
             },
             {
                 "quantity": "",
@@ -781,29 +618,242 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧄\n             1 gousse d'ail"
+                "name": "🥛\n             Un petit peu de lait"
             },
             {
                 "quantity": "",
-                "name": "🌿\n             Persil frais"
+                "name": "🥣\n             Graines de sésame"
+            }
+        ],
+        "steps": [
+            "Étalez la première pâte feuilletée rectangulaire.",
+            "Ajoutez une bonne dose de fromage Philadelphia sur la pâte.",
+            "Disposez par-dessus les tranches de gouda et les tranches de jambon.",
+            "Quadrillez le tout à l'aide d'un couteau bien aiguisé.",
+            "À l'aide d'un pinceau, badigeonnez la pâte feuilletée d'un mélange de jaune d'œuf et de lait.",
+            "Enfournez pendant 30 minutes à 180°C jusqu'à ce que le feuilleté soit bien doré."
+        ],
+        "tags": [
+            "Apéritifs",
+            "France",
+            "Healthy",
+            "Pas cher",
+            "tarte",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8408",
+        "title": "Feuilleté apéritif de Noël",
+        "description": "Une idée d'apéritif simple et rapide pour les fêtes de fin d'année, réalisée avec une pâte feuilletée, de l'œuf et vos ingrédients préférés.",
+        "image": "/recipes-ia/8408-carte.webp",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7450074942323887393\" data-video-id=\"7450074942323887393\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7450074942323887393\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             Pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             Œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Ingrédients de votre choix (garniture salée ou sucrée)"
+            }
+        ],
+        "steps": [
+            "Étaler la pâte feuilletée et la badigeonner d'œuf.",
+            "Couper la pâte et piquer la surface avec une fourchette.",
+            "Ajouter les ingrédients par-dessus.",
+            "Enfourner pendant 15 à 20 minutes jusqu'à ce que la pâte soit bien dorée."
+        ],
+        "tags": [
+            "Apéritifs",
+            "Noël",
+            "Pas cher",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8410",
+        "title": "Burgers feuilletés au saumon et à l'avocat",
+        "description": "Une idée de dernière minute festive et gourmande pour Noël ou le Nouvel An, préparée avec de la pâte feuilletée, du saumon et de l'avocat.",
+        "image": "/recipes-ia/8410-carte.webp",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7586770734433766678\" data-video-id=\"7586770734433766678\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7586770734433766678\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             1 pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥑\n             1/2 avocat"
+            },
+            {
+                "quantity": "",
+                "name": "🐟\n             2 à 3 tranches de saumon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             100 g de fromage frais"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Graines de sésame blanc"
+            }
+        ],
+        "steps": [
+            "Dérouler la pâte feuilletée et replier une moitié sur l'autre.",
+            "À l'aide d'un emporte-pièce, découper des cercles et les placer sur une plaque de cuisson.",
+            "Badigeonner les petits cercles de pâte avec l'œuf, parsemer de graines de sésame et cuire 10 minutes dans un four préchauffé à 200 °C en mode chaleur tournante.",
+            "Pendant ce temps, mélanger le fromage frais avec l'avocat coupé en dés et le saumon.",
+            "Couper les burgers feuilletés en deux, garnir une moitié avec environ une cuillère à café de la préparation, puis refermer avec l'autre moitié."
+        ],
+        "tags": [
+            "Apéritifs",
+            "C'est l'hiver",
+            "Noël",
+            "Poissons et crustacés",
+            "Sandwichs"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8412",
+        "title": "Mini-torsades à la mozzarella et à la pancetta",
+        "description": "De délicieuses mini-torsades croustillantes en pâte feuilletée garnies de mozzarella fondante et de pancetta, parfaites pour l'apéritif de Noël.",
+        "image": "/recipes-ia/8412-carte.webp",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711065331648957698\" data-video-id=\"7711065331648957698\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711065331648957698\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             1 rouleau de pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             150 à 200 g de mozzarella râpée"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             80 g de tranches de pancetta"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf (pour badigeonner)"
             },
             {
                 "quantity": "",
                 "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             Ail concassé"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil"
             }
         ],
         "steps": [
-            "Découper la pâte feuilletée en petits morceaux.",
-            "Garnir chaque morceau de pâte avec un morceau de mozzarella et former des boules.",
-            "Disposer les boules sur une plaque de cuisson et les badigeonner de jaune d'œuf.",
-            "Préparer un mélange d'huile d'olive, d'ail écrasé et de persil haché.",
-            "Badigeonner les boules avec le mélange à l'ail et aux herbes.",
-            "Enfourner jusqu'à ce qu'elles soient bien dorées et croustillantes."
+            "Préchauffer le four à 180 °C.",
+            "Couper la pâte feuilletée en deux dans le long.",
+            "Sur l'une des moitiés, répartir la mozzarella et disposer les tranches de pancetta en une seule couche.",
+            "Recouvrir avec l'autre moitié de pâte feuilletée.",
+            "Fariner le dessus et l'aplatir légèrement et délicatement au rouleau.",
+            "Couper en deux dans le sens de la longueur, puis tailler des bandes d'environ 2,5 cm de large.",
+            "Torsader chaque bande et les placer sur une plaque de cuisson recouverte de papier sulfurisé.",
+            "Badigeonner d'œuf battu et faire cuire au four pendant 19 à 21 minutes.",
+            "Badigeonner du mélange d'huile à l'ail dès la sortie du four (étape indispensable)."
         ],
         "tags": [
+            "apéritif",
             "Apéritifs",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8414",
+        "title": "Crêpes façon fête foraine",
+        "description": "De délicieuses crêpes moelleuses et parfumées comme à la fête foraine, parfaites pour les goûters d'automne.",
+        "image": "/recipes-ia/8414-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7547421402278792470\" data-video-id=\"7547421402278792470\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7547421402278792470\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             500g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             60g de beurre noisette"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60g de sucre glace tamisé"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             200g de farine tamisée"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 pincée de cannelle (facultatif)"
+            }
+        ],
+        "steps": [
+            "Dans un récipient, mélanger la farine tamisée, le sucre glace tamisé, le sel et la cannelle.",
+            "Ajouter les œufs et incorporer progressivement le lait en remuant pour éviter les grumeaux.",
+            "Ajouter le beurre noisette tiédi et mélanger le tout jusqu'à obtenir une pâte homogène.",
+            "Faire cuire les crêpes dans une poêle chaude légèrement huilée ou beurrée jusqu'à ce qu'elles soient dorées des deux côtés."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
             "Pas cher",
-            "Végé"
+            "pâtisserie"
         ],
         "isFeatured": false,
         "isFavorite": false,
