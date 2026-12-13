@@ -177,7 +177,7 @@ import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS } from './filters';
 import Tip from '@/components/Tip/Tip';
 import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import { ecrireStock } from '@/lib/stockage';
-import { titreTop } from '@/lib/classement';
+import { titreTop, NB_MIEUX_NOTEES } from '@/lib/classement';
 // Loupe modernisée AppleTV+ (mêmes fonctions que SpotlightSearch prod, habillage TV).
 const TVSpotlight = dynamic(() => import('./TVSpotlight'), { ssr: false });
 // Visite guidée de l'app mobile : même lecteur « cinéma » que le bureau, étapes du téléphone.
@@ -194,7 +194,7 @@ const InstallInvite = dynamic(() => import('@/mobile/components/InstallInvite/In
 const SHEET_WINDOW = 24;
 
 /** Taille du classement : cent recettes, dont dix sur l'accueil. */
-const TOP_MAX = 100;
+const TOP_MAX = NB_MIEUX_NOTEES;
 
 /** « 10 sept. » — la date d'une note, sans l'année quand c'est cette année. */
 const dateCourte = (ms: number) => {

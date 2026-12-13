@@ -161,8 +161,16 @@
     background: transparent;
     border: none;
     cursor: pointer;
+    /* L'espace au-dessus et au-dessous du titre est porté par le bouton, pas par
+       le libellé : avec 18 px / 7 px dans le libellé, le titre descendait sous la
+       pastille et le chevron, centrés sur toute la hauteur. Ici les trois se
+       centrent sur la même ligne. */
+    padding: 18px 0 7px;
+    /* Hauteur fixe : la pastille (20 px) est plus haute que le titre, et le groupe
+       qui la porte sautait de 5 px par rapport à ceux qui n'en ont pas. */
+    box-sizing: content-box; min-height: 20px;
 }
-.navGroupHead .navLabel { flex: 1 1 auto; text-align: left; padding-left: 12px; }
+.navGroupHead .navLabel { flex: 1 1 auto; text-align: left; padding: 0 0 0 12px; }
 .navGroupHead:hover .navLabel { color: var(--txt); }
 .navGroupCount {
     min-width: 20px; height: 20px; padding: 0 6px;

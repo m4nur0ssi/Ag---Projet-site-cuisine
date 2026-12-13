@@ -80,7 +80,7 @@ export default function TutoScene({ art, bureau = false }: { art: Art; bureau?: 
     if (art === 'rows') {
         return (
             <div className={`${styles.scene} ${styles.sceneRangees}`} aria-hidden>
-                <Rangee titre="Top 100 : les mieux notées" liste={top} classement />
+                <Rangee titre="Les mieux notées" liste={top} classement />
                 <Rangee titre="Nouveautés" liste={cartes(TUTO_CARTES.nouveautes)} />
             </div>
         );
@@ -91,7 +91,7 @@ export default function TutoScene({ art, bureau = false }: { art: Art; bureau?: 
     return (
         <div className={`${styles.scene} ${styles.sceneGeste}`} aria-hidden>
             <Heros />
-            <Rangee titre="Top 100 : les mieux notées" liste={top} classement cible />
+            <Rangee titre="Les mieux notées" liste={top} classement cible />
             {cible && (
                 <div className={styles.menu}>
                     <div className={styles.menuTitre}>{cible.title}</div>

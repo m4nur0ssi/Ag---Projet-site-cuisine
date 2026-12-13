@@ -145,7 +145,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     rows: ({ photos }) => (
         <Fenetre side={<Side />}>
             <div className={styles.rows}>
-                {[['Top 100 : les mieux notées', 0], ['Nouveautés', 5], ['Desserts', 2]].map(([t, s], r) => (
+                {[['Les mieux notées', 0], ['Nouveautés', 5], ['Desserts', 2]].map(([t, s], r) => (
                     <div key={String(t)} className={`${styles.rangee} ${styles.in} ${r === 1 ? styles.rangeeCible : ''}`} style={d(0.1 + r * 0.25)}>
                         <div className={styles.rangeeT}>{t} <span>›</span></div>
                         <div className={`${styles.rangeeCartes} ${r === 0 ? styles.defile : ''}`} style={d(2.2)}>
@@ -167,7 +167,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
         <Fenetre side={<Side />}>
             <div className={styles.rows}>
                 <div className={styles.rangee}>
-                    <div className={styles.rangeeT}>Top 100 : les mieux notées <span>›</span></div>
+                    <div className={styles.rangeeT}>Les mieux notées <span>›</span></div>
                     <div className={styles.rangeeCartes}>
                         {Array.from({ length: 5 }).map((_, k) => (
                             <div key={k} className={`${styles.carteH} ${k === 1 ? styles.carteCible : ''}`}><Img p={photos[k]} />{k === 1 && <i className={`${styles.coeur} ${styles.pop}`} style={d(5.6)}>♥</i>}</div>

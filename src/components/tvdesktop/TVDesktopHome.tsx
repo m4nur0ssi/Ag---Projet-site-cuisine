@@ -58,7 +58,7 @@ const InstallerApp = dynamic(() => import('@/components/InstallerApp/InstallerAp
 const ExtensionGuide = dynamic(() => import('@/mobile/screens/tv/ExtensionGuide'), { ssr: false });
 import { MAIL_RECETTE } from '@/lib/mail-recette';
 import { ecrireStock } from '@/lib/stockage';
-import { titreTop, libelleTop } from '@/lib/classement';
+import { titreTop, libelleTop, NB_MIEUX_NOTEES } from '@/lib/classement';
 // Partage d'un thème : même bouton que sur l'accueil actuel, même lien /?tag=…
 const ShareButton = dynamic(() => import('@/components/ShareButton/ShareButton'), { ssr: false });
 // Planificateur / Liste de courses : rendus DANS le contenu (la sidebar reste à gauche),
@@ -1058,12 +1058,12 @@ export default function TVDesktopHome() {
     const heroRecipes = useMemo(() => mockRecipes.filter((r) => r.category !== 'restaurant' && r.image && pourAdultes(r)).slice(0, 6), []);
     const newest = useMemo(() => mockRecipes.filter((r) => r.category !== 'restaurant' && r.image && pourAdultes(r)).slice(0, 20), []);
     const resume = useMemo(() => inProgress.map((x) => x.recipe), [inProgress]);
-    // Top N (N = recettes notées, 100 au plus) : dix sur l'accueil (chiffres en tête), tout dans la collection,
-    // triables par note ou par date de la dernière note.
+    // Les mieux notées : les dix meilleures, sur l'accueil (chiffres en tête) comme dans la
+    // collection, triables par note ou par date de la dernière note.
     const top = useMemo(() => {
         const rated = stats
             ? mockRecipes.filter(pourAdultes).map((r) => ({ r, s: stats.get(String(r.id)) })).filter((x) => x.s && x.s.count > 0)
-                .sort((a, b) => b.s!.avg - a.s!.avg || b.s!.count - a.s!.count).slice(0, 100).map((x) => x.r)
+                .sort((a, b) => b.s!.avg - a.s!.avg || b.s!.count - a.s!.count).slice(0, NB_MIEUX_NOTEES).map((x) => x.r)
             : [];
         if (rated.length >= 3) return rated;
         return mockRecipes.filter(pourAdultes).sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
@@ -1475,8 +1475,12 @@ export default function TVDesktopHome() {
                 </nav>
 
                 {/* Catégories / Tendances / Pays : un clic COCHE le filtre (cumulatif),
-                    et l'élément reste déplaçable vers la Bibliothèque. */}
-                <NavGroup title="Catégories" items={CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label }))} onPick={(tok, lbl) => goCategory(tok.slice(2), lbl)} />
+                    et l'élément reste déplaçable vers la Bibliothèque. Les trois groupes
+                    se combinent (ET entre groupes, OU dans un groupe) : « Apéritifs » +
+                    « Noël » donne les apéritifs de Noël. Une pastille, sur le titre de
+                    chaque groupe, compte ce qui y est coché. Les Catégories naviguaient
+                    jusqu'ici vers une page à part, ce qui interdisait de les combiner. */}
+                <NavGroup title="Catégories" items={CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label }))} />
                 <NavGroup title="Tendances" items={TRENDS.map((t) => ({ token: `t:${t.tag}`, label: t.title }))} />
                 <NavGroup title="Pays" items={COUNTRIES.map((c) => ({ token: `p:${c.tag}`, label: c.label }))} />
 
