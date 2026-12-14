@@ -1,56 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4temUn/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:35:44.347Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4tRQ4N/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:36:19.011Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4tFgbh/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:36:31.479Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4G3USv/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:37:19.788Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4tBbBV/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:37:43.397Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4tMwv3/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:38:20.794Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4G3B7h/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:38:51.544Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4GKpES/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:39:22.053Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4G33LN/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:39:51.234Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4trb5B/",
-      "country": "Noël",
-      "timestamp": "2026-12-14T21:40:23.806Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQUDKnF/",
