@@ -2214,6 +2214,9 @@ function pointerVers(id, chemin) {
 
     const dispos = ordreFournisseurs().filter((n) => FOURNISSEURS[n].dispo());
     if (!dispos.length) {
+        // Visible dans le résumé du run GitHub (l'étape est non bloquante et
+        // passait pour « réussie » : les photos manquaient sans un mot).
+        if (process.env.GITHUB_ACTIONS) console.log('::error::Photos non générées : secret OPENAI_API_KEY absent du dépôt GitHub (Settings → Secrets → Actions).');
         console.error('Aucun fournisseur d\'image configuré. Renseigne au moins une clé :');
         console.error('  GEMINI_IMAGE_KEY  (gratuit — aistudio.google.com/apikey)');
         console.error('  CF_ACCOUNT_ID + CF_API_TOKEN  (gratuit — dash.cloudflare.com → Workers AI)');

@@ -34,12 +34,17 @@ on:
 
 concurrency:
   group: sync-recipes
-  cancel-in-progress: true
+  # false depuis le 2026-12-15 : chaque recette envoyée en rafale tuait le
+  # traitement en cours, dont le travail (file, vidéos traitées) n'était pas
+  # encore committé. Un run va au bout ; le suivant attend et reprend la file.
+  cancel-in-progress: false
 
 jobs:
   process:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 45 min : le runner s'arrête seul après 30 min de file (budget) et
+    # laisse le reste au passage horaire.
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -143,6 +148,14 @@ jobs:
           fi
 
           git commit -m "$COMMIT_MSG" || echo "Rien a committer"
-          git pull --rebase origin main || true
-          git push origin main
+          # Pendant le traitement, le raccourci a pu ajouter des recettes à
+          # queue.json : on fusionne la file (celle de main + ce qui reste ici)
+          # au lieu de laisser le rebase échouer.
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then break; fi
+            git rebase --abort 2>/dev/null || true
+            node tiktok-bot/fusion-file.js && git add tiktok-bot/queue.json tiktok-bot/processed-videos.json \
+              && git commit -m "$COMMIT_MSG" && git push origin main && break
+            sleep 5
+          done
           echo "✅ Terminé"

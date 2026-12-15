@@ -112,7 +112,20 @@ async function run() {
         if (data.queue && data.queue.length > 0) {
             console.log(`\n📬 ${data.queue.length} recette(s) trouvée(s) dans la file d'attente GitHub...`);
             
+            /*
+             * Budget de temps par passage (2026-12-15). Une rafale depuis le
+             * raccourci (10, 15 recettes) dépassait le timeout du job : tout
+             * le travail non committé était perdu. On s'arrête proprement
+             * après BUDGET_MS, la file est committée, et le passage horaire
+             * (cron H:15) reprend où on en était.
+             */
+            const BUDGET_MS = 30 * 60_000;
+            const debut = Date.now();
             while (data.queue.length > 0) {
+                if (Date.now() - debut > BUDGET_MS) {
+                    console.log(`⏸️ Budget de temps atteint — ${data.queue.length} recette(s) gardée(s) pour le prochain passage.`);
+                    return;
+                }
                 const item = data.queue[0];
                 const videoUrl = item.url || item.videoUrl;
 

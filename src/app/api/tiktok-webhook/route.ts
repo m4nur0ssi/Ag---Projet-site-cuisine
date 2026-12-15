@@ -75,7 +75,17 @@ export async function GET(request: Request) {
     return handleRequest(request);
 }
 
-async function addToQueue(videoUrl: string, country: string) {
+/**
+ * Au-delà de RAFALE ajouts dans l'heure, la recette entre en file avec
+ * « [skip ci] » : pas de workflow lancé tout de suite, c'est le passage
+ * horaire (cron à H:15 de auto-recipe.yml) qui la traite. Rien n'est refusé,
+ * et un secret qui fuiterait ne peut pas déclencher un run par appel.
+ */
+const RAFALE = 15;
+/** Garde-fou absolu : au-delà, la file est jugée anormale (boucle, abus). */
+const FILE_MAX = 300;
+
+async function addToQueue(videoUrl: string, country: string, differer: boolean) {
     const githubToken = process.env.GITHUB_PAT;
     const githubRepo = process.env.GITHUB_REPO || 'm4nur0ssi/Ag---Projet-site-cuisine';
     const queuePath = 'tiktok-bot/queue.json';
@@ -122,11 +132,17 @@ async function addToQueue(videoUrl: string, country: string) {
             }
         }
 
+        if (currentData.queue.length >= FILE_MAX) {
+            return { ok: false, error: 'queue_full', message: `⚠️ La file contient déjà ${currentData.queue.length} recettes. Réessaie quand elle aura avancé.` };
+        }
+
         currentData.queue.push({ videoUrl, country, timestamp: new Date().toISOString() });
 
         // 3. Sauvegarder sur GitHub
         const payload: any = {
-            message: '➕ Nouvelle recette distante en attente',
+            message: differer
+                ? '➕ Nouvelle recette distante en attente [skip ci]'
+                : '➕ Nouvelle recette distante en attente',
             content: Buffer.from(JSON.stringify(currentData, null, 2)).toString('base64')
         };
 
@@ -148,7 +164,7 @@ async function addToQueue(videoUrl: string, country: string) {
             return { ok: false, error: 'Erreur lors de la sauvegarde sur Github: ' + errorDetails };
         }
 
-        return { ok: true };
+        return { ok: true, position: currentData.queue.length };
     } catch (e: any) {
         return { ok: false, error: e.message };
     }
@@ -183,9 +199,13 @@ async function handleRequest(request: Request) {
          * tant qu'il n'est pas changé, cette borne est ce qui sépare un
          * raccourci iPhone d'une boucle qui épuise les minutes du dépôt.
          */
-        if (trop(`tiktok:${ipDe(request)}`, 20, 60 * 60_000)) {
-            return NextResponse.json({ error: 'Trop d’appels cette heure-ci.' }, { status: 429 });
-        }
+        /*
+         * Plus de refus ici (2026-12-15). Le compteur comptait AUSSI l'appel
+         * « menu » de chaque lancement : 20 appels, c'était ~10 recettes par
+         * heure, et la onzième était perdue (« Trop d'appels »). Le compteur
+         * ne porte plus que sur les ajouts en file, plus bas, et au-delà il
+         * met en file SANS lancer le workflow : le passage horaire reprend.
+         */
 
         // --- MODE TIKTOK ---
         // Cherche l'URL dans les params GET, le body JSON, ou le texte brut du body
@@ -362,7 +382,9 @@ async function handleRequest(request: Request) {
         // Étape 2 : Si on a un pays (ou que c'est un POST forcé), on ENVOIE EN CUISINE !
         console.log(`✅ Webhook : Envoi en cuisine ! (Pays : ${selectedCountry || 'Autre'})`);
 
-        const queueResult = await addToQueue(videoUrl, selectedCountry || 'Autre');
+        const differer = trop(`tiktok:${ipDe(request)}`, RAFALE, 60 * 60_000);
+        const queueResult: { ok: boolean; error?: string; message?: string; position?: number } =
+            await addToQueue(videoUrl, selectedCountry || 'Autre', differer);
 
         // Message personnalisé si c'est un doublon
         if (queueResult.ok === false && queueResult.message) {
@@ -378,6 +400,13 @@ async function handleRequest(request: Request) {
                 status: 500,
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' }
             });
+        }
+
+        if (differer) {
+            return new Response(
+                `En file d'attente (${queueResult.position}e) — beaucoup d'envois cette heure-ci, elle sera cuisinée au prochain passage automatique. (Pays: ${selectedCountry})`,
+                { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+            );
         }
 
         return new Response(`C'est en cuisine ! (Pays: ${selectedCountry || 'Autre'})`, {

@@ -297,9 +297,18 @@ jobs:
           fi
 
           git commit -m "$COMMIT_MSG"
-          git pull --rebase --autostash origin main
-          git push origin main
-          echo "✅ Push terminé → Vercel redéploie automatiquement"
+          # Ce commit porte des photos PAYÉES : un rebase en conflit (mockData
+          # réécrit entre-temps par un autre run) ne doit plus les jeter. En
+          # cas de conflit, notre version gagne (-X theirs, en rebase = le
+          # commit rejoué) : elle sort d'une synchro WordPress toute fraîche.
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin main && git push origin main; then
+              echo "✅ Push terminé → Vercel redéploie automatiquement"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "::error::Push impossible après 3 essais"; exit 1
 
       - name: 📱 Trigger iPhone App Sync
         if: always()
