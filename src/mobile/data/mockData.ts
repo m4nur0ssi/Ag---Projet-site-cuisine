@@ -2,11 +2,245 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 14/12/2026 21:55:18
- * Total: 927 recettes
+ * Dernière mise à jour: 15/12/2026 22:24:25
+ * Total: 931 recettes
  */
-export const exportSyncId = "1797285318359";
+export const exportSyncId = "1797373465114";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8446",
+        "title": "Cassolettes de ravioles au foie gras et aux champignons",
+        "description": "De délicieuses cassolettes fondantes garnies de ravioles, de champignons sautés et d'une sauce crémeuse au foie gras, le tout gratiné au parmesan.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714019135813979431\" data-video-id=\"7714019135813979431\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714019135813979431\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             250g de champignons"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             35cl de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             130g de foie gras"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 paquet de ravioles"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Parmesan"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Couper les champignons en petits morceaux, puis les faire revenir dans une poêle avec de l'huile d'olive.",
+            "Dans une casserole, faire chauffer la crème et le foie gras, puis assaisonner la sauce avec du sel et du poivre.",
+            "Mettre de la crème dans le fond des cassolettes, puis alterner les couches dans l'ordre : ravioles, crème, champignons et, pour finir, sur le dessus, mettre du parmesan.",
+            "Enfourner pendant environ 25 minutes."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Gratins",
+            "Noël",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8444",
+        "title": "Cheesecakes crémeux au caramel et leur coque en chocolat",
+        "description": "De délicieux petits cheesecakes individuels sans cuisson au caramel, sur un lit de biscuits croquants et recouverts d'une coque en chocolat croquante à casser à la cuillère. Idéal pour un dîner de Noël.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7705752013384027414\" data-video-id=\"7705752013384027414\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7705752013384027414\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             100 g de biscuits type Digestive"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40 g de beurre fondu"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 g de fromage frais type Philadelphia"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250 ml de crème entière liquide bien froide"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 ½ c. à café de sucre vanillé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 à 3 c. à soupe de sauce au caramel du commerce"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             60 g de chocolat au lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             ½ à 1 c. à café d'huile neutre"
+            }
+        ],
+        "steps": [
+            "Émietter les biscuits et les mélanger avec le beurre fondu. Répartir dans quatre verres à dessert et tasser légèrement.",
+            "Fouetter le fromage frais, le sucre glace et le sucre vanillé jusqu'à obtenir un mélange lisse. Ajouter progressivement la crème liquide froide, puis fouetter à vitesse moyenne jusqu'à ce que le mélange devienne épais et onctueux.",
+            "Déposer ou pocher la moitié de la préparation au cheesecake sur la base de biscuits, ajouter le caramel, puis recouvrir avec le reste de la préparation. Lisser la surface et placer au réfrigérateur pendant 1 à 2 heures pour que cela durcisse.",
+            "Faire fondre délicatement le chocolat et y incorporer l'huile. Laisser tiédir légèrement de sorte qu'il ne soit plus chaud mais reste liquide.",
+            "Verser un peu de chocolat sur chaque cheesecake et incliner immédiatement le verre pour l'étaler en une fine couche. Juste assez pour couvrir le dessus.",
+            "Remettre au réfrigérateur jusqu'à ce que le chocolat fige, environ 15 à 20 minutes.",
+            "Prendre une cuillère, casser la coque et déguster !"
+        ],
+        "tags": [
+            "Glaces",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8442",
+        "title": "Couronnes de pommes en feuilletage",
+        "description": "Un dessert de Noël facile et rapide composé de rondelles de pommes enrobées de pâte feuilletée croustillante, cuites au four et saupoudrées de sucre glace.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583518963502566664\" data-video-id=\"7583518963502566664\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583518963502566664\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             3 grandes pommes rouges"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             3 feuilles de pâte feuilletée surgelée, décongelées"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf, légèrement battu"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             Sucre glace, pour saupoudrer"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Feuilles de menthe, pour servir"
+            },
+            {
+                "quantity": "",
+                "name": "🍇\n             Framboises, pour servir"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Pour servir (facultatif) : crème anglaise ou glace à la vanille"
+            }
+        ],
+        "steps": [
+            "Préparer les pommes : Préchauffer le four à 180°C (chaleur tournante). Couper chaque pomme horizontalement en 3 rondelles égales (d'environ 1,5 cm d'épaisseur selon la taille de la pomme). Utiliser un bouchon d'huile, un petit couvercle ou un emporte-pièce pour retirer le trognon de chaque rondelle.",
+            "Préparer la pâte : Couper la pâte feuilletée en longues lanières d'environ 1 à 1,5 cm de large. En travaillant avec une lanière à la fois, envelopper la pâte autour de chaque rondelle de pomme en la chevauchant légèrement pour créer une forme de couronne. Selon la taille des pommes, vous aurez besoin de plus ou moins de pâte. Placer les couronnes de pommes enveloppées sur une plaque de cuisson recouverte de papier sulfurisé et les badigeonner de dorure à l'œuf.",
+            "Cuisson : Faire cuire au four pendant 20 minutes, ou jusqu'à ce que la pâte soit dorée et que les pommes soient tendres (cela peut varier selon votre four). Laisser refroidir légèrement avant de servir.",
+            "Service : Saupoudrer de sucre glace et déguster chaud. Délicieux avec de la crème anglaise chaude, du yaourt grec ou une boule de glace à la vanille."
+        ],
+        "tags": [
+            "Desserts",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8440",
+        "title": "Mille-feuille de pommes de terre",
+        "description": "Un mille-feuille de pommes de terre fondant et croustillant, idéal et économique pour les repas de fêtes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714730918014946599\" data-video-id=\"7714730918014946599\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714730918014946599\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             1,8 kg de pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             125 g de beurre fondu"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Prévoyez environ 200g de pommes de terre par personne, puis épluchez-les.",
+            "Tranchez finement les pommes de terre à la mandoline ou au couteau (environ 2 mm d'épaisseur).",
+            "Faites fondre le beurre. Versez-le sur les pommes de terre, puis assaisonnez avec du sel et du poivre.",
+            "Mélangez bien le tout avec vos mains.",
+            "Disposez une feuille de papier cuisson dans un plat allant au four, puis rangez les tranches de pommes de terre une à une.",
+            "Recouvrez avec du papier cuisson et du papier aluminium, puis enfournez à 150°C pendant deux heures.",
+            "Vérifiez la cuisson à l'aide de la pointe d'un couteau : elle doit s'enfoncer très facilement.",
+            "Recouvrez le mille-feuille d'un poids et placez-le au réfrigérateur jusqu'au lendemain.",
+            "Démoulez la pressée de pommes de terre, parez les bords et découpez-la en formes de votre choix (cercles, carrés, triangles).",
+            "Faites frire les morceaux 3 à 4 minutes dans de l'huile bien chaude pour qu'ils soient bien croustillants."
+        ],
+        "tags": [
+            "France",
+            "Gratins",
+            "Noël",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8438",
         "title": "Jambon spirale de Noël laqué au miel et à la moutarde",
