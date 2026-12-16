@@ -3,7 +3,10 @@
     {
       "videoUrl": "https://vm.tiktok.com/ZGd47D8f4/",
       "country": "Noël",
-      "timestamp": "2026-12-16T11:02:09.484Z"
+      "timestamp": "2026-12-16T11:02:09.484Z",
+      "essais": 1,
+      "derniereRaison": "quota IA épuisé",
+      "derniereTentative": "2026-12-16T11:03:13.539Z"
     }
   ],
   "echecs": [
