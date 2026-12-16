@@ -1,21 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd47rddA/",
-      "country": "Noël",
-      "timestamp": "2026-12-16T10:49:39.606Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd472SmF/",
-      "country": "Plats",
-      "timestamp": "2026-12-16T10:50:06.839Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd47ru6A/",
-      "country": "Italie",
-      "timestamp": "2026-12-16T10:53:14.555Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQUDKnF/",
@@ -170,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-11T21:05:02.066Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGd47ru6A/",
+      "country": "Italie",
+      "timestamp": "2026-12-16T10:53:14.555Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-16T10:55:07.318Z"
     }
   ]
 }
