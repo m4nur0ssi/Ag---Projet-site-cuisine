@@ -2,11 +2,407 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 16/12/2026 11:07:30
- * Total: 932 recettes
+ * Dernière mise à jour: 16/12/2026 13:54:04
+ * Total: 937 recettes
  */
-export const exportSyncId = "1797419250651";
+export const exportSyncId = "1797429244686";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8463",
+        "title": "Œufs cocotte aux champignons et comté",
+        "description": "Une délicieuse entrée festive et chaleureuse composée d'œufs cocotte crémeux aux champignons bruns et au comté, accompagnée de mouillettes croustillantes au beurre et au persil.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718834918935121185\" data-video-id=\"7718834918935121185\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718834918935121185\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             300g de champignons bruns"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             Un peu de vin blanc ou d'eau pour déglacer"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Quelques tranches de pain aux noix (ou autre)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Fleur de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200ml de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             100g de comté râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            }
+        ],
+        "steps": [
+            "Nettoyez les champignons bruns, enlevez le bout du pied et coupez-les en quartiers.",
+            "Épluchez la gousse d'ail et pressez-la. Ciselez finement le persil.",
+            "Faites cuire les champignons dans une noisette de beurre avec du sel et du poivre à feu moyen.",
+            "Quand les champignons ont bien coloré, déglacez avec du vin blanc ou de l'eau.",
+            "Ajoutez l'ail et le persil en fin de cuisson, puis débarrassez.",
+            "Dans la même poêle, faites dorer les morceaux de pain dans du beurre pour réaliser les mouillettes, ajoutez un peu de fleur de sel et de poivre, puis réservez.",
+            "Faites chauffer la crème liquide avec le comté râpé et un peu de poivre pendant 5 minutes à feu doux.",
+            "Dans des mini cocottes, disposez un fond de crème au comté, ajoutez les champignons et cassez un œuf par cocotte.",
+            "Ajoutez un peu de crème sur le dessus, salez et poivrez.",
+            "Placez les cocottes dans un plat allant au four, ajoutez de l'eau à mi-hauteur des cocottes et enfournez à 180°C pendant environ 30 minutes, en vérifiant la cuisson pour obtenir un jaune bien coulant.",
+            "Servez chaud accompagné des mouillettes."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Entrées",
+            "France",
+            "Noël",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8461",
+        "title": "Verrines fraîcheur à la truite fumée et aux œufs de poisson",
+        "description": "De petites verrines ultra-rapides et légères à base de fromage blanc, ciboulette, échalote et garnies de truite fumée ou d'œufs de poisson.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719200015234747681\" data-video-id=\"7719200015234747681\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719200015234747681\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             3 cuillères à soupe de fromage blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             De la ciboulette fraîche"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 cuillère à soupe d'échalotes congelées"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 tranches de truite fumée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 cuillères à café d'œufs de poisson"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Quelques graines de sésame"
+            }
+        ],
+        "steps": [
+            "Mettez le fromage blanc dans un bol.",
+            "Ajoutez la ciboulette fraîche selon vos goûts, l'échalote, le sel et le poivre, puis mélangez bien pour obtenir la base.",
+            "Répartissez la préparation dans de petites verrines.",
+            "Garnissez la moitié des verrines avec de la truite fumée et l'autre moitié avec des œufs de poisson.",
+            "Décorez avec un peu de ciboulette par-dessus et quelques graines de sésame."
+        ],
+        "tags": [
+            "Apéritifs",
+            "France",
+            "Healthy",
+            "Noël",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8459",
+        "title": "Cocotte de la mer en croûte feuilletée",
+        "description": "Une délicieuse cocotte garnie de fruits de mer, de saumon et de légumes dans une sauce crémeuse à la bisque de homard, le tout sous une croûte de pâte feuilletée dorée.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719212367745223975\" data-video-id=\"7719212367745223975\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719212367745223975\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥕\n             2 carottes"
+            },
+            {
+                "quantity": "",
+                "name": "🍐\n             1 poireau"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             300g de bisque de homard"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             20cl de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🐟\n             80g de saumon"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             10 noix de Saint-Jacques"
+            },
+            {
+                "quantity": "",
+                "name": "🦐\n             6 crevettes"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15 moules"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Ciboulette"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             1 pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf"
+            }
+        ],
+        "steps": [
+            "Couper et faire revenir les carottes et le poireau.",
+            "Dans une casserole, verser la bisque de homard et la crème, puis mélanger.",
+            "Couper le saumon grossièrement.",
+            "Remplir les cocottes avec les légumes, le saumon, les noix de Saint-Jacques, les crevettes, les moules et ajouter de la ciboulette, du sel et du poivre.",
+            "Préchauffer le four à 180°C.",
+            "Verser la sauce sur les ingrédients.",
+            "Découper les cercles de pâte feuilletée, puis les poser sur les cocottes et bien appuyer sur les bords pour que l'air ne passe pas.",
+            "Dorer la pâte avec le jaune d'œuf et enfourner pendant environ 20-25 minutes."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël",
+            "Poissons et crustacés",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8457",
+        "title": "Aumônières de poulet aux champignons et sauce au foie gras",
+        "description": "De délicieuses aumônières en feuilles de brick garnies de poulet effiloché, de champignons et d'une sauce onctueuse au foie gras.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719584616188841255\" data-video-id=\"7719584616188841255\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719584616188841255\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             1 blanc de poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             250g de champignons"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 échalote"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             150g de foie gras"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             25cl de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 feuilles de brick"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Parmesan"
+            }
+        ],
+        "steps": [
+            "Faire cuire le blanc de poulet, puis le mettre de côté.",
+            "Couper et faire revenir l'oignon, puis ajouter les champignons coupés en petits morceaux.",
+            "Effilocher le poulet.",
+            "Couper et faire revenir l'échalote.",
+            "Ajouter le foie gras et, une fois fondu, verser la crème et mélanger.",
+            "Mettre les oignons, les champignons, le poulet et du parmesan sur la feuille de brick. La refermer en pliant les bords et mettre 3 à 4 cure-dents pour maintenir la forme de l'aumônière.",
+            "Enfourner pendant environ 10 minutes.",
+            "Dresser l'assiette en glissant délicatement une spatule sous l'aumônière pour la déplacer sans la casser."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8455",
+        "title": "Bowls de purée garnis au poulet façon Chasseur",
+        "description": "Une purée crémeuse surmontée de poulet effiloché au barbecue, de fromage fondu et de bacon croustillant. Un plat réconfortant, rapide et riche en protéines.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7580727098403294486\" data-video-id=\"7580727098403294486\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7580727098403294486\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             250g de blanc de poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à café de paprika fumé"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 c. à café d'ail en granulés"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon rouge émincé"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 c. à café d'ail haché"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             200ml de bouillon de volaille"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             60g de sauce barbecue"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             1 c. à café de sauce Worcestershire"
+            },
+            {
+                "quantity": "",
+                "name": "🍎\n             500g de pommes de terre Maris Piper, pelées et coupées"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             15g de margarine ou beurre allégé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             80ml de lait demi-écrémé"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 tranches de bacon fumé hachées"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             35g de cheddar allégé râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             15g de mozzarella râpée (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil frais haché"
+            }
+        ],
+        "steps": [
+            "Assaisonner le poulet avec le paprika fumé, l'ail en granulés, le sel et le poivre.",
+            "Faire chauffer une poêle à feu moyen, ajouter le poulet et le faire cuire 4 à 5 minutes de chaque côté jusqu'à ce qu'il soit dorée et presque cuit.",
+            "Ajouter l'oignon émincé et l'ail haché dans la poêle et faire cuire jusqu'à ce qu'ils soient tendres.",
+            "Verser le bouillon de volaille, la sauce barbecue et la sauce Worcestershire. Laisser mijoter 5 minutes, puis retirer le poulet et l'effilocher à l'aide de deux fourchettes.",
+            "Remettre le poulet dans la poêle et faire cuire quelques minutes de plus jusqu'à ce que la sauce ait épaissi.",
+            "Pendant ce temps, placer les pommes de terre dans une grande casserole d'eau bouillante salée. Cuire jusqu'à ce qu'elles soient tendres. Les égoutter, puis les écraser avec le beurre, le lait, le sel et le poivre.",
+            "Faire cuire le bacon dans une poêle séparée jusqu'à ce qu'il soit croustillant (ou au gril).",
+            "Répartir la purée dans deux bols et nager avec le poulet effiloché au barbecue.",
+            "Parsemer de fromage, puis placer les bols sous un gril très chaud pendant 1 à 2 minutes pour faire fondre le fromage.",
+            "Garnir avec le bacon croustillant et une pincée de persil frais avant de servir."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Gratins",
+            "Healthy",
+            "Pas cher",
+            "Plats",
+            "USA"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8453",
         "title": "Filet mignon farci au chorizo et sa sauce crémeuse",
