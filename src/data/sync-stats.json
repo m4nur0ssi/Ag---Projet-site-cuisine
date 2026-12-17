@@ -1,9 +1,9 @@
 {
-  "lastSync": "2026-12-16T13:55:29Z",
+  "lastSync": "2026-12-17T09:06:48Z",
   "trigger": "schedule",
   "action": "manual",
   "postId": "",
   "mode": "full",
   "status": "success",
-  "ts": 1797429329
+  "ts": 1797498408
 }
