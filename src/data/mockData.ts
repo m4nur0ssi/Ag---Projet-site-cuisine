@@ -2,11 +2,75 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 18/12/2026 20:45:08
- * Total: 939 recettes
+ * Dernière mise à jour: 18/12/2026 23:51:06
+ * Total: 940 recettes
  */
-export const exportSyncId = "1797626708724";
+export const exportSyncId = "1797637866090";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8479",
+        "title": "Moules gratinées au chorizo",
+        "description": "De délicieuses moules gratinées avec un beurre persillé au chorizo et un voile de chapelure, parfaites pour un apéritif festif ou de fin d'année.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719960525349621031\" data-video-id=\"7719960525349621031\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719960525349621031\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             600 g de moules"
+            },
+            {
+                "quantity": "",
+                "name": "🥓\n             70 g de chorizo (piquant ou non)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             80 g de beurre mou"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             1/2 bouquet de persil"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1/2 c. à café d'ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1/2 c. à café de piment doux"
+            },
+            {
+                "quantity": "",
+                "name": "🥖\n             2 c. à soupe de chapelure"
+            },
+            {
+                "quantity": "",
+                "name": "🥖\n             Un supplément de chapelure pour le dessus"
+            }
+        ],
+        "steps": [
+            "Faites ouvrir les moules à feu vif pendant quelques minutes, puis jetez celles qui restent fermées.",
+            "Mixez ensemble le chorizo, le beurre mou, le persil, l'ail en poudre, le piment doux et la chapelure.",
+            "Conservez une seule coquille par moule et garnissez-les avec la préparation au chorizo.",
+            "Saupoudrez d'un peu de chapelure sur le dessus pour le croustillant.",
+            "Enfournez à 200 °C pendant 8 à 10 minutes, jusqu'à ce que les moules soient bien gratinées et dorées."
+        ],
+        "tags": [
+            "épicé",
+            "Espagne",
+            "Gratins",
+            "Noël",
+            "Pas cher",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "4725",
         "title": "Crispy Beef Tacos",
