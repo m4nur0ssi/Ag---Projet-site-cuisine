@@ -1,14 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4wtjFp/",
-      "country": "Poissons et crustacés",
-      "timestamp": "2026-12-18T20:23:28.445Z",
-      "essais": 1,
-      "derniereRaison": "quota IA épuisé",
-      "derniereTentative": "2026-12-18T20:24:39.105Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGdQmXc8j/",
