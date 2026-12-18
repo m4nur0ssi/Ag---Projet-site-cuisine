@@ -2,11 +2,66 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 18/12/2026 09:20:41
- * Total: 937 recettes
+ * Dernière mise à jour: 18/12/2026 20:30:35
+ * Total: 935 recettes
  */
-export const exportSyncId = "1797585641807";
+export const exportSyncId = "1797625835034";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8475",
+        "title": "Médaillons de pommes de terre aux oignons caramélisés",
+        "description": "De délicieux médaillons de pommes de terre croustillants garnis d'oignons fondants caramélisés, parfaits pour accompagner vos repas de fête.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7720680668467842337\" data-video-id=\"7720680668467842337\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7720680668467842337\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             700g de pommes de terre à chair tendre"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             4 oignons"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             25g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persillade"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            }
+        ],
+        "steps": [
+            "Préparer la purée avec les pommes de terre cuites.",
+            "Incorporer les jaunes d'œufs, le beurre et la persillade à la purée.",
+            "Faire caraméliser les oignons émincés.",
+            "Façonner des médaillons avec la préparation de pommes de terre et ajouter les oignons caramélisés.",
+            "Enfourner à 190°C pendant 25 minutes."
+        ],
+        "tags": [
+            "Accompagnements",
+            "C'est l'hiver",
+            "Noël",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8440",
         "title": "Mille-feuille de pommes de terre",
@@ -56429,82 +56484,6 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "4716",
-        "title": "Cheesy Beef Crunch Pockets",
-        "description": "Des poches croustillantes et savoureuses garnies de bœuf haché, de poivrons, de maïs et de mozzarella fondante, le tout enveloppé dans des galettes de pain plat et cuit au four jusqu'à obtenir une texture dorée et croustillante.",
-        "image": "/recipes-ia/4716-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7591467472184692001\" data-video-id=\"7591467472184692001\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7591467472184692001\" rel=\"noopener noreferrer\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             galettes fines plates - 4 feuilles"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             boeuf haché - 9 oz (250 g)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             beurre - 1 cuillère à café"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             oignon - 1 moyen, finement haché"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             poivron vert - 1, finement haché"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             poivron rouge - 1, finement haché"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             maïs (en boîte ou surgelé, décongelé) - ½ tasse (80 g)"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             mozzarella râpée - 7 oz (200 g)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             sel - à goût"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             poivre noir - ½ cuillère à café"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             paprika ou flocons de piment - ½ cuillère à café"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             persil frais - une petite poignée, haché (optionnel)"
-            }
-        ],
-        "steps": [
-            "Chauffez une poêle à feu moyen. Ajoutez le beurre et le boeuf haché, faites cuire jusqu'à ce que le boeuf soit doré. Ajoutez l'oignon (essorez le jus excédentaire si très juteux) et faites sauter 2-3 min. Ajoutez les poivrons, le maïs, le sel, le poivre, le paprika. Faites cuire jusqu'à ce que les légumes soient tendres et parfumés. Mélangez le persil si vous l'utilisez. Laissez la farce refroidir légèrement.",
-            "Saupoudrez légèrement la galette d'eau pour la rendre flexible. Coupez chaque feuille en deux.",
-            "Placez la farce de viande d'un côté, ajoutez le fromage râpé par-dessus. Pliez en triangles.",
-            "Disposez les triangles sur une plaque de cuisson recouverte de papier. Saupoudrez un peu de fromage supplémentaire par-dessus. Faites cuire à 180°C (350°F) pendant 20-25 minutes, jusqu'à ce que les triangles soient dorés et croustillants.",
-            "Laissez reposer 5 minutes - puis savourez cette croquant."
-        ],
-        "tags": [
-            "Pas cher",
-            "USA"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
         "id": "4722",
         "title": "Crispy Smashed Potatoes",
         "description": "Des pommes de terre écrasées ultra croustillantes à l'extérieur et moelleuses à l'intérieur, incroyablement addictives.",
@@ -66499,100 +66478,6 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "5153",
-        "title": "Brochettes de poulet et purée maison",
-        "description": "Une recette facile et rapide de brochettes de poulet marinées aux épices, cuites à l'air fryer, accompagnées d'une onctueuse purée de pommes de terre maison.",
-        "image": "/recipes-ia/5153-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7627149873606921494\" data-video-id=\"7627149873606921494\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7627149873606921494\" rel=\"noopener noreferrer\">Regarder la vidéo sur TikTok</a><br />\n</section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍗\n 1 kg de blanc de poulet"
-            },
-            {
-                "quantity": "",
-                "name": "🍅\n 1 c. à soupe de concentré de tomate"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n 1 c. à soupe de yaourt nature"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n 1 c. à café de paprika"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n 1 c. à café de thym"
-            },
-            {
-                "quantity": "",
-                "name": "🍗\n 1 c. à café d'assaisonnement poulet"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n ½ c. à café de piment"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n ½ c. à café de curry"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n ¼ c. à café de poivre noir"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n 1 c. à café de sel (selon goût)"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n 2 gousses d'ail hachées"
-            },
-            {
-                "quantity": "",
-                "name": "🍎\n 1,2 kg de pommes de terre"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n 100 g de lait"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n 40 g de beurre"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n Sel"
-            }
-        ],
-        "steps": [
-            "Coupez le poulet en morceaux.",
-            "Dans un grand bol, mélangez le concentré de tomate, le yaourt nature, le paprika, le thym, l'assaisonnement poulet, le piment, le curry, le poivre noir, le sel et l'ail haché pour la marinade.",
-            "Ajoutez les morceaux de poulet à la marinade et mélangez bien. Laissez mariner au moins 1 heure (idéalement plus) au réfrigérateur.",
-            "Enfilez le poulet mariné sur des brochettes.",
-            "Disposez les brochettes dans le panier de votre air fryer en les espaçant bien.",
-            "Faites cuire les brochettes 15 minutes à 190°C, en les retournant à mi-cuisson, jusqu'à ce qu'elles soient dorées et juteuses.",
-            "Faites cuire les pommes de terre à la vapeur jusqu'à ce qu'elles soient tendres.",
-            "Écrasez ou mixez les pommes de terre selon la texture souhaitée.",
-            "Ajoutez le lait, le beurre et le sel aux pommes de terre écrasées. Mélangez jusqu'à obtenir une purée lisse.",
-            "Servez les brochettes avec la purée et arrosez avec le jus de cuisson du poulet pour plus de goût."
-        ],
-        "tags": [
-            "France",
-            "Orient",
-            "Pas cher"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
         "id": "5083",
         "title": "Coktail fraise menthe",
         "description": "Une boisson rafraîchissante et fruitée, parfaite pour l'été, à base d'eau, de citrons, de fraises et de menthe.",
@@ -68680,82 +68565,6 @@ export const mockRecipes: Recipe[] = [
             "**Cuisson de la sauce :** Incorporez progressivement 250 à 300 ml de bouillon de volaille, en ajustant la quantité pour obtenir la consistance désirée.",
             "**Assaisonnement de la sauce :** Ajoutez 1 cac de La Costaude (ou un mélange de paprika doux et piquant, 2 doses de doux pour 1 dose de piquant). Salez et poivrez à votre goût.",
             "**Service :** Servez les pommes de terre croustillantes nappées de sauce bravas."
-        ],
-        "tags": [
-            "Espagne",
-            "Famille",
-            "Pas cher"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "3972",
-        "title": "Patatas con carne (Ragoût de pommes de terre au bœuf)",
-        "description": "Un ragoût de pommes de terre au bœuf, plat emblématique de la cuisine espagnole, simple, savoureux et nourrissant, idéal pour toute la famille. Ses origines rurales en font un plat économique et réconfortant, combinant des ingrédients basiques mai...",
-        "image": "/recipes-ia/3972-carte.webp",
-        "category": "entrees",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7409752181001243937\" data-video-id=\"7409752181001243937\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7409752181001243937\" rel=\"noopener noreferrer\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             1200 g de patates"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             600 g de viande maigre de veau"
-            },
-            {
-                "quantity": "",
-                "name": "💧\n             1 l d'eau"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             100 ml de vin rouge"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             2 gousses d'ail"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             1 et ½ poivron rouge"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             1 oignon"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             2 feuilles de laurier"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 cuillère à café de paprika doux"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            }
-        ],
-        "steps": [
-            "Assaisonnez la viande et faites-la revenir dans une cocotte avec un peu d'huile.",
-            "Lorsque la viande est dorée, ajoutez l'ail haché, l'oignon et le poivron. Cuisinez au moins 10 minutes en remuant souvent.",
-            "Lorsque les légumes sont tendres, ajoutez le vin et laissez réduire.",
-            "Pendant ce temps, pelez, lavez et cassez les pommes de terre (chascar).",
-            "Ajoutez les pommes de terre à la cocotte et cuisinez 2 minutes de plus, en remuant souvent.",
-            "Ajoutez la cuillère à café de paprika et cuisinez 1 minute.",
-            "Ajoutez la feuille de laurier.",
-            "Couvrez d'eau, rectifiez l'assaisonnement si nécessaire, couvrez et laissez mijoter à feu doux pendant 50 minutes. Le temps de cuisson peut varier selon la variété de pomme de terre et de veau."
         ],
         "tags": [
             "Espagne",
