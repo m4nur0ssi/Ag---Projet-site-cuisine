@@ -2,38 +2,30 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 18/12/2026 09:04:01
+ * Dernière mise à jour: 18/12/2026 09:20:41
  * Total: 937 recettes
  */
-export const exportSyncId = "1797584641818";
+export const exportSyncId = "1797585641807";
 export const mockRecipes: Recipe[] = [
     {
-        "id": "8463",
-        "title": "Œufs cocotte aux champignons et comté",
-        "description": "Une délicieuse entrée festive et chaleureuse composée d'œufs cocotte crémeux aux champignons bruns et au comté, accompagnée de mouillettes croustillantes au beurre et au persil.",
-        "image": "/recipes-ia/8463-carte.webp",
-        "category": "entrees",
+        "id": "8440",
+        "title": "Mille-feuille de pommes de terre",
+        "description": "Un mille-feuille de pommes de terre fondant et croustillant, idéal et économique pour les repas de fêtes.",
+        "image": "/recipes-ia/8440-carte.webp",
+        "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718834918935121185\" data-video-id=\"7718834918935121185\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718834918935121185\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714730918014946599\" data-video-id=\"7714730918014946599\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714730918014946599\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥣\n             300g de champignons bruns"
+                "name": "🍎\n             1,8 kg de pommes de terre"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             Beurre"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             1 gousse d'ail"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Persil"
+                "name": "🧈\n             125 g de beurre fondu"
             },
             {
                 "quantity": "",
@@ -42,257 +34,290 @@ export const mockRecipes: Recipe[] = [
             {
                 "quantity": "",
                 "name": "🌶️\n             Poivre"
-            },
-            {
-                "quantity": "",
-                "name": "💧\n             Un peu de vin blanc ou d'eau pour déglacer"
-            },
-            {
-                "quantity": "",
-                "name": "🥜\n             Quelques tranches de pain aux noix (ou autre)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Fleur de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             200ml de crème liquide"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             100g de comté râpé"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             4 œufs"
             }
         ],
         "steps": [
-            "Nettoyez les champignons bruns, enlevez le bout du pied et coupez-les en quartiers.",
-            "Épluchez la gousse d'ail et pressez-la. Ciselez finement le persil.",
-            "Faites cuire les champignons dans une noisette de beurre avec du sel et du poivre à feu moyen.",
-            "Quand les champignons ont bien coloré, déglacez avec du vin blanc ou de l'eau.",
-            "Ajoutez l'ail et le persil en fin de cuisson, puis débarrassez.",
-            "Dans la même poêle, faites dorer les morceaux de pain dans du beurre pour réaliser les mouillettes, ajoutez un peu de fleur de sel et de poivre, puis réservez.",
-            "Faites chauffer la crème liquide avec le comté râpé et un peu de poivre pendant 5 minutes à feu doux.",
-            "Dans des mini cocottes, disposez un fond de crème au comté, ajoutez les champignons et cassez un œuf par cocotte.",
-            "Ajoutez un peu de crème sur le dessus, salez et poivrez.",
-            "Placez les cocottes dans un plat allant au four, ajoutez de l'eau à mi-hauteur des cocottes et enfournez à 180°C pendant environ 30 minutes, en vérifiant la cuisson pour obtenir un jaune bien coulant.",
-            "Servez chaud accompagné des mouillettes."
+            "Prévoyez environ 200g de pommes de terre par personne, puis épluchez-les.",
+            "Tranchez finement les pommes de terre à la mandoline ou au couteau (environ 2 mm d'épaisseur).",
+            "Faites fondre le beurre. Versez-le sur les pommes de terre, puis assaisonnez avec du sel et du poivre.",
+            "Mélangez bien le tout avec vos mains.",
+            "Disposez une feuille de papier cuisson dans un plat allant au four, puis rangez les tranches de pommes de terre une à une.",
+            "Recouvrez avec du papier cuisson et du papier aluminium, puis enfournez à 150°C pendant deux heures.",
+            "Vérifiez la cuisson à l'aide de la pointe d'un couteau : elle doit s'enfoncer très facilement.",
+            "Recouvrez le mille-feuille d'un poids et placez-le au réfrigérateur jusqu'au lendemain.",
+            "Démoulez la pressée de pommes de terre, parez les bords et découpez-la en formes de votre choix (cercles, carrés, triangles).",
+            "Faites frire les morceaux 3 à 4 minutes dans de l'huile bien chaude pour qu'ils soient bien croustillants."
         ],
         "tags": [
-            "C'est l'hiver",
-            "Entrées",
             "France",
+            "Gratins",
             "Noël",
-            "Pas cher",
-            "Végé"
+            "Pas cher"
         ],
         "isFeatured": false,
         "isFavorite": false,
         "address": ""
     },
     {
-        "id": "8461",
-        "title": "Verrines fraîcheur à la truite fumée et aux œufs de poisson",
-        "description": "De petites verrines ultra-rapides et légères à base de fromage blanc, ciboulette, échalote et garnies de truite fumée ou d'œufs de poisson.",
-        "image": "/recipes-ia/8461-carte.webp",
-        "category": "aperitifs",
+        "id": "8442",
+        "title": "Couronnes de pommes en feuilletage",
+        "description": "Un dessert de Noël facile et rapide composé de rondelles de pommes enrobées de pâte feuilletée croustillante, cuites au four et saupoudrées de sucre glace.",
+        "image": "/recipes-ia/8442-carte.webp",
+        "category": "desserts",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719200015234747681\" data-video-id=\"7719200015234747681\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719200015234747681\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583518963502566664\" data-video-id=\"7583518963502566664\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583518963502566664\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥣\n             3 cuillères à soupe de fromage blanc"
+                "name": "🍎\n             3 grandes pommes rouges"
             },
             {
                 "quantity": "",
-                "name": "🌿\n             De la ciboulette fraîche"
+                "name": "🌾\n             3 feuilles de pâte feuilletée surgelée, décongelées"
             },
             {
                 "quantity": "",
-                "name": "🧅\n             1 cuillère à soupe d'échalotes congelées"
+                "name": "🥚\n             1 œuf, légèrement battu"
             },
             {
                 "quantity": "",
-                "name": "🧂\n             Sel"
+                "name": "🍯\n             Sucre glace, pour saupoudrer"
             },
             {
                 "quantity": "",
-                "name": "🌶️\n             Poivre"
+                "name": "🌿\n             Feuilles de menthe, pour servir"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             2 tranches de truite fumée"
+                "name": "🍇\n             Framboises, pour servir"
             },
             {
                 "quantity": "",
-                "name": "🥚\n             3 cuillères à café d'œufs de poisson"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Quelques graines de sésame"
+                "name": "🍦\n             Pour servir (facultatif) : crème anglaise ou glace à la vanille"
             }
         ],
         "steps": [
-            "Mettez le fromage blanc dans un bol.",
-            "Ajoutez la ciboulette fraîche selon vos goûts, l'échalote, le sel et le poivre, puis mélangez bien pour obtenir la base.",
-            "Répartissez la préparation dans de petites verrines.",
-            "Garnissez la moitié des verrines avec de la truite fumée et l'autre moitié avec des œufs de poisson.",
-            "Décorez avec un peu de ciboulette par-dessus et quelques graines de sésame."
+            "Préparer les pommes : Préchauffer le four à 180°C (chaleur tournante). Couper chaque pomme horizontalement en 3 rondelles égales (d'environ 1,5 cm d'épaisseur selon la taille de la pomme). Utiliser un bouchon d'huile, un petit couvercle ou un emporte-pièce pour retirer le trognon de chaque rondelle.",
+            "Préparer la pâte : Couper la pâte feuilletée en longues lanières d'environ 1 à 1,5 cm de large. En travaillant avec une lanière à la fois, envelopper la pâte autour de chaque rondelle de pomme en la chevauchant légèrement pour créer une forme de couronne. Selon la taille des pommes, vous aurez besoin de plus ou moins de pâte. Placer les couronnes de pommes enveloppées sur une plaque de cuisson recouverte de papier sulfurisé et les badigeonner de dorure à l'œuf.",
+            "Cuisson : Faire cuire au four pendant 20 minutes, ou jusqu'à ce que la pâte soit dorée et que les pommes soient tendres (cela peut varier selon votre four). Laisser refroidir légèrement avant de servir.",
+            "Service : Saupoudrer de sucre glace et déguster chaud. Délicieux avec de la crème anglaise chaude, du yaourt grec ou une boule de glace à la vanille."
         ],
         "tags": [
-            "Apéritifs",
-            "France",
-            "Healthy",
-            "Noël",
-            "Poissons et crustacés"
+            "Desserts",
+            "Noël"
         ],
         "isFeatured": false,
         "isFavorite": false,
         "address": ""
     },
     {
-        "id": "8459",
-        "title": "Cocotte de la mer en croûte feuilletée",
-        "description": "Une délicieuse cocotte garnie de fruits de mer, de saumon et de légumes dans une sauce crémeuse à la bisque de homard, le tout sous une croûte de pâte feuilletée dorée.",
-        "image": "/recipes-ia/8459-carte.webp",
+        "id": "8444",
+        "title": "Cheesecakes crémeux au caramel et leur coque en chocolat",
+        "description": "De délicieux petits cheesecakes individuels sans cuisson au caramel, sur un lit de biscuits croquants et recouverts d'une coque en chocolat croquante à casser à la cuillère. Idéal pour un dîner de Noël.",
+        "image": "/recipes-ia/8444-carte.webp",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7705752013384027414\" data-video-id=\"7705752013384027414\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7705752013384027414\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             100 g de biscuits type Digestive"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40 g de beurre fondu"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 g de fromage frais type Philadelphia"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250 ml de crème entière liquide bien froide"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 ½ c. à café de sucre vanillé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 à 3 c. à soupe de sauce au caramel du commerce"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             60 g de chocolat au lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             ½ à 1 c. à café d'huile neutre"
+            }
+        ],
+        "steps": [
+            "Émietter les biscuits et les mélanger avec le beurre fondu. Répartir dans quatre verres à dessert et tasser légèrement.",
+            "Fouetter le fromage frais, le sucre glace et le sucre vanillé jusqu'à obtenir un mélange lisse. Ajouter progressivement la crème liquide froide, puis fouetter à vitesse moyenne jusqu'à ce que le mélange devienne épais et onctueux.",
+            "Déposer ou pocher la moitié de la préparation au cheesecake sur la base de biscuits, ajouter le caramel, puis recouvrir avec le reste de la préparation. Lisser la surface et placer au réfrigérateur pendant 1 à 2 heures pour que cela durcisse.",
+            "Faire fondre délicatement le chocolat et y incorporer l'huile. Laisser tiédir légèrement de sorte qu'il ne soit plus chaud mais reste liquide.",
+            "Verser un peu de chocolat sur chaque cheesecake et incliner immédiatement le verre pour l'étaler en une fine couche. Juste assez pour couvrir le dessus.",
+            "Remettre au réfrigérateur jusqu'à ce que le chocolat fige, environ 15 à 20 minutes.",
+            "Prendre une cuillère, casser la coque et déguster !"
+        ],
+        "tags": [
+            "Glaces",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8446",
+        "title": "Cassolettes de ravioles au foie gras et aux champignons",
+        "description": "De délicieuses cassolettes fondantes garnies de ravioles, de champignons sautés et d'une sauce crémeuse au foie gras, le tout gratiné au parmesan.",
+        "image": "/recipes-ia/8446-carte.webp",
         "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719212367745223975\" data-video-id=\"7719212367745223975\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719212367745223975\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714019135813979431\" data-video-id=\"7714019135813979431\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714019135813979431\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥕\n             2 carottes"
-            },
-            {
-                "quantity": "",
-                "name": "🍐\n             1 poireau"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             300g de bisque de homard"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             20cl de crème"
-            },
-            {
-                "quantity": "",
-                "name": "🐟\n             80g de saumon"
-            },
-            {
-                "quantity": "",
-                "name": "🥜\n             10 noix de Saint-Jacques"
-            },
-            {
-                "quantity": "",
-                "name": "🦐\n             6 crevettes"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             15 moules"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Ciboulette"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             1 pâte feuilletée"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             1 jaune d'œuf"
-            }
-        ],
-        "steps": [
-            "Couper et faire revenir les carottes et le poireau.",
-            "Dans une casserole, verser la bisque de homard et la crème, puis mélanger.",
-            "Couper le saumon grossièrement.",
-            "Remplir les cocottes avec les légumes, le saumon, les noix de Saint-Jacques, les crevettes, les moules et ajouter de la ciboulette, du sel et du poivre.",
-            "Préchauffer le four à 180°C.",
-            "Verser la sauce sur les ingrédients.",
-            "Découper les cercles de pâte feuilletée, puis les poser sur les cocottes et bien appuyer sur les bords pour que l'air ne passe pas.",
-            "Dorer la pâte avec le jaune d'œuf et enfourner pendant environ 20-25 minutes."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "France",
-            "Noël",
-            "Poissons et crustacés",
-            "tarte"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8457",
-        "title": "Aumônières de poulet aux champignons et sauce au foie gras",
-        "description": "De délicieuses aumônières en feuilles de brick garnies de poulet effiloché, de champignons et d'une sauce onctueuse au foie gras.",
-        "image": "/recipes-ia/8457-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719584616188841255\" data-video-id=\"7719584616188841255\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719584616188841255\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍗\n             1 blanc de poulet"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             1 oignon"
-            },
             {
                 "quantity": "",
                 "name": "🥣\n             250g de champignons"
             },
             {
                 "quantity": "",
-                "name": "🧅\n             1 échalote"
+                "name": "🥛\n             35cl de crème"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             150g de foie gras"
+                "name": "🥣\n             130g de foie gras"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             25cl de crème"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             2 feuilles de brick"
+                "name": "🥣\n             1 paquet de ravioles"
             },
             {
                 "quantity": "",
                 "name": "🧀\n             Parmesan"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
             }
         ],
         "steps": [
-            "Faire cuire le blanc de poulet, puis le mettre de côté.",
-            "Couper et faire revenir l'oignon, puis ajouter les champignons coupés en petits morceaux.",
-            "Effilocher le poulet.",
-            "Couper et faire revenir l'échalote.",
-            "Ajouter le foie gras et, une fois fondu, verser la crème et mélanger.",
-            "Mettre les oignons, les champignons, le poulet et du parmesan sur la feuille de brick. La refermer en pliant les bords et mettre 3 à 4 cure-dents pour maintenir la forme de l'aumônière.",
-            "Enfourner pendant environ 10 minutes.",
-            "Dresser l'assiette en glissant délicatement une spatule sous l'aumônière pour la déplacer sans la casser."
+            "Couper les champignons en petits morceaux, puis les faire revenir dans une poêle avec de l'huile d'olive.",
+            "Dans une casserole, faire chauffer la crème et le foie gras, puis assaisonner la sauce avec du sel et du poivre.",
+            "Mettre de la crème dans le fond des cassolettes, puis alterner les couches dans l'ordre : ravioles, crème, champignons et, pour finir, sur le dessus, mettre du parmesan.",
+            "Enfourner pendant environ 25 minutes."
         ],
         "tags": [
             "C'est l'hiver",
             "France",
-            "Noël"
+            "Gratins",
+            "Noël",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8453",
+        "title": "Filet mignon farci au chorizo et sa sauce crémeuse",
+        "description": "Un filet mignon de porc généreusement farci d'une duxelles de champignons, de chorizo et de poivrons grillés, rôti au four et servi avec une sauce onctueuse au chorizo.",
+        "image": "/recipes-ia/8453-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718470094770212129\" data-video-id=\"7718470094770212129\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718470094770212129\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             700 g de filet mignon de porc"
+            },
+            {
+                "quantity": "",
+                "name": "🥓\n             200 g de chorizo frais à griller"
+            },
+            {
+                "quantity": "",
+                "name": "🥓\n             100 g de chorizo (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             250 g de champignons de Paris"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             2 échalotes"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             3 gousses d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 poivron rouge grillé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             25 cl de crème liquide entière"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Ouvrez le filet mignon en portefeuille sur toute sa longueur à l'aide d'un couteau bien aiguisé.",
+            "Mixez grossièrement par à-coups les champignons de Paris avec une échalote et deux gousses d'ail.",
+            "Faites revenir et dessécher le hachis de champignons dans une poêle avec un filet d'huile d'olive jusqu'à complète évaporation de l'eau, puis laissez refroidir.",
+            "Mélangez la préparation de champignons refroidie avec la chair du chorizo frais.",
+            "Étalez cette farce sur le filet mignon ouvert, puis déposez par-dessus des lanières de poivron grillé.",
+            "Roulez délicatement la viande sur elle-même et ficelez-la fermement (ou filmez-la en ballotine si vous préparez le plat à l'avance).",
+            "Faites dorer le filet mignon sur toutes ses faces dans une poêle bien chaude avec un filet d'huile d'olive.",
+            "Enfournez à 180 °C pendant 35 à 45 minutes, jusqu'à atteindre environ 74 °C à cœur.",
+            "Pendant ce temps, préparez la sauce : coupez le reste de chorizo en rondelles et faites-le griller quelques minutes dans la poêle avec la deuxième échalote et la dernière gousse d'ail émincées.",
+            "Versez la crème liquide, laissez infuser et frémir une dizaine de minutes.",
+            "Mixez la sauce au mixeur plongeant, puis passez-la au chinois pour obtenir une texture bien lisse.",
+            "Sortez le filet mignon du four, retirez les ficelles, découpez-le en médaillons et servez-le bien chaud nappé de sauce au chorizo."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "épicé",
+            "France",
+            "Noël",
+            "Pas cher"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -404,52 +429,170 @@ export const mockRecipes: Recipe[] = [
         "address": ""
     },
     {
-        "id": "8453",
-        "title": "Filet mignon farci au chorizo et sa sauce crémeuse",
-        "description": "Un filet mignon de porc généreusement farci d'une duxelles de champignons, de chorizo et de poivrons grillés, rôti au four et servi avec une sauce onctueuse au chorizo.",
-        "image": "/recipes-ia/8453-carte.webp",
+        "id": "8457",
+        "title": "Aumônières de poulet aux champignons et sauce au foie gras",
+        "description": "De délicieuses aumônières en feuilles de brick garnies de poulet effiloché, de champignons et d'une sauce onctueuse au foie gras.",
+        "image": "/recipes-ia/8457-carte.webp",
         "category": "plats",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718470094770212129\" data-video-id=\"7718470094770212129\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718470094770212129\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719584616188841255\" data-video-id=\"7719584616188841255\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719584616188841255\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥣\n             700 g de filet mignon de porc"
+                "name": "🍗\n             1 blanc de poulet"
             },
             {
                 "quantity": "",
-                "name": "🥓\n             200 g de chorizo frais à griller"
+                "name": "🧅\n             1 oignon"
             },
             {
                 "quantity": "",
-                "name": "🥓\n             100 g de chorizo (pour la sauce)"
+                "name": "🥣\n             250g de champignons"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             250 g de champignons de Paris"
+                "name": "🧅\n             1 échalote"
             },
             {
                 "quantity": "",
-                "name": "🧅\n             2 échalotes"
+                "name": "🥣\n             150g de foie gras"
             },
             {
                 "quantity": "",
-                "name": "🧄\n             3 gousses d'ail"
+                "name": "🥛\n             25cl de crème"
             },
             {
                 "quantity": "",
-                "name": "🌶️\n             1 poivron rouge grillé"
+                "name": "🥣\n             2 feuilles de brick"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             25 cl de crème liquide entière"
+                "name": "🧀\n             Parmesan"
+            }
+        ],
+        "steps": [
+            "Faire cuire le blanc de poulet, puis le mettre de côté.",
+            "Couper et faire revenir l'oignon, puis ajouter les champignons coupés en petits morceaux.",
+            "Effilocher le poulet.",
+            "Couper et faire revenir l'échalote.",
+            "Ajouter le foie gras et, une fois fondu, verser la crème et mélanger.",
+            "Mettre les oignons, les champignons, le poulet et du parmesan sur la feuille de brick. La refermer en pliant les bords et mettre 3 à 4 cure-dents pour maintenir la forme de l'aumônière.",
+            "Enfourner pendant environ 10 minutes.",
+            "Dresser l'assiette en glissant délicatement une spatule sous l'aumônière pour la déplacer sans la casser."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8459",
+        "title": "Cocotte de la mer en croûte feuilletée",
+        "description": "Une délicieuse cocotte garnie de fruits de mer, de saumon et de légumes dans une sauce crémeuse à la bisque de homard, le tout sous une croûte de pâte feuilletée dorée.",
+        "image": "/recipes-ia/8459-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719212367745223975\" data-video-id=\"7719212367745223975\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719212367745223975\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥕\n             2 carottes"
             },
             {
                 "quantity": "",
-                "name": "🍾\n             Huile d'olive"
+                "name": "🍐\n             1 poireau"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             300g de bisque de homard"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             20cl de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🐟\n             80g de saumon"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             10 noix de Saint-Jacques"
+            },
+            {
+                "quantity": "",
+                "name": "🦐\n             6 crevettes"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15 moules"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Ciboulette"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             1 pâte feuilletée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf"
+            }
+        ],
+        "steps": [
+            "Couper et faire revenir les carottes et le poireau.",
+            "Dans une casserole, verser la bisque de homard et la crème, puis mélanger.",
+            "Couper le saumon grossièrement.",
+            "Remplir les cocottes avec les légumes, le saumon, les noix de Saint-Jacques, les crevettes, les moules et ajouter de la ciboulette, du sel et du poivre.",
+            "Préchauffer le four à 180°C.",
+            "Verser la sauce sur les ingrédients.",
+            "Découper les cercles de pâte feuilletée, puis les poser sur les cocottes et bien appuyer sur les bords pour que l'air ne passe pas.",
+            "Dorer la pâte avec le jaune d'œuf et enfourner pendant environ 20-25 minutes."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël",
+            "Poissons et crustacés",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8461",
+        "title": "Verrines fraîcheur à la truite fumée et aux œufs de poisson",
+        "description": "De petites verrines ultra-rapides et légères à base de fromage blanc, ciboulette, échalote et garnies de truite fumée ou d'œufs de poisson.",
+        "image": "/recipes-ia/8461-carte.webp",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719200015234747681\" data-video-id=\"7719200015234747681\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719200015234747681\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             3 cuillères à soupe de fromage blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             De la ciboulette fraîche"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 cuillère à soupe d'échalotes congelées"
             },
             {
                 "quantity": "",
@@ -458,28 +601,119 @@ export const mockRecipes: Recipe[] = [
             {
                 "quantity": "",
                 "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 tranches de truite fumée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 cuillères à café d'œufs de poisson"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Quelques graines de sésame"
             }
         ],
         "steps": [
-            "Ouvrez le filet mignon en portefeuille sur toute sa longueur à l'aide d'un couteau bien aiguisé.",
-            "Mixez grossièrement par à-coups les champignons de Paris avec une échalote et deux gousses d'ail.",
-            "Faites revenir et dessécher le hachis de champignons dans une poêle avec un filet d'huile d'olive jusqu'à complète évaporation de l'eau, puis laissez refroidir.",
-            "Mélangez la préparation de champignons refroidie avec la chair du chorizo frais.",
-            "Étalez cette farce sur le filet mignon ouvert, puis déposez par-dessus des lanières de poivron grillé.",
-            "Roulez délicatement la viande sur elle-même et ficelez-la fermement (ou filmez-la en ballotine si vous préparez le plat à l'avance).",
-            "Faites dorer le filet mignon sur toutes ses faces dans une poêle bien chaude avec un filet d'huile d'olive.",
-            "Enfournez à 180 °C pendant 35 à 45 minutes, jusqu'à atteindre environ 74 °C à cœur.",
-            "Pendant ce temps, préparez la sauce : coupez le reste de chorizo en rondelles et faites-le griller quelques minutes dans la poêle avec la deuxième échalote et la dernière gousse d'ail émincées.",
-            "Versez la crème liquide, laissez infuser et frémir une dizaine de minutes.",
-            "Mixez la sauce au mixeur plongeant, puis passez-la au chinois pour obtenir une texture bien lisse.",
-            "Sortez le filet mignon du four, retirez les ficelles, découpez-le en médaillons et servez-le bien chaud nappé de sauce au chorizo."
+            "Mettez le fromage blanc dans un bol.",
+            "Ajoutez la ciboulette fraîche selon vos goûts, l'échalote, le sel et le poivre, puis mélangez bien pour obtenir la base.",
+            "Répartissez la préparation dans de petites verrines.",
+            "Garnissez la moitié des verrines avec de la truite fumée et l'autre moitié avec des œufs de poisson.",
+            "Décorez avec un peu de ciboulette par-dessus et quelques graines de sésame."
+        ],
+        "tags": [
+            "Apéritifs",
+            "France",
+            "Healthy",
+            "Noël",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8463",
+        "title": "Œufs cocotte aux champignons et comté",
+        "description": "Une délicieuse entrée festive et chaleureuse composée d'œufs cocotte crémeux aux champignons bruns et au comté, accompagnée de mouillettes croustillantes au beurre et au persil.",
+        "image": "/recipes-ia/8463-carte.webp",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718834918935121185\" data-video-id=\"7718834918935121185\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718834918935121185\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             300g de champignons bruns"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             Un peu de vin blanc ou d'eau pour déglacer"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Quelques tranches de pain aux noix (ou autre)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Fleur de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200ml de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             100g de comté râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            }
+        ],
+        "steps": [
+            "Nettoyez les champignons bruns, enlevez le bout du pied et coupez-les en quartiers.",
+            "Épluchez la gousse d'ail et pressez-la. Ciselez finement le persil.",
+            "Faites cuire les champignons dans une noisette de beurre avec du sel et du poivre à feu moyen.",
+            "Quand les champignons ont bien coloré, déglacez avec du vin blanc ou de l'eau.",
+            "Ajoutez l'ail et le persil en fin de cuisson, puis débarrassez.",
+            "Dans la même poêle, faites dorer les morceaux de pain dans du beurre pour réaliser les mouillettes, ajoutez un peu de fleur de sel et de poivre, puis réservez.",
+            "Faites chauffer la crème liquide avec le comté râpé et un peu de poivre pendant 5 minutes à feu doux.",
+            "Dans des mini cocottes, disposez un fond de crème au comté, ajoutez les champignons et cassez un œuf par cocotte.",
+            "Ajoutez un peu de crème sur le dessus, salez et poivrez.",
+            "Placez les cocottes dans un plat allant au four, ajoutez de l'eau à mi-hauteur des cocottes et enfournez à 180°C pendant environ 30 minutes, en vérifiant la cuisson pour obtenir un jaune bien coulant.",
+            "Servez chaud accompagné des mouillettes."
         ],
         "tags": [
             "C'est l'hiver",
-            "épicé",
+            "Entrées",
             "France",
             "Noël",
-            "Pas cher"
+            "Pas cher",
+            "Végé"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -802,240 +1036,6 @@ export const mockRecipes: Recipe[] = [
             "C'est l'hiver",
             "Noël",
             "USA"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8446",
-        "title": "Cassolettes de ravioles au foie gras et aux champignons",
-        "description": "De délicieuses cassolettes fondantes garnies de ravioles, de champignons sautés et d'une sauce crémeuse au foie gras, le tout gratiné au parmesan.",
-        "image": "/recipes-ia/8446-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714019135813979431\" data-video-id=\"7714019135813979431\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714019135813979431\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             250g de champignons"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             35cl de crème"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             130g de foie gras"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1 paquet de ravioles"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             Parmesan"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre"
-            }
-        ],
-        "steps": [
-            "Couper les champignons en petits morceaux, puis les faire revenir dans une poêle avec de l'huile d'olive.",
-            "Dans une casserole, faire chauffer la crème et le foie gras, puis assaisonner la sauce avec du sel et du poivre.",
-            "Mettre de la crème dans le fond des cassolettes, puis alterner les couches dans l'ordre : ravioles, crème, champignons et, pour finir, sur le dessus, mettre du parmesan.",
-            "Enfourner pendant environ 25 minutes."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "France",
-            "Gratins",
-            "Noël",
-            "Pas cher"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8444",
-        "title": "Cheesecakes crémeux au caramel et leur coque en chocolat",
-        "description": "De délicieux petits cheesecakes individuels sans cuisson au caramel, sur un lit de biscuits croquants et recouverts d'une coque en chocolat croquante à casser à la cuillère. Idéal pour un dîner de Noël.",
-        "image": "/recipes-ia/8444-carte.webp",
-        "category": "desserts",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7705752013384027414\" data-video-id=\"7705752013384027414\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7705752013384027414\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             100 g de biscuits type Digestive"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             40 g de beurre fondu"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             200 g de fromage frais type Philadelphia"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             250 ml de crème entière liquide bien froide"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             50 g de sucre glace"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             1 ½ c. à café de sucre vanillé"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             2 à 3 c. à soupe de sauce au caramel du commerce"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             60 g de chocolat au lait"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             ½ à 1 c. à café d'huile neutre"
-            }
-        ],
-        "steps": [
-            "Émietter les biscuits et les mélanger avec le beurre fondu. Répartir dans quatre verres à dessert et tasser légèrement.",
-            "Fouetter le fromage frais, le sucre glace et le sucre vanillé jusqu'à obtenir un mélange lisse. Ajouter progressivement la crème liquide froide, puis fouetter à vitesse moyenne jusqu'à ce que le mélange devienne épais et onctueux.",
-            "Déposer ou pocher la moitié de la préparation au cheesecake sur la base de biscuits, ajouter le caramel, puis recouvrir avec le reste de la préparation. Lisser la surface et placer au réfrigérateur pendant 1 à 2 heures pour que cela durcisse.",
-            "Faire fondre délicatement le chocolat et y incorporer l'huile. Laisser tiédir légèrement de sorte qu'il ne soit plus chaud mais reste liquide.",
-            "Verser un peu de chocolat sur chaque cheesecake et incliner immédiatement le verre pour l'étaler en une fine couche. Juste assez pour couvrir le dessus.",
-            "Remettre au réfrigérateur jusqu'à ce que le chocolat fige, environ 15 à 20 minutes.",
-            "Prendre une cuillère, casser la coque et déguster !"
-        ],
-        "tags": [
-            "Glaces",
-            "Noël"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8442",
-        "title": "Couronnes de pommes en feuilletage",
-        "description": "Un dessert de Noël facile et rapide composé de rondelles de pommes enrobées de pâte feuilletée croustillante, cuites au four et saupoudrées de sucre glace.",
-        "image": "/recipes-ia/8442-carte.webp",
-        "category": "desserts",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583518963502566664\" data-video-id=\"7583518963502566664\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583518963502566664\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍎\n             3 grandes pommes rouges"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             3 feuilles de pâte feuilletée surgelée, décongelées"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             1 œuf, légèrement battu"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             Sucre glace, pour saupoudrer"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Feuilles de menthe, pour servir"
-            },
-            {
-                "quantity": "",
-                "name": "🍇\n             Framboises, pour servir"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             Pour servir (facultatif) : crème anglaise ou glace à la vanille"
-            }
-        ],
-        "steps": [
-            "Préparer les pommes : Préchauffer le four à 180°C (chaleur tournante). Couper chaque pomme horizontalement en 3 rondelles égales (d'environ 1,5 cm d'épaisseur selon la taille de la pomme). Utiliser un bouchon d'huile, un petit couvercle ou un emporte-pièce pour retirer le trognon de chaque rondelle.",
-            "Préparer la pâte : Couper la pâte feuilletée en longues lanières d'environ 1 à 1,5 cm de large. En travaillant avec une lanière à la fois, envelopper la pâte autour de chaque rondelle de pomme en la chevauchant légèrement pour créer une forme de couronne. Selon la taille des pommes, vous aurez besoin de plus ou moins de pâte. Placer les couronnes de pommes enveloppées sur une plaque de cuisson recouverte de papier sulfurisé et les badigeonner de dorure à l'œuf.",
-            "Cuisson : Faire cuire au four pendant 20 minutes, ou jusqu'à ce que la pâte soit dorée et que les pommes soient tendres (cela peut varier selon votre four). Laisser refroidir légèrement avant de servir.",
-            "Service : Saupoudrer de sucre glace et déguster chaud. Délicieux avec de la crème anglaise chaude, du yaourt grec ou une boule de glace à la vanille."
-        ],
-        "tags": [
-            "Desserts",
-            "Noël"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8440",
-        "title": "Mille-feuille de pommes de terre",
-        "description": "Un mille-feuille de pommes de terre fondant et croustillant, idéal et économique pour les repas de fêtes.",
-        "image": "/recipes-ia/8440-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714730918014946599\" data-video-id=\"7714730918014946599\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714730918014946599\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍎\n             1,8 kg de pommes de terre"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             125 g de beurre fondu"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre"
-            }
-        ],
-        "steps": [
-            "Prévoyez environ 200g de pommes de terre par personne, puis épluchez-les.",
-            "Tranchez finement les pommes de terre à la mandoline ou au couteau (environ 2 mm d'épaisseur).",
-            "Faites fondre le beurre. Versez-le sur les pommes de terre, puis assaisonnez avec du sel et du poivre.",
-            "Mélangez bien le tout avec vos mains.",
-            "Disposez une feuille de papier cuisson dans un plat allant au four, puis rangez les tranches de pommes de terre une à une.",
-            "Recouvrez avec du papier cuisson et du papier aluminium, puis enfournez à 150°C pendant deux heures.",
-            "Vérifiez la cuisson à l'aide de la pointe d'un couteau : elle doit s'enfoncer très facilement.",
-            "Recouvrez le mille-feuille d'un poids et placez-le au réfrigérateur jusqu'au lendemain.",
-            "Démoulez la pressée de pommes de terre, parez les bords et découpez-la en formes de votre choix (cercles, carrés, triangles).",
-            "Faites frire les morceaux 3 à 4 minutes dans de l'huile bien chaude pour qu'ils soient bien croustillants."
-        ],
-        "tags": [
-            "France",
-            "Gratins",
-            "Noël",
-            "Pas cher"
         ],
         "isFeatured": false,
         "isFavorite": false,
