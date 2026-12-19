@@ -2,11 +2,109 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 19/12/2026 08:50:38
- * Total: 940 recettes
+ * Dernière mise à jour: 19/12/2026 14:12:46
+ * Total: 941 recettes
  */
-export const exportSyncId = "1797670238782";
+export const exportSyncId = "1797689566165";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8481",
+        "title": "Gâteau au chocolat et croustillant de cornflakes",
+        "description": "Un délicieux gâteau au chocolat moelleux surmonté de cornflakes croustillants enrobés de chocolat et d'un glaçage crémeux, parfait pour l'iftar.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7610137149760998678\" data-video-id=\"7610137149760998678\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7610137149760998678\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             3 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             300g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1/4 de cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             220g de yaourt"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             120g d'huile de tournesol"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             120g d'eau chaude avec 2 cuillères à café de café en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             250g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             60g de cacao en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à café de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 1/2 cuillère à café de bicarbonate de soude"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200g de chocolat au lait (pour les cornflakes)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             50g de chocolat noir (pour les cornflakes)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             100-150g de cornflakes non sucrés"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             200g de beurre ramolli (pour le glaçage)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             250g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             220g de fromage frais"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             50g de cacao en poudre (pour le glaçage)"
+            }
+        ],
+        "steps": [
+            "Préparer la base du gâteau en mélangeant les œufs, le sucre, le sel, le yaourt et l'huile de tournesol.",
+            "Ajouter l'eau chaude mélangée au café en poudre, puis incorporer la farine, le cacao en poudre, la levure chimique et le bicarbonate de soude.",
+            "Cuire la base du gâteau à 180°C pendant 30 à 35 minutes.",
+            "Préparer le croustillant en faisant fondre le chocolat au lait et le chocolat noir, puis en y enrobant les cornflakes.",
+            "Préparer le glaçage au chocolat en battant le beurre ramolli avec le sucre glace, le fromage frais et le cacao en poudre.",
+            "Assembler le gâteau en le recouvrant de glaçage et de cornflakes croustillants."
+        ],
+        "tags": [
+            "Glaces",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8479",
         "title": "Moules gratinées au chorizo",
