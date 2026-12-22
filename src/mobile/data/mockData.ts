@@ -2,11 +2,65 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 22/12/2026 23:02:29
- * Total: 944 recettes
+ * Dernière mise à jour: 22/12/2026 23:16:43
+ * Total: 945 recettes
  */
-export const exportSyncId = "1797980549028";
+export const exportSyncId = "1797981403156";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8493",
+        "title": "Praliné maison",
+        "description": "Un délicieux praliné maison réalisé avec seulement trois ingrédients, parfait à offrir pour les fêtes ou à déguster.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583450386263018774\" data-video-id=\"7583450386263018774\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583450386263018774\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             400 g d'amandes"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             400 g de noisettes"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             400 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Un peu d'huile de noisette ou d'amande (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de fleur de sel"
+            }
+        ],
+        "steps": [
+            "Torréfiez les amandes et les noisettes au four pendant 10 à 15 minutes à 180 °C.",
+            "Retirez la peau des noisettes.",
+            "Faites fondre le sucre dans une casserole en plusieurs fois pour obtenir un caramel à sec, en veillant à ne pas le faire trop brunir.",
+            "Recouvrez les fruits secs avec le caramel et laissez refroidir complètement.",
+            "Cassez la plaque de fruits secs caramélisés en gros morceaux pour aider votre mixeur.",
+            "Placez le tout dans le mixeur et mixez à puissance maximum, en n'hésitant pas à racler les bords et à faire des pauses pour éviter la surchauffe.",
+            "Ajoutez éventuellement une cuillère à café d'huile de noisette ou d'amande pour aider à liquéfier le mélange si nécessaire.",
+            "Incorporez un petit peu de fleur de sel pour relever le tout, puis remplissez de jolis petits bocaux."
+        ],
+        "tags": [
+            "France",
+            "Noël",
+            "Pas cher",
+            "pâtisserie",
+            "Sans Gluten"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8491",
         "title": "Financiers aux amandes",
