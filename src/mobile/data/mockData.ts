@@ -2,11 +2,122 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 22/12/2026 22:14:39
- * Total: 942 recettes
+ * Dernière mise à jour: 22/12/2026 22:29:38
+ * Total: 943 recettes
  */
-export const exportSyncId = "1797977679330";
+export const exportSyncId = "1797978578522";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8489",
+        "title": "Gâteau façon fraisier à la bavaroise",
+        "description": "Un délicieux gâteau façon fraisier composé d'une génoise moelleuse, d'une crème bavaroise au mascarpone, de fraises fraîches et d'un glaçage miroir fruité.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7360623397493099808\" data-video-id=\"7360623397493099808\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7360623397493099808\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             125 g de sucre en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             125 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1/2 sachet de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             75 cl de crème liquide entière"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             300 g de mascarpone"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             10 g de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             450 g de coulis de fraise"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             450 g de coulis de fraise (pour le glaçage)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             8 g de gélatine (ou agar-agar pour le glaçage)"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             25 cl d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍓\n             Les queues de fraises"
+            },
+            {
+                "quantity": "",
+                "name": "🍓\n             250 g de fraises"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Chantilly"
+            }
+        ],
+        "steps": [
+            "Montez les blancs en neige, puis ajoutez le sucre, les jaunes d'œufs, ainsi que la farine et la levure chimique en suivant.",
+            "Versez la pâte dans un moule et enfournez pendant 20 minutes à 180 °C.",
+            "Une fois la génoise cuite, démoulez-la et divisez-la en deux dans le sens de la largeur.",
+            "Gardez une génoise entière et taillez l'autre en un cercle plus petit, puis réservez.",
+            "Pour le sirop, portez à ébullition l'eau, le sucre et les queues des fraises, puis réservez.",
+            "Faites tremper la gélatine pendant 10 minutes dans de l'eau froide.",
+            "Découpez et mixez les fraises.",
+            "Ajoutez la gélatine au jus de fraise et portez le tout à ébullition dans une casserole, puis retirez du feu et laissez refroidir.",
+            "Montez une chantilly ferme avec la crème liquide entière et le sucre.",
+            "Ajoutez le mascarpone à la chantilly et continuez de battre.",
+            "Incorporez le jus de fraise (bien refroidi) à la préparation.",
+            "Mélangez délicatement et réservez au frais.",
+            "Pour le glaçage miroir, mixez les fraises et placez-les dans une casserole à feu doux.",
+            "Ajoutez la gélatine ou l'agar-agar, mélangez jusqu'à ébullition, puis laissez bien refroidir avant de napper le gâteau.",
+            "Imbibez légèrement les génoises avec le sirop préparé.",
+            "Placez la grande génoise au fond du plat.",
+            "Disposez des fraises coupées en deux tout autour des parois du moule.",
+            "Versez la moitié de la crème bavaroise.",
+            "Posez la deuxième génoise (la plus petite) par-dessus.",
+            "Versez le reste de la bavaroise, lissez la surface et placez au frais pendant 30 minutes.",
+            "Versez le glaçage par-dessus.",
+            "Remettez au frais pendant une nuit minimum.",
+            "Le lendemain, décerclez délicatement le gâteau et décorez-le avec de la chantilly et des fraises fraîches."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie",
+            "Voilà l'été"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8475",
         "title": "Médaillons de pommes de terre aux oignons caramélisés",
