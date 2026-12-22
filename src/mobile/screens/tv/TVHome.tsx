@@ -177,7 +177,7 @@ import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS } from './filters';
 import Tip from '@/components/Tip/Tip';
 import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import { ecrireStock } from '@/lib/stockage';
-import { titreTop, NB_MIEUX_NOTEES } from '@/lib/classement';
+import { titreTop, NB_MIEUX_NOTEES, NOTE_MIN_MIEUX_NOTEES } from '@/lib/classement';
 // Loupe modernisée AppleTV+ (mêmes fonctions que SpotlightSearch prod, habillage TV).
 const TVSpotlight = dynamic(() => import('./TVSpotlight'), { ssr: false });
 // Visite guidée de l'app mobile : même lecteur « cinéma » que le bureau, étapes du téléphone.
@@ -192,9 +192,6 @@ const InstallInvite = dynamic(() => import('@/mobile/components/InstallInvite/In
  * au-delà d'environ 24, la rangée de points déborde de l'écran.
  */
 const SHEET_WINDOW = 24;
-
-/** Taille du classement : cent recettes, dont dix sur l'accueil. */
-const TOP_MAX = NB_MIEUX_NOTEES;
 
 /** « 10 sept. » — la date d'une note, sans l'année quand c'est cette année. */
 const dateCourte = (ms: number) => {
@@ -637,10 +634,11 @@ function TopTenRow({
     onToggleLater?: (r: Recipe) => void;
 }) {
     /*
-     * Le classement complet va jusqu'à cent ; l'accueil n'en montre que dix,
-     * chiffre en tête. Le chevron ouvre les cent — sans chiffres, triables.
+     * Le classement complet réunit toutes les recettes à 3,5/5 et plus ;
+     * l'accueil n'en montre que dix, chiffre en tête. Le chevron les ouvre
+     * toutes — sans chiffres, triables.
      */
-    const recipes = useMemo(() => tous.slice(0, 10), [tous]);
+    const recipes = useMemo(() => tous.slice(0, NB_MIEUX_NOTEES), [tous]);
     const [visibleId, setVisibleId] = useState<string | null>(null);
     const [playingId, setPlayingId] = useState<string | null>(null);
     // Grand écran : la lecture ne part plus toute seule, elle suit la souris.
@@ -2250,10 +2248,11 @@ export default function TVHome() {
     );
 
     /*
-     * Top 100 : les recettes notées par les membres, de la mieux notée à la
-     * moins bien notée (à égalité, la plus notée d'abord). L'accueil n'en
-     * montre que les dix premières, chiffre en tête ; la page « tout voir »
-     * les montre toutes, triables par note ou par date de la dernière note.
+     * Les mieux notées : TOUTES les recettes notées par les membres qui
+     * atteignent au moins 3,5/5, de la mieux notée à la moins bien notée (à
+     * égalité, la plus notée d'abord). L'accueil n'en montre que les dix
+     * premières, chiffre en tête ; la page « tout voir » les montre toutes,
+     * triables par note ou par date de la dernière note.
      *
      * Tant que moins de trois recettes sont notées, on retombe sur les votes
      * — une rangée « Top » de deux cartes ferait pauvre.
@@ -2263,9 +2262,8 @@ export default function TVHome() {
             ? mockRecipes
                   .filter(pourAdultes)
                   .map((r) => ({ r, s: stats.get(String(r.id)) }))
-                  .filter((x) => x.s && x.s.count > 0)
+                  .filter((x) => x.s && x.s.count > 0 && x.s.avg >= NOTE_MIN_MIEUX_NOTEES)
                   .sort((a, b) => b.s!.avg - a.s!.avg || b.s!.count - a.s!.count)
-                  .slice(0, TOP_MAX)
                   .map((x) => x.r)
             : [];
         if (rated.length >= 3) return rated;

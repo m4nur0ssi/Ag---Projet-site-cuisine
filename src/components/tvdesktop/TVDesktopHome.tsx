@@ -58,7 +58,7 @@ const InstallerApp = dynamic(() => import('@/components/InstallerApp/InstallerAp
 const ExtensionGuide = dynamic(() => import('@/mobile/screens/tv/ExtensionGuide'), { ssr: false });
 import { MAIL_RECETTE } from '@/lib/mail-recette';
 import { ecrireStock } from '@/lib/stockage';
-import { titreTop, libelleTop, NB_MIEUX_NOTEES } from '@/lib/classement';
+import { titreTop, libelleTop, NB_MIEUX_NOTEES, NOTE_MIN_MIEUX_NOTEES } from '@/lib/classement';
 // Partage d'un thème : même bouton que sur l'accueil actuel, même lien /?tag=…
 const ShareButton = dynamic(() => import('@/components/ShareButton/ShareButton'), { ssr: false });
 // Planificateur / Liste de courses : rendus DANS le contenu (la sidebar reste à gauche),
@@ -1062,8 +1062,8 @@ export default function TVDesktopHome() {
     // collection, triables par note ou par date de la dernière note.
     const top = useMemo(() => {
         const rated = stats
-            ? mockRecipes.filter(pourAdultes).map((r) => ({ r, s: stats.get(String(r.id)) })).filter((x) => x.s && x.s.count > 0)
-                .sort((a, b) => b.s!.avg - a.s!.avg || b.s!.count - a.s!.count).slice(0, NB_MIEUX_NOTEES).map((x) => x.r)
+            ? mockRecipes.filter(pourAdultes).map((r) => ({ r, s: stats.get(String(r.id)) })).filter((x) => x.s && x.s.count > 0 && x.s.avg >= NOTE_MIN_MIEUX_NOTEES)
+                .sort((a, b) => b.s!.avg - a.s!.avg || b.s!.count - a.s!.count).map((x) => x.r)
             : [];
         if (rated.length >= 3) return rated;
         return mockRecipes.filter(pourAdultes).sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
@@ -1593,7 +1593,7 @@ export default function TVDesktopHome() {
                     <>
                         <Hero recipes={heroRecipes} total={mockRecipes.length} onMenu={onMenu} />
                         <div className={styles.rows}>
-                            <Row title={titreTop(top.length)} recipes={top.slice(0, 10)} shape="poster" ranked onSeeAll={() => openCollection(titreTop(top.length), top, { classement: true })} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />
+                            <Row title={titreTop(top.length)} recipes={top.slice(0, NB_MIEUX_NOTEES)} shape="poster" ranked onSeeAll={() => openCollection(titreTop(top.length), top, { classement: true })} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />
                             {resume.length > 0 && <Row title="Reprendre la cuisine" recipes={resume} shape="wide" onSeeAll={openCollection} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />}
                             {laterRecipes.length > 0 && <Row title="À faire plus tard" recipes={laterRecipes} shape="wide" onSeeAll={openCollection} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />}
                             {forYou.length >= 4 && <Row title="Pour toi" recipes={forYou} shape="poster" onSeeAll={openCollection} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />}
