@@ -2,11 +2,71 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 22/12/2026 22:29:38
- * Total: 943 recettes
+ * Dernière mise à jour: 22/12/2026 23:02:29
+ * Total: 944 recettes
  */
-export const exportSyncId = "1797978578522";
+export const exportSyncId = "1797980549028";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8491",
+        "title": "Financiers aux amandes",
+        "description": "Des petits biscuits moelleux et rapides à préparer, confectionnés avec un beurre noisette parfumé.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7708443235475066145\" data-video-id=\"7708443235475066145\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7708443235475066145\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             100 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             70 g de poudre d'amandes"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             40 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 blancs d'œufs (environ 90 g)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 cuillère à café d'extrait de vanille (facultatif)"
+            }
+        ],
+        "steps": [
+            "Préchauffez votre four.",
+            "Faites cuire le beurre dans une casserole jusqu'à l'obtention d'un beurre noisette.",
+            "Versez le beurre noisette dans un récipient pour qu'il redescende rapidement à température.",
+            "Mélangez le sucre glace, la poudre d'amandes, la farine et la pincée de sel dans un bol.",
+            "Ajoutez les blancs d'œufs et la vanille au mélange de poudres.",
+            "Incorporez le beurre noisette à la préparation jusqu'à l'obtention d'une texture bien lisse.",
+            "Versez la préparation dans des moules à financiers.",
+            "Enfournez à 180 °C pour le temps de cuisson nécessaire."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8489",
         "title": "Gâteau façon fraisier à la bavaroise",
