@@ -2,11 +2,120 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 22/12/2026 09:45:42
- * Total: 941 recettes
+ * Dernière mise à jour: 22/12/2026 21:58:52
+ * Total: 942 recettes
  */
-export const exportSyncId = "1797932742377";
+export const exportSyncId = "1797976732991";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8483",
+        "title": "Panettones maison",
+        "description": "Des panettones maison moelleux, généreux et parfumés, parfaits pour les fêtes de fin d'année. Réalisés avec une poolish et une méthode traditionnelle pour une mie filante irrésistible.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722196439241100583\" data-video-id=\"7722196439241100583\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722196439241100583\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍇\n             200g de raisins secs"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200g d'oranges confites"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Le jus d'1 orange"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Le zeste d'1 orange"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le zeste d'1 citron"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             2 cuillères à soupe de rhum ou d'eau de vie"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             390g de lait (ou 350g selon la force de la farine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             40g de levure fraîche (ou 14g de levure sèche)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             2 cuillères à café de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à soupe de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             200g de farine forte T00 (type farine à pizza)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 oeufs entiers + 2 autres pour la suite"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             6 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             300g de sucre au total (60g pour la poolish + 240g pour la pâte)"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             860g de farine T00 au total (200g pour la poolish + 660g pour la pâte)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             2 cuillères à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             250g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Vanille en poudre ou liquide"
+            }
+        ],
+        "steps": [
+            "La veille, faites tremper les raisins secs, les oranges confites, le jus d'orange, les zestes d'agrumes et l'alcool dans un récipient couvert à température ambiante toute une nuit.",
+            "Préparez la poolish la veille en mélangeant le lait, la levure, le sucre, le miel et la farine au fouet dans un saladier. Couvrez et laissez gonfler au chaud pendant 30 minutes.",
+            "Après 30 minutes, ajoutez 4 œufs entiers, 60g de sucre et 260g de farine dans la poolish. Mélangez au fouet, filmez le bol et placez-le toute la nuit au réfrigérateur.",
+            "Le lendemain, dans le bol du robot, mettez la poolish, le sucre, les 2 œufs entiers, les 6 jaunes d'œufs, la farine, le sel et la vanille. Pétrissez 15 minutes avec la feuille.",
+            "Remplacez par le crochet pétrin et pétrissez encore 15 minutes en incorporant progressivement le beurre froid en morceaux, jusqu'à obtenir un voile élastique sur la pâte.",
+            "Ajoutez les fruits secs bien égouttés et pétrissez brièvement pour les incorporer.",
+            "Couvrez et laissez pousser 1 heure au chaud, à l'abri des courants d'air.",
+            "Rabattez la pâte en 4 ou 5 plis, puis laissez de nouveau pousser 1 heure au chaud.",
+            "Divisez la pâte selon le format choisi (500g pour les grands, environ 80g pour les petits) et placez-la dans les moules.",
+            "Laissez pousser jusqu'à ce que la pâte atteigne le ras du moule.",
+            "Préchauffez le four à 175°C. Badigeonnez de jaune d'œuf, incisez les gros panettones en croix et ajoutez de petits morceaux de beurre sur le dessus.",
+            "Enfournez les grands panettones 15 minutes à 175°C puis 25 minutes à 165°C (pour les petits : 10 minutes à 175°C puis 10 minutes à 165°C).",
+            "Vérifiez la cuisson à l'aide d'une pique qui doit ressortir sèche. À la sortie du four, piquez la base avec une ou deux brochettes et suspendez-les la tête en bas jusqu'à complet refroidissement."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Italie",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8481",
         "title": "Gâteau au chocolat et croustillant de cornflakes",
@@ -782,6 +891,85 @@ export const mockRecipes: Recipe[] = [
             "C'est l'hiver",
             "France",
             "Gratins"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8358",
+        "title": "Gâteau au chocolat croustillant",
+        "description": "Un gâteau au chocolat incroyablement moelleux nappé d'une ganache soyeuse et surmonté d'une épaisse couche de cornflakes enrobés de chocolat pour un croustillant irrésistible.",
+        "image": "/recipes-ia/8358-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711895455738711326\" data-video-id=\"7711895455738711326\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711895455738711326\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             3 gros œufs à température ambiante"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             ¾ tasse de sirop d'érable"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             ½ tasse d'huile neutre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             ½ tasse de café infusé, de lait de coco ou de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             ¼ tasse (30 g) de cacao en poudre non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             1 ½ tasse de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 ½ tasse (355 ml) de crème entière à fouetter"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5 tasses de cornflakes nature"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à café d'huile de coco"
+            }
+        ],
+        "steps": [
+            "Préchauffez le four à 177 °C (350 °F) et huilez un moule de 23 x 33 cm (9 x 13 pouces).",
+            "Mixez les œufs, le sirop d'érable, l'huile et le café (ou le lait de votre choix) pendant moins de 30 secondes jusqu'à obtention d'un mélange homogène.",
+            "Ajoutez le cacao, la farine et le sel. Mélangez délicatement ou pulsez brièvement pour ne pas rendre la pâte dense.",
+            "Versez la préparation dans le moule et enfournez pendant 25 à 30 minutes, jusqu'à ce qu'un cure-dent inséré au centre en ressorte propre.",
+            "Pendant que le gâteau cuit, faites fondre la crème et le chocolat au four à micro-ondes par cycles de 30 secondes en remuant entre chaque fois, jusqu'à l'obtention d'une ganache lisse.",
+            "Pour le croustillant, faites fondre le chocolat et l'huile de coco par cycles de 30 secondes en remuant, puis versez sur les cornflakes et mélangez pour bien les enrober.",
+            "Laissez refroidir le gâteau 10 minutes, piquez-le partout avec une fourchette, versez la ganache par-dessus pour qu'elle pénètre, puis répartissez les cornflakes au chocolat.",
+            "Couvrez et réservez au réfrigérateur pendant quelques heures avant de couper et de déguster."
+        ],
+        "tags": [
+            "pâtisserie",
+            "USA"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -13727,6 +13915,107 @@ export const mockRecipes: Recipe[] = [
         ],
         "tags": [
             "Afrique"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "7968",
+        "title": "Raviolis Gyozas Asiatiques sans Pliage",
+        "description": "Découvrez une méthode simple et astucieuse pour préparer des raviolis gyozas asiatiques sans pliage, tout en obtenant un résultat joli et appétissant. Apprenez à les cuire parfaitement pour une texture croustillante et moelleuse.",
+        "image": "/recipes-ia/7968-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7691939151393885473\" data-video-id=\"7691939151393885473\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7691939151393885473\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             400 g de viande hachée (hauts de cuisse de poulet, porc, bœuf ou crevettes)"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             2 gousses d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             ¼ cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             ¼ cuillère à café de poivre moulu"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             2 cuillères à soupe de sauce soja claire"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à soupe de saké pour cuisine"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de gingembre frais râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à café de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍐\n             1 blanc de poireau"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             3 cébettes"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à soupe de fécule de maïs"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             2 cuillères à soupe d'huile de sésame grillé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             30 feuilles à raviolis wonton"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             2 cuillères à soupe d'huile de tournesol"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Eau (environ 150 ml pour 20 raviolis)"
+            }
+        ],
+        "steps": [
+            "Pour la farce, prenez 400 g de viande hachée (poulet, porc, bœuf ou crevettes).",
+            "Hachez 2 gousses d'ail. Râpez 1 cuillère à café de gingembre frais. Émincez 3 cébettes et 1 blanc de poireau.",
+            "Dans un grand bol, assaisonnez la viande hachée avec ¼ cuillère à café de sel, ¼ cuillère à café de poivre moulu, 1 cuillère à soupe de saké pour cuisine, 2 cuillères à soupe de sauce soja claire, 1 cuillère à café de sucre, 1 cuillère à soupe de fécule de maïs et 1 cuillère à soupe d'huile de sésame grillé. Ajoutez l'ail haché, le gingembre râpé et 1 œuf.",
+            "Mélangez bien la farce jusqu'à obtenir une consistance collante.",
+            "Incorporez les cébettes et le poireau émincés, puis mélangez à nouveau.",
+            "Formez des boulettes de farce et déposez-les sur du papier cuisson.",
+            "Prenez des feuilles à raviolis wonton prêtes à l'emploi. Humidifiez un côté de chaque feuille avec de l'eau et posez le côté humide sur une boulette de farce.",
+            "Faites tourner la feuille en appuyant légèrement pour qu'elle adhère et se colle autour de la farce, formant ainsi le ravioli.",
+            "À ce stade, vous pouvez congeler les raviolis : disposez-les d'abord séparément sur un plateau, puis une fois durcis, transférez-les dans un sac de congélation.",
+            "Dans une poêle, étalez 1 cuillère à soupe d'huile de tournesol. Déposez les raviolis, côté feuille contre la poêle. Faites chauffer à feu doux à moyen pendant environ 4 minutes, jusqu'à ce que le dessous soit légèrement doré.",
+            "Une fois les raviolis légèrement dorés, versez de l'eau pour couvrir le bas des raviolis (environ 150 ml pour 20 raviolis). Couvrez la poêle et augmentez légèrement le feu. Laissez cuire à la vapeur pendant 5 à 6 minutes.",
+            "Retirez le couvercle. Une fois l'eau presque complètement évaporée, ajoutez 1 cuillère à soupe d'huile de tournesol et 1 cuillère à soupe d'huile de sésame grillé.",
+            "Laissez griller pendant 7 à 8 minutes, en bougeant la poêle de temps en temps pour bien répartir l'huile. Surveillez le dessous des raviolis jusqu'à ce qu'ils soient bien dorés.",
+            "Retournez les raviolis pour griller la face de viande pendant 5 à 6 minutes. Surveillez la cuisson et coupez le feu une fois qu'ils sont bien grillés."
+        ],
+        "tags": [
+            "Asie",
+            "pates"
         ],
         "isFeatured": false,
         "isFavorite": false,
