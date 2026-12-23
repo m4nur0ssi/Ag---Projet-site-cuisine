@@ -23,6 +23,15 @@ const IDS_BASES = new Set<string>([
     '6878', // Attacher une poche à douille
     '8491', // Financiers aux amandes
     '8493', // Praliné maison
+    '8503', // Fonds de tartelettes croustillants en pâte sucrée
+    '8505', // Pâte à choux
+    '8507', // Caramel beurre salé (rangé en Sauces)
+    '8509', // Biscuit Joconde à la pistache
+    '8511', // Crème diplomate
+    '8513', // Crème pâtissière maison
+    '8515', // Fondant pâtissier
+    '8517', // Curd aux framboises
+    '8519', // Pain de Gênes
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
@@ -54,7 +63,8 @@ const IDS_BOULANGERIE = new Set<string>([
 ]);
 
 export function estUneBase(recette: { id?: string | number | null; category?: string | null }): boolean {
-    if ((recette.category || '').toLowerCase() !== 'patisserie') return false;
+    // Par identifiant seulement : une base peut être rangée ailleurs qu'en
+    // Pâtisserie (le caramel beurre salé est en Sauces).
     return IDS_BASES.has(String(recette.id));
 }
 
