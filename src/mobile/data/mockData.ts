@@ -2,11 +2,61 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 23/12/2026 09:29:19
- * Total: 946 recettes
+ * Dernière mise à jour: 23/12/2026 12:32:27
+ * Total: 947 recettes
  */
-export const exportSyncId = "1798018159808";
+export const exportSyncId = "1798029147586";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8501",
+        "title": "Banoffee Pies au caramel au beurre salé",
+        "description": "De délicieuses mini tartes Banoffee composées d'une base croustillante de biscuits, d'une couche de caramel au beurre salé, de bananes fraîches et d'une généreuse quantité de crème montée.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7718823476408208673\" data-video-id=\"7718823476408208673\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7718823476408208673\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             300 g de biscuits"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Beurre fondu"
+            },
+            {
+                "quantity": "",
+                "name": "🍌\n             1 banane"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             Caramel au beurre salé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             Crème montée"
+            }
+        ],
+        "steps": [
+            "Préparer le caramel au beurre salé et le laisser refroidir complètement.",
+            "Mixer les biscuits, puis les mélanger avec le beurre fondu jusqu'à obtenir une texture sableuse.",
+            "Répartir le mélange dans les moules à tartelettes en tassant bien pour former les fonds de tarte, puis placer au frais pour les faire durcir.",
+            "Déposer une première couche de crème montée sur les fonds de tarte, puis ajouter une généreuse couche de caramel au beurre salé.",
+            "Couper la banane en rondelles et les disposer sur le caramel.",
+            "Recouvrir avec le reste de crème montée et terminer en ajoutant quelques biscuits émiettés pour la décoration.",
+            "Réserver au frais avant de déguster."
+        ],
+        "tags": [
+            "pâtisserie",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8483",
         "title": "Panettones maison",
