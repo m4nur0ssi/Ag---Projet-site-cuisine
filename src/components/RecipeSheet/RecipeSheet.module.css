@@ -111,6 +111,23 @@
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Bureau (souris) : la croix se cale sur la rangée cœur · catégorie · partage.
+   En pourcentage du cadre elle montait et descendait avec la hauteur de la
+   fiche, qui change à chaque recette. La rangée, elle, est fixe : 10 px sous le
+   haut (padding 20 px − marge 10 px de la barre), boutons de 44 px, 40 px de
+   marge latérale. Même taille, même axe horizontal que les trois boutons. */
+@media (hover: hover) and (pointer: fine) {
+    .closeBtn {
+        top: 10px;
+        right: 40px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        aspect-ratio: auto;
+    }
+}
+
 .closeBtn:hover {
     background: rgba(0, 0, 0, 0.6);
     transform: scale(1.1);

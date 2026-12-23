@@ -157,6 +157,46 @@ export default function RecipeSheet({ recipe: initialRecipe, isOpen, onClose, na
         };
     }, [isOpen, currentRecipe, parcours]);
 
+    /*
+     * Bureau : la croix se cale sur l'axe de la rangée cœur · catégorie · partage.
+     * Cette rangée ne tient pas toujours à la même hauteur : quand la photo est
+     * plus haute que le texte, la colonne du texte est centrée et la rangée
+     * descend. Un « top » fixe ou en pourcentage manquait donc sa cible d'une
+     * recette à l'autre. On mesure la rangée et on place la croix sur son axe.
+     */
+    const croixRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (!isOpen || !sourisFine) return;
+        const aligner = () => {
+            const croix = croixRef.current;
+            const feuille = sheetRef.current;
+            const zone = scrollRef.current;
+            const barre = zone?.querySelector('[class*="categoryCommandCenter"]') as HTMLElement | null;
+            if (!croix || !feuille || !zone || !barre) return;
+            const b = barre.getBoundingClientRect();
+            const f = feuille.getBoundingClientRect();
+            // Position à défilement nul (la croix, elle, ne défile pas) ; la
+            // bordure de la feuille n'entre pas dans le repère du « top ».
+            const haut = b.top - f.top - feuille.clientTop + zone.scrollTop
+                + b.height / 2 - croix.offsetHeight / 2;
+            const valeur = `${Math.round(haut * 10) / 10}px`;
+            if (croix.style.top !== valeur) croix.style.top = valeur;
+        };
+        aligner();
+        const battement = setInterval(aligner, 140);
+        const fin = setTimeout(() => clearInterval(battement), 2200);
+        const ro = new ResizeObserver(aligner);
+        const cible = scrollRef.current?.firstElementChild;
+        if (cible) ro.observe(cible);
+        window.addEventListener('resize', aligner);
+        return () => {
+            clearInterval(battement);
+            clearTimeout(fin);
+            ro.disconnect();
+            window.removeEventListener('resize', aligner);
+        };
+    }, [isOpen, currentRecipe, sourisFine]);
+
     useEffect(() => {
         if (isOpen && currentRecipe) {
             ecrireStock('magic-last-viewed', JSON.stringify({
@@ -298,7 +338,7 @@ export default function RecipeSheet({ recipe: initialRecipe, isOpen, onClose, na
                             />
 
                             {/* Croix fixe — hors du scrollArea pour rester cliquable */}
-                            <button className={styles.closeBtn} onClick={onClose}>✕</button>
+                            <button ref={croixRef} className={styles.closeBtn} onClick={onClose}>✕</button>
 
                             {/* Plus de flèches sur la photo : on change de recette au clavier (← →), pas au clic. */}
 
