@@ -3,7 +3,10 @@
     {
       "videoUrl": "https://vm.tiktok.com/ZGdVFrQE6/",
       "country": "Pâtisserie",
-      "timestamp": "2026-12-23T17:04:02.114Z"
+      "timestamp": "2026-12-23T17:04:02.114Z",
+      "essais": 1,
+      "derniereRaison": "quota IA épuisé",
+      "derniereTentative": "2026-12-23T17:05:58.012Z"
     }
   ],
   "echecs": [
