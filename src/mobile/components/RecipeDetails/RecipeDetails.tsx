@@ -3,6 +3,7 @@ import { debloquerVoix, direNaturel, precharger, taireVoix, pourLaVoix } from '@
 import { ingredientsDeLEtape } from '@/lib/ingredients-etape';
 import { recipeIngredients, shoppingNames } from '@/lib/recipe-ingredients';
 import { ouvrirTag } from '@/lib/ouvrirTag';
+import { tagsSpeciaux } from '@/lib/bases-patisserie';
 import { etapeVisee, ALLER_ETAPE } from '@/lib/allerEtape';
 import { useState, useMemo, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { grandePhoto } from '@/lib/recipe-photo';
@@ -1261,7 +1262,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
 
                         {/* 2. Hashtags centrés sous la photo */}
                         <div className={styles.detailsHashtags}>
-                            {recipe.tags?.filter(t => !countryFlags[t.toLowerCase()]).slice(0, 3).map(tag => (
+                            {tagsSpeciaux(recipe, (recipe.tags || []).filter(t => !countryFlags[t.toLowerCase()])).slice(0, 3).map(tag => (
                                 <button
                                     key={tag}
                                     type="button"

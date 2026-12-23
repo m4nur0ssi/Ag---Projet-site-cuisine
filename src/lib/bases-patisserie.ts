@@ -1,0 +1,75 @@
+/**
+ * Hashtags spéciaux sous la photo d'une fiche :
+ *  - « Les bases » : recettes de base de la pâtisserie (pâtes, ganache, biscuit,
+ *    crêpes, poche à douille). Restent dans la catégorie Pâtisserie.
+ *  - « Boulangerie » : brioches, pains, pâtes à pizza, focaccia, naan, bagels…
+ *    Peuvent être dans n'importe quelle catégorie (plats salés inclus).
+ *
+ * Les deux listes sont tenues ici, par identifiant, et non dans les tags
+ * WordPress : la synchro réécrit mockData à chaque passage et effacerait un
+ * tag ajouté à la main. Pour ajouter ou retirer une recette, modifier les Set.
+ */
+export const TAG_LES_BASES = 'Les bases';
+export const TAG_BOULANGERIE = 'Boulangerie';
+
+const IDS_BASES = new Set<string>([
+    '5866', // Pâte brisée
+    '5092', // Pâte brisée maison
+    '8259', // Pâte sucrée inratable
+    '8356', // Ganache au chocolat à 3 ingrédients
+    '3576', // Ganache montée vanille
+    '8427', // Molly Cake (biscuit de base des layer cakes)
+    '5120', // Crêpes bretonnes
+    '6878', // Attacher une poche à douille
+    '8491', // Financiers aux amandes
+    '8493', // Praliné maison
+]);
+
+const IDS_BOULANGERIE = new Set<string>([
+    // Brioches et pains sucrés
+    '5791', // Brioche
+    '6741', // Brioche effilochée aux myrtilles
+    '8240', // Brioche Perdue Tiramisu
+    '8242', // Brioche façon pain perdu inspirée de Cédric Grolet
+    '8047', // Petits pains au double chocolat
+    '8311', // Pains au chocolat revisités
+    '7900', // Pain aux bananes double chocolat
+    '7902', // Pain aux bananes au caramel
+    '7906', // Roulés à la Cannelle au Pain de Banane Faciles
+    // Pains, pâtes à pizza et focaccia salés
+    '3789', // Pain spécial pita
+    '3826', // Focaccia inratable
+    '3839', // Fougasse traditionnelle aux herbes
+    '3869', // Mini Pizza Extra Moelleuse
+    '5630', // Focaccia charcuterie
+    '6313', // Pâte à pizza Napolitaine
+    '6482', // Naan sans gluten
+    '6620', // Brioche perdue salée à l'italienne
+    '6961', // Bagel au saumon
+    '7161', // Petits pains aux olives, ail et fromage frais
+    '7429', // Pain burger pliable
+    '7843', // Baguettes aux Olives et au Fromage
+    '7972', // Petits pains Sloppy Joe
+    '8074', // Petits pains de pomme de terre fourrés au fromage
+]);
+
+export function estUneBase(recette: { id?: string | number | null; category?: string | null }): boolean {
+    if ((recette.category || '').toLowerCase() !== 'patisserie') return false;
+    return IDS_BASES.has(String(recette.id));
+}
+
+export function estBoulangerie(recette: { id?: string | number | null }): boolean {
+    return IDS_BOULANGERIE.has(String(recette.id));
+}
+
+/** Hashtags spéciaux en tête de la liste : « Les bases », « Boulangerie ». */
+export function tagsSpeciaux<T extends { id?: string | number | null; category?: string | null }>(
+    recette: T,
+    tags: string[],
+): string[] {
+    const speciaux: string[] = [];
+    if (estUneBase(recette)) speciaux.push(TAG_LES_BASES);
+    if (estBoulangerie(recette)) speciaux.push(TAG_BOULANGERIE);
+    const reste = tags.filter((t) => !speciaux.some((s) => s.toLowerCase() === t.toLowerCase()));
+    return [...speciaux, ...reste];
+}

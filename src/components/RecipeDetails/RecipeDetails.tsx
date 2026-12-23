@@ -1,6 +1,7 @@
 'use client';
 import { recipeIngredients, shoppingNames } from '@/lib/recipe-ingredients';
 import { ouvrirTag } from '@/lib/ouvrirTag';
+import { tagsSpeciaux } from '@/lib/bases-patisserie';
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { grandePhoto } from '@/lib/recipe-photo';
 import { getCookEntries } from '@/lib/cookingLog';
@@ -1152,7 +1153,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
 
                         {/* 2. Hashtags centrés sous la photo */}
                         <div className={styles.detailsHashtags}>
-                            {recipe.tags?.filter(t => !countryFlags[t.toLowerCase()]).slice(0, 3).map(tag => (
+                            {tagsSpeciaux(recipe, (recipe.tags || []).filter(t => !countryFlags[t.toLowerCase()])).slice(0, 3).map(tag => (
                                 <button
                                     key={tag}
                                     type="button"
