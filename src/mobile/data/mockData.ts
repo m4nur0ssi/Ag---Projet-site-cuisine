@@ -2,11 +2,525 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 23/12/2026 12:32:27
- * Total: 947 recettes
+ * Dernière mise à jour: 23/12/2026 12:47:31
+ * Total: 956 recettes
  */
-export const exportSyncId = "1798029147586";
+export const exportSyncId = "1798030051116";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8519",
+        "title": "Pain de Gênes",
+        "description": "Le biscuit de référence des chefs pour réussir tous vos entremets. Un biscuit dense, ultra moelleux et délicitement parfumé à l'amande.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7518797057017040150\" data-video-id=\"7518797057017040150\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7518797057017040150\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             100g de pâte d'amande"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             100g d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             35g de beurre fondu"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             20g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1g de levure chimique"
+            }
+        ],
+        "steps": [
+            "Faites fondre 35g de beurre et réservez-le.",
+            "Mixez 100g de pâte d'amande avec 100g d'œufs, versez dans le bol du robot et fouettez jusqu'à ce que le mélange double de volume.",
+            "Ajoutez le beurre fondu et mélangez.",
+            "Ajoutez 20g de farine et 1g de levure chimique tamisée, puis mélangez délicatement à l'aide d'une maryse.",
+            "Enfournez à 160°C pendant 20 minutes."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8517",
+        "title": "Curd aux framboises",
+        "description": "Un délicieux curd à la framboise idéal pour fourrer gâteaux, tartes, cupcakes et verrines.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7233791625456061722\" data-video-id=\"7233791625456061722\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7233791625456061722\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍇\n             200 g de framboises"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             40 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             4 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             4 g de jus de citron"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             8 g de maïzena"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             20 g de beurre"
+            }
+        ],
+        "steps": [
+            "Faites réduire les framboises avec le sucre dans une casserole.",
+            "Mélangez l'eau, le jus de citron et la maïzena dans un bol.",
+            "Mixez les framboises cuites (vous pouvez les passer au tamis si vous souhaitez enlever les grains).",
+            "Remettez le coulis de framboises sur le feu et, à ébullition, incorporez le mélange à base de maïzena pour faire épaissir la crème.",
+            "Ajoutez le beurre, laissez-le fondre quelques instants puis incorporez-le bien à la préparation.",
+            "Versez le curd dans un récipient, filmez au contact et placez au réfrigérateur pendant trois à quatre heures avant utilisation."
+        ],
+        "tags": [
+            "pâtisserie",
+            "Sauces"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8515",
+        "title": "Fondant pâtissier",
+        "description": "Apprenez à réaliser facilement un fondant pâtissier lisse et parfait pour glacer vos éclairs, religieuses ou mille-feuilles.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7703100630277049632\" data-video-id=\"7703100630277049632\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7703100630277049632\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             615 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             92 g de sirop de glucose"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             230 g d'eau"
+            }
+        ],
+        "steps": [
+            "Versez l'eau, le sucre et le sirop de glucose dans une casserole.",
+            "Faites chauffer le mélange jusqu'à atteindre 114 °C.",
+            "Versez ensuite le sirop dans la cuve d'un batteur équipé de la feuille.",
+            "Travaillez le mélange jusqu'à refroidissement et cristallisation complète pour qu'il devienne blanc et souple.",
+            "Filmez le fondant au contact et conservez-le jusqu'à utilisation."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8513",
+        "title": "Crème pâtissière maison",
+        "description": "Apprenez à réaliser les bases de la pâtisserie avec cette recette inratable de crème pâtissière onctueuse à la vanille, idéale pour garnir choux et tartelettes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7665059119094615328\" data-video-id=\"7665059119094615328\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7665059119094615328\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             50 cl de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             40 g de maïzena (ou 50 g de farine)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Grains de vanille ou arôme vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             30 g de beurre"
+            }
+        ],
+        "steps": [
+            "Portez à ébullition le lait avec les grains ou l'arôme de vanille dans une casserole.",
+            "Dans un bol, mélangez les jaunes d'œufs avec le sucre jusqu'à ce que la préparation blanchisse.",
+            "Ajoutez la maïzena et mélangez bien pour obtenir une préparation homogène.",
+            "Versez le lait bouillant sur les œufs sans cesser de remuer, puis remettez le tout dans la casserole.",
+            "Faites cuire à feu moyen pour faire épaissir la préparation tout en remuant constamment.",
+            "Retirez du feu et ajoutez le beurre pour plus d'onctuosité.",
+            "Filmez la crème au contact pour éviter qu'une peau ne se forme, puis laissez-la reposer au réfrigérateur pendant au moins deux à quatre heures.",
+            "Fouettez la crème avant de l'utiliser pour la détendre."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8511",
+        "title": "Crème diplomate",
+        "description": "Une délicieuse crème diplomate ultra onctueuse, réalisée avec une crème pâtissière à la vanille allégée avec une chantilly au mascarpone.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7236034638446120218\" data-video-id=\"7236034638446120218\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7236034638446120218\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             500 ml de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             80 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             20 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             20 g de maïzena"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 feuilles de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             220 g de crème liquide entière"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             30 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             30 g de mascarpone"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Gousses de vanille"
+            }
+        ],
+        "steps": [
+            "Versez le lait dans une casserole avec une gousse de vanille fendue et portez à frémissement.",
+            "Dans un bol, battez les jaunes d'œufs avec le sucre, puis ajoutez la farine et la maïzena.",
+            "Versez une partie du lait chaud sur le mélange tout en remuant, puis reversez le tout dans la casserole.",
+            "Faites cuire à feu moyen sans cesser de remuer jusqu'à épaississement de la crème, puis continuez de mélanger pendant trente secondes pour cuire la fécule.",
+            "Hors du feu, ajoutez le beurre et les feuilles de gélatine préalablement réhydratées. Mélangez bien.",
+            "Versez la crème pâtissière dans un plat, filmez au contact et réservez au frais pendant au moins quatre heures.",
+            "Récupérez la crème pâtissière et battez-la vivement pendant cinq minutes pour lui donner une texture ultra onctueuse.",
+            "Préparez la chantilly en battant la crème liquide entière, le mascarpone, le sucre glace et les graines d'une gousse de vanille jusqu'à l'obtention d'une consistance ferme.",
+            "Incorporez délicatement la chantilly à la crème pâtissière à l'aide d'une spatule pour obtenir la crème diplomate."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8509",
+        "title": "Biscuit Joconde à la pistache",
+        "description": "Apprenez à réaliser facilement le célèbre biscuit Joconde à la pistache, une base incontournable et moelleuse pour tous vos entremets.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7692849338007031072\" data-video-id=\"7692849338007031072\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7692849338007031072\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             100 g d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             66 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             66 g de poudre de pistache"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             20 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             30 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             70 g de blancs d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             10 g de cassonade"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Pistaches concassées (facultatif)"
+            }
+        ],
+        "steps": [
+            "Mélangez les œufs, le sucre glace et la poudre de pistache à l'aide d'un robot muni de la feuille.",
+            "Ajoutez la farine, puis incorporez le beurre fondu.",
+            "Montez les blancs en neige avec la cassonade jusqu'à l'obtention d'un beau bec d'oiseau.",
+            "Incorporez délicatement les blancs en neige au premier mélange en plusieurs fois, en commençant vigoureusement et en terminant délicatement pour ne pas faire retomber l'appareil.",
+            "Ajoutez des pistaches concassées pour un croquant naturel.",
+            "Versez dans des cercles ou étalez sur une plaque, puis enfournez pour 8 minutes à 210 °C."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8507",
+        "title": "Caramel beurre salé",
+        "description": "Apprenez à réaliser un caramel beurre salé parfait, onctueux et idéal pour toutes vos pâtisseries (macarons, tartes, choux).",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "sauces",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7670951618057129249\" data-video-id=\"7670951618057129249\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7670951618057129249\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             100g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100g de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel (ou fleur de sel)"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 gousse de vanille"
+            }
+        ],
+        "steps": [
+            "Faites infuser la vanille (graines et gousse) dans la crème liquide pendant 30 minutes.",
+            "Réalisez un caramel à sec avec le sucre jusqu'à l'obtention d'une belle couleur ambrée.",
+            "Ajoutez la crème bien chaude en faisant attention aux projections.",
+            "Laissez cuire quelques minutes jusqu'à épaississement, idéalement jusqu'à 107°C.",
+            "Ajoutez le beurre et mixez à l'aide d'un mixeur plongeant.",
+            "Terminez en ajoutant la fleur de sel et mélangez bien."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie",
+            "Sauces"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8505",
+        "title": "Pâte à choux",
+        "description": "Apprenez à réaliser une pâte à choux parfaite grâce à cette recette classique de la pâtisserie française, expliquée étape par étape.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7673914250817080599\" data-video-id=\"7673914250817080599\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7673914250817080599\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             150 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             150 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             10 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             4 g de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             135 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             165 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             300 g d'œufs"
+            }
+        ],
+        "steps": [
+            "Dans une casserole, versez l'eau, le lait, le sucre, le sel et le beurre coupé en morceaux.",
+            "Portez le tout à ébullition à feu doux, en veillant à ce que le beurre soit totalement fondu avant la première ébullition.",
+            "Dès la première ébullition, retirez la casserole du feu et ajoutez la farine tamisée en une seule fois.",
+            "Mélangez énergiquement jusqu'à incorporation complète de la farine pour obtenir une panade.",
+            "Faites chauffer à nouveau la panade à feu doux pendant une à deux minutes pour la dessécher, jusqu'à ce qu'elle n'accroche plus au fond de la casserole.",
+            "Versez la panade dans le bol d'un robot mixeur et mélangez avec l'accessoire feuille pour laisser la s'échapper la vapeur.",
+            "Ajoutez les œufs battus petit à petit, sans vous presser, jusqu'à l'obtention d'une texture idéale en bec de perroquet.",
+            "Mettez la pâte dans une poche à douille et laissez-la redescendre en température avant de la pocher."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8503",
+        "title": "Fonds de tartelettes croustillants en pâte sucrée",
+        "description": "La technique professionnelle et inratable pour réaliser des fonds de tartelettes dorés, réguliers et ultra croustillants grâce à la méthode par sablage et une double cuisson à la dorure.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7692102269608758561\" data-video-id=\"7692102269608758561\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7692102269608758561\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             60 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15 g de poudre d'amande"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             125 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             45 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 g de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             28 g d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             20 g de jaune d'œuf (pour la dorure)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             5 g de crème liquide (pour la dorure)"
+            }
+        ],
+        "steps": [
+            "Placez la farine, la poudre d'amande, le sucre glace et le sel dans la cuve du robot (ou dans un saladier).",
+            "Ajoutez le beurre coupé en petits dés et mélangez à vitesse minimale pour sabler la préparation sans développer le gluten, jusqu'à obtenir une texture de sable.",
+            "Incorporez l'œuf et mélangez brièvement à petite vitesse, juste assez pour amalgamer la pâte.",
+            "Terminez de travailler la pâte sur le plan de travail en l'écrasant deux ou trois fois avec la paume de la main (fraisage), puis formez une boule bien lisse.",
+            "Abaissez la pâte entre deux feuilles de papier sulfurisé sur 2 mm d'épaisseur, puis réservez au frais pendant 10 minutes.",
+            "Détaillez des bandes de pâte adaptées à la hauteur et au pourtour de vos cercles (environ 24 cm de long sur 2 cm de haut pour des cercles de 8 cm), ainsi que des disques pour les fonds, puis remettez le tout au frais 10 minutes.",
+            "Beurrez les cercles à tartelette, foncez les bords avec les bandes bien souples en soudant soigneusement les extrémités, arasez le bord supérieur avec un couteau d'office, puis déposez et soudez le disque de fond.",
+            "Piquez le fond avec une fourchette et placez les cercles foncés au congélateur pendant au moins 30 minutes pour éviter que les bords ne s'affaissent à la cuisson.",
+            "Enfournez à 160°C pendant 15 minutes, idéalement sur une plaque recouverte d'un tapis microperforé.",
+            "Laissez refroidir totalement à la sortie du four, puis décerclez délicatement les fonds de tartelettes.",
+            "Mélangez le jaune d'œuf et la crème liquide, puis appliquez cette dorure au pinceau sur l'ensemble des tartelettes.",
+            "Réenfournez à 160°C pendant 15 minutes pour obtenir une belle coloration dorée et une texture parfaitement croustillante."
+        ],
+        "tags": [
+            "France",
+            "Glaces",
+            "pâtisserie",
+            "tarte",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8501",
         "title": "Banoffee Pies au caramel au beurre salé",
