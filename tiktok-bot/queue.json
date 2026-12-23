@@ -1,60 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNBJWX/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:12:51.680Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNMH3L/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:13:04.250Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNfc8C/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:13:51.404Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNYY65/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:14:17.491Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNFLNL/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:14:31.249Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVN6JSX/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:15:03.317Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNfQnk/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:15:22.754Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNYrFQ/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:15:54.147Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVNU3VE/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-23T12:16:59.577Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdQmXc8j/",
-      "country": "Sandwichs",
-      "timestamp": "2026-09-17T21:46:49.197Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-09-17T21:48:49.847Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZGdCNRfJp/",
       "country": "Accompagnements",
@@ -208,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-16T11:07:33.455Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVNYY65/",
+      "country": "Pâtisserie",
+      "timestamp": "2026-12-23T12:14:17.491Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-23T12:22:14.688Z"
     }
   ]
 }
