@@ -2,11 +2,99 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 23/12/2026 12:47:31
- * Total: 956 recettes
+ * Dernière mise à jour: 23/12/2026 20:08:45
+ * Total: 957 recettes
  */
-export const exportSyncId = "1798030051116";
+export const exportSyncId = "1798056525646";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8521",
+        "title": "Assortiment de biscuits spritz sablés viennois",
+        "description": "Une recette facile et économique pour réaliser 5 sortes de biscuits spritz fondants à partir d'une seule pâte, parfaits pour les fêtes de Noël ou pour accompagner le café.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722224817834970401\" data-video-id=\"7722224817834970401\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722224817834970401\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             150 g de beurre mou à température ambiante"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             40 g d'huile végétale"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à café de vanille ou 1 sachet de sucre vanillé"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 blanc d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 cuillère à soupe de fécule de maïs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             70 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             250 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             Environ 120 g de chocolat au lait ou noir (pour la décoration)"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Noix de coco râpée (pour la décoration)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Amandes (pour la décoration)"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Éclats de noisettes ou de pralin (pour la décoration)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Confiture de votre choix (pour la décoration)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             Petites perles de sucre colorées (pour la décoration)"
+            }
+        ],
+        "steps": [
+            "Dans un bol, mélangez le beurre mou, l'huile, la vanille, le sel et le sucre glace jusqu'à obtenir une crème lisse. Travaillez la pâte au batteur électrique ou au robot pour obtenir une texture bien crémeuse.",
+            "Ajoutez le blanc d'œuf, puis incorporez la fécule de maïs.",
+            "Versez la farine petit à petit jusqu'à obtenir une pâte souple et facile à pocher.",
+            "Placez la pâte dans une poche à douille munie d'un embout cannelé, puis formez vos biscuits sur une plaque de cuisson.",
+            "Laissez reposer au moins 30 minutes au réfrigérateur pour qu'ils gardent une belle forme à la cuisson.",
+            "Enfournez pendant 10 minutes à 180°C jusqu'à obtenir une légère coloration.",
+            "Une fois refroidis, trempez les biscuits dans le chocolat fondu et décorez avec de la noix de coco, des amandes, des pistaches ou selon vos envies."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Noël",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8519",
         "title": "Pain de Gênes",
