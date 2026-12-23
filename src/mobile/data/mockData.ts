@@ -2,173 +2,115 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 23/12/2026 00:24:51
+ * Dernière mise à jour: 23/12/2026 00:47:12
  * Total: 946 recettes
  */
-export const exportSyncId = "1797985491310";
+export const exportSyncId = "1797986832622";
 export const mockRecipes: Recipe[] = [
     {
-        "id": "8495",
-        "title": "Mousse bavaroise au chocolat noir",
-        "description": "Une délicieuse recette de mousse bavaroise au chocolat noir onctueuse et facile à réaliser, parfaite pour les amateurs de pâtisserie.",
-        "image": "/images/recipe-placeholder.svg",
+        "id": "8483",
+        "title": "Panettones maison",
+        "description": "Des panettones maison moelleux, généreux et parfumés, parfaits pour les fêtes de fin d'année. Réalisés avec une poolish et une méthode traditionnelle pour une mie filante irrésistible.",
+        "image": "/recipes-ia/8483-carte.webp",
         "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
         "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7196241520545041669\" data-video-id=\"7196241520545041669\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7196241520545041669\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722196439241100583\" data-video-id=\"7722196439241100583\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722196439241100583\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥛\n             250g de lait"
+                "name": "🍇\n             200g de raisins secs"
             },
             {
                 "quantity": "",
-                "name": "🥚\n             80g de jaunes d'œufs"
+                "name": "🥣\n             200g d'oranges confites"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             60g de sucre"
+                "name": "🥣\n             Le jus d'1 orange"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             5g de gélatine"
+                "name": "🥣\n             Le zeste d'1 orange"
             },
             {
                 "quantity": "",
-                "name": "🍫\n             150g de chocolat noir"
+                "name": "🍋\n             Le zeste d'1 citron"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             250g de crème fraîche"
+                "name": "💧\n             2 cuillères à soupe de rhum ou d'eau de vie"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             390g de lait (ou 350g selon la force de la farine)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             40g de levure fraîche (ou 14g de levure sèche)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             2 cuillères à café de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à soupe de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             200g de farine forte T00 (type farine à pizza)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 oeufs entiers + 2 autres pour la suite"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             6 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             300g de sucre au total (60g pour la poolish + 240g pour la pâte)"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             860g de farine T00 au total (200g pour la poolish + 660g pour la pâte)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             2 cuillères à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             250g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Vanille en poudre ou liquide"
             }
         ],
         "steps": [
-            "Préparer les ingrédients nécessaires pour la recette.",
-            "Réaliser la base de la crème anglaise avec le lait, les jaunes d'œufs et le sucre.",
-            "Incorporer la gélatine préalablement hydratée.",
-            "Verser sur le chocolat noir pour le faire fondre et bien mélanger.",
-            "Laisser tièdre puis incorporer délicatement la crème fraîche montée.",
-            "Verser dans un moule et laisser prendre au frais avant de déguster."
+            "La veille, faites tremper les raisins secs, les oranges confites, le jus d'orange, les zestes d'agrumes et l'alcool dans un récipient couvert à température ambiante toute une nuit.",
+            "Préparez la poolish la veille en mélangeant le lait, la levure, le sucre, le miel et la farine au fouet dans un saladier. Couvrez et laissez gonfler au chaud pendant 30 minutes.",
+            "Après 30 minutes, ajoutez 4 œufs entiers, 60g de sucre et 260g de farine dans la poolish. Mélangez au fouet, filmez le bol et placez-le toute la nuit au réfrigérateur.",
+            "Le lendemain, dans le bol du robot, mettez la poolish, le sucre, les 2 œufs entiers, les 6 jaunes d'œufs, la farine, le sel et la vanille. Pétrissez 15 minutes avec la feuille.",
+            "Remplacez par le crochet pétrin et pétrissez encore 15 minutes en incorporant progressivement le beurre froid en morceaux, jusqu'à obtenir un voile élastique sur la pâte.",
+            "Ajoutez les fruits secs bien égouttés et pétrissez brièvement pour les incorporer.",
+            "Couvrez et laissez pousser 1 heure au chaud, à l'abri des courants d'air.",
+            "Rabattez la pâte en 4 ou 5 plis, puis laissez de nouveau pousser 1 heure au chaud.",
+            "Divisez la pâte selon le format choisi (500g pour les grands, environ 80g pour les petits) et placez-la dans les moules.",
+            "Laissez pousser jusqu'à ce que la pâte atteigne le ras du moule.",
+            "Préchauffez le four à 175°C. Badigeonnez de jaune d'œuf, incisez les gros panettones en croix et ajoutez de petits morceaux de beurre sur le dessus.",
+            "Enfournez les grands panettones 15 minutes à 175°C puis 25 minutes à 165°C (pour les petits : 10 minutes à 175°C puis 10 minutes à 165°C).",
+            "Vérifiez la cuisson à l'aide d'une pique qui doit ressortir sèche. À la sortie du four, piquez la base avec une ou deux brochettes et suspendez-les la tête en bas jusqu'à complet refroidissement."
         ],
         "tags": [
-            "France",
-            "pâtisserie"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8493",
-        "title": "Praliné maison",
-        "description": "Un délicieux praliné maison réalisé avec seulement trois ingrédients, parfait à offrir pour les fêtes ou à déguster.",
-        "image": "/recipes-ia/8493-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583450386263018774\" data-video-id=\"7583450386263018774\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583450386263018774\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             400 g d'amandes"
-            },
-            {
-                "quantity": "",
-                "name": "🥜\n             400 g de noisettes"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             400 g de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Un peu d'huile de noisette ou d'amande (facultatif)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Une pincée de fleur de sel"
-            }
-        ],
-        "steps": [
-            "Torréfiez les amandes et les noisettes au four pendant 10 à 15 minutes à 180 °C.",
-            "Retirez la peau des noisettes.",
-            "Faites fondre le sucre dans une casserole en plusieurs fois pour obtenir un caramel à sec, en veillant à ne pas le faire trop brunir.",
-            "Recouvrez les fruits secs avec le caramel et laissez refroidir complètement.",
-            "Cassez la plaque de fruits secs caramélisés en gros morceaux pour aider votre mixeur.",
-            "Placez le tout dans le mixeur et mixez à puissance maximum, en n'hésitant pas à racler les bords et à faire des pauses pour éviter la surchauffe.",
-            "Ajoutez éventuellement une cuillère à café d'huile de noisette ou d'amande pour aider à liquéfier le mélange si nécessaire.",
-            "Incorporez un petit peu de fleur de sel pour relever le tout, puis remplissez de jolis petits bocaux."
-        ],
-        "tags": [
-            "France",
-            "Noël",
-            "Pas cher",
-            "pâtisserie",
-            "Sans Gluten"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8491",
-        "title": "Financiers aux amandes",
-        "description": "Des petits biscuits moelleux et rapides à préparer, confectionnés avec un beurre noisette parfumé.",
-        "image": "/recipes-ia/8491-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7708443235475066145\" data-video-id=\"7708443235475066145\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7708443235475066145\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🧈\n             100 g de beurre"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             100 g de sucre glace"
-            },
-            {
-                "quantity": "",
-                "name": "🥜\n             70 g de poudre d'amandes"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             40 g de farine"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             3 blancs d'œufs (environ 90 g)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 pincée de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             1 cuillère à café d'extrait de vanille (facultatif)"
-            }
-        ],
-        "steps": [
-            "Préchauffez votre four.",
-            "Faites cuire le beurre dans une casserole jusqu'à l'obtention d'un beurre noisette.",
-            "Versez le beurre noisette dans un récipient pour qu'il redescende rapidement à température.",
-            "Mélangez le sucre glace, la poudre d'amandes, la farine et la pincée de sel dans un bol.",
-            "Ajoutez les blancs d'œufs et la vanille au mélange de poudres.",
-            "Incorporez le beurre noisette à la préparation jusqu'à l'obtention d'une texture bien lisse.",
-            "Versez la préparation dans des moules à financiers.",
-            "Enfournez à 180 °C pour le temps de cuisson nécessaire."
-        ],
-        "tags": [
-            "France",
-            "Pas cher",
-            "pâtisserie"
+            "C'est l'hiver",
+            "Italie",
+            "Noël"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -280,6 +222,173 @@ export const mockRecipes: Recipe[] = [
             "France",
             "pâtisserie",
             "Voilà l'été"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8491",
+        "title": "Financiers aux amandes",
+        "description": "Des petits biscuits moelleux et rapides à préparer, confectionnés avec un beurre noisette parfumé.",
+        "image": "/recipes-ia/8491-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7708443235475066145\" data-video-id=\"7708443235475066145\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7708443235475066145\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             100 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             70 g de poudre d'amandes"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             40 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             3 blancs d'œufs (environ 90 g)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             1 cuillère à café d'extrait de vanille (facultatif)"
+            }
+        ],
+        "steps": [
+            "Préchauffez votre four.",
+            "Faites cuire le beurre dans une casserole jusqu'à l'obtention d'un beurre noisette.",
+            "Versez le beurre noisette dans un récipient pour qu'il redescende rapidement à température.",
+            "Mélangez le sucre glace, la poudre d'amandes, la farine et la pincée de sel dans un bol.",
+            "Ajoutez les blancs d'œufs et la vanille au mélange de poudres.",
+            "Incorporez le beurre noisette à la préparation jusqu'à l'obtention d'une texture bien lisse.",
+            "Versez la préparation dans des moules à financiers.",
+            "Enfournez à 180 °C pour le temps de cuisson nécessaire."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8493",
+        "title": "Praliné maison",
+        "description": "Un délicieux praliné maison réalisé avec seulement trois ingrédients, parfait à offrir pour les fêtes ou à déguster.",
+        "image": "/recipes-ia/8493-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7583450386263018774\" data-video-id=\"7583450386263018774\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7583450386263018774\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             400 g d'amandes"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             400 g de noisettes"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             400 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Un peu d'huile de noisette ou d'amande (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de fleur de sel"
+            }
+        ],
+        "steps": [
+            "Torréfiez les amandes et les noisettes au four pendant 10 à 15 minutes à 180 °C.",
+            "Retirez la peau des noisettes.",
+            "Faites fondre le sucre dans une casserole en plusieurs fois pour obtenir un caramel à sec, en veillant à ne pas le faire trop brunir.",
+            "Recouvrez les fruits secs avec le caramel et laissez refroidir complètement.",
+            "Cassez la plaque de fruits secs caramélisés en gros morceaux pour aider votre mixeur.",
+            "Placez le tout dans le mixeur et mixez à puissance maximum, en n'hésitant pas à racler les bords et à faire des pauses pour éviter la surchauffe.",
+            "Ajoutez éventuellement une cuillère à café d'huile de noisette ou d'amande pour aider à liquéfier le mélange si nécessaire.",
+            "Incorporez un petit peu de fleur de sel pour relever le tout, puis remplissez de jolis petits bocaux."
+        ],
+        "tags": [
+            "France",
+            "Noël",
+            "Pas cher",
+            "pâtisserie",
+            "Sans Gluten"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8495",
+        "title": "Mousse bavaroise au chocolat noir",
+        "description": "Une délicieuse recette de mousse bavaroise au chocolat noir onctueuse et facile à réaliser, parfaite pour les amateurs de pâtisserie.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7196241520545041669\" data-video-id=\"7196241520545041669\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7196241520545041669\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             250g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             80g de jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5g de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             150g de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250g de crème fraîche"
+            }
+        ],
+        "steps": [
+            "Préparer les ingrédients nécessaires pour la recette.",
+            "Réaliser la base de la crème anglaise avec le lait, les jaunes d'œufs et le sucre.",
+            "Incorporer la gélatine préalablement hydratée.",
+            "Verser sur le chocolat noir pour le faire fondre et bien mélanger.",
+            "Laisser tièdre puis incorporer délicatement la crème fraîche montée.",
+            "Verser dans un moule et laisser prendre au frais avant de déguster."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
         ],
         "isFeatured": false,
         "isFavorite": false,
@@ -559,115 +668,6 @@ export const mockRecipes: Recipe[] = [
             "Glaces",
             "Pas cher",
             "pâtisserie"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8483",
-        "title": "Panettones maison",
-        "description": "Des panettones maison moelleux, généreux et parfumés, parfaits pour les fêtes de fin d'année. Réalisés avec une poolish et une méthode traditionnelle pour une mie filante irrésistible.",
-        "image": "/recipes-ia/8483-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722196439241100583\" data-video-id=\"7722196439241100583\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722196439241100583\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍇\n             200g de raisins secs"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             200g d'oranges confites"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Le jus d'1 orange"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Le zeste d'1 orange"
-            },
-            {
-                "quantity": "",
-                "name": "🍋\n             Le zeste d'1 citron"
-            },
-            {
-                "quantity": "",
-                "name": "💧\n             2 cuillères à soupe de rhum ou d'eau de vie"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             390g de lait (ou 350g selon la force de la farine)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             40g de levure fraîche (ou 14g de levure sèche)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             2 cuillères à café de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             1 cuillère à soupe de miel"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             200g de farine forte T00 (type farine à pizza)"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             4 oeufs entiers + 2 autres pour la suite"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             6 jaunes d'œufs"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             300g de sucre au total (60g pour la poolish + 240g pour la pâte)"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             860g de farine T00 au total (200g pour la poolish + 660g pour la pâte)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             2 cuillères à café de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             250g de beurre"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             Vanille en poudre ou liquide"
-            }
-        ],
-        "steps": [
-            "La veille, faites tremper les raisins secs, les oranges confites, le jus d'orange, les zestes d'agrumes et l'alcool dans un récipient couvert à température ambiante toute une nuit.",
-            "Préparez la poolish la veille en mélangeant le lait, la levure, le sucre, le miel et la farine au fouet dans un saladier. Couvrez et laissez gonfler au chaud pendant 30 minutes.",
-            "Après 30 minutes, ajoutez 4 œufs entiers, 60g de sucre et 260g de farine dans la poolish. Mélangez au fouet, filmez le bol et placez-le toute la nuit au réfrigérateur.",
-            "Le lendemain, dans le bol du robot, mettez la poolish, le sucre, les 2 œufs entiers, les 6 jaunes d'œufs, la farine, le sel et la vanille. Pétrissez 15 minutes avec la feuille.",
-            "Remplacez par le crochet pétrin et pétrissez encore 15 minutes en incorporant progressivement le beurre froid en morceaux, jusqu'à obtenir un voile élastique sur la pâte.",
-            "Ajoutez les fruits secs bien égouttés et pétrissez brièvement pour les incorporer.",
-            "Couvrez et laissez pousser 1 heure au chaud, à l'abri des courants d'air.",
-            "Rabattez la pâte en 4 ou 5 plis, puis laissez de nouveau pousser 1 heure au chaud.",
-            "Divisez la pâte selon le format choisi (500g pour les grands, environ 80g pour les petits) et placez-la dans les moules.",
-            "Laissez pousser jusqu'à ce que la pâte atteigne le ras du moule.",
-            "Préchauffez le four à 175°C. Badigeonnez de jaune d'œuf, incisez les gros panettones en croix et ajoutez de petits morceaux de beurre sur le dessus.",
-            "Enfournez les grands panettones 15 minutes à 175°C puis 25 minutes à 165°C (pour les petits : 10 minutes à 175°C puis 10 minutes à 165°C).",
-            "Vérifiez la cuisson à l'aide d'une pique qui doit ressortir sèche. À la sortie du four, piquez la base avec une ou deux brochettes et suspendez-les la tête en bas jusqu'à complet refroidissement."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "Italie",
-            "Noël"
         ],
         "isFeatured": false,
         "isFavorite": false,
