@@ -2,11 +2,64 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 22/12/2026 23:16:43
- * Total: 945 recettes
+ * Dernière mise à jour: 23/12/2026 00:24:51
+ * Total: 946 recettes
  */
-export const exportSyncId = "1797981403156";
+export const exportSyncId = "1797985491310";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8495",
+        "title": "Mousse bavaroise au chocolat noir",
+        "description": "Une délicieuse recette de mousse bavaroise au chocolat noir onctueuse et facile à réaliser, parfaite pour les amateurs de pâtisserie.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7196241520545041669\" data-video-id=\"7196241520545041669\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7196241520545041669\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             250g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             80g de jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5g de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             150g de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             250g de crème fraîche"
+            }
+        ],
+        "steps": [
+            "Préparer les ingrédients nécessaires pour la recette.",
+            "Réaliser la base de la crème anglaise avec le lait, les jaunes d'œufs et le sucre.",
+            "Incorporer la gélatine préalablement hydratée.",
+            "Verser sur le chocolat noir pour le faire fondre et bien mélanger.",
+            "Laisser tièdre puis incorporer délicatement la crème fraîche montée.",
+            "Verser dans un moule et laisser prendre au frais avant de déguster."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8493",
         "title": "Praliné maison",
