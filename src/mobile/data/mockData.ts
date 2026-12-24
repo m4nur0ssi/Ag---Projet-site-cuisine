@@ -628,7 +628,7 @@ export const mockRecipes: Recipe[] = [
         "id": "8521",
         "title": "Assortiment de biscuits spritz sablés viennois",
         "description": "Une recette facile et économique pour réaliser 5 sortes de biscuits spritz fondants à partir d'une seule pâte, parfaits pour les fêtes de Noël ou pour accompagner le café.",
-        "image": "/images/recipe-placeholder.svg",
+        "image": "/recipes-ia/8521-carte.webp",
         "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,
