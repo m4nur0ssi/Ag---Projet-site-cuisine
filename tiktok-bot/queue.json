@@ -1,20 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVrBYmA/",
-      "country": "Asie",
-      "timestamp": "2026-12-26T11:25:01.503Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdCS76GU/",
-      "country": "Simplissime",
-      "timestamp": "2026-10-11T16:05:50.716Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-10-11T16:06:55.530Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZN8yYLsrf/",
       "country": "France",
@@ -168,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-26T11:10:50.020Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVrBYmA/",
+      "country": "Asie",
+      "timestamp": "2026-12-26T11:25:01.503Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-26T11:25:55.283Z"
     }
   ]
 }
