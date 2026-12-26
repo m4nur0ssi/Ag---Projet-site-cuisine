@@ -2,11 +2,204 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 18:38:58
- * Total: 987 recettes
+ * Dernière mise à jour: 26/12/2026 21:02:40
+ * Total: 991 recettes
  */
-export const exportSyncId = "1798310338176";
+export const exportSyncId = "1798318960769";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8616",
+        "title": "Glaçage miroir au chocolat sans glucose",
+        "description": "Un glaçage miroir ultra brillant réalisé sans chocolat en tablette, sans glucose et sans lait concentré, avec seulement 5 ingrédients à base de cacao en poudre.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7721797340025163047\" data-video-id=\"7721797340025163047\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7721797340025163047\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "💧\n             180 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150 g de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             330 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             120 g de cacao non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             14 g de gélatine"
+            }
+        ],
+        "steps": [
+            "Réhydratez la gélatine dans de l'eau froide.",
+            "Portez l'eau à ébullition dans une casserole, puis ajoutez le sucre et la crème liquide. Mélangez bien jusqu'à dissolution complète du sucre.",
+            "Hors du feu, ajoutez la gélatine réhydratée et le cacao en poudre non sucré tamisé.",
+            "Transférez le tout dans un récipient haut et étroit, puis mixez au mixeur plongeant en inclinant légèrement la tête et en la maintenant immergée pour éviter d'incorporer de l'air.",
+            "Si nécessaire, passez le glaçage au tamis pour éliminer les bulles restantes.",
+            "Utilisez le glaçage à 37 °C sur un entremets ou une bûche impérativement congelés."
+        ],
+        "tags": [
+            "France",
+            "Noël",
+            "pâtisserie",
+            "Sans Gluten"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8614",
+        "title": "Gel de fruits rouges onctueux pour entremets",
+        "description": "Un gel de fruits rouges ultra-onctueux et concentré en goût, idéal pour l'insertion dans les entremets et pâtisseries.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7646074010807061792\" data-video-id=\"7646074010807061792\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7646074010807061792\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍇\n             400 g de framboises"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 g de myrtilles"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre (1)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 g de pectine NH"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             10 g de sucre (2)"
+            },
+            {
+                "quantity": "",
+                "name": "🍇\n             200 g de framboises entières"
+            }
+        ],
+        "steps": [
+            "Placez les fruits rouges et le sucre (1) dans un saladier, puis couvrez d'un film plastique ou d'un couvercle.",
+            "Faites cuire au bain-marie pendant 30 à 45 minutes à feu doux pour que les fruits rejettent tout leur jus.",
+            "Récupérez 300 g de ce jus concentré et faites-le bouillir pendant 1 minute avec le sucre (2) et la pectine NH.",
+            "Versez le tout dans un récipient à fond large pour accélérer le refroidissement, puis laissez reposer au frais environ 30 minutes.",
+            "Mixez la préparation obtenue pour obtenir un gel parfaitement lisse."
+        ],
+        "tags": [
+            "France",
+            "Healthy",
+            "Pas cher",
+            "pâtisserie",
+            "Sans Gluten",
+            "Sans lactose"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8612",
+        "title": "Nougatine aux amandes",
+        "description": "Découvrez la recette traditionnelle de la nougatine aux amandes à base de sucre, de glucose et de beurre.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7375605080629710085\" data-video-id=\"7375605080629710085\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7375605080629710085\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             1 kg de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 kg de glucose"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             700 g de beurre"
+            }
+        ],
+        "steps": [
+            "Mélangez le sucre avec le glucose.",
+            "Faites cuire le tout à 170 degrés.",
+            "Détaillez la nougatine avec des cercles pour lui donner la forme souhaitée.",
+            "Astuce : si elle durcit trop vite, passez-la quelques secondes au four pour la travailler plus facilement."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8610",
+        "title": "Feuilletine Maison (Pâte à cigarette)",
+        "description": "Apprenez à réaliser facilement de la feuilletine maison croustillante à partir d'une simple recette de pâte à cigarette, idéale pour vos entremets comme le Royal chocolat.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7515471065473109270\" data-video-id=\"7515471065473109270\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7515471065473109270\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             50 g de beurre pommade"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             50 g d'œuf (environ un œuf)"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             50 g de farine"
+            }
+        ],
+        "steps": [
+            "Dans un bol, travaillez le beurre en pommade.",
+            "Ajoutez le sucre glace et mélangez bien.",
+            "Incorporez l'œuf, puis terminez en ajoutant la farine pour obtenir une pâte homogène.",
+            "Étalez finement la pâte sur une toile de cuisson (type Silpat).",
+            "Faites cuire au four à 175°C pendant 10 minutes.",
+            "Laissez refroidir, puis émiettez la préparation pour obtenir de la feuilletine."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8535",
         "title": "Génoise super moelleuse pour gâteaux garnis",
