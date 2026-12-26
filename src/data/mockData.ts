@@ -2,11 +2,62 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 21:22:47
- * Total: 992 recettes
+ * Dernière mise à jour: 26/12/2026 22:37:37
+ * Total: 993 recettes
  */
-export const exportSyncId = "1798320167519";
+export const exportSyncId = "1798324657796";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8635",
+        "title": "Namelaka au chocolat noir",
+        "description": "Une délicieuse crème namelaka au chocolat noir, ultra crémeuse et fondante, facile à réaliser et parfaite pour accompagner vos desserts.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714777362914659617\" data-video-id=\"7714777362914659617\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714777362914659617\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             3 feuilles de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             125 g de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             20 g de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200 g de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de lait"
+            }
+        ],
+        "steps": [
+            "Faites tremper les feuilles de gélatine dans de l'eau froide.",
+            "Faites chauffer le lait avec le miel dans une casserole jusqu'à ébullition.",
+            "Hors du feu, incorporez les feuilles de gélatine essorées dans le lait chaud et mélangez bien pour les faire fondre.",
+            "Versez progressivement le mélange chaud sur le chocolat noir afin de le faire fondre, puis mélangez jusqu'à obtenir une texture brillante.",
+            "Ajoutez la crème bien froide et mélangez à nouveau.",
+            "Filmez la préparation au contact avec un film alimentaire et placez au réfrigérateur ou au congélateur pendant 2 à 3 heures pour laisser la crème prendre.",
+            "Détendez légèrement la crème avant de l'utiliser."
+        ],
+        "tags": [
+            "Desserts",
+            "France",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8565",
         "title": "Pâte feuilletée facile",
