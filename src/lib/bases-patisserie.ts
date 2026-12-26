@@ -32,6 +32,10 @@ const IDS_BASES = new Set<string>([
     '8515', // Fondant pâtissier
     '8517', // Curd aux framboises
     '8519', // Pain de Gênes
+    '8535', // Génoise super moelleuse pour gâteaux garnis
+    '8539', // Crème au beurre russe pour layer cakes
+    '8495', // Mousse bavaroise au chocolat noir
+    '8253', // Caramel 13.0 (rangé en Desserts)
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
