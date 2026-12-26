@@ -1,20 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVryu6e/",
-      "country": "Portugal",
-      "timestamp": "2026-12-26T10:52:48.446Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdCLg5U9/",
-      "country": "Desserts",
-      "timestamp": "2026-10-05T16:03:56.892Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-10-05T16:04:55.832Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZGdC24sDn/",
       "country": "Tarte",
@@ -168,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-26T10:48:42.159Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVryu6e/",
+      "country": "Portugal",
+      "timestamp": "2026-12-26T10:52:48.446Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-26T10:53:59.641Z"
     }
   ]
 }
