@@ -1,20 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVrJTPg/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T11:09:43.029Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdCSwYVA/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-10-11T15:52:16.468Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-10-11T15:53:25.838Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZGdCS76GU/",
       "country": "Simplissime",
@@ -168,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-26T10:55:45.938Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVrJTPg/",
+      "country": "Pâtisserie",
+      "timestamp": "2026-12-26T11:09:43.029Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-26T11:10:50.020Z"
     }
   ]
 }
