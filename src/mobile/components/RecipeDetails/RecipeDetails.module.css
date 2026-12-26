@@ -76,7 +76,8 @@
    étaient autrefois une marge noire au-dessus, dans RecipeSheet). */
 @media (max-width: 1023px) {
     .modalMode .heroNewLayout {
-        padding-top: 60px !important;
+        /* 84 px : la croix (top 18 + 52) tient au-dessus de la photo, sans la toucher. */
+        padding-top: 84px !important;
     }
 }
 
