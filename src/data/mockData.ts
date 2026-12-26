@@ -2,11 +2,383 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 11:23:04
- * Total: 967 recettes
+ * Dernière mise à jour: 26/12/2026 11:38:07
+ * Total: 971 recettes
  */
-export const exportSyncId = "1798284184734";
+export const exportSyncId = "1798285087407";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8561",
+        "title": "Petits tirs d'aubergines farcies au bœuf gratinés",
+        "description": "Un délicieux plat familial cuit au four composé de rondelles d'aubergines précuites alternées avec une savoureuse farce de bœuf haché, le tout nappé d'une sauce tomate et gratiné au fromage.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7721863560053263638\" data-video-id=\"7721863560053263638\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7721863560053263638\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍆\n             2 grandes aubergines"
+            },
+            {
+                "quantity": "",
+                "name": "🥩\n             300 g de bœuf haché"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 poivron vert"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 poivron rouge"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             2 gousses d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🍅\n             1 cuillère à café de concentré de tomate"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 cuillère à café de concentré de poivron"
+            },
+            {
+                "quantity": "",
+                "name": "🍅\n             1 petite tasse de coulis de tomate"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de paprika en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             ½ cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             ½ cuillère à café de poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             ½ cuillère à café de cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Fromage râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             Pour la sauce : 250 ml d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Pour la sauce : 2 à 3 cuillères à soupe d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🍅\n             Pour la sauce : 1 cuillère à café de concentré de tomate"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Pour la sauce : Sel et poivre"
+            }
+        ],
+        "steps": [
+            "Couper les aubergines en rondelles de 0,5 cm d'épaisseur, les laisser tremper 15 minutes dans de l'eau salée, puis les sécher.",
+            "Badigeonner les rondelles d'huile et les précuire au four à 200 °C pendant environ 20 minutes.",
+            "Faire revenir la viande hachée. Ajouter les oignons, les poivrons et l'ail. Incorporer le concentré de tomate, le concentré de poivron, le coulis de tomate et les épices. Terminer en mélangeant le persil.",
+            "Empiler les rondelles d'aubergines en alternant avec la viande hachée et le fromage sur trois couches pour former 4 petits tours.",
+            "Porter brièvement à ébullition les ingrédients de la sauce et les verser sur les tours d'aubergines.",
+            "Faire cuire au four à 200 °C pendant 20 à 25 minutes supplémentaires."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Gratins",
+            "Orient",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8559",
+        "title": "Sauce César maison",
+        "description": "Une sauce César maison rapide et savoureuse, préparée avec des filets d'anchois, du parmesan et une émulsion d'œufs et d'huile.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "sauces",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7711058386044964128\" data-video-id=\"7711058386044964128\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7711058386044964128\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             2 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             4 filets d'anchois marinés à l'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             3 gousses d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             1 c.à.s de moutarde"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'un demi-citron"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             200ml d'huile neutre"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             60g de parmesan"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             Un peu d'eau froide si besoin"
+            }
+        ],
+        "steps": [
+            "Placez les jaunes d'œufs, les filets d'anchois marinés, les gousses d'ail, la cuillère à soupe de moutarde et le jus de citron dans un bocal.",
+            "Mixez l'ensemble des ingrédients.",
+            "Versez l'huile neutre en filet tout en continuant de mixer, comme pour une mayonnaise.",
+            "Dès que la sauce commence à prendre au fond du bocal, remontez doucement le mixeur en faisant des petits va-et-vient pour l'épaissir.",
+            "Coupez le parmesan en morceaux, ajoutez-le directement dans la sauce et mixez à nouveau jusqu'à obtention d'une texture bien lisse.",
+            "Ajoutez un peu d'eau froide si la sauce devient trop épaisse."
+        ],
+        "tags": [
+            "Healthy",
+            "Pas cher",
+            "Sauces",
+            "USA"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8557",
+        "title": "Wontons au poulet et aux crevettes avec sauce pimentée",
+        "description": "Délicieux wontons farcis au poulet et aux crevettes, accompagnés d'une sauce piquante savoureuse et parfaits à déguster seuls ou dans un bouillon.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7713993418208185633\" data-video-id=\"7713993418208185633\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7713993418208185633\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             150 g de poulet haché"
+            },
+            {
+                "quantity": "",
+                "name": "🦐\n             100 g de crevettes crues hachées"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à café de gingembre frais"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 branche d'oignon vert"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             2 c. à soupe de sauce soja"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 c. à soupe d'huile de sésame"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1/2 c. à café de poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Feuilles pour raviolis (wonton)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Eau"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             2 c. à café d'huile pimentée (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             2 c. à soupe de sauce soja (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 c. à café d'huile de sésame (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🍚\n             1 c. à café de vinaigre de riz (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 c. à café de sucre (pour la sauce)"
+            }
+        ],
+        "steps": [
+            "Hachez la viande de poulet et les crevettes crues. Pelez et hachez l'ail, le gingembre frais et l'oignon vert.",
+            "Mettez le tout dans un bol, ajoutez la sauce soja, l'huile de sésame et le poivre, puis mélangez bien pour obtenir la farce.",
+            "Placez une portion de farce au centre de chaque feuille de wonton. Moulez les côtés avec un peu d'eau, pliez en triangle et appuyez bien pour fermer.",
+            "Moulez deux extrémités de la forme obtenue et soudez-les ensemble.",
+            "Plongez les wontons dans de l'eau bouillante et laissez-les cuire pendant 6 minutes.",
+            "Préparez la sauce en mélangeant l'huile pimentée, la sauce soja, l'huile de sésame, le vinaigre de riz et le sucre.",
+            "Servez les wontons chauds avec la sauce pimentée, ou dégustez-les dans un bouillon de poulet avec un peu de cibette sur le dessus."
+        ],
+        "tags": [
+            "Asie",
+            "épicé",
+            "Poissons et crustacés",
+            "Soupes",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8555",
+        "title": "Poulet miel et sriracha crémeux avec son pak choï",
+        "description": "Un délicieux plat de poulet ultra crémeux et légèrement pimenté au miel et à la sriracha, servi avec du pak choï et du riz jasmin, parfait pour un repas savoureux et équilibré.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7720649665447890178\" data-video-id=\"7720649665447890178\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7720649665447890178\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             400 g de hauts de cuisse de poulet désossés et sans peau"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile en spray"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             15 g de sauce soja"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             30 g de sauce sriracha"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             20 g de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 cuillère à café d'ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 cuillère à café d'oignon en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🍗\n             150 ml de bouillon de poulet dégraissé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150 ml de lait de coco allégé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             50 ml de crème à 7 %"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             10 g de Maïzena"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             400 g de pak choï"
+            },
+            {
+                "quantity": "",
+                "name": "🍚\n             80 g de riz jasmin cru par personne"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             Oignons verts (optionnel)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Graines de sésame (optionnel)"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Huile pimentée croustillante (crispy chili oil) (optionnel)"
+            }
+        ],
+        "steps": [
+            "Dans une poêle bien chaude avec de l'huile en spray, faites dorer les hauts de cuisse de poulet assaisonnés de sel et de poivre des deux côtés, puis réservez-les.",
+            "Déglacez la poêle avec la sauce soja en grattant bien les sucs.",
+            "Ajoutez la sauce sriracha, le miel, l'ail en poudre et l'oignon en poudre, puis mélangez et laissez frémir un instant.",
+            "Versez le bouillon de poulet dégraissé, le lait de coco allégé et la crème à 7 %.",
+            "Remettez le poulet dans la sauce et laissez mijoter à couvert jusqu'à ce qu'il soit cuit à cœur.",
+            "Diluez la Maïzena dans un peu d'eau froide et incorporez-la progressivement à la sauce pour l'épaissir.",
+            "Coupez le pak choï dans la longueur, rincez-le et faites-le toaster côté coupé dans une poêle avec de l'huile en spray, puis ajoutez un fond d'eau et laissez cuire 4 minutes à couvert.",
+            "Dressez dans l'assiette avec le riz jasmin, le pak choï, le poulet tranché et nappez généreusement de sauce."
+        ],
+        "tags": [
+            "Asie",
+            "épicé",
+            "Healthy",
+            "minceur"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8553",
         "title": "Soupe de mini raviolis réconfortante",
