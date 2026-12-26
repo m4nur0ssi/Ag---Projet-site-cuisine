@@ -7280,3 +7280,22 @@
 @media (max-width: 759px) {
     .heroPoster { aspect-ratio: 2 / 3; border-radius: 28px; }
 }
+
+/* Accueil téléphone — le héros occupe TOUT le premier écran : la feuille de
+   contenu ne le chevauche plus (elle dépassait de 30 px, ses premiers mots
+   apparaissaient derrière la barre du bas). Les blocs — photo, titre, méta,
+   hashtags — sont espacés, et le texte se cale à 14 px au-dessus de la barre. */
+@media (max-width: 759px) {
+    .sheet { margin-top: 0; }
+    .heroContent { gap: 22px; }
+    .heroInfoSlot > .heroInfo { gap: 14px; }
+    .heroInfoSlot {
+        height: calc(2 * 1.08 * clamp(20px, 6.2vw, 28px) + 17px + 40px + 2 * 14px + 4px);
+    }
+}
+@media (max-width: 759px) and (max-height: 730px) {
+    .heroContent { gap: 16px; }
+    .heroInfoSlot {
+        height: calc(2 * 1.08 * clamp(18px, 5.7vw, 25px) + 16px + 36px + 2 * 14px + 4px);
+    }
+}
