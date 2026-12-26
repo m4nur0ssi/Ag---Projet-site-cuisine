@@ -1,9 +1,9 @@
 {
-  "lastSync": "2026-12-26T11:08:04Z",
+  "lastSync": "2026-12-26T11:24:28Z",
   "trigger": "repository_dispatch",
   "action": "wp_recipe_updated",
-  "postId": "8545",
+  "postId": "8551",
   "mode": "recent",
   "status": "success",
-  "ts": 1798283284
+  "ts": 1798284268
 }

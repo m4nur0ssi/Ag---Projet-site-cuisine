@@ -2,11 +2,346 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 11:06:42
- * Total: 963 recettes
+ * Dernière mise à jour: 26/12/2026 11:23:04
+ * Total: 967 recettes
  */
-export const exportSyncId = "1798283202613";
+export const exportSyncId = "1798284184734";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8553",
+        "title": "Soupe de mini raviolis réconfortante",
+        "description": "Une soupe ultra réconfortante aux mini raviolis, légumes et bouillon, prête en moins de 20 minutes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7709929327286029600\" data-video-id=\"7709929327286029600\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7709929327286029600\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             250 à 300 g de mini raviolis frais"
+            },
+            {
+                "quantity": "",
+                "name": "🥕\n             1 grosse carotte"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 branche de céleri"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 échalote"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             700 ml de bouillon de légumes"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             10 cl de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             20 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 filet d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'un demi-citron"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Du persil frais"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Du parmesan râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel et poivre"
+            }
+        ],
+        "steps": [
+            "Faites revenir l'échalote émincée, les carottes et le céleri coupés en petits morceaux dans un filet d'huile d'olive et le beurre jusqu'à ce qu'ils soient légèrement dorés.",
+            "Ajoutez le bouillon de légumes, le persil ciselé et un filet de jus de citron, puis laissez mijoter pendant 5 minutes.",
+            "Ajoutez la crème liquide et mélangez bien.",
+            "Incorporez les mini raviolis frais et laissez cuire selon les indications du paquet.",
+            "Servez bien chaud avec un filet d'huile d'olive, un peu de jus de citron, du persil frais et une généreuse dose de parmesan."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Italie",
+            "Pas cher",
+            "Soupes",
+            "Végé",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8551",
+        "title": "Nems au poulet croustillants",
+        "description": "De délicieux nems au poulet croustillants et faits maison, accompagnés de leur sauce traditionnelle.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7300251788807032096\" data-video-id=\"7300251788807032096\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7300251788807032096\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍚\n             12 galettes de riz (diamètre 16 cm)"
+            },
+            {
+                "quantity": "",
+                "name": "🍗\n             180 g de blancs de poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             4 g de champignons noirs (poids sec)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15 g de vermicelles transparents (poids sec)"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1/2 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥕\n             50 g de carottes"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             40 g de germes de soja"
+            },
+            {
+                "quantity": "",
+                "name": "🫘\n             1 cuillère à soupe de sauce poisson"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel et poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à soupe de sucre (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             6 cuillères à soupe d'eau (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🫘\n             2 cuillères à soupe de sauce poisson (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 cuillère à soupe de vinaigre blanc (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 petit piment rouge (pour la sauce)"
+            },
+            {
+                "quantity": "",
+                "name": "🥕\n             1 pincée de carottes finement râpées (pour la sauce)"
+            }
+        ],
+        "steps": [
+            "Découpez les blancs de poulet en gros cubes, hachez-les et transférez-les dans un saladier.",
+            "Ajoutez les carottes râpées (pensez à bien les essorer avant), l'oignon ciselé, les champignons noirs réhydratés et coupés en julienne, les vermicelles transparents réhydratés et coupés d'environ 2 cm de long, ainsi que les germes de soja.",
+            "Assaisonnez avec du sel, du poivre et une cuillère à soupe de sauce poisson. Mélangez bien l'ensemble.",
+            "Disposez un torchon humidifié sur votre plan de travail.",
+            "Humidifiez une galette de riz dans de l'eau tiède, puis déposez-la côté lisse contre le torchon. Passez votre main dessus pour retirer l'excès d'eau.",
+            "Placez une cuillère à soupe de farce à un centimètre et demi du bord et étalez-la sur une longueur d'environ 7 cm.",
+            "Rabattez chaque côté de la galette perpendiculairement à la farce, puis enroulez en pressant légèrement vers l'intérieur.",
+            "Pour la première cuisson, plongez les nems dans de l'huile à 150 °C pendant 6 à 7 minutes. S'ils se collent entre eux, n'y touchez pas, vous pourrez les séparer facilement après 3 minutes de cuisson.",
+            "Retirez les nems et laissez-les refroidir une bonne dizaine de minutes.",
+            "Faites-les dorer une seconde fois dans de l'huile à 180 °C pendant 3 à 4 minutes environ.",
+            "Préparez la sauce : mélangez l'eau, la sauce poisson, le sucre, le vinaigre blanc, la gousse d'ail écrasée, la pincée de carottes râpées et le piment. Dissolvez le sucre et servez avec les nems."
+        ],
+        "tags": [
+            "Asie",
+            "épicé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8549",
+        "title": "Pommes de terre braisées façon coréenne",
+        "description": "Découvrez ces délicieuses pommes de terre fondantes et caramélisées, cuites à la poêle avec une sauce soja et de l'huile de sésame.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722544581518052641\" data-video-id=\"7722544581518052641\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722544581518052641\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             450 g de pommes de terre (idéalement grenailles)"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             3 càs de sauce soja claire"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 càs d'huile de sésame"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             2 càs de sirop de maïs ou de riz (ou du miel)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 càs de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 càs d'ail haché"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 càs de graines de sésame blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 branche de cébette"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             15 cl d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Option : 1 càs de piment en poudre coréen (gochugaru) ou de gochujang"
+            }
+        ],
+        "steps": [
+            "Découpez les pommes de terre en gros cubes de la taille d'une bouchée.",
+            "Coupez la branche de cébette en fines rondelles.",
+            "Hachez l'équivalent d'une cuillère à soupe d'ail.",
+            "Toastez une petite cuillère à soupe de graines de sésame blanc, puis réservez.",
+            "Dans une sauteuse à feu moyen, ajoutez une bonne cuillère à soupe d'huile et faites dorer les pommes de terre pendant 4 à 5 minutes.",
+            "Ajoutez l'eau, la sauce soja, le sucre et le sirop de maïs ou de riz (ou le miel).",
+            "Couvrez et laissez cuire une petite dizaine de minutes.",
+            "Après les 10 minutes, ajoutez l'ail haché et éventuellement le piment coréen (gochugaru ou gochujang).",
+            "Mélangez l'ensemble et laissez réduire le jus jusqu'à ce qu'il devienne sirupeux.",
+            "Incorporez la majeure partie des graines de sésame en gardant une grosse pincée.",
+            "Dressez en parsemant du reste de graines de sésame et de rondelles de cébette, puis terminez avec une cuillère à café d'huile de sésame."
+        ],
+        "tags": [
+            "Asie",
+            "épicé",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8547",
+        "title": "Beignets de crevettes croustillants",
+        "description": "Des crevettes enrobées d'une panure ultra fine et légère, frites à la perfection pour un croustillant irrésistible.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722530915217378599\" data-video-id=\"7722530915217378599\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722530915217378599\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🦐\n             12 crevettes crues"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Sauce aigre-douce"
+            },
+            {
+                "quantity": "",
+                "name": "🍎\n             70 g de fécule de pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             20 g de maïzena"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1/2 sachet de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             50 ml d'huile"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             2 blancs d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 cuillère à soupe de vinaigre blanc"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             1 cuillère à soupe d'eau froide"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Paprika"
+            }
+        ],
+        "steps": [
+            "Décortiquez et déveinez les crevettes en gardant la queue, puis assaisonnez-les avec du sel, du poivre et du paprika.",
+            "Dans un bol, mélangez tous les ingrédients pour préparer la pâte à beignet.",
+            "Trempez chaque crevette dans la préparation pour bien les enrober.",
+            "Plongez les crevettes directement dans la friture pendant environ 30 secondes de chaque côté.",
+            "Dégustez bien chaud avec de la sauce aigre-douce."
+        ],
+        "tags": [
+            "Asie",
+            "Noël",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8545",
         "title": "Accras de crevettes",
