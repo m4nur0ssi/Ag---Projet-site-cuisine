@@ -36,6 +36,21 @@ const IDS_BASES = new Set<string>([
     '8539', // Crème au beurre russe pour layer cakes
     '8495', // Mousse bavaroise au chocolat noir
     '8253', // Caramel 13.0 (rangé en Desserts)
+    '8565', // Pâte feuilletée facile
+    '8567', // Biscuit à la cuillère
+    '8569', // Meringue italienne parfaite
+    '8571', // Pâte sablée artisanale
+    '8573', // Dacquoise à la noisette
+    '8575', // Crème mousseline pralinée
+    '8577', // Crème d'amande à la pistache
+    '8579', // Pâte d'amande maison
+    '8581', // Chantilly maison au mascarpone et à la vanille
+    '8583', // Crème au beurre à la meringue italienne
+    '8585', // Crème Chiboust
+    '8587', // Gâteau de Savoie
+    '8589', // Savarin aux fruits rouges
+    '8591', // Meringue française classique
+    '8593', // Meringue suisse
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
