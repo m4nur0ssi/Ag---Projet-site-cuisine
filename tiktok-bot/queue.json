@@ -1,20 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVrj8h5/",
-      "country": "Accompagnements",
-      "timestamp": "2026-12-26T10:45:16.007Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdCL3vxV/",
-      "country": "Desserts",
-      "timestamp": "2026-10-05T16:00:43.213Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-10-05T16:02:50.812Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZGdCLg5U9/",
       "country": "Desserts",
@@ -168,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-26T10:36:47.012Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVrj8h5/",
+      "country": "Accompagnements",
+      "timestamp": "2026-12-26T10:45:16.007Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-26T10:48:42.159Z"
     }
   ]
 }
