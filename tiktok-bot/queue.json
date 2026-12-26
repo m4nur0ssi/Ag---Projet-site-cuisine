@@ -1,16 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVh5egH/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T22:22:04.893Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVhaLty/",
-      "country": "Desserts",
-      "timestamp": "2026-12-26T22:22:20.977Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://youtube.com/watch?v=IiszoWaILAI&si=Fs5XOjC4rGDLeobe",
