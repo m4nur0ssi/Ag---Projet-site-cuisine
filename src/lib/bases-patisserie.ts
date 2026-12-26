@@ -51,6 +51,10 @@ const IDS_BASES = new Set<string>([
     '8589', // Savarin aux fruits rouges
     '8591', // Meringue française classique
     '8593', // Meringue suisse
+    '8610', // Feuilletine maison (pâte à cigarette)
+    '8612', // Nougatine aux amandes
+    '8614', // Gel de fruits rouges pour entremets
+    '8616', // Glaçage miroir au chocolat sans glucose
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
