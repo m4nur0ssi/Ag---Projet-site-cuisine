@@ -7314,3 +7314,11 @@
         gap: 24px;
     }
 }
+
+/* Héros : jamais plus court que l'écran visible (voir Hero dans TVHome), et le
+   texte se cale à 14 px au-dessus de la barre du bas (72 px, posée à ¼ de la
+   zone sûre du bord). */
+@media (max-width: 759px) {
+    .heroSticky { height: max(100svh, var(--hero-h, 0px)); }
+    .heroContent { padding-bottom: calc(env(safe-area-inset-bottom, 0px) * 0.25 + 86px); }
+}

@@ -1569,10 +1569,44 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
         setIndex((i) => (i + dir + recipes.length) % recipes.length);
     };
 
+    /*
+     * Hauteur du héros = hauteur VISIBLE de l'écran. `100svh` peut être plus court
+     * que l'écran (sur iPhone installé, il perd la zone de la barre d'état) : le
+     * héros s'arrêtait alors ~60 px trop haut, le texte flottait loin de la
+     * barre du bas et le début de la feuille de contenu passait derrière elle.
+     * On lit la hauteur d'un élément fixe de 100 % — celle que voit la barre du
+     * bas — et on ne la remet à jour que si la LARGEUR change (rotation), pas
+     * quand la barre d'adresse de Safari se replie.
+     */
+    const [hauteurFixe, setHauteurFixe] = useState<number | null>(null);
+    useEffect(() => {
+        const sonde = document.createElement('div');
+        sonde.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100%;visibility:hidden;pointer-events:none';
+        document.body.appendChild(sonde);
+        let largeur = window.innerWidth;
+        const mesurer = () => setHauteurFixe(sonde.offsetHeight || null);
+        const surTaille = () => {
+            if (window.innerWidth === largeur) return;
+            largeur = window.innerWidth;
+            mesurer();
+        };
+        mesurer();
+        window.addEventListener('resize', surTaille);
+        window.addEventListener('orientationchange', surTaille);
+        return () => {
+            window.removeEventListener('resize', surTaille);
+            window.removeEventListener('orientationchange', surTaille);
+            sonde.remove();
+        };
+    }, []);
+
     if (!current) return null;
 
     return (
-        <div className={styles.heroSticky}>
+        <div
+            className={styles.heroSticky}
+            style={hauteurFixe ? ({ '--hero-h': `${hauteurFixe}px` } as React.CSSProperties) : undefined}
+        >
             {/* Fond : la photo de l'affiche active, noyée de flou. Ce n'est plus
                 elle qu'on balaye — c'est la galerie, en dessous. */}
             <motion.div className={styles.heroLayer} style={{ scale: heroScale, y: heroY }}>
