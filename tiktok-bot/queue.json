@@ -1,26 +1,6 @@
 {
   "queue": [
     {
-      "videoUrl": "https://vm.tiktok.com/ZGdVhBeda/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T18:04:38.921Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVhSyEC/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T18:05:06.098Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVhkPtw/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T18:05:44.153Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVh8uGA/",
-      "country": "Pâtisserie",
-      "timestamp": "2026-12-26T18:06:02.240Z"
-    },
-    {
       "videoUrl": "https://vm.tiktok.com/ZGdVhDAtn/",
       "country": "Pâtisserie",
       "timestamp": "2026-12-26T18:06:26.863Z"
@@ -32,14 +12,6 @@
     }
   ],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZN8fhYqQB/",
-      "country": "C'est l'hiver",
-      "timestamp": "2026-11-06T08:36:09.243Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-11-06T08:37:20.381Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZN8fGQ44p/",
       "country": "Pâtisserie",
@@ -193,6 +165,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-11-02T07:45:48.474Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVhSyEC/",
+      "country": "Pâtisserie",
+      "timestamp": "2026-12-26T18:05:06.098Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-26T18:08:04.273Z"
     }
   ]
 }
