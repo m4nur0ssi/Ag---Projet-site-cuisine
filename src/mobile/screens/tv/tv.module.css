@@ -7231,3 +7231,22 @@
     cursor: pointer;
 }
 .spColonnePlus:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Accueil téléphone : photos du carrousel plus grandes. La largeur n'est plus
+   bridée à 250 px (c'est elle qui rognait l'affiche), l'écart entre la bande et
+   le texte est resserré, et l'affiche active déborde un peu de sa boîte. Le
+   texte garde son emplacement à hauteur fixe : seule la place perdue en
+   marges est rendue aux photos. */
+@media (max-width: 759px) {
+    .heroContent { gap: 12px; }
+    .heroPoster { max-width: 340px; max-height: 460px; transform: scale(0.78); }
+    .heroPosterOn { transform: scale(1.06); }
+    .heroInfoSlot {
+        height: calc(26px + 3 * 1.08 * clamp(20px, 6.2vw, 28px) + 17px + 40px + 3 * 8px + 4px);
+    }
+}
+@media (max-width: 759px) and (max-height: 730px) {
+    .heroInfoSlot {
+        height: calc(26px + 3 * 1.08 * clamp(18px, 5.7vw, 25px) + 16px + 36px + 3 * 8px + 4px);
+    }
+}

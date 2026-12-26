@@ -168,6 +168,9 @@ const timeLabel = (r: Recipe) => formatMinutes(totalMinutes(r));
 
 const RecipeSheet = dynamic(() => import('@/mobile/components/RecipeSheet/RecipeSheet'), { ssr: false });
 const FavoriteButton = dynamic(() => import('@/mobile/components/FavoriteButton/FavoriteButton'), { ssr: false });
+import { tagsSpeciaux } from '@/lib/bases-patisserie';
+/** Les pays s'affichent en drapeau sur la fiche, jamais en hashtag : le héros fait de même. */
+const TAGS_PAYS = new Set(['france', 'italie', 'espagne', 'grece', 'portugal', 'liban', 'usa', 'mexique', 'orient', 'autre']);
 // Porte le panneau de connexion : sans lui, le cœur d'un visiteur déconnecté
 // émet `magic-open-auth` dans le vide (AuthButton ignore l'event s'il est masqué).
 const AuthButton = dynamic(() => import('@/mobile/components/AuthButton/AuthButton'), { ssr: false });
@@ -1743,7 +1746,7 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
                             {/* Les hashtags remplacent « Voir la recette » : la photo ouvre
                                 déjà la fiche, eux ouvrent la catégorie entière. */}
                             <div className={styles.heroTagsSplit}>
-                                {(current.tags || []).slice(0, 3).map((t: string) => (
+                                {tagsSpeciaux(current, (current.tags || []).filter((t: string) => !TAGS_PAYS.has(t.toLowerCase()))).slice(0, 2).map((t: string) => (
                                     <button key={t} className={styles.heroTagChip} onClick={() => { haptic(8); ouvrirTag(t); }}>
                                         #{t.toUpperCase()}
                                     </button>
