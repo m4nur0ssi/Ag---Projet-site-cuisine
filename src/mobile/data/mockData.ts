@@ -2,11 +2,435 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 22:37:37
- * Total: 993 recettes
+ * Dernière mise à jour: 26/12/2026 22:55:21
+ * Total: 995 recettes
  */
-export const exportSyncId = "1798324657796";
+export const exportSyncId = "1798325721640";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8610",
+        "title": "Feuilletine Maison (Pâte à cigarette)",
+        "description": "Apprenez à réaliser facilement de la feuilletine maison croustillante à partir d'une simple recette de pâte à cigarette, idéale pour vos entremets comme le Royal chocolat.",
+        "image": "/recipes-ia/8610-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7515471065473109270\" data-video-id=\"7515471065473109270\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7515471065473109270\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             50 g de beurre pommade"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre glace"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             50 g d'œuf (environ un œuf)"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             50 g de farine"
+            }
+        ],
+        "steps": [
+            "Dans un bol, travaillez le beurre en pommade.",
+            "Ajoutez le sucre glace et mélangez bien.",
+            "Incorporez l'œuf, puis terminez en ajoutant la farine pour obtenir une pâte homogène.",
+            "Étalez finement la pâte sur une toile de cuisson (type Silpat).",
+            "Faites cuire au four à 175°C pendant 10 minutes.",
+            "Laissez refroidir, puis émiettez la préparation pour obtenir de la feuilletine."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8612",
+        "title": "Nougatine aux amandes",
+        "description": "Découvrez la recette traditionnelle de la nougatine aux amandes à base de sucre, de glucose et de beurre.",
+        "image": "/recipes-ia/8612-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7375605080629710085\" data-video-id=\"7375605080629710085\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7375605080629710085\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             1 kg de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 kg de glucose"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             700 g de beurre"
+            }
+        ],
+        "steps": [
+            "Mélangez le sucre avec le glucose.",
+            "Faites cuire le tout à 170 degrés.",
+            "Détaillez la nougatine avec des cercles pour lui donner la forme souhaitée.",
+            "Astuce : si elle durcit trop vite, passez-la quelques secondes au four pour la travailler plus facilement."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8614",
+        "title": "Gel de fruits rouges onctueux pour entremets",
+        "description": "Un gel de fruits rouges ultra-onctueux et concentré en goût, idéal pour l'insertion dans les entremets et pâtisseries.",
+        "image": "/recipes-ia/8614-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7646074010807061792\" data-video-id=\"7646074010807061792\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7646074010807061792\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍇\n             400 g de framboises"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 g de myrtilles"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre (1)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 g de pectine NH"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             10 g de sucre (2)"
+            },
+            {
+                "quantity": "",
+                "name": "🍇\n             200 g de framboises entières"
+            }
+        ],
+        "steps": [
+            "Placez les fruits rouges et le sucre (1) dans un saladier, puis couvrez d'un film plastique ou d'un couvercle.",
+            "Faites cuire au bain-marie pendant 30 à 45 minutes à feu doux pour que les fruits rejettent tout leur jus.",
+            "Récupérez 300 g de ce jus concentré et faites-le bouillir pendant 1 minute avec le sucre (2) et la pectine NH.",
+            "Versez le tout dans un récipient à fond large pour accélérer le refroidissement, puis laissez reposer au frais environ 30 minutes.",
+            "Mixez la préparation obtenue pour obtenir un gel parfaitement lisse."
+        ],
+        "tags": [
+            "France",
+            "Healthy",
+            "Pas cher",
+            "pâtisserie",
+            "Sans Gluten",
+            "Sans lactose"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8616",
+        "title": "Glaçage miroir au chocolat sans glucose",
+        "description": "Un glaçage miroir ultra brillant réalisé sans chocolat en tablette, sans glucose et sans lait concentré, avec seulement 5 ingrédients à base de cacao en poudre.",
+        "image": "/recipes-ia/8616-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7721797340025163047\" data-video-id=\"7721797340025163047\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7721797340025163047\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "💧\n             180 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150 g de crème liquide"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             330 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             120 g de cacao non sucré"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             14 g de gélatine"
+            }
+        ],
+        "steps": [
+            "Réhydratez la gélatine dans de l'eau froide.",
+            "Portez l'eau à ébullition dans une casserole, puis ajoutez le sucre et la crème liquide. Mélangez bien jusqu'à dissolution complète du sucre.",
+            "Hors du feu, ajoutez la gélatine réhydratée et le cacao en poudre non sucré tamisé.",
+            "Transférez le tout dans un récipient haut et étroit, puis mixez au mixeur plongeant en inclinant légèrement la tête et en la maintenant immergée pour éviter d'incorporer de l'air.",
+            "Si nécessaire, passez le glaçage au tamis pour éliminer les bulles restantes.",
+            "Utilisez le glaçage à 37 °C sur un entremets ou une bûche impérativement congelés."
+        ],
+        "tags": [
+            "France",
+            "Noël",
+            "pâtisserie",
+            "Sans Gluten"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8618",
+        "title": "Feuilletés aux poireaux et à la viande hachée",
+        "description": "De délicieux feuilletés croustillants garnis de poireaux fondants à la crème, de viande hachée épicée et de fromage râpé, parfaits pour accompagner vos soupes d'automne et d'hiver.",
+        "image": "/recipes-ia/8618-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7704005692818066720\" data-video-id=\"7704005692818066720\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7704005692818066720\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             300 g de viande hachée"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍐\n             2 blancs de poireaux"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à café de graines de cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 c. à soupe d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 c. à café de poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 c. à café de pâte d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Thym séché"
+            },
+            {
+                "quantity": "",
+                "name": "🍝\n             2 pâtes feuilletées prêtes à dérouler"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             Un peu de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Fromage râpé"
+            }
+        ],
+        "steps": [
+            "Découpez les poireaux.",
+            "Faites-les revenir dans une poêle avec un filet d'huile d'olive, les oignons finement coupés, du cumin, du poivre noir, de la pâte d'ail et du thym séché.",
+            "Une fois les poireaux bien revenus, ajoutez du sel, une cuillère de crème fraîche et la viande hachée préalablement cuite avec ses épices.",
+            "Mélangez le tout et laissez totalement refroidir.",
+            "Disposez la farce sur des disques de pâte feuilletée taillés.",
+            "Ajoutez un petit peu de fromage râpé et refermez avec un autre disque de pâte feuilletée.",
+            "Soudez bien les bords à la fourchette.",
+            "Badigeonnez les feuilletés de dorure préparée avec un jaune d'œuf et un peu de lait.",
+            "Enfournez à 200 °C pendant 20 minutes jusqu'à obtenir une belle couleur dorée."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Pas cher",
+            "Plats",
+            "tarte",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8639",
+        "title": "Panna cotta à la cacahuète et caramel au beurre salé",
+        "description": "Une délicieuse panna cotta parfumée à la cacahuète, surmontée d'un caramel au beurre salé, de chouchous et de sarrasin grillé. Un dessert de Noël idéal et préparable à l'avance.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722574544455699764\" data-video-id=\"7722574544455699764\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722574544455699764\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             440 g de crème liquide entière (30 à 35 % MG)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             160 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 g d'agar-agar"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             4 c. à soupe de purée de cacahuète"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             2 c. à café d'extrait de vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de fleur de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Un peu d'huile neutre (pépins de raisin ou tournesol) pour les verres"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40 g de beurre salé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             20 cl de crème liquide entière (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 c. à soupe de purée de cacahuète (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de fleur de sel (si besoin)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Quelques chouchous"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Du sarrasin décortiqué et grillé"
+            }
+        ],
+        "steps": [
+            "Dans une casserole, fouettez la crème, le lait, l'agar-agar, le sucre, la purée de cacahuète, la vanille et la fleur de sel.",
+            "Portez à ébullition et maintenez-la 30 secondes en remuant.",
+            "Versez dans 4 verres légèrement huilés au pinceau, laissez tiédir, puis placez au frais au moins 3 heures.",
+            "Faites fondre le sucre à sec jusqu'à ce qu'il soit ambré.",
+            "Hors du feu, ajoutez le beurre, puis versez la crème chaude petit à petit en remuant.",
+            "Ajoutez la purée de cacahuète, remettez sur le feu et portez à ébullition, puis réservez et laissez refroidir.",
+            "Au moment de servir, démoulez ou nappez les panna cotta de caramel et ajoutez quelques chouchous et du sarrasin grillé pour le croquant."
+        ],
+        "tags": [
+            "Desserts",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8637",
+        "title": "Gel de poires",
+        "description": "Apprenez à réaliser facilement un gel de poires parfait pour accompagner et sublimer tous vos desserts de fêtes.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7712523808879545639\" data-video-id=\"7712523808879545639\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7712523808879545639\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍐\n             4 poires (soit environ 800 g)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             150 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             16 g de pectine"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'un citron"
+            }
+        ],
+        "steps": [
+            "Épluchez les poires puis coupez-les en morceaux.",
+            "Mettez les poires dans une casserole, ajoutez le jus de citron et faites cuire à feu doux pendant 5 minutes.",
+            "Mélangez bien le sucre et la pectine ensemble.",
+            "Ajoutez le mélange sucre-pectine aux poires, puis laissez cuire environ 15 à 20 minutes.",
+            "Placez la préparation dans un récipient et laissez reposer au frais le temps que le gel fige."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Healthy",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8635",
         "title": "Namelaka au chocolat noir",
@@ -844,294 +1268,6 @@ export const mockRecipes: Recipe[] = [
         ],
         "tags": [
             "France",
-            "pâtisserie"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8618",
-        "title": "Feuilletés aux poireaux et à la viande hachée",
-        "description": "De délicieux feuilletés croustillants garnis de poireaux fondants à la crème, de viande hachée épicée et de fromage râpé, parfaits pour accompagner vos soupes d'automne et d'hiver.",
-        "image": "/recipes-ia/8618-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7704005692818066720\" data-video-id=\"7704005692818066720\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7704005692818066720\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             300 g de viande hachée"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Cumin"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre noir"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🍐\n             2 blancs de poireaux"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             1 oignon"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 c. à café de graines de cumin"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             1 c. à soupe d'huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             1 c. à café de poivre noir"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             1 c. à café de pâte d'ail"
-            },
-            {
-                "quantity": "",
-                "name": "🌿\n             Thym séché"
-            },
-            {
-                "quantity": "",
-                "name": "🍝\n             2 pâtes feuilletées prêtes à dérouler"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             1 jaune d'œuf"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             Un peu de lait"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             Fromage râpé"
-            }
-        ],
-        "steps": [
-            "Découpez les poireaux.",
-            "Faites-les revenir dans une poêle avec un filet d'huile d'olive, les oignons finement coupés, du cumin, du poivre noir, de la pâte d'ail et du thym séché.",
-            "Une fois les poireaux bien revenus, ajoutez du sel, une cuillère de crème fraîche et la viande hachée préalablement cuite avec ses épices.",
-            "Mélangez le tout et laissez totalement refroidir.",
-            "Disposez la farce sur des disques de pâte feuilletée taillés.",
-            "Ajoutez un petit peu de fromage râpé et refermez avec un autre disque de pâte feuilletée.",
-            "Soudez bien les bords à la fourchette.",
-            "Badigeonnez les feuilletés de dorure préparée avec un jaune d'œuf et un peu de lait.",
-            "Enfournez à 200 °C pendant 20 minutes jusqu'à obtenir une belle couleur dorée."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "Pas cher",
-            "Plats",
-            "tarte",
-            "pates"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8616",
-        "title": "Glaçage miroir au chocolat sans glucose",
-        "description": "Un glaçage miroir ultra brillant réalisé sans chocolat en tablette, sans glucose et sans lait concentré, avec seulement 5 ingrédients à base de cacao en poudre.",
-        "image": "/recipes-ia/8616-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7721797340025163047\" data-video-id=\"7721797340025163047\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7721797340025163047\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "💧\n             180 g d'eau"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             150 g de crème liquide"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             330 g de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             120 g de cacao non sucré"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             14 g de gélatine"
-            }
-        ],
-        "steps": [
-            "Réhydratez la gélatine dans de l'eau froide.",
-            "Portez l'eau à ébullition dans une casserole, puis ajoutez le sucre et la crème liquide. Mélangez bien jusqu'à dissolution complète du sucre.",
-            "Hors du feu, ajoutez la gélatine réhydratée et le cacao en poudre non sucré tamisé.",
-            "Transférez le tout dans un récipient haut et étroit, puis mixez au mixeur plongeant en inclinant légèrement la tête et en la maintenant immergée pour éviter d'incorporer de l'air.",
-            "Si nécessaire, passez le glaçage au tamis pour éliminer les bulles restantes.",
-            "Utilisez le glaçage à 37 °C sur un entremets ou une bûche impérativement congelés."
-        ],
-        "tags": [
-            "France",
-            "Noël",
-            "pâtisserie",
-            "Sans Gluten"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8614",
-        "title": "Gel de fruits rouges onctueux pour entremets",
-        "description": "Un gel de fruits rouges ultra-onctueux et concentré en goût, idéal pour l'insertion dans les entremets et pâtisseries.",
-        "image": "/recipes-ia/8614-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7646074010807061792\" data-video-id=\"7646074010807061792\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7646074010807061792\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍇\n             400 g de framboises"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             200 g de myrtilles"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             50 g de sucre (1)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             6 g de pectine NH"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             10 g de sucre (2)"
-            },
-            {
-                "quantity": "",
-                "name": "🍇\n             200 g de framboises entières"
-            }
-        ],
-        "steps": [
-            "Placez les fruits rouges et le sucre (1) dans un saladier, puis couvrez d'un film plastique ou d'un couvercle.",
-            "Faites cuire au bain-marie pendant 30 à 45 minutes à feu doux pour que les fruits rejettent tout leur jus.",
-            "Récupérez 300 g de ce jus concentré et faites-le bouillir pendant 1 minute avec le sucre (2) et la pectine NH.",
-            "Versez le tout dans un récipient à fond large pour accélérer le refroidissement, puis laissez reposer au frais environ 30 minutes.",
-            "Mixez la préparation obtenue pour obtenir un gel parfaitement lisse."
-        ],
-        "tags": [
-            "France",
-            "Healthy",
-            "Pas cher",
-            "pâtisserie",
-            "Sans Gluten",
-            "Sans lactose"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8612",
-        "title": "Nougatine aux amandes",
-        "description": "Découvrez la recette traditionnelle de la nougatine aux amandes à base de sucre, de glucose et de beurre.",
-        "image": "/recipes-ia/8612-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7375605080629710085\" data-video-id=\"7375605080629710085\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7375605080629710085\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍯\n             1 kg de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             1 kg de glucose"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             700 g de beurre"
-            }
-        ],
-        "steps": [
-            "Mélangez le sucre avec le glucose.",
-            "Faites cuire le tout à 170 degrés.",
-            "Détaillez la nougatine avec des cercles pour lui donner la forme souhaitée.",
-            "Astuce : si elle durcit trop vite, passez-la quelques secondes au four pour la travailler plus facilement."
-        ],
-        "tags": [
-            "France",
-            "Pas cher",
-            "pâtisserie"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8610",
-        "title": "Feuilletine Maison (Pâte à cigarette)",
-        "description": "Apprenez à réaliser facilement de la feuilletine maison croustillante à partir d'une simple recette de pâte à cigarette, idéale pour vos entremets comme le Royal chocolat.",
-        "image": "/recipes-ia/8610-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7515471065473109270\" data-video-id=\"7515471065473109270\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7515471065473109270\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🧈\n             50 g de beurre pommade"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             50 g de sucre glace"
-            },
-            {
-                "quantity": "",
-                "name": "🥚\n             50 g d'œuf (environ un œuf)"
-            },
-            {
-                "quantity": "",
-                "name": "🌾\n             50 g de farine"
-            }
-        ],
-        "steps": [
-            "Dans un bol, travaillez le beurre en pommade.",
-            "Ajoutez le sucre glace et mélangez bien.",
-            "Incorporez l'œuf, puis terminez en ajoutant la farine pour obtenir une pâte homogène.",
-            "Étalez finement la pâte sur une toile de cuisson (type Silpat).",
-            "Faites cuire au four à 175°C pendant 10 minutes.",
-            "Laissez refroidir, puis émiettez la préparation pour obtenir de la feuilletine."
-        ],
-        "tags": [
-            "France",
-            "Pas cher",
             "pâtisserie"
         ],
         "isFeatured": false,
