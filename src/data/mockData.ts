@@ -2,11 +2,379 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 10:49:56
- * Total: 958 recettes
+ * Dernière mise à jour: 26/12/2026 11:06:42
+ * Total: 963 recettes
  */
-export const exportSyncId = "1798282196033";
+export const exportSyncId = "1798283202613";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8545",
+        "title": "Accras de crevettes",
+        "description": "De délicieux accras de crevettes croustillants et parfumés, parfaits pour l'apéritif, accompagnés d'une sauce créole.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "aperitifs",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722473654260485415\" data-video-id=\"7722473654260485415\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722473654260485415\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🦐\n             300 g de crevettes décortiquées"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             300 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 sachet de levure chimique"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             35 cl d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1/2 cuillère à café de poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 cuillère à café d'ail semoule"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 piment bondamanjack"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             1 cuillère à café de thym"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 à 2 branches de cive"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             4 branches de persil"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'1/2 citron vert"
+            }
+        ],
+        "steps": [
+            "Préparez les crevettes en retirant le boyau sur le dos avec la lame d'un couteau, puis hachez-les grossièrement en petits morceaux.",
+            "Dans un récipient, versez la farine et ajoutez la levure chimique.",
+            "Incorporez l'eau progressivement tout en mélangeant pour obtenir une texture un peu plus épaisse qu'une pâte à pancake.",
+            "Ajoutez la garniture et les aromates : le sel, le poivre, le thym, la cive ciselée, le persil haché, le piment égrené et haché, l'ail semoule, l'oignon émincé et le jus d'un demi-citron vert.",
+            "Mélangez bien le tout pour obtenir une belle pâte à accras homogène.",
+            "Faites chauffer un bain d'huile entre 160°C et 170°C.",
+            "À l'aide de deux petites cuillères, formez des portions de pâte et plongez-les dans l'huile chaude.",
+            "Laissez cuire les accras pendant environ 5 à 6 minutes, en les retournant à mi-cuisson (après 2 à 3 minutes).",
+            "Égouttez-les sur du papier absorbant et servez bien chaud avec une sauce créole."
+        ],
+        "tags": [
+            "Afrique",
+            "Apéritifs",
+            "épicé",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8543",
+        "title": "Souris d'agneau confites à la chermoula et gratin dauphinois",
+        "description": "Des souris d'agneau ultra fondantes marinées à la chermoula et cuites lentement en papillote, accompagnées d'un gratin dauphinois crémeux et d'un jus corsé.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7719573355648568615\" data-video-id=\"7719573355648568615\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7719573355648568615\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             4 souris d'agneau"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             4 gousses d'ail (pour la marinade)"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             2 gousses d'ail (pour le gratin)"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             ½ bouquet de coriandre"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             ½ bouquet de persil"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Jus d'un citron"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à soupe de paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à soupe de cumin"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 c. à café de piment"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             5 c. à soupe d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🍎\n             1 kg de pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             40 cl de lait entier"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             40 cl de crème liquide entière"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             30 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Noix de muscade"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Épongez les souris d'agneau avec du papier absorbant, salez-les, puis saisissez-les à feu vif sur toutes les faces dans une sauteuse ou une poêle.",
+            "Préparez la chermoula : mixez les 4 gousses d'ail avec la coriandre, le persil, le jus de citron, le paprika, le cumin, le piment, l'huile d'olive, du sel et du poivre.",
+            "Massez généreusement chaque souris d'agneau avec cette marinade.",
+            "Enveloppez chaque souris individuellement dans une feuille de papier cuisson, puis fermez hermétiquement avec du papier aluminium pour former des papillotes bien étanches.",
+            "Enfournez les papillotes à 150 °C pendant 3 heures.",
+            "Pendant ce temps, épluchez et taillez les pommes de terre en fines rondelles.",
+            "Dans une casserole, faites précuire les rondelles de pommes de terre avec le lait entier, la crème liquide, une pincée de noix de muscade, du sel et du poivre.",
+            "Frottez un plat à gratin avec une gousse d'ail coupée en deux, puis beurrez-le.",
+            "Versez la préparation aux pommes de terre dans le plat (le liquide doit arriver à hauteur) et enfournez à 160 °C pendant 1 heure.",
+            "À la sortie du four, ouvrez délicatement les papillotes et récupérez le jus de cuisson dans une casserole. Faites-le réduire à feu moyen pour obtenir une sauce bien concentrée.",
+            "Passez éventuellement les souris d'agneau quelques minutes sous le gril du four pour les faire dorer.",
+            "Dressez les souris d'agneau confites nappées de leur jus réduit, accompagnées d'une portion de gratin dauphinois."
+        ],
+        "tags": [
+            "Afrique",
+            "C'est l'hiver",
+            "épicé",
+            "Gratins",
+            "Noël",
+            "Pâques",
+            "Sans Gluten"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8541",
+        "title": "Magret de canard sauce au miel",
+        "description": "Un délicieux magret de canard cuit à la perfection avec une peau bien croustillante, nappé d'une sauce sucrée-salée au miel, au vinaigre balsamique et à la sauce soja.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7720210144021204257\" data-video-id=\"7720210144021204257\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7720210144021204257\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             1 magret de canard"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             1 cuillère à soupe de vinaigre balsamique"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             2 cuillères à soupe de sauce soja"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             1 cuillère à soupe de miel"
+            }
+        ],
+        "steps": [
+            "Parez le magret de canard en retirant l'excédent de gras.",
+            "Quadrillez le gras du magret à l'aide d'un couteau en faisant attention de ne pas toucher la chair.",
+            "Salez les deux faces du magret.",
+            "Déposez le magret côté peau dans une poêle avec un départ à froid afin de faire fondre progressivement le gras et d'obtenir une peau bien croustillante.",
+            "Préparez la sauce en mélangeant dans un petit récipient la gousse d'ail écrasée, le vinaigre balsamique, la sauce soja et le miel.",
+            "Au bout de 6 minutes, retournez le magret et faites-le colorer 1 à 2 minutes côté chair tout en l'arrosant avec le gras de cuisson.",
+            "Faites rapidement griller les côtés du magret avant de le réserver quelques instants.",
+            "Retirez l'excédent de gras de la poêle, versez la sauce pour récupérer les sucs de cuisson et laissez légèrement réduire.",
+            "Coupez le feu puis arrosez le magret avec la sauce pour obtenir un beau glaçage."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8539",
+        "title": "Crème au beurre russe pour layer cakes",
+        "description": "Une crème au beurre russe onctueuse et parfaite pour lisser tous vos layer cakes et gâteaux d'anniversaire.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722924263065308455\" data-video-id=\"7722924263065308455\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722924263065308455\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             500 g de beurre mou (82% de matière grasse)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             305 g de lait concentré sucré (1 pot)"
+            }
+        ],
+        "steps": [
+            "Mettez le beurre bien ramolli dans la cuve du batteur et battez pendant 5 minutes.",
+            "Raclez les bords de la cuve, puis remettez à battre pendant 10 minutes.",
+            "Raclez à nouveau les bords et battez encore pendant 10 minutes pour bien faire blanchir l'appareil.",
+            "Ajoutez le lait concentré sucré et incorporez-le délicatement à l'aide d'une maryse.",
+            "Remettez le tout au batteur pendant 10 grosses minutes.",
+            "Raclez les bords une dernière fois et battez à vitesse moyenne pendant 5 minutes afin d'éliminer toutes les bulles d'air."
+        ],
+        "tags": [
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8537",
+        "title": "Millefeuilles de pommes de terre à la harissa et au parmesan",
+        "description": "De délicieux petits millefeuilles de pommes de terre fondants à l'intérieur et ultra croustillants sur les bords, relevés d'une marinade à la harissa et au parmesan.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722761995648290054\" data-video-id=\"7722761995648290054\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722761995648290054\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             600 g de pommes de terre (Bintje)"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             3 c. à soupe d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 c. à café de harissa"
+            },
+            {
+                "quantity": "",
+                "name": "🍅\n             1 c. à soupe de concentré de tomate"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             100 g de parmesan râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             3 gousses d'ail hachées"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 c. à soupe d'origan"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Fleur de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Thym"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             Crème épaisse d'Isigny pour servir"
+            }
+        ],
+        "steps": [
+            "Préchauffez le four à 190 °C.",
+            "Mélangez l'huile d'olive, la harissa et le concentré de tomate dans un saladier.",
+            "Taillez finement les pommes de terre à la mandoline, puis ajoutez-les dans le saladier.",
+            "Ajoutez le mélange à la harissa, l'origan, l'ail haché, le parmesan, le sel et le poivre.",
+            "Mélangez bien avec les mains pour enrober toutes les lamelles de pommes de terre.",
+            "Empilez les lamelles dans des moules à muffins préalablement huilés jusqu'à hauteur des empreintes.",
+            "Terminez par un peu de fleur de sel et de thym.",
+            "Enfournez pour environ 45 minutes, jusqu'à ce que les pommes de terre soient fondantes à cœur, bien dorées et croustillantes sur les bords.",
+            "Servez avec une belle cuillerée de crème épaisse d'Isigny."
+        ],
+        "tags": [
+            "Accompagnements",
+            "C'est l'hiver",
+            "épicé",
+            "Gratins",
+            "Noël",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8535",
         "title": "Génoise super moelleuse pour gâteaux garnis",
