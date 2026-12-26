@@ -1707,13 +1707,11 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
                     >
-                        <span className={styles.heroKicker}>Nº {index + 1} des dernières recettes</span>
-
                         {/* Mot par mot : l'inclinaison porte sur chaque mot, jamais
                             sur le bloc — sinon les lignes s'escaladent vers la
                             droite et la première lettre sort de la colonne. */}
                         <h1
-                            className={`${styles.heroTitleSplit} ${styles.heroTitleLien}`}
+                            className={`${styles.heroTitleSplit} ${styles.heroTitleLien} ${label(current).length > 30 ? styles.heroTitleLong : ''}`}
                             role="link"
                             onClick={() => { haptic(8); onOpen(recipes, index); }}
                         >
