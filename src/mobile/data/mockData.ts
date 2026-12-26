@@ -2,11 +2,159 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 11:53:56
- * Total: 972 recettes
+ * Dernière mise à jour: 26/12/2026 18:21:43
+ * Total: 975 recettes
  */
-export const exportSyncId = "1798286036557";
+export const exportSyncId = "1798309303175";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8569",
+        "title": "Meringue italienne parfaite",
+        "description": "Apprenez à réaliser une meringue italienne parfaite avec un sirop de sucre cuit au bon moment, idéale pour garnir vos tartes au citron et autres desserts.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7251996026607914267\" data-video-id=\"7251996026607914267\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7251996026607914267\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             250 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             80 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             100 g de blancs d'œufs"
+            }
+        ],
+        "steps": [
+            "Versez 100 g de blancs d'œufs dans la cuve d'un batteur et laissez-les de côté.",
+            "Dans une casserole, versez 80 g d'eau et 250 g de sucre, puis portez à ébullition en surveillant la température avec un thermomètre.",
+            "Lorsque le mélange atteint 114°C, commencez à monter vos blancs d'œufs à vitesse maximum.",
+            "Dès que le sirop atteint 121°C, versez-le en filet le long de la paroi de la cuve, jamais directement sur le fouet.",
+            "Battez à vitesse maximum pendant environ 10 minutes jusqu'au refroidissement complet de la meringue et l'obtention d'un bec d'oiseau.",
+            "Mettez la meringue dans une poche à douille pour l'utiliser sur vos tartes."
+        ],
+        "tags": [
+            "France",
+            "pâtisserie",
+            "tarte"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8567",
+        "title": "Biscuit à la cuillère",
+        "description": "Apprenez à réaliser le biscuit à la cuillère parfait, léger et moelleux, grâce aux secrets de fabrication d'un ancien candidat du Meilleur Pâtissier.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7468014240532565270\" data-video-id=\"7468014240532565270\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7468014240532565270\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             120 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             120 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             50 g de sucre glace"
+            }
+        ],
+        "steps": [
+            "Séparez les jaunes des blancs d'œufs.",
+            "Montez les blancs en neige bien fermes.",
+            "Ajoutez le sucre en trois fois en battant bien entre chaque ajout pour obtenir une belle meringue française.",
+            "Incorporez les jaunes d'œufs en plusieurs fois en mélangeant délicatement à la maryse pour ne pas casser la meringue.",
+            "Ajoutez la farine tamisée tout aussi délicatement.",
+            "Dressez la pâte en pochant ou en coulant sur une plaque bien beurrée ou recouverte de papier sulfurisé, puis saupoudrez généreusement de sucre glace.",
+            "Faites cuire 8 à 10 minutes à 180°C."
+        ],
+        "tags": [
+            "France",
+            "Pas cher",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8565",
+        "title": "Pâte feuilletée facile",
+        "description": "Apprenez à réaliser facilement une pâte feuilletée maison digne d'une boulangerie grâce à cette méthode détaillée en plusieurs tours simples.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7228991282184555803\" data-video-id=\"7228991282184555803\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7228991282184555803\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🌾\n             450 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             150 g de beurre"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             225 g d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             9 g de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             5 g de vinaigre blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             270 g de beurre pour le tourage"
+            }
+        ],
+        "steps": [
+            "Dans le bol d'un robot muni de la feuille, mélangez la farine et les 150 g de beurre jusqu'à obtenir une texture sablée semblable à de la poudre d'amande.",
+            "Pesez l'eau, le sel et le vinaigre blanc, puis mélangez bien pour dissoudre le sel.",
+            "Versez le mélange liquide dans le bol sur le sablage et mélangez brièvement pour obtenir une pâte homogène sans trop insérer d'élasticité.",
+            "Formez une boule de pâte, tracez une croix sur le dessus pour faciliter le refroidissement et l'étalage, filmez au contact et placez au réfrigérateur pendant environ une heure.",
+            "Tapotez le beurre de tourage (270 g) pour lui donner une forme carrée.",
+            "Étalez la détrempe en forme de croix en laissant le centre un peu plus épais pour éviter que le beurre ne perce, déposez le beurre au centre et rabattez les bords.",
+            "Tapotez et étalez la pâte sur une épaisseur d'environ un centimètre en fleurant légèrement si nécessaire.",
+            "Pliez la pâte en trois comme un portefeuille pour réaliser un tour simple.",
+            "Répétez l'opération pour obtenir deux tours simples, puis placez la pâte au réfrigérateur pendant une demi-heure.",
+            "Réitérez les tours simples par séries de deux, intercalés par des temps de repos de trente minutes au frais, jusqu'à obtenir un total de six tours.",
+            "Laissez reposer la pâte feuilletée une nuit au réfrigérateur avant de l'utiliser pour vos préparations."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8563",
         "title": "Gravelax de Saint-Jacques",
