@@ -2,11 +2,71 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 11:38:07
- * Total: 971 recettes
+ * Dernière mise à jour: 26/12/2026 11:53:56
+ * Total: 972 recettes
  */
-export const exportSyncId = "1798285087407";
+export const exportSyncId = "1798286036557";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8563",
+        "title": "Gravelax de Saint-Jacques",
+        "description": "Découvrez une version originale et raffinée du gravelax en remplaçant le saumon par des noix de Saint-Jacques, relevées à la grenade, à l'aneth et aux baies roses.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7721454921739980071\" data-video-id=\"7721454921739980071\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7721454921739980071\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥜\n             10 noix de Saint-Jacques"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 grenade"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             1/2 bouquet d'aneth"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             7 à 8 baies roses"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             170 g de gros sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             120 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            }
+        ],
+        "steps": [
+            "Coupez la grenade en deux et tapez dessus pour récupérer les grains.",
+            "Mélangez les grains de grenade avec l'aneth et les baies roses, puis écrasez le tout pour libérer les arômes.",
+            "Préparez un mélange avec le gros sel et le sucre.",
+            "Disposez les noix de Saint-Jacques dans un petit plat.",
+            "Recouvrez les Saint-Jacques avec le mélange de grenade, d'aneth et de baies roses.",
+            "Versez le mélange de gros sel et de sucre par-dessus.",
+            "Placez au réfrigérateur pendant minimum 3 heures.",
+            "Rincez les noix de Saint-Jacques à l'eau claire pour retirer l'excédent de sel et épongez-les délicatement avec du papier absorbant.",
+            "Taillez les Saint-Jacques en fines lamelles et servez-les en rosace ou sur du pain grillé avec un filet d'huile d'olive."
+        ],
+        "tags": [
+            "Healthy",
+            "Poissons et crustacés"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8561",
         "title": "Petits tirs d'aubergines farcies au bœuf gratinés",
