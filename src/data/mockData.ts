@@ -2,11 +2,66 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 26/12/2026 09:18:23
- * Total: 957 recettes
+ * Dernière mise à jour: 26/12/2026 10:49:56
+ * Total: 958 recettes
  */
-export const exportSyncId = "1798276703790";
+export const exportSyncId = "1798282196033";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8535",
+        "title": "Génoise super moelleuse pour gâteaux garnis",
+        "description": "Apprenez à réaliser une génoise ultra-moelleuse et légère, parfaite pour la base de vos gâteaux fourrés !",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722251775184555284\" data-video-id=\"7722251775184555284\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722251775184555284\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             4 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             125 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             125 g de farine de blé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             50 g de fécule de maïs"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             50 ml d'eau"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             15 g d'émulsifiant"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 g de levure chimique"
+            }
+        ],
+        "steps": [
+            "Mettez tous les ingrédients dans le bol du batteur.",
+            "Battez jusqu'à obtenir une pâte claire, volumineuse et homogène.",
+            "Versez la pâte dans un moule de 20 cm de diamètre.",
+            "Enfournez dans un four préchauffé à 180 °C pendant environ 35 à 45 minutes.",
+            "Laissez refroidir avant de démouler et de garnir."
+        ],
+        "tags": [
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8521",
         "title": "Assortiment de biscuits spritz sablés viennois",
