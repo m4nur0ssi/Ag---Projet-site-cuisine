@@ -7274,3 +7274,9 @@
        relève d'autant pour garder 14 px d'air au-dessus de la barre du bas. */
     .heroContent { padding-bottom: calc(env(safe-area-inset-bottom, 0px) * 0.25 + 96px); }
 }
+
+/* Photos du carrousel : plus étroites (format 2/3) et aux coins bien arrondis,
+   la hauteur reste commandée par la place libre. */
+@media (max-width: 759px) {
+    .heroPoster { aspect-ratio: 2 / 3; border-radius: 28px; }
+}
