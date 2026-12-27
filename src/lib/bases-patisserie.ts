@@ -25,6 +25,11 @@ export const TAG_TARTE = 'Tarte';
 export const TAG_BISCUIT = 'Biscuit';
 
 const IDS_BASES = new Set<string>([
+    '8649', // Crème anglaise
+    '8651', // Coulis de fruits rouges
+    '8653', // Nappage neutre
+    '8655', // Sabayon
+    '8657', // Glace royale
     '5866', // Pâte brisée
     '5092', // Pâte brisée maison
     '8259', // Pâte sucrée inratable
@@ -72,6 +77,9 @@ const IDS_BASES = new Set<string>([
 ]);
 
 const IDS_ENTREMETS = new Set<string>([
+    '8659', // Gâteau opéra au café
+    '8663', // Chocolat royal
+    '8665', // Charlotte aux fraises
     '8489', // Gâteau façon fraisier à la bavaroise
     '8477', // Bûche tiramisu facile et sans cuisson
     '8374', // Bûche L'Intense Vanille et Praliné
@@ -88,6 +96,7 @@ const IDS_ENTREMETS = new Set<string>([
 ]);
 
 const IDS_GATEAUX = new Set<string>([
+    '8661', // Gâteau Forêt-Noire
     '8481', '8358', '8340', '8342', '8344', '8301', '8224', '8234', '8236', '8228',
     '8188', '8172', '8174', '8135', '8127', '8061', '8056', '8020', '8002', '7950',
     '7767', '7400', '5421', '5870', '6845', '3555', '3489', '7203', '7191', '7135',
@@ -116,6 +125,7 @@ const IDS_TARTES = new Set<string>([
 
 /** Biscuits : sablés, cookies, tuiles, biscotti, cannelés, madeleines, brookie. */
 const IDS_BISCUITS = new Set<string>([
+    '8667', // Macarons à la meringue française
     '8521',
     '8280',
     '8059',

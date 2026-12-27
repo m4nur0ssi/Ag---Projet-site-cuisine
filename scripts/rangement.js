@@ -88,6 +88,8 @@ function categoriePourTitre(titre, tags = []) {
  * Retirés à la synchro comme au rangement — sinon ils reviendraient.
  */
 const TAGS_A_RETIRER = {
+    8661: ['Cocktails', 'Glaces'], // Forêt-Noire — WordPress l'avait rangée en cocktails.
+    8665: ['Glaces'], // Charlotte aux fraises — pas une glace.
     5567: ['Pâques'], // Harira marocaine — soupe de Ramadan, pas de Pâques.
     6108: ['Pâques'], // DIBI sénégalais — grillade, pas de Pâques.
 };
@@ -100,6 +102,16 @@ const TAGS_A_RETIRER = {
 // Pâtisserie = gâteaux, entremets, tartes, biscuits, bases ; Desserts = crèmes, mousses,
 // riz au lait, glaces, confiseries ; les salés n'ont rien à faire dans l'un ni l'autre.
 const CATEGORIES_FORCEES = {
+    8649: 'patisserie',
+    8651: 'patisserie',
+    8653: 'patisserie',
+    8655: 'patisserie',
+    8657: 'patisserie',
+    8659: 'patisserie',
+    8661: 'patisserie',
+    8663: 'patisserie',
+    8665: 'patisserie',
+    8667: 'patisserie',
     8635: 'patisserie', // Namelaka au chocolat noir — crème de base
     3537: 'patisserie',
     3562: 'patisserie',
