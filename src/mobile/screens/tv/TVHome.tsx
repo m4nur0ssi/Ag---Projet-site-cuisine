@@ -168,8 +168,14 @@ const timeLabel = (r: Recipe) => formatMinutes(totalMinutes(r));
 
 const RecipeSheet = dynamic(() => import('@/mobile/components/RecipeSheet/RecipeSheet'), { ssr: false });
 const FavoriteButton = dynamic(() => import('@/mobile/components/FavoriteButton/FavoriteButton'), { ssr: false });
-import { tagsSpeciaux } from '@/lib/bases-patisserie';
+import { tagsSpeciaux, estUneBase, estUnEntremet, estUnGateau } from '@/lib/bases-patisserie';
 /** Les pays s'affichent en drapeau sur la fiche, jamais en hashtag : le héros fait de même. */
+/** Sous-types de la pâtisserie : même listes que les hashtags de la fiche. */
+const TYPES_PATISSERIE = {
+    bases: { label: 'Les bases', test: estUneBase },
+    entremets: { label: 'Entremets', test: estUnEntremet },
+    gateaux: { label: 'Gâteaux', test: estUnGateau },
+};
 const TAGS_PAYS = new Set(['france', 'italie', 'espagne', 'grece', 'portugal', 'liban', 'usa', 'mexique', 'orient', 'autre']);
 // Porte le panneau de connexion : sans lui, le cœur d'un visiteur déconnecté
 // émet `magic-open-auth` dans le vide (AuthButton ignore l'event s'il est masqué).
@@ -1813,6 +1819,8 @@ export default function TVHome() {
      * leur ordre.
      */
     const [all, setAll] = useState<{ title: string; recipes: Recipe[]; classement?: boolean } | null>(null);
+    /** Sous-filtre de la grille Pâtisseries : « Les bases », « Entremets », « Gâteaux ». */
+    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | null>(null);
     const [triTop, setTriTop] = useState<'note' | 'date'>('note');
     const [sheet, setSheet] = useState<{ recipes: Recipe[]; index: number; fleches?: boolean } | null>(null);
     const [menu, setMenu] = useState<{ recipe: Recipe; coll?: Coll } | null>(null);
@@ -2113,6 +2121,7 @@ export default function TVHome() {
 
     const openAll = useCallback((title: string, recipes: Recipe[], opts?: { classement?: boolean }) => {
         setTriTop('note');
+        setSousType(null);
         setAll({ title, recipes, classement: !!opts?.classement });
     }, []);
 
@@ -2312,10 +2321,21 @@ export default function TVHome() {
      */
     const allListe = useMemo(() => {
         if (!all) return [];
-        if (!all.classement || triTop === 'note' || !stats) return all.recipes;
+        const choisi = sousType ? all.recipes.filter(TYPES_PATISSERIE[sousType].test) : all.recipes;
+        if (!all.classement || triTop === 'note' || !stats) return choisi;
         const quand = (r: Recipe) => stats.get(String(r.id))?.last || 0;
-        return [...all.recipes].sort((a, b) => quand(b) - quand(a));
-    }, [all, triTop, stats]);
+        return [...choisi].sort((a, b) => quand(b) - quand(a));
+    }, [all, triTop, stats, sousType]);
+
+    /** La grille « Pâtisseries » (et elle seule) propose ses sous-types. */
+    const sousTypes = useMemo(() => {
+        if (!all || all.classement || !/p[âa]tisserie/i.test(all.title)) return [];
+        const patisserie = all.recipes.filter((r) => r.category === 'patisserie').length;
+        if (!patisserie || patisserie < all.recipes.length * 0.6) return [];
+        return (Object.keys(TYPES_PATISSERIE) as Array<keyof typeof TYPES_PATISSERIE>)
+            .map((k) => ({ k, label: TYPES_PATISSERIE[k].label, n: all.recipes.filter(TYPES_PATISSERIE[k].test).length }))
+            .filter((t) => t.n > 0);
+    }, [all]);
 
     /** Sous-titre d'une carte du Top : l'avis ou la date, selon le tri. */
     const sousTitreTop = (r: Recipe) => {
@@ -2544,9 +2564,25 @@ export default function TVHome() {
                             <h2 className={styles.allTitle}>{all.title}</h2>
                             {/* Combien de recettes : la question vient toujours. */}
                             <span className={styles.allCount}>
-                                {all.recipes.length} recette{all.recipes.length > 1 ? 's' : ''}
+                                {allListe.length} recette{allListe.length > 1 ? 's' : ''}
                             </span>
                         </div>
+                        {sousTypes.length > 0 && (
+                            <div className={styles.allTri} role="tablist" aria-label="Type de pâtisserie" style={{ maxWidth: 'calc(100% - 36px)', overflowX: 'auto' }}>
+                                {([{ k: null, label: 'Tout', n: all.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | null; label: string; n: number }>).map((t) => (
+                                    <button
+                                        key={t.label}
+                                        role="tab"
+                                        aria-selected={sousType === t.k}
+                                        className={`${styles.allTriBtn} ${sousType === t.k ? styles.allTriOn : ''}`}
+                                        style={{ whiteSpace: 'nowrap' }}
+                                        onClick={() => { haptic(8); setSousType(t.k); }}
+                                    >
+                                        {t.label} <span style={{ opacity: 0.55 }}>{t.n}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                         {/* Le Top se trie : par note (le classement) ou par date
                             de la dernière note. Pas de chiffre sur les photos
                             ici — le rang n'a de sens que dans l'ordre des notes. */}

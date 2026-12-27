@@ -11,6 +11,16 @@
  */
 export const TAG_LES_BASES = 'Les bases';
 export const TAG_BOULANGERIE = 'Boulangerie';
+/**
+ * Le type d'une pâtisserie : « Les bases », « Entremet » ou « Gâteau » —
+ * exclusifs. Une recette en porte au plus un ; celles qui n'en ont pas
+ * (biscuits, tartes, beignets, flans) gardent leurs tags habituels.
+ * Un entremet est monté en couches (biscuit + crème/mousse + glaçage, bûche,
+ * fraisier, tiramisu) ; un gâteau se cuit d'un bloc (cake, moelleux, brownie,
+ * cheesecake, muffin).
+ */
+export const TAG_ENTREMET = 'Entremet';
+export const TAG_GATEAU = 'Gâteau';
 
 const IDS_BASES = new Set<string>([
     '5866', // Pâte brisée
@@ -59,6 +69,29 @@ const IDS_BASES = new Set<string>([
     '8637', // Gel de poires
 ]);
 
+const IDS_ENTREMETS = new Set<string>([
+    '8489', // Gâteau façon fraisier à la bavaroise
+    '8477', // Bûche tiramisu facile et sans cuisson
+    '8374', // Bûche L'Intense Vanille et Praliné
+    '8348', // Bûche de Noël Forêt-Noire
+    '5736', // Fraisier
+    '8083', // Le Courchevel Gâteau de Crêpes
+    '3539', // Gâteau spéculoos, fruits rouges et mascarpone
+    '5414', // Tiramisu croustillant façon Magnum
+    '8180', // Tiramisu
+    '6167', // Tiramisu aux Fraises
+    '6375', // Tiramisu au citron sans gluten
+    '6306', // Tiramisu maison avec biscuit fait maison
+]);
+
+const IDS_GATEAUX = new Set<string>([
+    '8481', '8358', '8340', '8342', '8344', '8301', '8224', '8234', '8236', '8228',
+    '8188', '8172', '8174', '8135', '8127', '8061', '8056', '8020', '8002', '7950',
+    '7767', '7400', '5421', '5870', '6845', '3555', '3489', '7203', '7191', '7135',
+    '7003', '6841', '6801', '6498', '6500', '6171', '5508', '5433', '6124', '5427',
+    '5858', '5359', '4049', '3486', '5341', '5430',
+]);
+
 const IDS_BOULANGERIE = new Set<string>([
     // Brioches et pains sucrés
     '5791', // Brioche
@@ -98,6 +131,15 @@ export function estBoulangerie(recette: { id?: string | number | null }): boolea
     return IDS_BOULANGERIE.has(String(recette.id));
 }
 
+export function estUnEntremet(recette: { id?: string | number | null }): boolean {
+    return IDS_ENTREMETS.has(String(recette.id));
+}
+
+export function estUnGateau(recette: { id?: string | number | null }): boolean {
+    // Exclusifs : un entremet n'est jamais compté comme gâteau.
+    return IDS_GATEAUX.has(String(recette.id)) && !IDS_ENTREMETS.has(String(recette.id));
+}
+
 /** Hashtags spéciaux en tête de la liste : « Les bases », « Boulangerie ». */
 export function tagsSpeciaux<T extends { id?: string | number | null; category?: string | null }>(
     recette: T,
@@ -105,7 +147,13 @@ export function tagsSpeciaux<T extends { id?: string | number | null; category?:
 ): string[] {
     const speciaux: string[] = [];
     if (estUneBase(recette)) speciaux.push(TAG_LES_BASES);
+    else if (estUnEntremet(recette)) speciaux.push(TAG_ENTREMET);
+    else if (estUnGateau(recette)) speciaux.push(TAG_GATEAU);
+    const aUnType = speciaux.length > 0;
     if (estBoulangerie(recette)) speciaux.push(TAG_BOULANGERIE);
+    // Une pâtisserie typée n'affiche que son type : « #Pâtisserie » est déjà
+    // dans la pastille de catégorie, les tags WordPress ne servent qu'à noyer.
+    if (aUnType && (recette.category || '').toLowerCase() === 'patisserie') return speciaux;
     const reste = tags.filter((t) => !speciaux.some((s) => s.toLowerCase() === t.toLowerCase()));
     return [...speciaux, ...reste];
 }

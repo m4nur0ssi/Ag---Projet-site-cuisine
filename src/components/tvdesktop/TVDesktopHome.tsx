@@ -36,6 +36,14 @@ import { THEMES, matchesTag, isSavoryMiscat, collectionTagOf, minimumRangee } fr
 import { ageAAfficher, estRecetteBebe, pourAdultes } from '@/lib/bebe';
 import { timingOf, totalMinutes, formatMinutes } from '@/mobile/screens/tv/timing';
 import { OUVRIR_TAG, type OuvrirTagDetail } from '@/lib/ouvrirTag';
+import { estUneBase, estUnEntremet, estUnGateau } from '@/lib/bases-patisserie';
+
+/** Sous-types de la pâtisserie : mêmes listes que les hashtags de la fiche. */
+const TYPES_PATISSERIE = {
+    bases: { label: 'Les bases', test: estUneBase },
+    entremets: { label: 'Entremets', test: estUnEntremet },
+    gateaux: { label: 'Gâteaux', test: estUnGateau },
+};
 import { tiktokAllowed, tiktokPlayed, tiktokFailed, tiktokSignal } from '@/lib/tiktok-consent';
 import { startScrollReveal } from '@/lib/scrollReveal';
 import { startSectionSnap, SnapController } from '@/lib/sectionSnap';
@@ -853,6 +861,7 @@ export default function TVDesktopHome() {
     // `classement` : c'est le Top, qui se trie par note ou par date de note.
     const [collection, setCollection] = useState<{ title: string; recipes: Recipe[]; classement?: boolean } | null>(null);
     const [triTop, setTriTop] = useState<'note' | 'date'>('note');
+    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | null>(null);
     const [inProgress, setInProgress] = useState<{ recipe: Recipe; pct: number }[]>([]);
     const [laterIds, setLaterIds] = useState<string[]>([]);
     const [menu, setMenu] = useState<{ recipe: Recipe; x: number; y: number; coll?: Coll } | null>(null);
@@ -1003,6 +1012,7 @@ export default function TVDesktopHome() {
         setPanel('none');
         setFilters([]);
         setTriTop('note');
+        setSousType(null);
         setCollection({ title, recipes, classement: !!opts?.classement });
         // Remonter tout en haut (le titre de la catégorie) APRÈS le rendu de la
         // collection — un scroll synchrone se ferait avant et resterait sans effet.
@@ -1072,10 +1082,20 @@ export default function TVDesktopHome() {
     // Collection affichée : le Top trié par date de dernière note si demandé.
     const collListe = useMemo(() => {
         if (!collection) return [] as Recipe[];
-        if (!collection.classement || triTop === 'note' || !stats) return collection.recipes;
+        const choisi = sousType ? collection.recipes.filter(TYPES_PATISSERIE[sousType].test) : collection.recipes;
+        if (!collection.classement || triTop === 'note' || !stats) return choisi;
         const quand = (r: Recipe) => stats.get(String(r.id))?.last || 0;
-        return [...collection.recipes].sort((a, b) => quand(b) - quand(a));
-    }, [collection, triTop, stats]);
+        return [...choisi].sort((a, b) => quand(b) - quand(a));
+    }, [collection, triTop, stats, sousType]);
+    /** La collection « Pâtisseries » (et elle seule) propose ses sous-types. */
+    const sousTypes = useMemo(() => {
+        if (!collection || collection.classement || !/p[âa]tisserie/i.test(collection.title)) return [];
+        const patisserie = collection.recipes.filter((r) => r.category === 'patisserie').length;
+        if (!patisserie || patisserie < collection.recipes.length * 0.6) return [];
+        return (Object.keys(TYPES_PATISSERIE) as Array<keyof typeof TYPES_PATISSERIE>)
+            .map((k) => ({ k, label: TYPES_PATISSERIE[k].label, n: collection.recipes.filter(TYPES_PATISSERIE[k].test).length }))
+            .filter((t) => t.n > 0);
+    }, [collection]);
     const byCat = useMemo(() => {
         const g: Record<string, Recipe[]> = {};
         mockRecipes.forEach((r) => {
@@ -1559,8 +1579,23 @@ export default function TVDesktopHome() {
                                 Accueil
                             </button>
                             <h1 className={styles.collTitle}>{collection.title}</h1>
-                            <span className={styles.collCount}>{collection.recipes.length} recette{collection.recipes.length > 1 ? 's' : ''}</span>
+                            <span className={styles.collCount}>{collListe.length} recette{collListe.length > 1 ? 's' : ''}</span>
                         </div>
+                        {sousTypes.length > 0 && (
+                            <div className={styles.collTri} role="tablist" aria-label="Type de pâtisserie">
+                                {([{ k: null, label: 'Tout', n: collection.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | null; label: string; n: number }>).map((t) => (
+                                    <button
+                                        key={t.label}
+                                        role="tab"
+                                        aria-selected={sousType === t.k}
+                                        className={`${styles.collTriBtn} ${sousType === t.k ? styles.collTriOn : ''}`}
+                                        onClick={() => setSousType(t.k)}
+                                    >
+                                        {t.label} <span style={{ opacity: 0.55 }}>{t.n}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                         {/* Le Top se trie par note (le classement) ou par date de
                             la dernière note. Pas de chiffre sur les visuels ici. */}
                         {collection.classement && (
