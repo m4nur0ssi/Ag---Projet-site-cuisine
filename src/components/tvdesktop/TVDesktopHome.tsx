@@ -52,7 +52,7 @@ import { startSectionSnap, SnapController } from '@/lib/sectionSnap';
 import { personalizedRecipes } from '@/lib/personalize';
 import { inProgressRecipes, clearProgress, PROGRESS_EVENT } from '@/mobile/screens/tv/progress';
 import { planifiable, OUVRIR_PLANIFICATEUR } from '@/mobile/screens/tv/plan';
-import { CATEGORY_OPTIONS } from '@/mobile/screens/tv/filters';
+import { CATEGORY_OPTIONS, SOUS_TYPE_OPTIONS, avecSousTypes } from '@/mobile/screens/tv/filters';
 import styles from './tvd.module.css';
 import Tip from '@/components/Tip/Tip';
 import SiteFooter from '@/components/SiteFooter/SiteFooter';
@@ -1257,6 +1257,7 @@ export default function TVDesktopHome() {
     const ALL_OPTIONS = useMemo(
         () => [
             ...CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label })),
+            ...SOUS_TYPE_OPTIONS,
             ...TRENDS.map((t) => ({ token: `t:${t.tag}`, label: t.title })),
             ...COUNTRIES.map((c) => ({ token: `p:${c.tag}`, label: c.label })),
         ],
@@ -1355,7 +1356,7 @@ export default function TVDesktopHome() {
 
     // Groupe de filtres repliable (Catégories / Tendances / Pays) — même logique
     // que le volet mobile : replié, on ne montre que les filtres cochés.
-    const NavGroup = ({ title, items, onPick }: { title: string; items: { token: string; label: string }[]; onPick?: (token: string, label: string) => void }) => {
+    const NavGroup = ({ title, items, onPick }: { title: string; items: { token: string; label: string; sub?: boolean }[]; onPick?: (token: string, label: string) => void }) => {
         // `onPick` : le groupe NAVIGUE (ex. Catégories → page de la catégorie)
         // au lieu de cocher un filtre cumulatif. La ligne active est alors celle
         // de la page ouverte (`nav`), et la liste reste dépliée pour changer.
@@ -1382,7 +1383,7 @@ export default function TVDesktopHome() {
                             <button
                                 key={it.token}
                                 {...dragProps(it.token, it.label)}
-                                className={`${styles.navRow} ${styles.navRowSmall} ${styles.navDraggable} ${estOn(it.token) ? styles.navRowOn : ''}`}
+                                className={`${styles.navRow} ${styles.navRowSmall} ${styles.navDraggable} ${it.sub ? styles.navRowSub : ''} ${estOn(it.token) ? styles.navRowOn : ''}`}
                                 onClick={() => {
                                     if (onPick) { onPick(it.token, it.label); return; }
                                     const etaitCoche = filters.includes(it.token);
@@ -1503,7 +1504,7 @@ export default function TVDesktopHome() {
                     « Noël » donne les apéritifs de Noël. Une pastille, sur le titre de
                     chaque groupe, compte ce qui y est coché. Les Catégories naviguaient
                     jusqu'ici vers une page à part, ce qui interdisait de les combiner. */}
-                <NavGroup title="Catégories" items={CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label }))} />
+                <NavGroup title="Catégories" items={avecSousTypes(CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label })))} />
                 <NavGroup title="Tendances" items={TRENDS.map((t) => ({ token: `t:${t.tag}`, label: t.title }))} />
                 <NavGroup title="Pays" items={COUNTRIES.map((c) => ({ token: `p:${c.tag}`, label: c.label }))} />
 

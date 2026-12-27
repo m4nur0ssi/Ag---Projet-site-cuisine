@@ -51,7 +51,7 @@ const Check = () => (
 // besoin pour pré-calculer l'appartenance aux rangées, et il ne peut pas lire
 // un module de composant. On les réexporte ici, les imports existants ne
 // bougent pas.
-import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS } from './filters';
+import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS, avecSousTypes } from './filters';
 import { ecrireStock } from '@/lib/stockage';
 export { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS };
 
@@ -176,7 +176,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
         if (route) goAuthed(route);
     };
 
-    const Group = ({ title, options }: { title: string; options: { token: string; label: string }[] }) => {
+    const Group = ({ title, options }: { title: string; options: { token: string; label: string; sub?: boolean }[] }) => {
         const selCount = options.filter((o) => selected.includes(o.token)).length;
         const expanded = !!openGroups[title];
         // Replié : on n'affiche QUE ce qui est coché (rien si aucune sélection).
@@ -215,7 +215,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                             return (
                                 <button
                                     key={o.token}
-                                    className={`${styles.navRow} ${on ? styles.navRowOn : ''}`}
+                                    className={`${styles.navRow} ${o.sub ? styles.navRowSub : ''} ${on ? styles.navRowOn : ''}`}
                                     onClick={() => {
                                         haptic(8); onToggle(o.token);
                                         // Choix fait : la liste se replie, seule la sélection reste visible.
@@ -420,7 +420,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 </>
                             )}
 
-                            <Group title="Catégories" options={CATEGORY_OPTIONS} />
+                            <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
                             <Group title="Tendances" options={TREND_OPTIONS} />
                             <Group title="Pays" options={COUNTRY_OPTIONS} />
                         </nav>

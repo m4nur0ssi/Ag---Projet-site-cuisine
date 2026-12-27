@@ -33,3 +33,22 @@ export const COUNTRY_OPTIONS: { token: string; label: string }[] = [
     { token: 'p:portugal', label: 'Portugal' },
     { token: 'p:usa', label: 'USA' },
 ];
+
+/**
+ * Les types de pâtisserie, dépliés sous « Pâtisseries » dans le menu : même
+ * liste que les onglets de la grille et les hashtags de la fiche. Jeton « y: »
+ * (« s: » est pris par les raccourcis) ; la valeur est le tag lu par
+ * `matchesTag`.
+ */
+export const SOUS_TYPE_OPTIONS: { token: string; label: string; sub?: boolean }[] = [
+    { token: 'y:Les bases', label: 'Les bases', sub: true },
+    { token: 'y:Entremet', label: 'Entremets', sub: true },
+    { token: 'y:Gâteau', label: 'Gâteaux', sub: true },
+    { token: 'y:Tarte', label: 'Tartes', sub: true },
+    { token: 'y:Biscuit', label: 'Biscuits', sub: true },
+];
+
+/** Insère les types de pâtisserie juste sous « Pâtisseries » dans une liste de catégories. */
+export function avecSousTypes<T extends { token: string; label: string }>(options: T[]): Array<T | (typeof SOUS_TYPE_OPTIONS)[number]> {
+    return options.flatMap((o) => (o.token === 'c:patisserie' ? [o, ...SOUS_TYPE_OPTIONS] : [o]));
+}

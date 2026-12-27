@@ -184,7 +184,7 @@ const TAGS_PAYS = new Set(['france', 'italie', 'espagne', 'grece', 'portugal', '
 const AuthButton = dynamic(() => import('@/mobile/components/AuthButton/AuthButton'), { ssr: false });
 const NavDrawer = dynamic(() => import('./NavDrawer'), { ssr: false });
 const EdgeHandle = dynamic(() => import('./EdgeHandle'), { ssr: false });
-import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS } from './filters';
+import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS, SOUS_TYPE_OPTIONS } from './filters';
 import Tip from '@/components/Tip/Tip';
 import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import { ecrireStock } from '@/lib/stockage';
@@ -2114,7 +2114,7 @@ export default function TVHome() {
 
     /** Intitulé de la sélection : « Recherche · Desserts · Espagne ». */
     const filterTitle = useMemo(() => {
-        const all = [...CATEGORY_OPTIONS, ...TREND_OPTIONS, ...COUNTRY_OPTIONS];
+        const all = [...CATEGORY_OPTIONS, ...SOUS_TYPE_OPTIONS, ...TREND_OPTIONS, ...COUNTRY_OPTIONS];
         const parts = filters.map((t) => all.find((o) => o.token === t)?.label).filter(Boolean) as string[];
         const q = navQuery.trim();
         if (q) parts.unshift(`« ${q} »`);

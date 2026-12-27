@@ -7357,3 +7357,24 @@
     box-shadow: 0 10px 28px rgba(255, 160, 82, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 .sousTypeLabel { position: relative; z-index: 1; }
+
+/* Types de pâtisserie : dépliés sous « Pâtisseries », décalés avec un filet. */
+.navRowSub {
+    position: relative;
+    margin-left: 22px;
+    width: calc(100% - 22px);
+    padding-top: 9px;
+    padding-bottom: 9px;
+    font-size: 15px;
+    opacity: 0.88;
+}
+.navRowSub::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    border-radius: 2px;
+    background: rgba(255, 205, 136, 0.35);
+}
