@@ -36,13 +36,15 @@ import { THEMES, matchesTag, isSavoryMiscat, collectionTagOf, minimumRangee } fr
 import { ageAAfficher, estRecetteBebe, pourAdultes } from '@/lib/bebe';
 import { timingOf, totalMinutes, formatMinutes } from '@/mobile/screens/tv/timing';
 import { OUVRIR_TAG, type OuvrirTagDetail } from '@/lib/ouvrirTag';
-import { estUneBase, estUnEntremet, estUnGateau } from '@/lib/bases-patisserie';
+import { estUneBase, estUnEntremet, estUnGateau, estUneTarte, estUnBiscuit } from '@/lib/bases-patisserie';
 
 /** Sous-types de la pâtisserie : mêmes listes que les hashtags de la fiche. */
 const TYPES_PATISSERIE = {
     bases: { label: 'Les bases', test: estUneBase },
     entremets: { label: 'Entremets', test: estUnEntremet },
     gateaux: { label: 'Gâteaux', test: estUnGateau },
+    tartes: { label: 'Tartes', test: estUneTarte },
+    biscuits: { label: 'Biscuits', test: estUnBiscuit },
 };
 import { tiktokAllowed, tiktokPlayed, tiktokFailed, tiktokSignal } from '@/lib/tiktok-consent';
 import { startScrollReveal } from '@/lib/scrollReveal';
@@ -861,7 +863,7 @@ export default function TVDesktopHome() {
     // `classement` : c'est le Top, qui se trie par note ou par date de note.
     const [collection, setCollection] = useState<{ title: string; recipes: Recipe[]; classement?: boolean } | null>(null);
     const [triTop, setTriTop] = useState<'note' | 'date'>('note');
-    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | null>(null);
+    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null>(null);
     const [inProgress, setInProgress] = useState<{ recipe: Recipe; pct: number }[]>([]);
     const [laterIds, setLaterIds] = useState<string[]>([]);
     const [menu, setMenu] = useState<{ recipe: Recipe; x: number; y: number; coll?: Coll } | null>(null);
@@ -1583,7 +1585,7 @@ export default function TVDesktopHome() {
                         </div>
                         {sousTypes.length > 0 && (
                             <div className={styles.collTri} role="tablist" aria-label="Type de pâtisserie">
-                                {([{ k: null, label: 'Tout', n: collection.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | null; label: string; n: number }>).map((t) => (
+                                {([{ k: null, label: 'Tout', n: collection.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null; label: string; n: number }>).map((t) => (
                                     <button
                                         key={t.label}
                                         role="tab"

@@ -168,13 +168,15 @@ const timeLabel = (r: Recipe) => formatMinutes(totalMinutes(r));
 
 const RecipeSheet = dynamic(() => import('@/mobile/components/RecipeSheet/RecipeSheet'), { ssr: false });
 const FavoriteButton = dynamic(() => import('@/mobile/components/FavoriteButton/FavoriteButton'), { ssr: false });
-import { tagsSpeciaux, estUneBase, estUnEntremet, estUnGateau } from '@/lib/bases-patisserie';
+import { tagsSpeciaux, estUneBase, estUnEntremet, estUnGateau, estUneTarte, estUnBiscuit } from '@/lib/bases-patisserie';
 /** Les pays s'affichent en drapeau sur la fiche, jamais en hashtag : le héros fait de même. */
 /** Sous-types de la pâtisserie : même listes que les hashtags de la fiche. */
 const TYPES_PATISSERIE = {
     bases: { label: 'Les bases', test: estUneBase },
     entremets: { label: 'Entremets', test: estUnEntremet },
     gateaux: { label: 'Gâteaux', test: estUnGateau },
+    tartes: { label: 'Tartes', test: estUneTarte },
+    biscuits: { label: 'Biscuits', test: estUnBiscuit },
 };
 const TAGS_PAYS = new Set(['france', 'italie', 'espagne', 'grece', 'portugal', 'liban', 'usa', 'mexique', 'orient', 'autre']);
 // Porte le panneau de connexion : sans lui, le cœur d'un visiteur déconnecté
@@ -1820,7 +1822,7 @@ export default function TVHome() {
      */
     const [all, setAll] = useState<{ title: string; recipes: Recipe[]; classement?: boolean } | null>(null);
     /** Sous-filtre de la grille Pâtisseries : « Les bases », « Entremets », « Gâteaux ». */
-    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | null>(null);
+    const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null>(null);
     const [triTop, setTriTop] = useState<'note' | 'date'>('note');
     const [sheet, setSheet] = useState<{ recipes: Recipe[]; index: number; fleches?: boolean } | null>(null);
     const [menu, setMenu] = useState<{ recipe: Recipe; coll?: Coll } | null>(null);
@@ -2569,7 +2571,7 @@ export default function TVHome() {
                         </div>
                         {sousTypes.length > 0 && (
                             <div className={styles.allTri} role="tablist" aria-label="Type de pâtisserie" style={{ maxWidth: 'calc(100% - 36px)', overflowX: 'auto' }}>
-                                {([{ k: null, label: 'Tout', n: all.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | null; label: string; n: number }>).map((t) => (
+                                {([{ k: null, label: 'Tout', n: all.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null; label: string; n: number }>).map((t) => (
                                     <button
                                         key={t.label}
                                         role="tab"

@@ -21,6 +21,8 @@ export const TAG_BOULANGERIE = 'Boulangerie';
  */
 export const TAG_ENTREMET = 'Entremet';
 export const TAG_GATEAU = 'Gâteau';
+export const TAG_TARTE = 'Tarte';
+export const TAG_BISCUIT = 'Biscuit';
 
 const IDS_BASES = new Set<string>([
     '5866', // Pâte brisée
@@ -92,6 +94,46 @@ const IDS_GATEAUX = new Set<string>([
     '5858', '5359', '4049', '3486', '5341', '5430',
 ]);
 
+/** Tartes sucrées : tarte aux fruits, au chocolat, Bourdaloue, tartelettes. */
+const IDS_TARTES = new Set<string>([
+    '8350',
+    '8267',
+    '8091',
+    '8089',
+    '8093',
+    '7757',
+    '7717',
+    '3552',
+    '6803',
+    '6839',
+    '5277',
+    '5274',
+    '5439',
+]);
+
+/** Biscuits : sablés, cookies, tuiles, biscotti, cannelés, madeleines, brookie. */
+const IDS_BISCUITS = new Set<string>([
+    '8521',
+    '8280',
+    '8059',
+    '8143',
+    '7978',
+    '7910',
+    '7874',
+    '7760',
+    '7432',
+    '5123',
+    '6843',
+    '6506',
+    '6510',
+    '6502',
+    '5271',
+    '5222',
+    '3499',
+    '7266',
+    '6799',
+]);
+
 const IDS_BOULANGERIE = new Set<string>([
     // Brioches et pains sucrés
     '5791', // Brioche
@@ -135,6 +177,16 @@ export function estUnEntremet(recette: { id?: string | number | null }): boolean
     return IDS_ENTREMETS.has(String(recette.id));
 }
 
+export function estUneTarte(recette: { id?: string | number | null }): boolean {
+    const id = String(recette.id);
+    return IDS_TARTES.has(id) && !IDS_BASES.has(id) && !IDS_ENTREMETS.has(id) && !IDS_GATEAUX.has(id);
+}
+
+export function estUnBiscuit(recette: { id?: string | number | null }): boolean {
+    const id = String(recette.id);
+    return IDS_BISCUITS.has(id) && !IDS_BASES.has(id) && !IDS_ENTREMETS.has(id) && !IDS_GATEAUX.has(id) && !IDS_TARTES.has(id);
+}
+
 export function estUnGateau(recette: { id?: string | number | null }): boolean {
     // Exclusifs : un entremet n'est jamais compté comme gâteau.
     return IDS_GATEAUX.has(String(recette.id)) && !IDS_ENTREMETS.has(String(recette.id));
@@ -149,6 +201,8 @@ export function tagsSpeciaux<T extends { id?: string | number | null; category?:
     if (estUneBase(recette)) speciaux.push(TAG_LES_BASES);
     else if (estUnEntremet(recette)) speciaux.push(TAG_ENTREMET);
     else if (estUnGateau(recette)) speciaux.push(TAG_GATEAU);
+    else if (estUneTarte(recette)) speciaux.push(TAG_TARTE);
+    else if (estUnBiscuit(recette)) speciaux.push(TAG_BISCUIT);
     const aUnType = speciaux.length > 0;
     if (estBoulangerie(recette)) speciaux.push(TAG_BOULANGERIE);
     // Une pâtisserie typée n'affiche que son type : « #Pâtisserie » est déjà

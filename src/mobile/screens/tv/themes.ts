@@ -10,7 +10,7 @@ import { estRecetteBebe } from '@/lib/bebe';
 import { estRecettePates } from '@/lib/pates';
 import { totalMinutes, timedMinutes } from './timing';
 import { TAG_SAISON, estRecetteDeSaison, moisCourantParis } from '@/lib/saison';
-import { TAG_LES_BASES, TAG_BOULANGERIE, TAG_ENTREMET, TAG_GATEAU, estUneBase, estBoulangerie, estUnEntremet, estUnGateau } from '@/lib/bases-patisserie';
+import { TAG_LES_BASES, TAG_BOULANGERIE, TAG_ENTREMET, TAG_GATEAU, TAG_TARTE, TAG_BISCUIT, estUneBase, estBoulangerie, estUnEntremet, estUnGateau, estUneTarte, estUnBiscuit } from '@/lib/bases-patisserie';
 
 export interface Theme {
     /** Tag interne (identique à celui de l'accueil actuel). */
@@ -268,6 +268,8 @@ export function matchesTag(
     if (tag.toLowerCase() === TAG_BOULANGERIE.toLowerCase()) return estBoulangerie(recipe);
     if (tag.toLowerCase() === TAG_ENTREMET.toLowerCase()) return estUnEntremet(recipe);
     if (tag.toLowerCase() === TAG_GATEAU.toLowerCase()) return estUnGateau(recipe);
+    if (tag.toLowerCase() === TAG_TARTE.toLowerCase()) return estUneTarte(recipe);
+    if (tag.toLowerCase() === TAG_BISCUIT.toLowerCase()) return estUnBiscuit(recipe);
     if (pre.tagsStricts && pre.tagsLarges) {
         const liste = opts?.ignoreCategoryGuards ? pre.tagsLarges : pre.tagsStricts;
         return liste.includes(tag.toLowerCase());
