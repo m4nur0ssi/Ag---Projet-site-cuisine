@@ -2,11 +2,59 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 27/12/2026 09:56:52
- * Total: 995 recettes
+ * Dernière mise à jour: 27/12/2026 13:50:27
+ * Total: 996 recettes
  */
-export const exportSyncId = "1798365412691";
+export const exportSyncId = "1798379427819";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8649",
+        "title": "Crème anglaise inratable",
+        "description": "Une délicieuse crème anglaise maison, facile à réaliser, parfumée à la vanille et parfaite pour accompagner tous vos desserts.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7497287423437671702\" data-video-id=\"7497287423437671702\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7497287423437671702\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍯\n             115 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             4 jaunes d'œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             25 cl de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             Vanille en poudre"
+            }
+        ],
+        "steps": [
+            "Versez le lait dans une casserole en y ajoutant une petite pointe d'eau pour éviter qu'il n'accroche au fond, puis faites-le chauffer.",
+            "Dans un récipient, mélangez les jaunes d'œufs avec le sucre et la poudre de vanille, puis faites blanchir le mélange.",
+            "Versez une toute petite partie du lait chaud sur les jaunes pour les détendre et remonter leur température sans risquer de les cuire.",
+            "Ajoutez le reste du lait chaud et mélangez bien.",
+            "Reversez le tout dans la casserole et remettez en cuisson à feu doux en mélangeant constamment, notamment au fond de la casserole.",
+            "Utilisez de préférence une spatule souple (type Maryse) pour bien décoller les résidus de crème sur les bords et au fond.",
+            "Retirez du feu lorsque la crème est prête.",
+            "Refroidissez rapidement la crème en l'éventant à l'aide d'une louche pour stopper la cuisson."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8635",
         "title": "Namelaka au chocolat noir",
