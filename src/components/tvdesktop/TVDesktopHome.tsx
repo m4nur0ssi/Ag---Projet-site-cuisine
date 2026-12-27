@@ -1089,6 +1089,7 @@ export default function TVDesktopHome() {
         const quand = (r: Recipe) => stats.get(String(r.id))?.last || 0;
         return [...choisi].sort((a, b) => quand(b) - quand(a));
     }, [collection, triTop, stats, sousType]);
+    const titreAffiche = sousType && collection ? TYPES_PATISSERIE[sousType].label : (collection?.title ?? '');
     /** La collection « Pâtisseries » (et elle seule) propose ses sous-types. */
     const sousTypes = useMemo(() => {
         if (!collection || collection.classement || !/p[âa]tisserie/i.test(collection.title)) return [];
@@ -1580,7 +1581,18 @@ export default function TVDesktopHome() {
                                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                                 Accueil
                             </button>
-                            <h1 className={styles.collTitle}>{collection.title}</h1>
+                            <AnimatePresence mode="wait" initial={false}>
+                                <motion.h1
+                                    key={titreAffiche}
+                                    className={styles.collTitle}
+                                    initial={{ opacity: 0, y: 10, filter: 'blur(5px)' }}
+                                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                                    exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
+                                    transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                                >
+                                    {titreAffiche}
+                                </motion.h1>
+                            </AnimatePresence>
                             <span className={styles.collCount}>{collListe.length} recette{collListe.length > 1 ? 's' : ''}</span>
                         </div>
                         {sousTypes.length > 0 && (
@@ -1593,7 +1605,7 @@ export default function TVDesktopHome() {
                                         className={`${styles.collTriBtn} ${sousType === t.k ? styles.collTriOn : ''}`}
                                         onClick={() => setSousType(t.k)}
                                     >
-                                        {t.label} <span style={{ opacity: 0.55 }}>{t.n}</span>
+                                        {t.label}
                                     </button>
                                 ))}
                             </div>
@@ -1618,13 +1630,19 @@ export default function TVDesktopHome() {
                         {/* Mosaïque : les cartes ne sont pas toutes de la même
                             taille — grande verticale, large, standard, petite —
                             selon un motif qui se répète, comme sur mobile. */}
-                        <div className={styles.mosaic}>
+                        <motion.div
+                            key={sousType ?? 'tout'}
+                            className={styles.mosaic}
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+                        >
                             {collListe.map((r, i) => (
                                 <div key={r.id} className={`${styles.mosaicCell} ${styles[MOSAIC[i % MOSAIC.length]]}`}>
                                     <Card recipe={r} shape="wide" onMenu={onMenu} coll={collOf(collection.title, collection.recipes)} liste={collListe} />
                                 </div>
                             ))}
-                        </div>
+                        </motion.div>
                     </div>
                 ) : (
                     <>

@@ -2339,6 +2339,9 @@ export default function TVHome() {
             .filter((t) => t.n > 0);
     }, [all]);
 
+    /** Le titre suit le sous-type choisi : « Pâtisseries » → « Biscuits ». */
+    const titreAffiche = sousType && all ? TYPES_PATISSERIE[sousType].label : (all?.title ?? '');
+
     /** Sous-titre d'une carte du Top : l'avis ou la date, selon le tri. */
     const sousTitreTop = (r: Recipe) => {
         const st = stats?.get(String(r.id));
@@ -2563,26 +2566,47 @@ export default function TVHome() {
                     >
                         <div className={styles.allHead}>
                             <button className={styles.allBack} onClick={() => setAll(null)}>‹</button>
-                            <h2 className={styles.allTitle}>{all.title}</h2>
+                            <AnimatePresence mode="wait" initial={false}>
+                                <motion.h2
+                                    key={titreAffiche}
+                                    className={styles.allTitle}
+                                    initial={{ opacity: 0, y: 10, filter: 'blur(5px)' }}
+                                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                                    exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
+                                    transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                                >
+                                    {titreAffiche}
+                                </motion.h2>
+                            </AnimatePresence>
                             {/* Combien de recettes : la question vient toujours. */}
                             <span className={styles.allCount}>
                                 {allListe.length} recette{allListe.length > 1 ? 's' : ''}
                             </span>
                         </div>
                         {sousTypes.length > 0 && (
-                            <div className={styles.allTri} role="tablist" aria-label="Type de pâtisserie" style={{ maxWidth: 'calc(100% - 36px)', overflowX: 'auto' }}>
-                                {([{ k: null, label: 'Tout', n: all.recipes.length }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null; label: string; n: number }>).map((t) => (
-                                    <button
-                                        key={t.label}
-                                        role="tab"
-                                        aria-selected={sousType === t.k}
-                                        className={`${styles.allTriBtn} ${sousType === t.k ? styles.allTriOn : ''}`}
-                                        style={{ whiteSpace: 'nowrap' }}
-                                        onClick={() => { haptic(8); setSousType(t.k); }}
-                                    >
-                                        {t.label} <span style={{ opacity: 0.55 }}>{t.n}</span>
-                                    </button>
-                                ))}
+                            <div className={styles.sousTypes} role="tablist" aria-label="Type de pâtisserie">
+                                {([{ k: null, label: 'Tout' }, ...sousTypes] as Array<{ k: 'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null; label: string }>).map((t) => {
+                                    const actif = sousType === t.k;
+                                    return (
+                                        <motion.button
+                                            key={t.label}
+                                            role="tab"
+                                            aria-selected={actif}
+                                            className={`${styles.sousType} ${actif ? styles.sousTypeOn : ''}`}
+                                            whileTap={{ scale: 0.94 }}
+                                            onClick={() => { haptic(8); setSousType(t.k); }}
+                                        >
+                                            {actif && (
+                                                <motion.span
+                                                    layoutId="fondSousType"
+                                                    className={styles.sousTypeFond}
+                                                    transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                                                />
+                                            )}
+                                            <span className={styles.sousTypeLabel}>{t.label}</span>
+                                        </motion.button>
+                                    );
+                                })}
                             </div>
                         )}
                         {/* Le Top se trie : par note (le classement) ou par date
@@ -2603,7 +2627,13 @@ export default function TVHome() {
                                 ))}
                             </div>
                         )}
-                        <div className={styles.allGrid}>
+                        <motion.div
+                            key={sousType ?? 'tout'}
+                            className={styles.allGrid}
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+                        >
                             {allListe.map((r, i) => (
                                 <CollectionCard
                                     key={r.id}
@@ -2615,7 +2645,7 @@ export default function TVHome() {
                                     onLongPress={() => openMenu(r, collOf(all.title, all.recipes))}
                                 />
                             ))}
-                        </div>
+                        </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>
