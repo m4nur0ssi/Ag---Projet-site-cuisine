@@ -2,11 +2,198 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 27/12/2026 09:41:11
+ * Dernière mise à jour: 27/12/2026 09:56:52
  * Total: 995 recettes
  */
-export const exportSyncId = "1798364471323";
+export const exportSyncId = "1798365412691";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8635",
+        "title": "Namelaka au chocolat noir",
+        "description": "Une délicieuse crème namelaka au chocolat noir, ultra crémeuse et fondante, facile à réaliser et parfaite pour accompagner vos desserts.",
+        "image": "/recipes-ia/8635-carte.webp",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714777362914659617\" data-video-id=\"7714777362914659617\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714777362914659617\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             3 feuilles de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             125 g de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             20 g de miel"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             200 g de crème"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de lait"
+            }
+        ],
+        "steps": [
+            "Faites tremper les feuilles de gélatine dans de l'eau froide.",
+            "Faites chauffer le lait avec le miel dans une casserole jusqu'à ébullition.",
+            "Hors du feu, incorporez les feuilles de gélatine essorées dans le lait chaud et mélangez bien pour les faire fondre.",
+            "Versez progressivement le mélange chaud sur le chocolat noir afin de le faire fondre, puis mélangez jusqu'à obtenir une texture brillante.",
+            "Ajoutez la crème bien froide et mélangez à nouveau.",
+            "Filmez la préparation au contact avec un film alimentaire et placez au réfrigérateur ou au congélateur pendant 2 à 3 heures pour laisser la crème prendre.",
+            "Détendez légèrement la crème avant de l'utiliser."
+        ],
+        "tags": [
+            "Desserts",
+            "France",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8637",
+        "title": "Gel de poires",
+        "description": "Apprenez à réaliser facilement un gel de poires parfait pour accompagner et sublimer tous vos desserts de fêtes.",
+        "image": "/recipes-ia/8637-carte.webp",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7712523808879545639\" data-video-id=\"7712523808879545639\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7712523808879545639\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍐\n             4 poires (soit environ 800 g)"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             150 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             16 g de pectine"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'un citron"
+            }
+        ],
+        "steps": [
+            "Épluchez les poires puis coupez-les en morceaux.",
+            "Mettez les poires dans une casserole, ajoutez le jus de citron et faites cuire à feu doux pendant 5 minutes.",
+            "Mélangez bien le sucre et la pectine ensemble.",
+            "Ajoutez le mélange sucre-pectine aux poires, puis laissez cuire environ 15 à 20 minutes.",
+            "Placez la préparation dans un récipient et laissez reposer au frais le temps que le gel fige."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Healthy",
+            "pâtisserie"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8639",
+        "title": "Panna cotta à la cacahuète et caramel au beurre salé",
+        "description": "Une délicieuse panna cotta parfumée à la cacahuète, surmontée d'un caramel au beurre salé, de chouchous et de sarrasin grillé. Un dessert de Noël idéal et préparable à l'avance.",
+        "image": "/recipes-ia/8639-carte.webp",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722574544455699764\" data-video-id=\"7722574544455699764\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722574544455699764\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             440 g de crème liquide entière (30 à 35 % MG)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             160 g de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 g d'agar-agar"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             60 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             4 c. à soupe de purée de cacahuète"
+            },
+            {
+                "quantity": "",
+                "name": "🍦\n             2 c. à café d'extrait de vanille"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de fleur de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Un peu d'huile neutre (pépins de raisin ou tournesol) pour les verres"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             40 g de beurre salé"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             20 cl de crème liquide entière (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 c. à soupe de purée de cacahuète (pour le caramel)"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de fleur de sel (si besoin)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Quelques chouchous"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Du sarrasin décortiqué et grillé"
+            }
+        ],
+        "steps": [
+            "Dans une casserole, fouettez la crème, le lait, l'agar-agar, le sucre, la purée de cacahuète, la vanille et la fleur de sel.",
+            "Portez à ébullition et maintenez-la 30 secondes en remuant.",
+            "Versez dans 4 verres légèrement huilés au pinceau, laissez tiédir, puis placez au frais au moins 3 heures.",
+            "Faites fondre le sucre à sec jusqu'à ce qu'il soit ambré.",
+            "Hors du feu, ajoutez le beurre, puis versez la crème chaude petit à petit en remuant.",
+            "Ajoutez la purée de cacahuète, remettez sur le feu et portez à ébullition, puis réservez et laissez refroidir.",
+            "Au moment de servir, démoulez ou nappez les panna cotta de caramel et ajoutez quelques chouchous et du sarrasin grillé pour le croquant."
+        ],
+        "tags": [
+            "Desserts",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8610",
         "title": "Feuilletine Maison (Pâte à cigarette)",
@@ -290,193 +477,6 @@ export const mockRecipes: Recipe[] = [
             "Plats",
             "tarte",
             "pates"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8639",
-        "title": "Panna cotta à la cacahuète et caramel au beurre salé",
-        "description": "Une délicieuse panna cotta parfumée à la cacahuète, surmontée d'un caramel au beurre salé, de chouchous et de sarrasin grillé. Un dessert de Noël idéal et préparable à l'avance.",
-        "image": "/recipes-ia/8639-carte.webp",
-        "category": "desserts",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7722574544455699764\" data-video-id=\"7722574544455699764\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7722574544455699764\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥛\n             440 g de crème liquide entière (30 à 35 % MG)"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             160 g de lait"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             2 g d'agar-agar"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             60 g de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             4 c. à soupe de purée de cacahuète"
-            },
-            {
-                "quantity": "",
-                "name": "🍦\n             2 c. à café d'extrait de vanille"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 pincée de fleur de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Un peu d'huile neutre (pépins de raisin ou tournesol) pour les verres"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             100 g de sucre (pour le caramel)"
-            },
-            {
-                "quantity": "",
-                "name": "🧈\n             40 g de beurre salé"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             20 cl de crème liquide entière (pour le caramel)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             2 c. à soupe de purée de cacahuète (pour le caramel)"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 pincée de fleur de sel (si besoin)"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Quelques chouchous"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Du sarrasin décortiqué et grillé"
-            }
-        ],
-        "steps": [
-            "Dans une casserole, fouettez la crème, le lait, l'agar-agar, le sucre, la purée de cacahuète, la vanille et la fleur de sel.",
-            "Portez à ébullition et maintenez-la 30 secondes en remuant.",
-            "Versez dans 4 verres légèrement huilés au pinceau, laissez tiédir, puis placez au frais au moins 3 heures.",
-            "Faites fondre le sucre à sec jusqu'à ce qu'il soit ambré.",
-            "Hors du feu, ajoutez le beurre, puis versez la crème chaude petit à petit en remuant.",
-            "Ajoutez la purée de cacahuète, remettez sur le feu et portez à ébullition, puis réservez et laissez refroidir.",
-            "Au moment de servir, démoulez ou nappez les panna cotta de caramel et ajoutez quelques chouchous et du sarrasin grillé pour le croquant."
-        ],
-        "tags": [
-            "Desserts",
-            "Noël"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8637",
-        "title": "Gel de poires",
-        "description": "Apprenez à réaliser facilement un gel de poires parfait pour accompagner et sublimer tous vos desserts de fêtes.",
-        "image": "/recipes-ia/8637-carte.webp",
-        "category": "patisserie",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7712523808879545639\" data-video-id=\"7712523808879545639\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7712523808879545639\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍐\n             4 poires (soit environ 800 g)"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             150 g de sucre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             16 g de pectine"
-            },
-            {
-                "quantity": "",
-                "name": "🍋\n             Le jus d'un citron"
-            }
-        ],
-        "steps": [
-            "Épluchez les poires puis coupez-les en morceaux.",
-            "Mettez les poires dans une casserole, ajoutez le jus de citron et faites cuire à feu doux pendant 5 minutes.",
-            "Mélangez bien le sucre et la pectine ensemble.",
-            "Ajoutez le mélange sucre-pectine aux poires, puis laissez cuire environ 15 à 20 minutes.",
-            "Placez la préparation dans un récipient et laissez reposer au frais le temps que le gel fige."
-        ],
-        "tags": [
-            "C'est l'hiver",
-            "France",
-            "Healthy",
-            "pâtisserie"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8635",
-        "title": "Namelaka au chocolat noir",
-        "description": "Une délicieuse crème namelaka au chocolat noir, ultra crémeuse et fondante, facile à réaliser et parfaite pour accompagner vos desserts.",
-        "image": "/recipes-ia/8635-carte.webp",
-        "category": "desserts",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7714777362914659617\" data-video-id=\"7714777362914659617\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7714777362914659617\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             3 feuilles de gélatine"
-            },
-            {
-                "quantity": "",
-                "name": "🍫\n             125 g de chocolat noir"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             20 g de miel"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             200 g de crème"
-            },
-            {
-                "quantity": "",
-                "name": "🥛\n             100 g de lait"
-            }
-        ],
-        "steps": [
-            "Faites tremper les feuilles de gélatine dans de l'eau froide.",
-            "Faites chauffer le lait avec le miel dans une casserole jusqu'à ébullition.",
-            "Hors du feu, incorporez les feuilles de gélatine essorées dans le lait chaud et mélangez bien pour les faire fondre.",
-            "Versez progressivement le mélange chaud sur le chocolat noir afin de le faire fondre, puis mélangez jusqu'à obtenir une texture brillante.",
-            "Ajoutez la crème bien froide et mélangez à nouveau.",
-            "Filmez la préparation au contact avec un film alimentaire et placez au réfrigérateur ou au congélateur pendant 2 à 3 heures pour laisser la crème prendre.",
-            "Détendez légèrement la crème avant de l'utiliser."
-        ],
-        "tags": [
-            "Desserts",
-            "France",
-            "Pas cher"
         ],
         "isFeatured": false,
         "isFavorite": false,
