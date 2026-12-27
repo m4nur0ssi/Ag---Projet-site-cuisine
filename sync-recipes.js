@@ -35,7 +35,7 @@ function isPastaRecipe(title, ingredients) {
 // `themes.ts`, le fichier que lisent aussi l'accueil et le desktop. Les tags
 // WordPress sont posés à la louche : « Les Glaces » sur une tarte normande,
 // « Sauces » sur des brochettes de poulet. Voir scripts/rangement.js.
-const { estGlace, estSauce, TAGS_A_RETIRER } = require('./scripts/rangement');
+const { estGlace, estSauce, TAGS_A_RETIRER, CATEGORIES_FORCEES } = require('./scripts/rangement');
 
 const RESTAURANTS_INFO_PATH = path.join(__dirname, 'src', 'data', 'restaurants-info.json');
 let RESTAURANTS_INFO = {};
@@ -327,6 +327,7 @@ function extractRecipeData(post) {
         category: (() => {
             // Fiches restaurant (catégorie WordPress "Restaurants") → catégorie restaurant.
             if (post.categories?.includes(WP_RESTAURANT_CAT)) return "restaurant";
+            if (CATEGORIES_FORCEES[String(post.id)]) return CATEGORIES_FORCEES[String(post.id)];
             const title = decodeHtmlEntities(post.title.rendered).toLowerCase();
             const tags = (post._embedded?.['wp:term']?.[1]?.map(tag => tag.name.toLowerCase()) || []);
 

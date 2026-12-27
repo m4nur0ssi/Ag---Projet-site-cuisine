@@ -92,4 +92,13 @@ const TAGS_A_RETIRER = {
     6108: ['Pâques'], // DIBI sénégalais — grillade, pas de Pâques.
 };
 
-module.exports = { chargerTS, sansAccents, estGlace, estSauce, categoriePourTitre, TAGS_A_RETIRER, themes };
+/**
+ * Catégories imposées, par identifiant : la règle des titres range tout ce qui
+ * contient « chocolat » en desserts, or un namelaka est une crème de pâtisserie.
+ * Appliquées à la synchro comme au rangement, sinon elles reviendraient.
+ */
+const CATEGORIES_FORCEES = {
+    8635: 'patisserie', // Namelaka au chocolat noir — crème de base
+};
+
+module.exports = { chargerTS, sansAccents, estGlace, estSauce, categoriePourTitre, TAGS_A_RETIRER, CATEGORIES_FORCEES, themes };

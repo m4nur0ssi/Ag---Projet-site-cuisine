@@ -10,7 +10,13 @@
  * d'un dessin ni d'une vidéo tournée un jour où l'accueil montrait autre chose.
  */
 
-import { mockRecipes } from '@/data/mockData';
+/*
+ * Le catalogue ALLÉGÉ, pas le complet. Cette scène est importée par Tip, qui
+ * est montée sur l'accueil mobile : importer `data/mockData` (3,3 Mo de JS)
+ * ici téléchargeait tout le catalogue au premier lancement de la PWA. Les cartes
+ * de la scène (TUTO_CARTES) ne demandent que titre, photo et catégorie.
+ */
+import { homeRecipes as mockRecipes } from '@/mobile/data/home-recipes';
 import { TUTO_CARTES, type Art } from '@/lib/tutoriel';
 import styles from './TutoScene.module.css';
 

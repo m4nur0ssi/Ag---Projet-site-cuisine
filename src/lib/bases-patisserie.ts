@@ -55,6 +55,8 @@ const IDS_BASES = new Set<string>([
     '8612', // Nougatine aux amandes
     '8614', // Gel de fruits rouges pour entremets
     '8616', // Glaçage miroir au chocolat sans glucose
+    '8635', // Namelaka au chocolat noir
+    '8637', // Gel de poires
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
@@ -83,6 +85,7 @@ const IDS_BOULANGERIE = new Set<string>([
     '7843', // Baguettes aux Olives et au Fromage
     '7972', // Petits pains Sloppy Joe
     '8074', // Petits pains de pomme de terre fourrés au fromage
+    '8483', // Panettones maison (pâte levée briochée)
 ]);
 
 export function estUneBase(recette: { id?: string | number | null; category?: string | null }): boolean {

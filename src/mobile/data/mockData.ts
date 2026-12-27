@@ -12,7 +12,7 @@ export const mockRecipes: Recipe[] = [
         "title": "Namelaka au chocolat noir",
         "description": "Une délicieuse crème namelaka au chocolat noir, ultra crémeuse et fondante, facile à réaliser et parfaite pour accompagner vos desserts.",
         "image": "/recipes-ia/8635-carte.webp",
-        "category": "desserts",
+        "category": "patisserie",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,
