@@ -97,8 +97,53 @@ const TAGS_A_RETIRER = {
  * contient « chocolat » en desserts, or un namelaka est une crème de pâtisserie.
  * Appliquées à la synchro comme au rangement, sinon elles reviendraient.
  */
+// Pâtisserie = gâteaux, entremets, tartes, biscuits, bases ; Desserts = crèmes, mousses,
+// riz au lait, glaces, confiseries ; les salés n'ont rien à faire dans l'un ni l'autre.
 const CATEGORIES_FORCEES = {
     8635: 'patisserie', // Namelaka au chocolat noir — crème de base
+    3537: 'patisserie',
+    3562: 'patisserie',
+    3655: 'patisserie',
+    3657: 'patisserie',
+    3701: 'patisserie',
+    3955: 'patisserie',
+    3957: 'patisserie',
+    3967: 'patisserie',
+    4114: 'aperitifs',
+    4120: 'patisserie',
+    4318: 'plats',
+    4324: 'patisserie',
+    4327: 'patisserie',
+    4676: 'patisserie',
+    4728: 'patisserie',
+    5225: 'plats',
+    5445: 'patisserie',
+    5457: 'patisserie',
+    6381: 'aperitifs',
+    6474: 'plats',
+    6480: 'plats',
+    6484: 'aperitifs',
+    6512: 'patisserie',
+    6876: 'patisserie',
+    6953: 'plats',
+    6963: 'plats',
+    7015: 'patisserie',
+    7125: 'patisserie',
+    7133: 'aperitifs',
+    7187: 'plats',
+    7776: 'plats',
+    7782: 'patisserie',
+    7784: 'patisserie',
+    7788: 'plats',
+    7914: 'aperitifs',
+    7952: 'patisserie',
+    7962: 'patisserie',
+    8011: 'plats',
+    8196: 'patisserie',
+    8218: 'aperitifs',
+    8346: 'patisserie',
+    8442: 'patisserie',
+    8444: 'patisserie',
 };
 
 module.exports = { chargerTS, sansAccents, estGlace, estSauce, categoriePourTitre, TAGS_A_RETIRER, CATEGORIES_FORCEES, themes };

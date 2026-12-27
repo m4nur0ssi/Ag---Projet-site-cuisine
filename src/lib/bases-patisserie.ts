@@ -84,6 +84,7 @@ const IDS_ENTREMETS = new Set<string>([
     '6167', // Tiramisu aux Fraises
     '6375', // Tiramisu au citron sans gluten
     '6306', // Tiramisu maison avec biscuit fait maison
+    '7125', '5445', '7015', '6512',
 ]);
 
 const IDS_GATEAUX = new Set<string>([
@@ -92,6 +93,7 @@ const IDS_GATEAUX = new Set<string>([
     '7767', '7400', '5421', '5870', '6845', '3555', '3489', '7203', '7191', '7135',
     '7003', '6841', '6801', '6498', '6500', '6171', '5508', '5433', '6124', '5427',
     '5858', '5359', '4049', '3486', '5341', '5430',
+    '8444', '8196', '4120', '3537', '4327', '3967', '4728', '4676',
 ]);
 
 /** Tartes sucrées : tarte aux fruits, au chocolat, Bourdaloue, tartelettes. */
@@ -109,6 +111,7 @@ const IDS_TARTES = new Set<string>([
     '5277',
     '5274',
     '5439',
+    '7962', '3562', '3657', '3655', '3701', '4324', '6876', '8442',
 ]);
 
 /** Biscuits : sablés, cookies, tuiles, biscotti, cannelés, madeleines, brookie. */
@@ -132,6 +135,7 @@ const IDS_BISCUITS = new Set<string>([
     '3499',
     '7266',
     '6799',
+    '3957',
 ]);
 
 const IDS_BOULANGERIE = new Set<string>([
