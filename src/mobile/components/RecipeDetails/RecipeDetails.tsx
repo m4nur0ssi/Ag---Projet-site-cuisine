@@ -113,7 +113,8 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                 const hr = hero.getBoundingClientRect();
                 const haut = hr.top - zr.top + zone.scrollTop + parseFloat(getComputedStyle(hero).paddingTop);
                 const basTitre = titre.getBoundingClientRect().bottom - zr.top + zone.scrollTop;
-                const voulu = zone.clientHeight - haut;
+                // Blanc sous la zone du titre : 44 px (84 avant) → photo plus haute, titre plus près du bas.
+                const voulu = zone.clientHeight - 44;
                 const hauteur = photo.offsetHeight - (basTitre - voulu);
                 const borne = Math.max(190, Math.min(440, hauteur));
                 photo.style.aspectRatio = 'auto';
