@@ -712,7 +712,13 @@ html[data-lite] *::after {
 
 /* ── Écran d'attente HTML (layout.tsx) ───────────────────────────────────
    La signature de l'accueil, affichée dès le premier octet. Retiré par
-   lib/boot-ready.ts : fondu (app-boot-out) puis masqué (app-ready). */
+   lib/boot-ready.ts : fondu (app-boot-out) puis masqué (app-ready).
+
+   Le kicker et le mot arrivent SANS animation : l'image de lancement iOS
+   (scripts/build-splash-ios.js) est rendue à partir de CE bloc, et le
+   passage de l'une à l'autre doit être invisible. Seuls le nombre de
+   recettes et le trait apparaissent en fondu. NE PAS modifier ce bloc sans
+   relancer le script et changer VERSION (iOS garde l'ancienne image). */
 #app-boot {
     position: fixed;
     inset: 0;
@@ -739,7 +745,6 @@ html.app-ready #app-boot { display: none; }
     text-indent: 0.5em;
     text-transform: uppercase;
     color: rgba(255, 207, 145, 0.78);
-    animation: abRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 #app-boot .ab-word {
     margin-top: 6px;
@@ -749,7 +754,6 @@ html.app-ready #app-boot { display: none; }
     line-height: 1;
     letter-spacing: -0.025em;
     text-transform: uppercase;
-    animation: abRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 #app-boot .ab-word span {
     display: inline-block;
@@ -757,6 +761,7 @@ html.app-ready #app-boot { display: none; }
     padding: 0 0.06em;
     background: linear-gradient(112deg, #fff6e7 0%, #ffd08e 38%, #ffb66e 62%, #fff6e7 88%, #ffd08e 100%);
     background-size: 240% 100%;
+    background-position: 120% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -796,6 +801,6 @@ html.app-ready #app-boot { display: none; }
     to { width: 56px; opacity: 0.8; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #app-boot .ab-kicker, #app-boot .ab-word, #app-boot .ab-count, #app-boot .ab-rule { animation: none; }
-    #app-boot .ab-word span { animation: none; background-position: 50% 50%; }
+    #app-boot .ab-count, #app-boot .ab-rule { animation: none; }
+    #app-boot .ab-word span { animation: none; }
 }

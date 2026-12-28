@@ -1,20 +1,47 @@
 /**
- * Retire l'écran d'attente HTML (voir layout.tsx), mais jamais avant
- * DUREE_MIN ms d'affichage : il doit pouvoir se lire. Sortie en fondu.
- * Appelé quand l'accueil est monté ; sans effet si déjà lancé.
+ * Retire l'écran d'attente HTML (voir layout.tsx).
+ *
+ * Trois conditions, toutes requises :
+ *  1. au moins DUREE_MIN ms depuis le DÉBUT du chargement de la page (pas depuis
+ *     l'affichage de l'écran) : la marque se lit, mais on ne rallonge pas ;
+ *  2. l'accueil est monté (c'est l'appelant qui nous lance) ;
+ *  3. les photos de ce qu'on voit sont chargées — sinon on passerait d'une marque
+ *     à des cadres noirs. Plafonné à ATTENTE_PHOTOS_MAX : une photo lente ne doit
+ *     pas garder l'écran indéfiniment.
+ *
+ * Sortie en fondu. Sans effet si déjà lancé.
  */
-const DUREE_MIN = 2000;
+const DUREE_MIN = 2500;
+const ATTENTE_PHOTOS_MAX = 2000;
 const FONDU = 600;
+
+/** Les photos visibles à l'écran (hors écran d'attente) existent et sont arrivées. */
+function photosPretes(): boolean {
+    const visibles = Array.from(document.images).filter((img) => {
+        if (img.closest('#app-boot')) return false;
+        const r = img.getBoundingClientRect();
+        return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    });
+    return visibles.length > 0 && visibles.every((img) => img.complete && img.naturalWidth > 0);
+}
 
 export function retirerEcranAttente(): void {
     if (typeof document === 'undefined') return;
-    const w = window as unknown as { __bootDebut?: number; __bootRetire?: boolean };
+    const w = window as unknown as { __bootRetire?: boolean };
     const racine = document.documentElement;
     if (w.__bootRetire || racine.classList.contains('app-ready')) return;
     w.__bootRetire = true;
-    const ecoule = performance.now() - (w.__bootDebut ?? 0);
-    setTimeout(() => {
-        racine.classList.add('app-boot-out');
-        setTimeout(() => racine.classList.add('app-ready'), FONDU);
-    }, Math.max(0, DUREE_MIN - ecoule));
+    const montee = performance.now();
+    const attendre = () => {
+        const maintenant = performance.now();
+        const dureeAtteinte = maintenant >= DUREE_MIN;
+        const photosOk = photosPretes() || maintenant - montee >= ATTENTE_PHOTOS_MAX;
+        if (dureeAtteinte && photosOk) {
+            racine.classList.add('app-boot-out');
+            setTimeout(() => racine.classList.add('app-ready'), FONDU);
+        } else {
+            setTimeout(attendre, 100);
+        }
+    };
+    attendre();
 }

@@ -40,7 +40,7 @@ export const metadata: Metadata = {
             [1170, 2532, 3], [1125, 2436, 3], [828, 1792, 2], [750, 1334, 2],
         ].map(([l, h, d]) => ({
             rel: 'apple-touch-startup-image',
-            url: `/splash/splash-v2-${l}x${h}.png`,
+            url: `/splash/splash-v3-${l}x${h}.png`,
             media: `(device-width: ${l / d}px) and (device-height: ${h / d}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)`,
         })),
     ],
@@ -217,7 +217,6 @@ export default function RootLayout({
                     <div className="ab-count">{bootInfo.count} recettes</div>
                     <div className="ab-rule" />
                 </div>
-                <script dangerouslySetInnerHTML={{ __html: 'window.__bootDebut=performance.now();' }} />
                 <AppShell>
                     {children}
                 </AppShell>
