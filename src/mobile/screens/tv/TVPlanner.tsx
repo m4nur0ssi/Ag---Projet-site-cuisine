@@ -501,20 +501,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         // pas la question posée avant.
         haptic(12);
         const next: Plan = { ...plan };
-        const retires = isJourJ
-            ? Object.keys(plan[JOUR_J] || {}).length
-            : DAYS.reduce((n, d) => n + Object.keys(plan[d] || {}).length, 0);
         if (isJourJ) delete next[JOUR_J];
         else DAYS.forEach((d) => delete next[d]);
-        // Suppression DÉFINITIVE, sans bouton « Annuler » (décision du 2026-12-28) :
-        // le message dit seulement ce qui a disparu.
+        // Suppression DÉFINITIVE et SILENCIEUSE (décision du 2026-12-28) : ni bouton
+        // « Annuler », ni bulle — le planning vide suffit à le dire.
         save(next);
         setRecap(null);
-        window.dispatchEvent(new CustomEvent('magic-toast-notify', {
-            detail: isJourJ
-                ? `Menu du Menu spécial effacé · ${retires} plat${retires > 1 ? 's' : ''} retiré${retires > 1 ? 's' : ''}`
-                : `Semaine effacée · ${retires} repas retiré${retires > 1 ? 's' : ''}`,
-        }));
     };
 
     /*
@@ -993,30 +985,23 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         save(next);
         setRecap(null);
 
-        // On DIT ce qui vient d'être fait. La feuille se referme et quatorze
-        // repas changent d'un coup : sans un mot, on croit qu'il ne s'est rien
-        // passé — et on ne sait pas si la tendance a pu être tenue partout.
-        const filled = mode === 'jourj'
-            ? Object.keys(next[JOUR_J] || {}).length
-            : Object.values(next).reduce((n, day) => n + Object.keys(day || {}).length, 0);
+        // Plus de bulle de succès (« Au hasard · 14 repas composés ») : décision du
+        // 2026-12-28. On ne parle QUE si la promesse n'a pas pu être tenue — un
+        // créneau hors filtre ou laissé vide faute de recette de 30 min max.
         const labelOf = (g: FilterGroup, t: string) =>
             plain(FILTER_GROUPS[g].find((i) => i.tag === t)?.label || t) || t;
-        const what = tagged
-            ? ([...sub.categorie.map((t) => labelOf('categorie', t)),
-                ...sub.pays.map((t) => labelOf('pays', t)),
-                ...sub.tendances.map((t) => labelOf('tendances', t))].join(' + '))
-            : 'Au hasard';
-        const enTete = smart.express && mode === 'semaine' ? `Express · ${what}` : what;
-        // Menu spécial : une course sans recette pour le filtre reste simplement
-        // complétée au hasard, sans message — la tendance n'y est pas une promesse.
-        const msg = mode === 'jourj'
-            ? `${enTete} · ${filled} plat${filled > 1 ? 's' : ''} composé${filled > 1 ? 's' : ''}`
-            : offTrend > 0
-            ? `${enTete} · ${filled} repas — ${offTrend} créneau${offTrend > 1 ? 'x' : ''} hors filtre, faute de recette`
-            : offExpress > 0
-                ? `${enTete} · ${filled} repas — ${offExpress} créneau${offExpress > 1 ? 'x' : ''} laissé${offExpress > 1 ? 's' : ''} vide${offExpress > 1 ? 's' : ''}, faute de recette de 30 min max`
-                : `${enTete} · ${filled} repas composés`;
-        window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: msg }));
+        if (mode !== 'jourj' && (offTrend > 0 || offExpress > 0)) {
+            const what = tagged
+                ? ([...sub.categorie.map((t) => labelOf('categorie', t)),
+                    ...sub.pays.map((t) => labelOf('pays', t)),
+                    ...sub.tendances.map((t) => labelOf('tendances', t))].join(' + '))
+                : 'Au hasard';
+            const enTete = smart.express ? `Express · ${what}` : what;
+            const msg = offTrend > 0
+                ? `${enTete} — ${offTrend} créneau${offTrend > 1 ? 'x' : ''} hors filtre, faute de recette`
+                : `${enTete} — ${offExpress} créneau${offExpress > 1 ? 'x' : ''} laissé${offExpress > 1 ? 's' : ''} vide${offExpress > 1 ? 's' : ''}, faute de recette de 30 min max`;
+            window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: msg }));
+        }
     };
 
     /**
