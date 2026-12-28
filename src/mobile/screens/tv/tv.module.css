@@ -7417,3 +7417,21 @@
 @media (prefers-reduced-motion: reduce) {
     .planPill:active, .navRow:active { transform: none; }
 }
+
+/* Titre de la zone de filtres, au-dessus de Catégories / Tendances / Pays. */
+.navSectionTitle {
+    margin: 26px 10px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+.navSectionSub {
+    margin: 3px 10px 2px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: rgba(235, 235, 245, 0.6);
+}
+/* Ligne d'invite quand rien n'est coché : discrète, mais c'est elle qui ouvre la liste. */
+.navRowHint .navRowText { color: rgba(235, 235, 245, 0.55); }

@@ -208,6 +208,24 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
                     </span>
                 </button>
+                {/* Toujours une tuile sous le titre, comme « Ma cuisine » : vide, elle propose de tout voir. */}
+                {visible.length === 0 && (
+                    <div className={styles.navGroup}>
+                        <button
+                            className={`${styles.navRow} ${styles.navRowHint}`}
+                            onClick={() => {
+                                haptic(8);
+                                setOpenGroups((g) => ({ ...g, [title]: true }));
+                                setTimeout(() => {
+                                    document.querySelector(`[data-nav-group="${title}"]`)
+                                        ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                                }, 90);
+                            }}
+                        >
+                            <span className={styles.navRowText}>Choisir…</span>
+                        </button>
+                    </div>
+                )}
                 {visible.length > 0 && (
                     <div className={styles.navGroup}>
                         {visible.map((o) => {
@@ -411,6 +429,8 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 </>
                             )}
 
+                            <div className={styles.navSectionTitle}>Filtrer les recettes</div>
+                            <div className={styles.navSectionSub}>Coche ce que tu veux, puis touche le bouton en bas.</div>
                             <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
                             <Group title="Tendances" options={TREND_OPTIONS} />
                             <Group title="Pays" options={COUNTRY_OPTIONS} />
