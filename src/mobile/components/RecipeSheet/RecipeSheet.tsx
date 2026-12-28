@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { flushSync } from 'react-dom';
-import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
 import { Recipe } from '@/mobile/types';
 import Portal from '@/mobile/components/Portal';
 import styles from './RecipeSheet.module.css';
@@ -121,14 +121,14 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
     const y = useMotionValue(0);
     const x = useMotionValue(0); // Offset relatif au centre (0 = centré sur currentIdx)
     /*
-     * Fondu entre deux fiches. Chaque recette a son fond ; côte à côte pendant le
-     * balayage, deux fonds différents laissaient un trait vertical net. Pendant le
-     * glissé, les bords de chaque fiche se fondent vers le fond commun de la feuille :
-     * le passage d'une couleur à l'autre devient un dégradé. À l'arrêt (x = 0) le fondu
-     * est à 0 : la fiche affichée garde ses bords pleins.
+     * Ambiance derrière les fiches : la photo de la recette courante, et celle de sa
+     * voisine qui entre. Pendant le glissé, les deux se fondent l'une dans l'autre
+     * (flou, teinte sombre). L'espace entre deux fiches n'est plus noir mais un dégradé
+     * de leurs couleurs.
      */
-    const [fondu, setFondu] = useState(0);
-    useEffect(() => x.on('change', (v) => { const f = Math.abs(v) > 0.5 ? 56 : 0; setFondu((p) => (p === f ? p : f)); }), [x]);
+    const opPrec = useTransform(x, [0, 420], [0, 1]);
+    const opCour = useTransform(x, [-420, 0, 420], [0, 1, 0]);
+    const opSuiv = useTransform(x, [-420, 0], [1, 0]);
 
     // Gesture tracking
     const touchStartX = useRef(0);
@@ -551,11 +551,28 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
 
                             {/* Pas de pastille « n / total » : le balayage suffit. */}
 
+                            {/* AMBIANCE : photos floutées derrière les fiches, fondues au glissé. */}
+                            <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none', borderRadius: 'inherit' }}>
+                                {[
+                                    { src: recipes[currentIdx - 1]?.image, op: opPrec, k: 'prec' },
+                                    { src: recipes[currentIdx]?.image, op: opCour, k: 'cour' },
+                                    { src: recipes[currentIdx + 1]?.image, op: opSuiv, k: 'suiv' },
+                                ].map((c) => c.src ? (
+                                    <motion.img
+                                        key={`${c.k}-${c.src}`}
+                                        src={c.src}
+                                        alt=""
+                                        style={{ position: 'absolute', inset: '-8%', width: '116%', height: '116%', objectFit: 'cover', filter: 'blur(44px) saturate(1.25)', opacity: c.op }}
+                                    />
+                                ) : null)}
+                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,10,12,0.55) 0%, rgba(10,10,12,0.8) 60%, rgba(10,10,12,0.95) 100%)' }} />
+                            </div>
+
                             {/* TRACK PRINCIPAL */}
                             <motion.div 
                                 className={styles.swipeTrack}
                                 ref={brancherPiste}
-                                style={{ x, display: 'flex', width: '100%', height: onAddToPlanner ? 'calc(100% - 88px - env(safe-area-inset-bottom, 0px))' : '100%', position: 'relative' }}
+                                style={{ x, display: 'flex', width: '100%', height: onAddToPlanner ? 'calc(100% - 88px - env(safe-area-inset-bottom, 0px))' : '100%', position: 'relative', zIndex: 1 }}
                             >
                                 {/*
                                  * LES TROIS EMPLACEMENTS — précédent, courant, suivant.
@@ -589,10 +606,6 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                                 width: '100%',
                                                 height: '100%',
                                                 overflow: 'hidden',
-                                                ...(fondu ? (() => {
-                                                    const m = `linear-gradient(to right, transparent 0, #000 ${fondu}px, #000 calc(100% - ${fondu}px), transparent 100%)`;
-                                                    return { maskImage: m, WebkitMaskImage: m } as React.CSSProperties;
-                                                })() : null),
                                             }}
                                         >
                                             <div
