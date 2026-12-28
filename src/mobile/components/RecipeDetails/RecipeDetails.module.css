@@ -3251,3 +3251,21 @@
 }
 .focusHeaderActions > button:not(.focusMic):not(.focusClose) { justify-content: center; }
 
+
+/* Une tuile rectangulaire par section, comme le bloc « Prix moyen / Note / Calories » :
+   les outils (portions, convertisseur, accord vin, cave) dans une tuile, les ingrédients
+   dans une autre. Même verre, même rayon. */
+.tuileOutils {
+    padding: 14px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+.tuileIngredients {
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+/* La tuile des outils garde les marges latérales de la page. */
+.stickyPanelHeader:has(.tuileOutils) { padding: 0 16px 14px 16px; }

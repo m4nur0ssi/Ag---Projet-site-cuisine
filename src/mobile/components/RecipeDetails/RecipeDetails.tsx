@@ -1432,7 +1432,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
 
                     {activeTab === 'ingredients' && (
                         <div className={styles.stickyPanelHeader}>
-                            <div className={styles.converterCentered}>
+                            <div className={`${styles.converterCentered} ${styles.tuileOutils}`}>
                                 {/* Panier : apparaît dès qu'un ingrédient est coché, à gauche des portions. */}
                                 {checkedIngredients.filter(Boolean).length > 0 && (
                                     <button className={styles.cartPill} onClick={() => router.push('/tv-courses')} aria-label="Voir ma liste de courses">
@@ -1463,7 +1463,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                         {activeTab === 'ingredients' && (
                             <div className={styles.tabPanel}>
 
-                                <div className={styles.ingredientsGrid}>
+                                <div className={`${styles.ingredientsGrid} ${styles.tuileIngredients}`}>
                                     {recipe.ingredients.map((ing, idx) => (
                                         <div
                                             key={idx}
