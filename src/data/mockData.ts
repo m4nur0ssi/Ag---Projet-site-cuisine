@@ -9,7 +9,7 @@ export const exportSyncId = "1798455325459";
 export const mockRecipes: Recipe[] = [
     {
         "id": "8649",
-        "title": "Crème anglaise inratable",
+        "title": "Crème anglaise",
         "description": "Une délicieuse crème anglaise maison, facile à réaliser, parfumée à la vanille et parfaite pour accompagner tous vos desserts.",
         "image": "/recipes-ia/8649-carte.webp",
         "category": "patisserie",
@@ -157,7 +157,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8655",
-        "title": "Sabayon classique",
+        "title": "Sabayon",
         "description": "Un délicieux sabayon crémeux et réconfortant, préparé traditionnellement au bain-marie avec des jaunes d'œufs et du sucre, idéal pour accompagner vos desserts frais.",
         "image": "/recipes-ia/8655-carte.webp",
         "category": "patisserie",
@@ -431,7 +431,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8663",
-        "title": "Chocolat Royal (Trianon)",
+        "title": "Chocolat Royal",
         "description": "Un entremets classique de la pâtisserie française composé d'une dacquoise aux amandes, d'un croustillant praliné aux crêpes dentelles et d'une mousse au chocolat onctueuse sans gélatine.",
         "image": "/recipes-ia/8663-carte.webp",
         "category": "patisserie",
@@ -840,7 +840,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8610",
-        "title": "Feuilletine Maison (Pâte à cigarette)",
+        "title": "Feuilletine",
         "description": "Apprenez à réaliser facilement de la feuilletine maison croustillante à partir d'une simple recette de pâte à cigarette, idéale pour vos entremets comme le Royal chocolat.",
         "image": "/recipes-ia/8610-carte.webp",
         "category": "patisserie",
@@ -1128,7 +1128,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8565",
-        "title": "Pâte feuilletée facile",
+        "title": "Pâte feuilletée",
         "description": "Apprenez à réaliser facilement une pâte feuilletée maison digne d'une boulangerie grâce à cette méthode détaillée en plusieurs tours simples.",
         "image": "/recipes-ia/8565-carte.webp",
         "category": "patisserie",
@@ -1234,7 +1234,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8569",
-        "title": "Meringue italienne parfaite",
+        "title": "Meringue italienne",
         "description": "Apprenez à réaliser une meringue italienne parfaite avec un sirop de sucre cuit au bon moment, idéale pour garnir vos tartes au citron et autres desserts.",
         "image": "/recipes-ia/8569-carte.webp",
         "category": "patisserie",
@@ -1502,7 +1502,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8579",
-        "title": "Pâte d'amande maison",
+        "title": "Pâte d'amande",
         "description": "Apprenez à réaliser facilement et rapidement votre propre pâte d'amande maison en seulement 5 minutes avec trois ingrédients : de la poudre d'amande, du sucre glace et du blanc d'œuf.",
         "image": "/recipes-ia/8579-carte.webp",
         "category": "patisserie",
@@ -1544,7 +1544,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8581",
-        "title": "Chantilly maison au mascarpone et à la vanille",
+        "title": "Chantilly au mascarpone et à la vanille",
         "description": "Une chantilly maison ultra onctueuse et bien ferme, réalisée en quelques minutes avec de la crème entière, du mascarpone et de la vraie vanille.",
         "image": "/recipes-ia/8581-carte.webp",
         "category": "patisserie",
@@ -1843,7 +1843,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8591",
-        "title": "Meringue française classique",
+        "title": "Meringue française",
         "description": "Apprenez à réaliser des meringues françaises légères et brillantes grâce à la règle des trois tiers et une cuisson maîtrisée.",
         "image": "/recipes-ia/8591-carte.webp",
         "category": "patisserie",
@@ -1920,7 +1920,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8535",
-        "title": "Génoise super moelleuse pour gâteaux garnis",
+        "title": "Génoise pour gâteaux garnis",
         "description": "Apprenez à réaliser une génoise ultra-moelleuse et légère, parfaite pour la base de vos gâteaux fourrés !",
         "image": "/recipes-ia/8535-carte.webp",
         "category": "patisserie",
@@ -2876,7 +2876,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8559",
-        "title": "Sauce César maison",
+        "title": "Sauce César",
         "description": "Une sauce César maison rapide et savoureuse, préparée avec des filets d'anchois, du parmesan et une émulsion d'œufs et d'huile.",
         "image": "/recipes-ia/8559-carte.webp",
         "category": "sauces",
@@ -3618,7 +3618,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8513",
-        "title": "Crème pâtissière maison",
+        "title": "Crème pâtissière",
         "description": "Apprenez à réaliser les bases de la pâtisserie avec cette recette inratable de crème pâtissière onctueuse à la vanille, idéale pour garnir choux et tartelettes.",
         "image": "/recipes-ia/8513-carte.webp",
         "category": "patisserie",
@@ -3815,7 +3815,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8483",
-        "title": "Panettones maison",
+        "title": "Panettones",
         "description": "Des panettones maison moelleux, généreux et parfumés, parfaits pour les fêtes de fin d'année. Réalisés avec une poolish et une méthode traditionnelle pour une mie filante irrésistible.",
         "image": "/recipes-ia/8483-carte.webp",
         "category": "patisserie",
@@ -4095,7 +4095,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8493",
-        "title": "Praliné maison",
+        "title": "Praliné",
         "description": "Un délicieux praliné maison réalisé avec seulement trois ingrédients, parfait à offrir pour les fêtes ou à déguster.",
         "image": "/recipes-ia/8493-carte.webp",
         "category": "patisserie",
@@ -4204,7 +4204,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8477",
-        "title": "Bûche tiramisu facile et sans cuisson",
+        "title": "Bûche tiramisu sans cuisson",
         "description": "Une délicieuse bûche façon tiramisu sans cuisson, composée de boudoirs imbibés de café et d'une chantilly au mascarpone onctueuse, le tout saupoudré de cacao.",
         "image": "/recipes-ia/8477-carte.webp",
         "category": "patisserie",
@@ -4706,7 +4706,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8292",
-        "title": "Bun's Maison Jambon Fromage",
+        "title": "Bun's Jambon Fromage",
         "description": "Découvrez comment préparer des buns jambon fromage maison, une alternative saine et délicieuse aux versions industrielles. Faciles à congeler, ils sont parfaits pour un repas rapide et savoureux, et bien meilleurs pour la santé.",
         "image": "/recipes-ia/8292-carte.webp",
         "category": "plats",
@@ -5262,7 +5262,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7916",
-        "title": "Cakes salés variés (8 versions avec une seule pâte)",
+        "title": "Cakes salés variés",
         "description": "Découvrez une recette simple et rapide pour préparer 8 cakes salés différents à partir d'une seule pâte de base. Parfaits pour vos apéritifs dînatoires ou vos pique-niques, ces cakes sont faciles à personnaliser avec une multitude de garnitures.",
         "image": "/recipes-ia/7916-carte.webp",
         "category": "plats",
@@ -5480,7 +5480,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3972",
-        "title": "Patatas con carne (Ragoût de pommes de terre au bœuf)",
+        "title": "Patatas con carne",
         "description": "Un ragoût de pommes de terre au bœuf, plat emblématique de la cuisine espagnole, simple, savoureux et nourrissant, idéal pour toute la famille. Ses origines rurales en font un plat économique et réconfortant, combinant des ingrédients basiques mai...",
         "image": "/recipes-ia/3972-carte.webp",
         "category": "entrees",
@@ -5555,7 +5555,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5153",
-        "title": "Brochettes de poulet et purée maison",
+        "title": "Brochettes de poulet et purée",
         "description": "Une recette facile et rapide de brochettes de poulet marinées aux épices, cuites à l'air fryer, accompagnées d'une onctueuse purée de pommes de terre maison.",
         "image": "/recipes-ia/5153-carte.webp",
         "category": "plats",
@@ -7652,7 +7652,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8370",
-        "title": "Chouchous maison",
+        "title": "Chouchous",
         "description": "Des délicieuses cacahuètes pralinées croustillantes, parfumées à la fleur de sel, idéales à offrir ou à savourer pendant les fêtes.",
         "image": "/recipes-ia/8370-carte.webp",
         "category": "plats",
@@ -8772,7 +8772,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8340",
-        "title": "Castella Cake Ultra Fluffy",
+        "title": "Castella Cake",
         "description": "Un gâteau éponge japonais extrêmement moelleux et aérien, léger comme un nuage, facile à réaliser grâce à une cuisson douce au bain-marie.",
         "image": "/recipes-ia/8340-carte.webp",
         "category": "patisserie",
@@ -9369,7 +9369,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8315",
-        "title": "Churros maison",
+        "title": "Churros",
         "description": "Découvrez comment préparer des churros maison pour moins d'un euro, une recette économique et rapide, parfaite pour les fêtes de fin d'année. Cette recette vous permettra de réaliser environ 15 gros churros pour seulement 0,70 €.",
         "image": "/recipes-ia/8315-carte.webp",
         "category": "plats",
@@ -9808,7 +9808,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8311",
-        "title": "Pains au chocolat revisités : 7 façons de les déguster",
+        "title": "Pains au chocolat revisités",
         "description": "Découvrez sept façons originales et gourmandes de revisiter le pain au chocolat, inspirées de différentes traditions culinaires à travers le monde.",
         "image": "/recipes-ia/8311-carte.webp",
         "category": "patisserie",
@@ -10368,7 +10368,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8286",
-        "title": "Sandwich Tartiflette Maison",
+        "title": "Sandwich Tartiflette",
         "description": "Découvrez comment préparer un délicieux sandwich tartiflette maison, une alternative économique et savoureuse aux versions souvent trop chères des marchés de Noël. Cette recette vous permettra de savourer ce classique hivernal pour un coût bien pl...",
         "image": "/recipes-ia/8286-carte.webp",
         "category": "plats",
@@ -11133,7 +11133,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8259",
-        "title": "Pâte sucrée inratable",
+        "title": "Pâte sucrée",
         "description": "Découvrez une recette de pâte sucrée inratable, idéale pour une grande tarte ou deux de 20 cm. Apprenez la méthode par sablage et des astuces pour éviter que les bords de vos tartes ne retombent à la cuisson, garantissant un fond de tarte parfaite...",
         "image": "/recipes-ia/8259-carte.webp",
         "category": "patisserie",
@@ -11193,7 +11193,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8250",
-        "title": "Riz au lait ultra crémeux",
+        "title": "Riz au lait",
         "description": "Découvrez la recette d'un riz au lait ultra crémeux, un dessert d'enfance réconfortant. Ce riz au lait est préparé avec du lait, de la crème, du sucre et de la vanille, puis allégé par une chantilly mascarpone onctueuse pour une texture incomparab...",
         "image": "/recipes-ia/8250-carte.webp",
         "category": "desserts",
@@ -12043,7 +12043,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8218",
-        "title": "Nuggets de pomme de terre croustillants et sauce Creamy Deluxe maison",
+        "title": "Nuggets de pomme de terre croustillants et sauce Creamy Deluxe",
         "description": "Préparez de délicieux nuggets de pomme de terre, dorés et croustillants à l'extérieur, moelleux à l'intérieur. Accompagnez-les d'une sauce Creamy Deluxe maison, fraîche et gourmande, pour un encas facile et savoureux.",
         "image": "/recipes-ia/8218-carte.webp",
         "category": "aperitifs",
@@ -12363,7 +12363,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8201",
-        "title": "Nems au poulet maison",
+        "title": "Nems au poulet",
         "description": "Découvrez une recette maison de nems au poulet, avec une farce généreuse et parfumée, et des astuces pour obtenir une enveloppe ultra croustillante, comme au restaurant. Faciles à réaliser, ces nems vous feront oublier les versions industrielles.",
         "image": "/recipes-ia/8201-carte.webp",
         "category": "plats",
@@ -12771,7 +12771,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8188",
-        "title": "Gâteau à l'orange ultra moelleux",
+        "title": "Gâteau à l'orange",
         "description": "Un gâteau à l'orange incroyablement moelleux, parfait pour les fêtes de fin d'année. Facile à préparer, il est imbibé d'un sirop d'orange et recouvert d'un glaçage crémeux au fromage frais.",
         "image": "/recipes-ia/8188-carte.webp",
         "category": "patisserie",
@@ -13120,7 +13120,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8172",
-        "title": "Gâteau tout simple à la vanille",
+        "title": "Gâteau à la vanille",
         "description": "Un gâteau à la vanille facile à réaliser, super moelleux, parfait pour retrouver les saveurs de l'enfance.",
         "image": "/recipes-ia/8172-carte.webp",
         "category": "patisserie",
@@ -13339,7 +13339,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8164",
-        "title": "Poêlée automnale : Patate douce sautée, champignons et marrons",
+        "title": "Poêlée automnale",
         "description": "Une poêlée savoureuse et réconfortante pour l'automne, combinant la douceur de la patate douce, le goût terreux des champignons et des marrons, relevée par de la sauce soja et des épinards, le tout servi avec un œuf et des noix.",
         "image": "/recipes-ia/8164-carte.webp",
         "category": "plats",
@@ -13842,7 +13842,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8143",
-        "title": "Fonkie (Cookie et Fondant au Chocolat)",
+        "title": "Fonkie",
         "description": "Découvrez la recette du Fonkie, un dessert gourmand qui combine un cookie moelleux et un fondant au chocolat intense, le tout cuit en deux étapes pour une texture parfaite.",
         "image": "/recipes-ia/8143-carte.webp",
         "category": "patisserie",
@@ -13975,7 +13975,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8140",
-        "title": "Torrone (Nougat) maison aux fruits secs",
+        "title": "Torrone aux fruits secs",
         "description": "Laissez-vous tenter par le croquant sucré du Torrone maison ! Riche en miel et en fruits secs torréfiés, c'est la gâterie parfaite pour la saison des fêtes. 🎄🥜",
         "image": "/recipes-ia/8140-carte.webp",
         "category": "desserts",
@@ -14486,7 +14486,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8125",
-        "title": "Riz au lait crémeux à la portugaise (Arroz doce)",
+        "title": "Riz au lait crémeux à la portugaise",
         "description": "Une version ultra crémeuse et parfumée du traditionnel riz au lait portugais, relevée d'agrumes, de cannelle et enrichie au lait concentré sucré.",
         "image": "/recipes-ia/8125-carte.webp",
         "category": "desserts",
@@ -14978,7 +14978,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8100",
-        "title": "Escalopes de veau milanaises gratinées à la mozzarella, sauce tomate maison et spaghettis",
+        "title": "Escalopes de veau milanaises gratinées à la mozzarella, sauce tomate et spaghettis",
         "description": "Découvrez une délicieuse recette italienne d'escalopes de veau panées à la milanaise, généreusement gratinées à la mozzarella fondante, accompagnées d'une savoureuse sauce tomate maison et de spaghettis.",
         "image": "/recipes-ia/8100-carte.webp",
         "category": "plats",
@@ -15171,7 +15171,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8104",
-        "title": "Napolitain maison",
+        "title": "Napolitain",
         "description": "Un Napolitain maison, un dessert ou un goûter gourmand et très simple à réaliser pour toute la famille.",
         "image": "/recipes-ia/8104-carte.webp",
         "category": "patisserie",
@@ -16107,7 +16107,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8065",
-        "title": "Ferrero Rocher Maison",
+        "title": "Ferrero Rocher",
         "description": "Découvrez comment réaliser vos propres Ferrero Rocher avec un cœur praliné croustillant, une noisette entière et un délicieux enrobage au chocolat au lait.",
         "image": "/recipes-ia/8065-carte.webp",
         "category": "desserts",
@@ -19382,7 +19382,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7906",
-        "title": "Roulés à la Cannelle au Pain de Banane Faciles",
+        "title": "Roulés à la Cannelle au Pain de Banane",
         "description": "Découvrez une recette incroyablement simple pour préparer des roulés à la cannelle à base de pain de banane. Parfaits pour le petit-déjeuner ou une collation saine, ces roulés sont adaptés aux bébés à partir de 12 mois et peuvent être agrémentés d...",
         "image": "/recipes-ia/7906-carte.webp",
         "category": "patisserie",
@@ -19450,7 +19450,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7908",
-        "title": "Pudding à la banane maison",
+        "title": "Pudding à la banane",
         "description": "Un pudding à la banane doux et crémeux fait maison 🍌💛",
         "image": "/recipes-ia/7908-carte.webp",
         "category": "desserts",
@@ -19579,7 +19579,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7912",
-        "title": "Plaisir Banane Express",
+        "title": "Plaisir Banane",
         "description": "Oubliez tout ce que vous savez sur les desserts ! Voici une recette magique : ultra rapide, incroyablement crémeuse et sans cuisson au four.",
         "image": "/recipes-ia/7912-carte.webp",
         "category": "desserts",
@@ -20993,7 +20993,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7872",
-        "title": "Beurres Maison Aromatisés",
+        "title": "Beurres Aromatisés",
         "description": "Découvrez comment préparer facilement trois délicieux beurres maison : citronné, tomate-piment et aux herbes. Parfaits pour accompagner du pain chaud, des légumes rôtis ou des pâtes, ces beurres sont simples à réaliser et peuvent être conservés au...",
         "image": "/recipes-ia/7872-carte.webp",
         "category": "plats",
@@ -21301,7 +21301,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7839",
-        "title": "Burger Crispy Maison (Façon McChicken)",
+        "title": "Burger Crispy",
         "description": "Découvrez comment préparer un burger croustillant maison, inspiré du célèbre McCrispy, avec une marinade savoureuse, une sauce onctueuse et une panure ultra-croustillante pour un résultat bien meilleur qu'au fast-food.",
         "image": "/recipes-ia/7839-carte.webp",
         "category": "plats",
@@ -21825,7 +21825,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7830",
-        "title": "Recette de Maritozzi",
+        "title": "Maritozzi",
         "description": "Petits pains romains doux et sucrés, traditionnellement garnis de crème fouettée.",
         "image": "/recipes-ia/7830-carte.webp",
         "category": "patisserie",
@@ -21907,7 +21907,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7827",
-        "title": "Purée Maison Façon Grand-Mère",
+        "title": "Purée Façon Grand-Mère",
         "description": "Redécouvrez le goût authentique de la purée maison, une recette réconfortante inspirée des traditions de grand-mère. Simple et délicieuse, elle évoque les souvenirs d'enfance avec sa texture fondante et son goût riche.",
         "image": "/recipes-ia/7827-carte.webp",
         "category": "plats",
@@ -22016,7 +22016,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7772",
-        "title": "Galettes de pomme de terre ultra fondantes",
+        "title": "Galettes de pomme de terre",
         "description": "Ces galettes de pomme de terre sont ultra fondantes et ne nécessitent que trois ingrédients : des pommes de terre, un œuf et de la farine. Idéales pour une bonne régalade et parfaites pour la diversification alimentaire des bébés.",
         "image": "/recipes-ia/7772-carte.webp",
         "category": "plats",
@@ -22152,7 +22152,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7817",
-        "title": "Beignets de courgettes croustillants et rapides",
+        "title": "Beignets de courgettes croustillants",
         "description": "Oubliez les beignets habituels, lourds et gorgés d'huile ! Ces beignets sont légers, gonflés et avec une croûte qui craque à chaque bouchée.",
         "image": "/recipes-ia/7817-carte.webp",
         "category": "plats",
@@ -22383,7 +22383,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7810",
-        "title": "Salade de concombre coréenne (Oi Muchim)",
+        "title": "Salade de concombre coréenne",
         "description": "Découvrez l'Oi Muchim, une salade de concombre coréenne fraîche, croquante et acidulée. Idéale pour contrebalancer la richesse d'un poulet frit caramélisé, elle apporte un équilibre parfait de saveurs. Facile à préparer avec des ingrédients asiati...",
         "image": "/recipes-ia/7810-carte.webp",
         "category": "entrees",
@@ -22684,7 +22684,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7799",
-        "title": "Beignets Indiens à l'oignon (Bhaji)",
+        "title": "Beignets Indiens à l'oignon",
         "description": "Des beignets indiens à l'oignon (Bhaji), croustillants et épicés, parfaits pour l'apéritif. Une recette facile et rapide à réaliser, adaptée avec de la farine classique au lieu de la farine de pois chiche.",
         "image": "/recipes-ia/7799-carte.webp",
         "category": "plats",
@@ -23156,7 +23156,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7746",
-        "title": "Picadillo Facile",
+        "title": "Picadillo",
         "description": "Une recette de Picadillo facile et adaptée aux tout-petits (dès 12 mois) pour un repas familial rapide et savoureux. Idéal pour les parents à la recherche d'inspiration pour des repas simples et équilibrés.",
         "image": "/recipes-ia/7746-carte.webp",
         "category": "plats",
@@ -23247,7 +23247,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7748",
-        "title": "Saucisses de poulet et légumes maison",
+        "title": "Saucisses de poulet et légumes",
         "description": "Ces saucisses de poulet et légumes faites maison sont parfaites pour la diversification alimentaire des bébés (dès 8 mois). Préparées avec seulement 6 ingrédients, elles sont tendres, moelleuses, riches en protéines et constituent un repas facile ...",
         "image": "/recipes-ia/7748-carte.webp",
         "category": "plats",
@@ -23276,7 +23276,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7750",
-        "title": "Macaroni au fromage et patate douce rapide",
+        "title": "Macaroni au fromage et patate douce",
         "description": "Une recette rapide et facile de macaroni au fromage avec de la patate douce, parfaite pour les enfants et les bébés à partir de 6 mois. Idéale pour la diversification alimentaire menée par bébé (DME).",
         "image": "/recipes-ia/7750-carte.webp",
         "category": "plats",
@@ -23620,7 +23620,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7728",
-        "title": "Panuozzo maison",
+        "title": "Panuozzo",
         "description": "Découvrez la recette du panuozzo, un sandwich italien populaire à base d'une pâte maison similaire à celle de la pizza. Garnissez-le généreusement de charcuterie, de stracciatella maison, de légumes frais et de sauces pour un repas estival savoure...",
         "image": "/recipes-ia/7728-carte.webp",
         "category": "plats",
@@ -23905,7 +23905,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7717",
-        "title": "Tartelettes Amandine Faciles",
+        "title": "Tartelettes Amandine",
         "description": "Une recette simple pour préparer de délicieuses tartelettes amandine, composées d'une pâte sablée maison et d'une crème d'amande onctueuse, garnies d'amandes effilées et nappées de miel ou de sirop.",
         "image": "/recipes-ia/7717-carte.webp",
         "category": "patisserie",
@@ -25128,7 +25128,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7447",
-        "title": "Apéritif gourmand avocat et crevettes",
+        "title": "Apéritif avocat et crevettes",
         "description": "Un apéritif facile et savoureux composé de toasts de pain de mie grillés, garnis d'un guacamole maison et de crevettes poêlées.",
         "image": "/recipes-ia/7447-carte.webp",
         "category": "aperitifs",
@@ -25353,7 +25353,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7482",
-        "title": "Gyozas au poulet faits maison",
+        "title": "Gyozas au poulet",
         "description": "Découvrez comment préparer facilement et économiquement des gyozas au poulet faits maison, bien meilleurs que ceux du commerce. Une farce savoureuse et une sauce pimentée pour un régal assuré.",
         "image": "/recipes-ia/7482-carte.webp",
         "category": "plats",
@@ -25595,7 +25595,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3892",
-        "title": "Gazpacho maison",
+        "title": "Gazpacho",
         "description": "Une recette de gazpacho que l'auteur prépare chaque semaine, découverte à Barcelone. L'importance est mise sur les ingrédients de saison, notamment les tomates. Idéal pour ceux qui aiment les salades et cherchent une soupe froide rafraîchissante.",
         "image": "/recipes-ia/3892-carte.webp",
         "category": "plats",
@@ -26122,7 +26122,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6454",
-        "title": "Sorbet cacahuète maison",
+        "title": "Sorbet cacahuète",
         "description": "Une recette de sorbet cacahuète maison ultra onctueux avec une touche des Caraïbes, parfait pour le Ninja Creami.",
         "image": "/recipes-ia/6454-carte.webp",
         "category": "glaces",
@@ -26431,7 +26431,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4350",
-        "title": "Arayes libanais et Tzatziki maison",
+        "title": "Arayes libanais et Tzatziki",
         "description": "Découvrez la recette des Arayes libanais, des pains pita garnis d'une savoureuse farce à la viande hachée et aux épices, accompagnés d'un Tzatziki maison rafraîchissant.",
         "image": "/recipes-ia/4350-carte.webp",
         "category": "plats",
@@ -27290,7 +27290,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6444",
-        "title": "Vitello Tonnato Maison",
+        "title": "Vitello Tonnato",
         "description": "Une recette maison de Vitello Tonnato, un délicieux mariage terre-mer de veau et de thon, facile à préparer et très savoureuse.",
         "image": "/recipes-ia/6444-carte.webp",
         "category": "entrees",
@@ -27617,7 +27617,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4000",
-        "title": "Kebbé (Kibbeh)",
+        "title": "Kebbé",
         "description": "Recette de la kebbé, une spécialité du Moyen-Orient tellement bonne !",
         "image": "/recipes-ia/4000-carte.webp",
         "category": "plats",
@@ -30109,7 +30109,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5907",
-        "title": "Sauce Poivre Parfaite",
+        "title": "Sauce Poivre",
         "description": "Une recette de sauce au poivre parfaite, riche et crémeuse, avec du brandy et du fond de veau, idéale pour accompagner vos viandes.",
         "image": "/recipes-ia/5907-carte.webp",
         "category": "sauces",
@@ -30207,7 +30207,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5787",
-        "title": "McFlurry maison au Daim",
+        "title": "McFlurry au Daim",
         "description": "Une recette facile et rapide pour préparer un McFlurry maison au Daim en seulement 5 minutes grâce au Ninja Creami.",
         "image": "/recipes-ia/5787-carte.webp",
         "category": "glaces",
@@ -32234,7 +32234,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6019",
-        "title": "Taco Bowl maison",
+        "title": "Taco Bowl",
         "description": "Ce Taco Bowl maison est une recette healthy, riche en protéines et pleine de saveurs mexicaines, prête en moins de 15 minutes. Parfait pour un meal prep, un dîner rapide ou un déjeuner stylé pour manger mieux sans se priver.",
         "image": "/recipes-ia/6019-carte.webp",
         "category": "plats",
@@ -32335,7 +32335,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4898",
-        "title": "Sundae Maison Caramel Beurre Salé",
+        "title": "Sundae Caramel Beurre Salé",
         "description": "Recette facile et rapide pour réaliser un sundae maison au caramel beurre salé, inspiré des célèbres glaces de McDonald's. Une dinguerie à reproduire chez soi !",
         "image": "/recipes-ia/4898-carte.webp",
         "category": "desserts",
@@ -33213,7 +33213,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6367",
-        "title": "Glace Maison sans matériel",
+        "title": "Glace",
         "description": "Une recette facile pour préparer de la glace maison sans avoir besoin de sorbetière.",
         "image": "/recipes-ia/6367-carte.webp",
         "category": "glaces",
@@ -33575,7 +33575,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6412",
-        "title": "Sauce Sriracha Maison",
+        "title": "Sauce Sriracha",
         "description": "Recette pour faire votre propre sauce sriracha maison, piquante et savoureuse.",
         "image": "/recipes-ia/6412-carte.webp",
         "category": "sauces",
@@ -34345,7 +34345,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6568",
-        "title": "Cabillaud à la bordelaise et sauce hollandaise maison",
+        "title": "Cabillaud à la bordelaise et sauce hollandaise",
         "description": "Une recette simple, fondante et ultra gourmande, parfaite pour impressionner sans stress ! Ce plat propose un poisson croustillant accompagné d'une sauce bien crémeuse, un combo parfait.",
         "image": "/recipes-ia/6568-carte.webp",
         "category": "plats",
@@ -34704,7 +34704,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6710",
-        "title": "Glace à l'hibiscus (Bissap)",
+        "title": "Glace à l'hibiscus",
         "description": "Découvrez une recette de glace rafraîchissante et simple, parfaite pour l'été, qui évoque les saveurs de l'enfance. Réalisée à base de fleurs d'hibiscus (bissap), de sucre et de sucre vanillé, elle peut être agrémentée d'un arôme de fraise si dési...",
         "image": "/recipes-ia/6710-carte.webp",
         "category": "glaces",
@@ -35162,7 +35162,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6880",
-        "title": "Moules Maison",
+        "title": "Moules",
         "description": "Une recette pour préparer des moules maison avec une cuisson parfaite.",
         "image": "/recipes-ia/6880-carte.webp",
         "category": "plats",
@@ -35236,7 +35236,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6939",
-        "title": "Croque Mcdo en 5 minutes",
+        "title": "Croque Mcdo",
         "description": "Une recette rapide et facile pour préparer un Croque Mcdo maison en seulement 5 minutes.",
         "image": "/recipes-ia/6939-carte.webp",
         "category": "plats",
@@ -35705,7 +35705,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7032",
-        "title": "Sauce libanaise à l'ail (Toum)",
+        "title": "Sauce libanaise à l'ail",
         "description": "Une sauce libanaise crémeuse et aillée, parfaite pour accompagner divers plats comme les grillades, les falafels ou les chawarmas.",
         "image": "/recipes-ia/7032-carte.webp",
         "category": "sauces",
@@ -36469,7 +36469,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4082",
-        "title": "Hachis Parmentier maison",
+        "title": "Hachis Parmentier",
         "description": "Faire son hachis Parmentier maison !",
         "image": "/recipes-ia/4082-carte.webp",
         "category": "plats",
@@ -36645,7 +36645,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4262",
-        "title": "Boulettes de viande ultra gourmandes à la sauce tomate",
+        "title": "Boulettes de viande à la sauce tomate",
         "description": "Mes boulettes de viande ultra gourmandes à la sauce tomate ! Elles sont fondantes et cheesy grâce à la mozzarella et au pecorino !",
         "image": "/recipes-ia/4262-carte.webp",
         "category": "plats",
@@ -36759,7 +36759,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6468",
-        "title": "Achard de mangue - version salade",
+        "title": "Achard de mangue",
         "description": "Une recette estivale d'achard de mangue en version salade, avec des crevettes pour les protéines.",
         "image": "/recipes-ia/6468-carte.webp",
         "category": "entrees",
@@ -36890,7 +36890,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7090",
-        "title": "Laab Moo (Salade de Porc Thaï)",
+        "title": "Laab Moo",
         "description": "Je pensais bien connaître la cuisine thaï jusqu'à ce que je découvre cette merveille. Hmmm olala, c'est trop bon ça !",
         "image": "/recipes-ia/7090-carte.webp",
         "category": "entrees",
@@ -37332,7 +37332,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7445",
-        "title": "Beignets de courgettes à la feta (Kolokithokeftedes) et Tzatziki",
+        "title": "Beignets de courgettes à la feta et Tzatziki",
         "description": "Ces beignets de courgettes à la feta, croustillants à l'extérieur et fondants à l'intérieur, sont servis avec un tzatziki maison rafraîchissant. Parfaits pour l'apéritif.",
         "image": "/recipes-ia/7445-carte.webp",
         "category": "aperitifs",
@@ -37733,7 +37733,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7417",
-        "title": "Salade verte facile à la crème fraîche",
+        "title": "Salade verte à la crème fraîche",
         "description": "Découvrez une des salades vertes les plus simples et délicieuses, parfaite pour un soir de semaine paresseux. Elle se compose de laitue Boston ou Bibb, d'une vinaigrette à base de moutarde de Dijon, de crème fraîche, d'huile, de vinaigre, de sel, ...",
         "image": "/recipes-ia/7417-carte.webp",
         "category": "entrees",
@@ -38051,7 +38051,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6835",
-        "title": "Chili Cheese Maison",
+        "title": "Chili Cheese",
         "description": "Une version maison des célèbres Chili Cheese de Burger King, réputée encore meilleure et plus économique. Ces bouchées croustillantes au cœur fondant et épicé sont parfaites pour l'apéritif.",
         "image": "/recipes-ia/6835-carte.webp",
         "category": "plats",
@@ -40428,7 +40428,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3875",
-        "title": "Mayonnaise maison à la fourchette",
+        "title": "Mayonnaise à la fourchette",
         "description": "Une mayonnaise onctueuse et inratable réalisée sans robot ni mixeur, bien meilleure et plus économique que les versions industrielles.",
         "image": "/recipes-ia/3875-carte.webp",
         "category": "sauces",
@@ -40571,7 +40571,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3851",
-        "title": "Chips maison de légumes (Betterave, Carotte, Navet)",
+        "title": "Chips de légumes",
         "description": "Une alternative saine et croustillante aux chips industrielles, réalisée avec des légumes de saison cuits au four.",
         "image": "/recipes-ia/3851-carte.webp",
         "category": "plats",
@@ -40688,7 +40688,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3839",
-        "title": "Fougasse traditionnelle aux herbes",
+        "title": "Fougasse aux herbes",
         "description": "Un pain traditionnel de Provence en forme de feuille, caractérisé par sa croûte croustillante, sa mie moelleuse et ses arômes d'herbes séchées et d'huile d'olive.",
         "image": "/recipes-ia/3839-carte.webp",
         "category": "plats",
@@ -40837,7 +40837,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3826",
-        "title": "Focaccia inratable",
+        "title": "Focaccia",
         "description": "Découvrez la recette de cette délicieuse focaccia, très simple à réaliser avec peu d'étapes et sans pétrissage. Un temps de repos d'une nuit au réfrigérateur permet d'obtenir une focaccia bien alvéolée et un goût incroyable, mais une version plus ...",
         "image": "/recipes-ia/3826-carte.webp",
         "category": "plats",
@@ -41256,7 +41256,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3735",
-        "title": "Boulettes italiennes (Polpette)",
+        "title": "Boulettes italiennes",
         "description": "Des boulettes italiennes comme chez la nonna 🇮🇹🍝",
         "image": "/recipes-ia/3735-carte.webp",
         "category": "plats",
@@ -42059,7 +42059,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3655",
-        "title": "Tarte aux dattes (Date Tart)",
+        "title": "Tarte aux dattes",
         "description": "Une tarte gourmande et onctueuse alliant une base de biscuits à la cannelle et une crème fondante aux dattes et au fromage à la crème.",
         "image": "/recipes-ia/3655-carte.webp",
         "category": "patisserie",
@@ -43510,7 +43510,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6931",
-        "title": "Sauce Barbecue Woody Maison",
+        "title": "Sauce Barbecue Woody",
         "description": "Découvrez une recette de sauce barbecue maison, bien différente des sauces du commerce souvent trop sucrées. Cette sauce Woody offre un équilibre parfait entre le fumé, le légèrement sucré et une touche d'orange rafraîchissante. Avec seulement 17 ...",
         "image": "/recipes-ia/6931-carte.webp",
         "category": "sauces",
@@ -48138,7 +48138,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7003",
-        "title": "Gâteau au chocolat parfait avec ganache",
+        "title": "Gâteau au chocolat avec ganache",
         "description": "Une recette simple et rapide pour un gâteau au chocolat moelleux, accompagné d'une ganache riche et onctueuse, parfait pour les amateurs de chocolat.",
         "image": "/recipes-ia/7003-carte.webp",
         "category": "patisserie",
@@ -48291,7 +48291,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7009",
-        "title": "Crème épaisse maison express",
+        "title": "Crème épaisse",
         "description": "Découvrez une astuce simple et rapide pour transformer votre crème liquide (30% de matières grasses) en crème épaisse avec seulement un ingrédient : du jus de citron frais ou du vinaigre. Idéale pour vos sauces, accompagner des légumes rôtis ou ga...",
         "image": "/recipes-ia/7009-carte.webp",
         "category": "sauces",
@@ -48327,7 +48327,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "7017",
-        "title": "Biscuits apéritifs maison au fromage et aux graines",
+        "title": "Biscuits apéritifs au fromage et aux graines",
         "description": "Découvrez une recette simple et rapide pour préparer des biscuits salés faits maison, parfaits pour l'apéritif. Ces petits sablés au fromage et aux graines, relevés d'une touche de piment d'Espelette, sont faciles à réaliser et se conservent bien.",
         "image": "/recipes-ia/7017-carte.webp",
         "category": "aperitifs",
@@ -49326,7 +49326,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6947",
-        "title": "Galettes de tomates grecques (Tomatokeftedes)",
+        "title": "Galettes de tomates grecques",
         "description": "Ces tomatokeftedes sont un mezze exceptionnellement bon, originaire de Santorin en Grèce. Ces petites galettes sont parfaites pour l'été.",
         "image": "/recipes-ia/6947-carte.webp",
         "category": "plats",
@@ -49842,7 +49842,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6847",
-        "title": "Vinaigrette express",
+        "title": "Vinaigrette",
         "description": "Une recette rapide et facile pour préparer une vinaigrette maison en seulement 2 minutes, idéale pour accompagner vos salades et autres plats.",
         "image": "/recipes-ia/6847-carte.webp",
         "category": "sauces",
@@ -51147,7 +51147,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6857",
-        "title": "Liégeois praliné ultra crémeux",
+        "title": "Liégeois praliné",
         "description": "Une recette de Liégeois praliné maison, avec une crème onctueuse au praliné noisette-amande et une chantilly vanille-mascarpone légère, parfaite pour un dessert gourmand.",
         "image": "/recipes-ia/6857-carte.webp",
         "category": "desserts",
@@ -51259,7 +51259,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6797",
-        "title": "Glace express au melon",
+        "title": "Glace au melon",
         "description": "Cette tendance virale propose une glace express ultra onctueuse à base de melon congelé et de crème froide, sans sorbetière. Une recette rapide, gourmande et rafraîchissante, parfaite pour l'été et personnalisable avec du miel, de la vanille, de l...",
         "image": "/recipes-ia/6797-carte.webp",
         "category": "glaces",
@@ -51494,7 +51494,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6795",
-        "title": "Cappuccino gourmand en tasse comestible",
+        "title": "Cappuccino en tasse comestible",
         "description": "Un délicieux cappuccino gourmand, servi de manière originale dans une tasse entièrement comestible, pour une expérience à la fois savoureuse et ludique.",
         "image": "/recipes-ia/6795-carte.webp",
         "category": "plats",
@@ -52059,7 +52059,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6743",
-        "title": "Snickers glacés maison",
+        "title": "Snickers glacés",
         "description": "Une recette maison pour préparer des barres Snickers glacées, composées d'une coque en chocolat, d'une garniture crémeuse au beurre de cacahuète, de cacahuètes et de caramel au beurre salé.",
         "image": "/recipes-ia/6743-carte.webp",
         "category": "plats",
@@ -52197,7 +52197,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6712",
-        "title": "Bissap Maison",
+        "title": "Bissap",
         "description": "Une recette simple et rafraîchissante pour préparer du bissap maison, une boisson traditionnelle à base de fleurs d'hibiscus.",
         "image": "/recipes-ia/6712-carte.webp",
         "category": "rafraichissements",
@@ -52801,7 +52801,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6588",
-        "title": "Saumon Express à l'Air Fryer",
+        "title": "Saumon à l'Air Fryer",
         "description": "Découvrez une recette de saumon ultra simple et gourmande, prête en seulement 10 minutes à l'Air Fryer. Assaisonné d'ail, de paprika, de gingembre, de jus de citron et de poivre, c'est le plat parfait pour un repas rapide et savoureux.",
         "image": "/recipes-ia/6588-carte.webp",
         "category": "plats",
@@ -54167,7 +54167,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6448",
-        "title": "King Fusion Nutella (version diet et protéinée)",
+        "title": "King Fusion Nutella",
         "description": "Recette de King Fusion Nutella glacé, version allégée et riche en protéines, préparée avec le Ninja Creami.",
         "image": "/recipes-ia/6448-carte.webp",
         "category": "plats",
@@ -55119,7 +55119,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6446",
-        "title": "Sundae Maison",
+        "title": "Sundae",
         "description": "Une recette facile de sundae maison sans sorbetière, préparée avec seulement 3 ingrédients principaux pour la glace, accompagnée d'un délicieux caramel onctueux fait maison.",
         "image": "/recipes-ia/6446-carte.webp",
         "category": "desserts",
@@ -56391,7 +56391,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6418",
-        "title": "Sauce Tartare Parfaite",
+        "title": "Sauce Tartare",
         "description": "Une recette simple et rapide pour préparer une sauce tartare maison parfaite, idéale pour accompagner poissons, fruits de mer ou viandes froides.",
         "image": "/recipes-ia/6418-carte.webp",
         "category": "sauces",
@@ -56590,7 +56590,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6408",
-        "title": "French Onion Dip maison",
+        "title": "French Onion Dip",
         "description": "Crémeux, fondant, 100% réconfort avec des oignons ultra confits et caramélisés : de quoi rendre fous tes invités !",
         "image": "/recipes-ia/6408-carte.webp",
         "category": "sauces",
@@ -56838,7 +56838,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6306",
-        "title": "Tiramisu maison avec biscuit fait maison",
+        "title": "Tiramisu avec biscuit",
         "description": "Le grand classique italien revisité par Norbert Tarayre, avec un biscuit cuillère maison pour un résultat encore plus gourmand et authentique !",
         "image": "/recipes-ia/6306-carte.webp",
         "category": "patisserie",
@@ -57586,7 +57586,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6319",
-        "title": "Citronnade maison prête en 5 minutes",
+        "title": "Citronnade",
         "description": "Une citronnade ultra rafraîchissante, parfaite pour les journées ensoleillées !",
         "image": "/recipes-ia/6319-carte.webp",
         "category": "rafraichissements",
@@ -58210,7 +58210,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4076",
-        "title": "Chicken Gyros Maison",
+        "title": "Chicken Gyros",
         "description": "Préparez de délicieux gyros de poulet maison avec cette recette complète. Elle inclut la marinade pour le poulet, la préparation du pain pita, un tzatziki frais et une sauce russe épicée pour un repas convivial et savoureux.",
         "image": "/recipes-ia/4076-carte.webp",
         "category": "plats",
@@ -59533,7 +59533,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4105",
-        "title": "Salade de rubans de carottes healthy",
+        "title": "Salade de rubans de carottes",
         "description": "Cette salade de rubans de carottes virale est fraîche, croquante et pleine de saveur ! Préparée avec de fines lanières de carottes, du sésame, de l'ail, du citron et du chili crisp, c'est une salade rapide et délicieuse prête en quelques minutes.",
         "image": "/recipes-ia/4105-carte.webp",
         "category": "entrees",
@@ -60265,7 +60265,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3978",
-        "title": "Msemmen - Crêpe marocaine feuilletée",
+        "title": "Msemmen",
         "description": "Le Msemmen est une crêpe marocaine feuilletée traditionnelle, préparée à base de farine et de semoule, puis pliée et cuite à la poêle jusqu'à obtenir une texture dorée et croustillante. Il peut être dégusté chaud, nature, avec du sirop ou en accom...",
         "image": "/recipes-ia/3978-carte.webp",
         "category": "plats",
@@ -60926,7 +60926,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3884",
-        "title": "Wrap sain & gourmand au thon",
+        "title": "Wrap au thon",
         "description": "Une recette de wrap rapide, équilibrée et riche en protéines, idéale pour un déjeuner sur le pouce ou un rééquilibrage alimentaire.",
         "image": "/recipes-ia/3884-carte.webp",
         "category": "plats",
@@ -60988,7 +60988,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3927",
-        "title": "Arayes Skewers (Rouleaux de viande grillés)",
+        "title": "Arayes Skewers",
         "description": "Élevez votre barbecue avec ces amusants rouleaux de viande grillés! C'est un plat qui plaît à coup sûr et très amusant à préparer en famille.",
         "image": "/recipes-ia/3927-carte.webp",
         "category": "plats",
@@ -61854,7 +61854,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4019",
-        "title": "Eggplant Fatteh (Fatteh aux aubergines)",
+        "title": "Eggplant Fatteh",
         "description": "Le Fatteh aux aubergines est un plat moyen-oriental apprécié, facile à préparer et parfait pour impressionner avec un minimum d'effort. Cette version végétalienne utilise du yaourt de soja non sucré.",
         "image": "/recipes-ia/4019-carte.webp",
         "category": "plats",
@@ -62157,7 +62157,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5199",
-        "title": "Pastitsio Grec Maison",
+        "title": "Pastitsio Grec",
         "description": "Un Pastitsio grec maison, composé de couches de bucatini parfaitement cuites, d'une riche sauce à la viande hachée et d'une béchamel crémeuse et onctueuse. Un plat réconfortant qui nourrit le corps et réchauffe l'âme.",
         "image": "/recipes-ia/5199-carte.webp",
         "category": "plats",
@@ -62522,7 +62522,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5332",
-        "title": "Pommes de terre farcies super cheesy",
+        "title": "Pommes de terre farcies",
         "description": "Des pommes de terre cuites au four ou à l'air fryer, évidées et garnies d'une purée crémeuse mélangée à du beurre, de la crème fraîche, du fromage, des oignons et des lardons de dinde, puis gratinées pour un plat réconfortant et gourmand.",
         "image": "/recipes-ia/5332-carte.webp",
         "category": "plats",
@@ -62597,7 +62597,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5326",
-        "title": "Paninis Express à la Viande Hachée",
+        "title": "Paninis à la Viande Hachée",
         "description": "Des paninis ultra fondants, super rapides et trop bons, garnis de viande hachée épicée et de mozzarella, parfaits pour un repas express.",
         "image": "/recipes-ia/5326-carte.webp",
         "category": "plats",
@@ -62682,7 +62682,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5314",
-        "title": "Boulettes de poulet à la crème forestière, purée maison",
+        "title": "Boulettes de poulet à la crème forestière, purée",
         "description": "Découvrez une recette réconfortante de boulettes de poulet moelleuses, mijotées dans une onctueuse sauce forestière aux champignons, accompagnées d'une purée de pommes de terre maison. Un plat idéal pour les repas en famille.",
         "image": "/recipes-ia/5314-carte.webp",
         "category": "plats",
@@ -64878,7 +64878,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "6194",
-        "title": "Salade Gourmande au Poulet Croustillant",
+        "title": "Salade au Poulet Croustillant",
         "description": "Une salade fraîche et gourmande composée de poulet croustillant pané au panko, de légumes croquants, d'œufs durs, de copeaux de parmesan et d'une burrata crémeuse.",
         "image": "/recipes-ia/6194-carte.webp",
         "category": "entrees",
@@ -66041,7 +66041,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5993",
-        "title": "Fajitas faciles à l'Air Fryer",
+        "title": "Fajitas à l'Air Fryer",
         "description": "Une recette de fajitas au poulet simple et rapide à réaliser grâce à l'air fryer, garnie de poivrons, oignon et accompagnée d'une sauce fraîche au yaourt et d'une mayonnaise à l'ail.",
         "image": "/recipes-ia/5993-carte.webp",
         "category": "plats",
@@ -67785,7 +67785,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5774",
-        "title": "Prépare tes makis rapidement",
+        "title": "Makis",
         "description": "L'utilisateur a testé une recette virale et partage son expérience ou les résultats de son essai.",
         "image": "/recipes-ia/5774-carte.webp",
         "category": "plats",
@@ -70954,7 +70954,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5234",
-        "title": "Sorbet coco créole maison",
+        "title": "Sorbet coco créole",
         "description": "Un sorbet coco créole maison, réalisé pour la première fois avec succès grâce au Ninja Creami. Une texture ultra onctueuse et un goût intense de coco pour un véritable voyage dans les Caraïbes.",
         "image": "/recipes-ia/5234-carte.webp",
         "category": "glaces",
@@ -71243,7 +71243,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "5092",
-        "title": "Pâte brisée maison",
+        "title": "Pâte brisée",
         "description": "Une recette familiale de pâte brisée, rapide et facile à réaliser à la main en 2 minutes, sans robot et sans repos, avec des ingrédients du placard. Idéale pour toutes vos tartes.",
         "image": "/recipes-ia/5092-carte.webp",
         "category": "patisserie",
@@ -72963,7 +72963,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3949",
-        "title": "Les meilleurs cinnamon rolls",
+        "title": "Cinnamon rolls",
         "description": "Découvrez la recette des meilleurs cinnamon rolls, avec une pâte moelleuse, une garniture généreuse à la cannelle et un glaçage crémeux au Saint Môret. Parfaits pour un goûter réconfortant ou un brunch gourmand.",
         "image": "/recipes-ia/3949-carte.webp",
         "category": "plats",
@@ -73167,7 +73167,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3986",
-        "title": "Pita farci kefta de poulet (Arayes)",
+        "title": "Pita farci kefta de poulet",
         "description": "Ce plat, aussi appelé Arayes, est une spécialité du Moyen-Orient. Il s'agit de pains pita farcis d'une préparation savoureuse à base de kefta de poulet, d'oignon, d'herbes et d'épices, puis dorés à la poêle et servis avec une sauce au tahini et fr...",
         "image": "/recipes-ia/3986-carte.webp",
         "category": "plats",
@@ -73243,7 +73243,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "3989",
-        "title": "Falafels libanais maison",
+        "title": "Falafels libanais",
         "description": "Découvrez comment préparer de délicieux falafels libanais maison, inspirés des saveurs authentiques du Liban, avec des options de cuisson à la poêle ou au four pour une version plus légère.",
         "image": "/recipes-ia/3989-carte.webp",
         "category": "plats",
@@ -73328,7 +73328,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4011",
-        "title": "Soutzoukakia de Smyrne (Boulettes de viande sauce tomate)",
+        "title": "Soutzoukakia de Smyrne",
         "description": "Une recette familiale de boulettes de viande (soutzoukakia) de Smyrne, servies dans une sauce tomate parfumée au cumin et à la cannelle, transmise de génération en génération.",
         "image": "/recipes-ia/4011-carte.webp",
         "category": "plats",
@@ -73953,7 +73953,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4049",
-        "title": "Portokalopita (version citronnée)",
+        "title": "Portokalopita",
         "description": "Découvrez une version citronnée de la Portokalopita grecque, un gâteau décrit comme le meilleur gâteau au citron, moelleux, parfumé, juteux et acidulé. Il est idéalement dégusté frais le lendemain.",
         "image": "/recipes-ia/4049-carte.webp",
         "category": "patisserie",
@@ -74166,7 +74166,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "4096",
-        "title": "Salade healthy concombre avocats",
+        "title": "Salade concombre avocats",
         "description": "Une salade fraîche, vibrante et pleine de saveur à base de concombre, avocat, grenade, noix et sumac. Légère, croquante et naturellement sans produits laitiers, elle est assaisonnée de citron et d'huile d'olive.",
         "image": "/recipes-ia/4096-carte.webp",
         "category": "entrees",
