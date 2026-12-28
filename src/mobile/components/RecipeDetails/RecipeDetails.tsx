@@ -99,6 +99,13 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
         if (!hero || !zone || !titre) return;
         const regler = () => {
             if (window.innerWidth >= 1024) { photo.style.height = ''; photo.style.aspectRatio = ''; return; }
+            // Titre : jamais plus de trois lignes (on réduit le corps), pour que la photo garde la même taille.
+            titre.style.fontSize = '';
+            for (let k = 0; k < 8; k++) {
+                const lh = parseFloat(getComputedStyle(titre).lineHeight);
+                if (titre.scrollHeight <= lh * 3.3) break;
+                titre.style.fontSize = `${parseFloat(getComputedStyle(titre).fontSize) - 2}px`;
+            }
             for (let passe = 0; passe < 2; passe++) {
                 // Mesures insensibles aux transformations : l'animation « la photo grandit depuis la
                 // vignette » met la photo à l'échelle pendant 300 ms, ce qui faussait son rectangle.
@@ -1326,17 +1333,26 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
 
                         {/* 2. Hashtags centrés sous la photo */}
                         <div className={styles.detailsHashtags}>
-                            {tagsSpeciaux(recipe, (recipe.tags || []).filter(t => !countryFlags[t.toLowerCase()])).slice(0, 3).map(tag => (
-                                <button
-                                    key={tag}
-                                    type="button"
-                                    className={`${styles.detailTag} ${styles.detailTagLink}`}
-                                    onClick={() => ouvrirTag(tag)}
-                                    aria-label={`Voir toutes les recettes ${tag}`}
-                                >
-                                    #{tag.toUpperCase()}
-                                </button>
-                            ))}
+                            {(() => {
+                                const liste = tagsSpeciaux(recipe, (recipe.tags || []).filter(t => !countryFlags[t.toLowerCase()])).slice(0, 3);
+                                // Toujours 2 pastilles sur la première rangée, la troisième dessous : même gabarit partout.
+                                const rangees = [liste.slice(0, 2), liste.slice(2)].filter(r => r.length > 0);
+                                return rangees.map((rangee, n) => (
+                                    <div key={n} className={styles.detailsHashtagsRow}>
+                                        {rangee.map(tag => (
+                                            <button
+                                                key={tag}
+                                                type="button"
+                                                className={`${styles.detailTag} ${styles.detailTagLink}`}
+                                                onClick={() => ouvrirTag(tag)}
+                                                aria-label={`Voir toutes les recettes ${tag}`}
+                                            >
+                                                #{tag.toUpperCase()}
+                                            </button>
+                                        ))}
+                                    </div>
+                                ));
+                            })()}
                         </div>
                     </div>
                 </div>
