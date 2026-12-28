@@ -1075,12 +1075,31 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         } catch { /* partage annulé : le lien existe, on n'insiste pas */ }
     };
 
-    /** Remplit un créneau au hasard, dans la bonne catégorie. */
-    const surprise = (day: string, meal: string, accepts: (r: Recipe) => boolean) => {
-        const pool = CATALOGUE_AUTO.filter((r) => r.image && accepts(r));
+    /**
+     * Remplit un créneau au hasard, dans la bonne catégorie.
+     *
+     * Créneau « plat » (sideable) : le plat tiré contient TOUJOURS de la viande ou du poisson
+     * (jamais des pommes de terre ou un plat de légumes seul, que la catégorie « plats »
+     * laisse pourtant passer), et s'il ne porte pas déjà sa garniture, on lui en pose une.
+     * Sans viande ni poisson dans le catalogue autorisé, on ne tire rien plutôt que de se tromper.
+     */
+    const surprise = (day: string, meal: string, accepts: (r: Recipe) => boolean, sideable = false) => {
+        let pool = CATALOGUE_AUTO.filter((r) => r.image && accepts(r));
+        if (sideable) pool = pool.filter(aDeLaViande);
         const pick = pool[Math.floor(Math.random() * pool.length)];
         if (!pick) return;
         haptic(8);
+        if (sideable && !hasSideIncluded(pick) && !isSweet(pick)) {
+            // La garniture qui complète le mieux ce plat (pas de féculent en double), avec un peu de hasard.
+            let side: Recipe | undefined;
+            let min = Infinity;
+            for (const c of sidePool(CATALOGUE_AUTO)) {
+                const sc = penaliteAccompagnement(c, pick, [], []) + Math.random() * 4;
+                if (sc < min) { min = sc; side = c; }
+            }
+            setSlot(day, meal, side ? ({ ...pick, side } as Slot) : pick);
+            return;
+        }
         setSlot(day, meal, pick);
     };
 
@@ -1300,7 +1319,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                     <span className={styles.planPlus}>+</span>
                                     Choisir {meal === 'Plat' ? 'un plat' : 'une recette'}
                                 </button>
-                                <button className={styles.planSurprise} onClick={() => surprise(day, meal, surprend || accepts)}>
+                                <button className={styles.planSurprise} onClick={() => surprise(day, meal, surprend || accepts, !!sideable)}>
                                     Surprends-moi
                                 </button>
                             </>
