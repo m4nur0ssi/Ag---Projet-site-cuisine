@@ -182,18 +182,19 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
         const expanded = !!openGroups[title];
         // Replié : on n'affiche QUE ce qui est coché (rien si aucune sélection).
         const visible = expanded ? options : options.filter((o) => selected.includes(o.token));
+        // Une ligne par filtre DANS la tuile « Filtrer les recettes » ; la liste s'ouvre
+        // juste dessous, dans la même tuile. Rien de coché : la ligne seule, sans bouton de plus.
         return (
             <>
                 <button
-                    className={styles.navGroupHead}
+                    className={styles.navRow}
                     data-nav-group={title}
                     onClick={() => {
                         haptic(8);
                         setOpenGroups((g) => ({ ...g, [title]: !g[title] }));
                         // Le groupe s'ouvre SOUS la ligne cliquée, hors de l'écran : on
-                        // remonte son en-tête en haut de la liste pour que les choix
-                        // se voient et se fassent défiler d'un doigt. (`Group` est
-                        // recréé à chaque rendu : on retrouve le bouton par son nom.)
+                        // remonte la ligne en haut de la liste. (`Group` est recréé à
+                        // chaque rendu : on retrouve le bouton par son nom.)
                         if (!expanded) {
                             setTimeout(() => {
                                 document.querySelector(`[data-nav-group="${title}"]`)
@@ -203,39 +204,30 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                     }}
                     aria-expanded={expanded}
                 >
-                    <span className={styles.navLabel}>{title}</span>
+                    <span className={styles.navRowText}>{title}</span>
                     {selCount > 0 && <span className={styles.navGroupCount}>{selCount}</span>}
                     <span className={`${styles.navChevron} ${expanded ? styles.navChevronOpen : ''}`}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
                     </span>
                 </button>
-                {/* Tuile floue toujours là, comme « Ma cuisine ». Rien de coché : une ligne
-                    discrète, sans bouton ; la flèche du titre ouvre la liste. */}
-                <div className={styles.navGroup}>
-                    {visible.length === 0 && (
-                        <div className={`${styles.navRow} ${styles.navRowMuted}`}>
-                            <span className={styles.navRowText}>Rien de coché</span>
-                        </div>
-                    )}
-                    {visible.map((o) => {
-                            const on = selected.includes(o.token);
-                            return (
-                                <button
-                                    key={o.token}
-                                    className={`${styles.navRow} ${o.sub ? styles.navRowSub : ''} ${on ? styles.navRowOn : ''}`}
-                                    onClick={() => {
-                                        haptic(8); onToggle(o.token);
-                                        // Choix fait : la liste se replie, seule la sélection reste visible.
-                                        setOpenGroups((g) => ({ ...g, [title]: false }));
-                                    }}
-                                    aria-pressed={on}
-                                >
-                                    <span className={styles.navRowText}>{o.label}</span>
-                                    {on && <Check />}
-                                </button>
-                            );
-                    })}
-                </div>
+                {visible.map((o) => {
+                    const on = selected.includes(o.token);
+                    return (
+                        <button
+                            key={o.token}
+                            className={`${styles.navRow} ${styles.navRowSub} ${on ? styles.navRowOn : ''}`}
+                            onClick={() => {
+                                haptic(8); onToggle(o.token);
+                                // Choix fait : la liste se replie, seule la sélection reste visible.
+                                setOpenGroups((g) => ({ ...g, [title]: false }));
+                            }}
+                            aria-pressed={on}
+                        >
+                            <span className={styles.navRowText}>{o.label}</span>
+                            {on && <Check />}
+                        </button>
+                    );
+                })}
             </>
         );
     };
@@ -417,10 +409,12 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 </>
                             )}
 
-                            <div className={styles.navSectionTitle}>Filtrer les recettes</div>
-                            <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
-                            <Group title="Tendances" options={TREND_OPTIONS} />
-                            <Group title="Pays" options={COUNTRY_OPTIONS} />
+                            <div className={styles.navLabel}>Filtrer les recettes</div>
+                            <div className={styles.navGroup}>
+                                <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
+                                <Group title="Tendances" options={TREND_OPTIONS} />
+                                <Group title="Pays" options={COUNTRY_OPTIONS} />
+                            </div>
 
                             <div className={styles.navLabel}>Aide</div>
                             <div className={styles.navGroup}>

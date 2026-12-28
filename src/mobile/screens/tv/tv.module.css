@@ -7439,3 +7439,6 @@
 /* Ligne informative (rien de coché dans un filtre) : pas un bouton. */
 .navRowMuted { cursor: default; }
 .navRowMuted .navRowText { color: rgba(235, 235, 245, 0.5); font-size: 15px; }
+
+/* Chevron et compteur dans une ligne de tuile : alignés au centre, plus au bas d un titre. */
+.navRow .navChevron, .navRow .navGroupCount { margin-bottom: 0; }
