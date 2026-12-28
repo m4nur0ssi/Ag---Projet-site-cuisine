@@ -3275,3 +3275,26 @@
 .metaStrip { gap: 12px; margin-bottom: 12px; }
 .tabsBar { margin: 0 16px 12px; } /* même largeur que les tuiles */
 .tabPanel:has(.tuileIngredients) { padding-top: 0; }
+
+/* Fiche ouverte sur téléphone : en bas de l'écran, le TITRE seul, en gros, et une photo plus
+   haute. La description et le reste se découvrent en faisant défiler. */
+@media (max-width: 1023px) {
+    .modalMode .imageCardContainer {
+        aspect-ratio: 5 / 6;
+        width: min(340px, 100%);
+    }
+    /* Resserre le bloc photo → étiquettes → boutons → titre : le titre doit tenir en entier
+       dans l'écran d'ouverture, même sur deux lignes. */
+    .modalMode .heroImageColumn { gap: 12px; }
+    .modalMode .heroMainContent { margin-top: 12px; }
+    .modalMode .heroTitleElegant { margin-top: 0; }
+    .modalMode .heroTitleElegant {
+        font-size: clamp(1.7rem, 7.6vw, 2.2rem);
+        line-height: 1.05;
+        letter-spacing: -1.4px;
+    }
+    /* Un blanc net entre le titre et la suite : la description ne dépasse pas sous le titre. */
+    .modalMode .heroDescription {
+        margin-top: 40px;
+    }
+}
