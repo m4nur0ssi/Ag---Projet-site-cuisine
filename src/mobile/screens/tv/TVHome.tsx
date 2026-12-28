@@ -23,6 +23,7 @@ import { Recipe } from '@/mobile/types';
 import PlanPicker from '@/mobile/components/PlanPicker/PlanPicker';
 import { homeRecipes as mockRecipes, type HomeRecipe } from '@/mobile/data/home-recipes';
 import { chargerVideos, completer, detailsPrets } from '@/mobile/data/videos-embed';
+import { retirerEcranAttente } from '@/lib/boot-ready';
 import { listerMesRecettes, oublierRecette, versFiche } from '@/mobile/lib/mesRecettes';
 import { decodeHtml } from '@/mobile/lib/utils';
 import { startScrollReveal } from '@/lib/scrollReveal';
@@ -2042,7 +2043,7 @@ export default function TVHome() {
     }, []);
 
     // L'accueil est monté : on retire l'écran d'attente HTML (voir layout.tsx).
-    useEffect(() => { document.documentElement.classList.add('app-ready'); }, []);
+    useEffect(() => { retirerEcranAttente(); }, []);
 
     const openMenu = useCallback((recipe: Recipe, coll?: Coll) => setMenu({ recipe, coll }), []);
 

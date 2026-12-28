@@ -80,7 +80,7 @@ import AppShell from '@/components/AppShell'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import { Analytics } from '@vercel/analytics/react'
 import { COMPAT_SCRIPT } from '@/lib/compatScript'
-import bootRecipe from '@/lib/boot-recipe.json'
+import bootInfo from '@/lib/boot-info.json'
 
 /* Identifiant de mesure Google Analytics 4 (propriété « Les Recettes Magiques »).
    Ce n'est pas un secret : il part dans le HTML de chaque page. Écrit ici pour
@@ -96,6 +96,7 @@ export default function RootLayout({
     return (
         <html lang="fr" suppressHydrationWarning>
             <head>
+                <link rel="preload" href="/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 {/* Rattrapage des vieux appareils : en tout premier, avant tout autre script. */}
                 <script dangerouslySetInnerHTML={{ __html: COMPAT_SCRIPT }} />
                 {/* Google Consent Mode v2 — refus par défaut tant que l'utilisateur n'a pas consenti.
@@ -206,28 +207,17 @@ export default function RootLayout({
                 />
             </head>
             <body>
-                {/* Écran d'attente : visible dès le HTML, avant tout JavaScript.
-                    La dernière recette (photo et titre) est écrite au build.
-                    Il disparaît quand l'accueil est monté (classe app-ready). */}
+                {/* Écran d'attente : la marque, visible dès le HTML, avant tout
+                    JavaScript. Même signature que l'accueil (Outfit, dégradé doré)
+                    et même total de recettes. Il reste au moins 2 s puis s'efface
+                    en fondu quand l'accueil est monté (voir lib/boot-ready.ts). */}
                 <div id="app-boot" aria-hidden="true">
-                    <img src={bootRecipe.image} alt="" width={300} height={400} fetchPriority="high" />
-                    <div className="app-boot-kicker">Les recettes</div>
-                    <div className="app-boot-title">Magiques</div>
+                    <div className="ab-kicker">Les recettes</div>
+                    <div className="ab-word"><span>Magiques</span></div>
+                    <div className="ab-count">{bootInfo.count} recettes</div>
+                    <div className="ab-rule" />
                 </div>
-                {/* Identité du site pour Google (nom, adresse, recherche). */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            '@context': 'https://schema.org',
-                            '@type': 'WebSite',
-                            name: 'Les Recettes Magiques',
-                            alternateName: ['Recettes Magiques', 'Recettes-Magiques', 'lesrecettesmagiques.fr'],
-                            url: 'https://www.lesrecettesmagiques.fr/',
-                            inLanguage: 'fr-FR',
-                        }),
-                    }}
-                />
+                <script dangerouslySetInnerHTML={{ __html: 'window.__bootDebut=performance.now();' }} />
                 <AppShell>
                     {children}
                 </AppShell>

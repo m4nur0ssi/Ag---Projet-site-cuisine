@@ -711,35 +711,91 @@ html[data-lite] *::after {
 }
 
 /* ── Écran d'attente HTML (layout.tsx) ───────────────────────────────────
-   Affiché dès le premier octet, masqué quand l'accueil est monté. */
+   La signature de l'accueil, affichée dès le premier octet. Retiré par
+   lib/boot-ready.ts : fondu (app-boot-out) puis masqué (app-ready). */
 #app-boot {
     position: fixed;
     inset: 0;
     z-index: 9000;
-    background: #08080b;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    padding: 0 24px;
+    text-align: center;
+    background:
+        radial-gradient(70% 42% at 50% 46%, rgba(255, 182, 110, 0.17), rgba(0, 0, 0, 0) 72%),
+        #000;
+    transition: opacity 0.6s ease;
 }
-#app-boot img {
-    width: min(62vw, 300px);
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-#app-boot .app-boot-kicker {
-    color: #c9b48a;
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-}
-#app-boot .app-boot-title {
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
-}
+html.app-boot-out #app-boot { opacity: 0; pointer-events: none; }
 html.app-ready #app-boot { display: none; }
+
+#app-boot .ab-kicker {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;
+    text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.78);
+    animation: abRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#app-boot .ab-word {
+    margin-top: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(46px, 15.5vw, 104px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    animation: abRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+#app-boot .ab-word span {
+    display: inline-block;
+    transform: skewX(-7deg);
+    padding: 0 0.06em;
+    background: linear-gradient(112deg, #fff6e7 0%, #ffd08e 38%, #ffb66e 62%, #fff6e7 88%, #ffd08e 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(255, 160, 92, 0.3));
+    animation: abSheen 3.2s ease-in-out infinite;
+}
+#app-boot .ab-count {
+    margin-top: 18px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    animation: abRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+#app-boot .ab-rule {
+    width: 56px;
+    height: 2px;
+    margin: 16px auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #ffd08e, #ffb66e, transparent);
+    opacity: 0.8;
+    animation: abGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+@keyframes abRise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes abSheen {
+    0%, 100% { background-position: 120% 50%; }
+    50% { background-position: -20% 50%; }
+}
+@keyframes abGrow {
+    from { width: 0; opacity: 0; }
+    to { width: 56px; opacity: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #app-boot .ab-kicker, #app-boot .ab-word, #app-boot .ab-count, #app-boot .ab-rule { animation: none; }
+    #app-boot .ab-word span { animation: none; background-position: 50% 50%; }
+}

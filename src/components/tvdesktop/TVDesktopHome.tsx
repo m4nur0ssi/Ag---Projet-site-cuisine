@@ -11,6 +11,7 @@
  * du desktop de prod) — aucune modification de la prod.
  */
 
+import { retirerEcranAttente } from '@/lib/boot-ready';
 import { Fragment, createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -852,7 +853,7 @@ function SectionRail({ titres, index, ctl, ouvrir }: { titres: string[]; index: 
 
 export default function TVDesktopHome() {
     // L'accueil est monté : on retire l'écran d'attente HTML (voir layout.tsx).
-    useEffect(() => { document.documentElement.classList.add('app-ready'); }, []);
+    useEffect(() => { retirerEcranAttente(); }, []);
     // Révélation des rangées au défilement (voir src/lib/scrollReveal.ts).
     useEffect(() => startScrollReveal(), []);
 
