@@ -32,7 +32,7 @@ const scanProtein = (t: string): string => {
     if (/poisson|saumon|salmon|thon|tuna|cabillaud|\bcod\b|crevette|shrimp|prawn|\bcolin\b|merlu|sardine|maquereau|gambas|lieu (noir|jaune)|truite|dorade|crustac|seafood|fruits de mer|\bfish\b|anchois|calmar|poulpe|seiche/.test(t)) return 'poisson';
     if (/agneau|mouton|\blamb\b|mutton|m[ée]choui/.test(t)) return 'agneau';
     if (/b[oœ]uf|\bbeef\b|steak|bavette|kefta|kofta|carne|bourguignon|paleron|entrec[ôo]te|rumsteck|merguez|hamburger|\bviande\b|hach[ée]e?\b/.test(t)) return 'boeuf';
-    if (/\bporc\b|\bpork\b|lardon|jambon|\bham\b|bacon|saucisse|chorizo|pancetta|p[âa]t[ée]/.test(t)) return 'porc';
+    if (/\bporc\b|\bpork\b|lardon|jambon|\bham\b|bacon|saucisse|chorizo|pancetta|\bp[âa]t[ée]s? (de|en)\b|\bp[âa]té\b/.test(t)) return 'porc';
     if (/poulet|volaille|dinde|\bchicken\b|pollo|escalope|taouk|shawarma|chawarma/.test(t)) return 'poulet';
     if (/v[ée]g[ée]tarien|\bvegan\b|tofu|pois chiche|lentille|aubergine|courgette|champignon|brocoli|[ée]pinard|l[ée]gume|halloumi|f[ée]ta/.test(t)) return 'vege';
     return 'autre';
@@ -110,6 +110,35 @@ export const hasSideIncluded = (r: any): boolean => {
     const viande = a.viandeRouge || a.viandeBlanche || a.poisson || textes.some((t: string) => VIANDE_PLUS_RX.test(t));
     if (viande) return a.legumes;
     return a.legumes && textes.some((t: string) => PROTEINE_COMPLETE_RX.test(t));
+};
+
+/*
+ * Le plat contient-il VRAIMENT de la viande ou du poisson ? Sert au composeur : le plat
+ * principal d'un repas en contient toujours.
+ *
+ * `proteinOf` ne connaît ni le veau, ni le canard, ni le lapin : on les lit ici, dans le
+ * titre ET les ingrédients (sans « côtes » ni « lard », qui désignent aussi des légumes :
+ * côtes de blette). Et un légume habillé de charcuterie — « Carottes enrobées de bacon »,
+ * « Haricots verts au lard » — est une garniture, pas un plat de viande.
+ */
+const VIANDE_EXTRA_RX = /\bveau\b|\blapin\b|\bcanard\b|\bgigot\b|\bjarret\b|\bc[ôo]telettes?\b|\bpintade\b|\bgibier\b|guanciale|pepperoni|salami|saucisson|foie gras|andouille|boudin|\bsurimi\b|\bsteaks?\b/i;
+const LEGUME_EN_TETE_RX = /^\s*(carottes?|courgettes?|aubergines?|poireaux?|chou\w*|haricots?|pommes? de terre|patates?|champignons?|brocolis?|asperges?|endives?|poivrons?|[ée]pinards?|salade|l[ée]gumes?|betteraves?|potimarron|courges?|butternut|fenouils?|tomates?|radis|navets?|panais|c[ée]leris?|petits pois)\b/i;
+const CHARCUTERIE_RX = /\b(bacon|lardons?|lard|jambon|pancetta|chorizo|speck|coppa)\b/i;
+const PLAT_LEGER_RX = /gaspacho|taboul|salade|\bcakes?\b|\briz\b|soupe|velout[ée]|potage|ravioles? de|\bchou-fleur\b|duo de/i;
+export const aDeLaViande = (r: any): boolean => {
+    // Un plat « léger » (gaspacho, taboulé, riz, cake salé…) n'a de la viande que si
+    // son TITRE ou ses tags la nomment : trois tranches de jambon blanc ne le changent pas.
+    if (PLAT_LEGER_RX.test(r?.title || '')) {
+        const t = proteinOf({ title: r?.title, tags: r?.tags, ingredients: [] });
+        if (!MEAT_FISH.has(t) && !VIANDE_EXTRA_RX.test(r?.title || '')) return false;
+    }
+    const a = assietteOf(r);
+    const textes = [r?.title || '', ...(r?.ingredients || []).map((i: any) => i?.name || '')];
+    const viande = a.viandeRouge || a.viandeBlanche || a.poisson || textes.some((t: string) => VIANDE_EXTRA_RX.test(t));
+    if (!viande) return false;
+    const titre = r?.title || '';
+    if (LEGUME_EN_TETE_RX.test(titre) && CHARCUTERIE_RX.test(titre) && !a.viandeRouge && !a.poisson) return false;
+    return true;
 };
 
 // Mots qui disent qu'un TITRE nomme un légume ou un féculent (sert à reconnaître

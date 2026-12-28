@@ -12,7 +12,7 @@
  *
  * Fichier SANS dépendance à React : il est testé seul, sur le vrai catalogue.
  */
-import { proteinOf, assietteOf } from './mealClassify';
+import { proteinOf, assietteOf, aDeLaViande } from './mealClassify';
 
 type Reco = { id?: string | number; title?: string; tags?: string[]; ingredients?: { name?: string }[] };
 
@@ -72,7 +72,8 @@ export function empreinteDe(r: Reco): Empreinte {
     const prot = proteinOf(r);
     const famille = prot === 'boeuf' || prot === 'agneau' ? 'rouge'
         : prot === 'poulet' || prot === 'porc' ? 'blanche'
-        : prot === 'poisson' ? 'poisson' : 'vege';
+        : prot === 'poisson' ? 'poisson'
+        : aDeLaViande(r) ? 'blanche' : 'vege';   // veau, canard, lapin… : viande blanche
     const pays = (r.tags || []).map((t) => norm(String(t))).find((t) => PAYS.has(t)) || '';
     const ingredients = norm((r.ingredients || []).map((i) => i?.name || '').join(' '));
     // Le TYPE se lit dans le titre seul : les ingrédients citent tout et n'importe quoi.
@@ -144,18 +145,26 @@ export function penalite(c: Empreinte, deja: Empreinte[], ctx: Contexte = {}): n
     return p;
 }
 
-/** Le moins pénalisé, avec un aléa de 0 à `hasard` points pour varier d'une composition à l'autre. */
+/**
+ * Un des `parmi` candidats les MOINS pénalisés, tiré au hasard.
+ *
+ * Prendre strictement le meilleur (même avec un petit aléa) servait chaque semaine les mêmes
+ * recettes « à profil unique » — un Osso Buco 94 % des semaines. On garde donc un garde-fou
+ * (seuls les meilleurs passent : jamais deux fois la même viande) mais le tirage parmi eux
+ * est libre. `hasard` ajoute encore un léger aléa au classement.
+ */
 export function choisir<T>(
     candidats: T[], empreinte: (c: T) => Empreinte, deja: Empreinte[], ctx: Contexte, hasard = 4,
-    rand: () => number = Math.random,
+    rand: () => number = Math.random, parmi = 40,
 ): T | null {
-    let meilleur: T | null = null;
-    let min = Infinity;
-    for (const c of candidats) {
-        const s = penalite(empreinte(c), deja, ctx) + rand() * hasard;
-        if (s < min) { min = s; meilleur = c; }
-    }
-    return meilleur;
+    const notes = candidats.map((c) => ({ c, s: penalite(empreinte(c), deja, ctx) + rand() * hasard }));
+    if (!notes.length) return null;
+    notes.sort((a, b) => a.s - b.s);
+    // Seuls restent ceux qui ne sont pas franchement pires que le meilleur (un doublon de
+    // protéine coûte des dizaines de points : il ne passe jamais).
+    const limite = notes[0].s + 16;
+    const finalistes = notes.slice(0, parmi).filter((n) => n.s <= limite);
+    return finalistes[Math.floor(rand() * finalistes.length)].c;
 }
 
 /**

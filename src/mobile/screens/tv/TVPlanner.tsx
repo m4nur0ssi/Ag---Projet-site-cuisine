@@ -31,7 +31,7 @@ import { prixRecette, additionner } from '@/lib/recipe-price';
 import { normalizeIng, parseIngredient, buildConsolidatedItems } from '@/mobile/lib/ingredients';
 import { rayonOf } from '@/lib/rayons';
 import { rendreListe } from '@/lib/videeCourses';
-import { isCookable, hasSideIncluded, isSweet, proteinOf, assietteOf, type Assiette } from '@/lib/mealClassify';
+import { isCookable, hasSideIncluded, isSweet, proteinOf, assietteOf, aDeLaViande, type Assiette } from '@/lib/mealClassify';
 import { empreinteDe, choisir, penaliteAccompagnement, type Empreinte } from '@/lib/composerSemaine';
 import { isTVSide, isTVMain, sidePool } from './sides';
 import { TAG_SAISON, estRecetteDeSaison } from '@/lib/saison';
@@ -925,7 +925,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         /* Combien de créneaux n'ont aucune recette de 30 min max malgré « Express ». */
         let offExpress = 0;
 
-        const pickFrom = (accepts: (r: Recipe) => boolean, opts?: { lastProtein?: string; express?: boolean }): Recipe | null => {
+        const pickFrom = (accepts: (r: Recipe) => boolean, opts?: { lastProtein?: string; express?: boolean; viande?: boolean }): Recipe | null => {
             /*
              * Express resserre le vivier AVANT tout le reste, en même temps que
              * les tendances : les deux se cumulent. Appliqué après coup, il
@@ -936,9 +936,19 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 // Plafond STRICT : jamais de repli sur du plus long. Vide = on le dira.
                 return liste.filter((r) => dureeTotale(r) <= EXPRESS_MAX);
             };
-            const onTrend = resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r) && fits(r)));
+            /*
+             * Le plat principal d'un repas contient TOUJOURS de la viande ou du poisson :
+             * jamais un plat de légumes seul. S'il n'en reste aucun dans ce que
+             * l'utilisateur a demandé (tendance végétarienne…), on garde sa demande.
+             */
+            const avecViande = (liste: Recipe[]): Recipe[] => {
+                if (!opts?.viande) return liste;
+                const v = liste.filter(aDeLaViande);
+                return v.length ? v : liste;
+            };
+            const onTrend = avecViande(resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r) && fits(r))));
             if (!onTrend.length && tagged) offTrend++;
-            const pool = onTrend.length ? onTrend : resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r)));
+            const pool = onTrend.length ? onTrend : avecViande(resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r))));
             if (!pool.length) {
                 if (opts?.express) offExpress++;   // aucune recette de 30 min max : créneau laissé vide
                 return null;
@@ -995,7 +1005,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 // Express en SEMAINE (Lun→Ven), plats plus libres le week-end.
                 const express = smart.express && di < 5;
                 MEALS.forEach((m) => {
-                    const pick = pickFrom(isTVMain, { lastProtein: last, express });
+                    const pick = pickFrom(isTVMain, { lastProtein: last, express, viande: true });
                     if (!pick) return;
                     last = proteinOf(pick);
                     next[d][m] = withSide(pick, express);
@@ -1119,28 +1129,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             <div className={styles.planSlot} data-creneau={`${day}|${meal}`}>
                 <div className={styles.planSlotHead}>
                     <span className={styles.planMeal}>{meal}</span>
-                    {slot && (
-                        <span className={styles.planSlotActions}>
-                            <button className={styles.planSwap} onClick={() => { haptic(8); prendreEnMain(slot, undefined, true); }}>
-                                Copier
-                            </button>
-                            {enMain && creneauAccepte(enMain, day, meal) && (
-                                <button className={styles.planPoser} onClick={() => poserEnMain(day, meal)}>
-                                    Coller
-                                </button>
-                            )}
-                            <button className={styles.planSwap} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}>
-                                Changer
-                            </button>
-                            <button className={styles.planRemove} onClick={() => { haptic(10); sideable ? retirerPlat(day, meal) : setSlot(day, meal, null); }}>
-                                Retirer
-                            </button>
-                        </span>
-                    )}
                 </div>
 
                 {slot ? (
                     <div className={`${styles.planPair} ${sideable ? styles.planPairSplit : ''}`}>
+                        <div className={styles.planCardWrap}>
                         {/* Un tap sur la carte ouvre la fiche complète de la recette. */}
                         <button
                             className={`${styles.planCard} ${slot.fait ? styles.planCardFait : ''}`}
@@ -1181,6 +1174,25 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                 </div>
                             </div>
                         </button>
+                        {/* Les actions sont des pastilles SUR la photo, comme celles de
+                            l'accompagnement — plus une rangée de liens au-dessus. */}
+                        <div className={styles.planCardPills}>
+                            <button className={styles.planPill} onClick={() => { haptic(8); prendreEnMain(slot, undefined, true); }}>
+                                Copier
+                            </button>
+                            {enMain && creneauAccepte(enMain, day, meal) && (
+                                <button className={`${styles.planPill} ${styles.planPillPoser}`} onClick={() => poserEnMain(day, meal)}>
+                                    Coller
+                                </button>
+                            )}
+                            <button className={styles.planPill} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}>
+                                Changer
+                            </button>
+                            <button className={`${styles.planPill} ${styles.planPillDanger}`} onClick={() => { haptic(10); sideable ? retirerPlat(day, meal) : setSlot(day, meal, null); }}>
+                                Retirer
+                            </button>
+                        </div>
+                        </div>
 
                         {sideable && (
                             /* Sans accompagnement, TOUTE la case est un bouton : il fallait
