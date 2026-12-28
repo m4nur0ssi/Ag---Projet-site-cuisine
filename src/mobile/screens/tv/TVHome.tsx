@@ -24,6 +24,7 @@ import PlanPicker from '@/mobile/components/PlanPicker/PlanPicker';
 import { homeRecipes as mockRecipes, type HomeRecipe } from '@/mobile/data/home-recipes';
 import { chargerVideos, completer, detailsPrets } from '@/mobile/data/videos-embed';
 import { retirerEcranAttente } from '@/lib/boot-ready';
+import { useAmbianceImage } from '@/lib/useAmbianceImage';
 import { listerMesRecettes, oublierRecette, versFiche } from '@/mobile/lib/mesRecettes';
 import { decodeHtml } from '@/mobile/lib/utils';
 import { startScrollReveal } from '@/lib/scrollReveal';
@@ -1612,6 +1613,15 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
             sonde.remove();
         };
     }, []);
+
+    // Couleur de la photo à l'affiche, publiée pour le volet qui monte par-dessus
+    // (--tv-amb, voir .sheet) : le héros et le volet parlent de la même recette.
+    const ambiance = useAmbianceImage(current?.image);
+    useEffect(() => {
+        const racine = document.documentElement;
+        if (ambiance) racine.style.setProperty('--tv-amb', ambiance.accent);
+        return () => { racine.style.removeProperty('--tv-amb'); };
+    }, [ambiance]);
 
     if (!current) return null;
 

@@ -830,3 +830,13 @@ html.app-ready #app-boot { display: none; }
     --dur-ample: 0.01s;
   }
 }
+
+
+/* Couleur d'ambiance de la recette à l'affiche sur l'accueil mobile (posée par le héros).
+   Enregistrée comme <color> pour que le changement de recette fonde en douceur. */
+@property --tv-amb {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #3b2a1d;
+}
+html { transition: --tv-amb 0.9s ease; }
