@@ -32,6 +32,7 @@ import { normalizeIng, parseIngredient, buildConsolidatedItems } from '@/mobile/
 import { rayonOf } from '@/lib/rayons';
 import { rendreListe } from '@/lib/videeCourses';
 import { isCookable, hasSideIncluded, isSweet, proteinOf, assietteOf, type Assiette } from '@/lib/mealClassify';
+import { empreinteDe, choisir, penaliteAccompagnement, type Empreinte } from '@/lib/composerSemaine';
 import { isTVSide, isTVMain, sidePool } from './sides';
 import { TAG_SAISON, estRecetteDeSaison } from '@/lib/saison';
 import {
@@ -908,6 +909,10 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
 
         const next: Plan = { ...plan };
         const used = new Set<string>();
+        const dejaMains: Empreinte[] = [];
+        const dejaSides: Empreinte[] = [];
+        let precEmp: Empreinte | undefined;
+        const memeJourEmp: Empreinte[] = [];
         const sides = shuffle(sidePool(CATALOGUE_AUTO).filter(fits).length >= 6
             ? sidePool(CATALOGUE_AUTO).filter(fits)
             : sidePool(CATALOGUE_AUTO));
@@ -946,17 +951,32 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             const varied = from.filter((r) => proteinOf(r) !== opts?.lastProtein);
             if (varied.length) from = varied;
 
-            const pick = from[Math.floor(Math.random() * from.length)];
+            // Choix par empreinte : protéine, pays, féculent, type et mots du titre
+            // déjà présents dans la semaine sont pénalisés (voir composerSemaine.ts).
+            const pick = choisir(from, empreinteDe, dejaMains,
+                { precedent: precEmp, memeJour: memeJourEmp, paysImposes: sub.pays, garnitures: dejaSides }) ?? from[0];
             used.add(String(pick.id));
+            const emp = empreinteDe(pick);
+            dejaMains.push(emp);
+            precEmp = emp;
+            memeJourEmp.push(emp);
             return pick;
         };
 
-        let sideIdx = 0;
+        const usedSides = new Set<string>();
         const withSide = (main: Recipe, express = false): Slot => {
             if (hasSideIncluded(main) || isSweet(main)) return main as Slot;
             // Express : l'accompagnement compte aussi, il s'affiche avec sa durée.
             const poolSides = express ? sides.filter((r) => dureeTotale(r) <= EXPRESS_MAX) : sides;
-            const side = poolSides.length ? poolSides[sideIdx++ % poolSides.length] : undefined;
+            // Garniture : celle qui complète le plat, sans féculent en double.
+            let side: Recipe | undefined;
+            let min = Infinity;
+            for (const s of poolSides) {
+                if (usedSides.has(String(s.id))) continue;
+                const sc = penaliteAccompagnement(s, main, dejaSides, dejaMains) + Math.random() * 4;
+                if (sc < min) { min = sc; side = s; }
+            }
+            if (side) { usedSides.add(String(side.id)); dejaSides.push(empreinteDe(side)); }
             return side ? ({ ...main, side } as Slot) : (main as Slot);
         };
 
@@ -971,6 +991,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             let last: string | undefined;
             DAYS.forEach((d, di) => {
                 next[d] = {};
+                memeJourEmp.length = 0;
                 // Express en SEMAINE (Lun→Ven), plats plus libres le week-end.
                 const express = smart.express && di < 5;
                 MEALS.forEach((m) => {
