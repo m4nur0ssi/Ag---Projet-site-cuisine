@@ -103,7 +103,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                 { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: '12px' },
                 { transform: 'translate(0, 0) scale(1, 1)', borderRadius: '40px' },
             ],
-            { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+            { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
         );
     }, [rawRecipe.id]);
 
