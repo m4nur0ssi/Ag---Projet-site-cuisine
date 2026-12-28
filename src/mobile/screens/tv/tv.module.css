@@ -7435,3 +7435,7 @@
 }
 /* Ligne d'invite quand rien n'est coché : discrète, mais c'est elle qui ouvre la liste. */
 .navRowHint .navRowText { color: rgba(235, 235, 245, 0.55); }
+
+/* Ligne informative (rien de coché dans un filtre) : pas un bouton. */
+.navRowMuted { cursor: default; }
+.navRowMuted .navRowText { color: rgba(235, 235, 245, 0.5); font-size: 15px; }

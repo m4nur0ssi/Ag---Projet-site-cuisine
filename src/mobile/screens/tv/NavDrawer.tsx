@@ -35,6 +35,7 @@ const ICONS = {
     search: 'M21 21l-4.3-4.3M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z',
     day: 'M12 7v5l3 1.8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
     video: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 17.5zM15 10l4.2-2.6a.6.6 0 0 1 .9.5v8.2a.6.6 0 0 1-.9.5L15 14z',
+    mail: 'M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6',
     book: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z',
 };
 
@@ -208,9 +209,15 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
                     </span>
                 </button>
-                {visible.length > 0 && (
-                    <div className={styles.navGroup}>
-                        {visible.map((o) => {
+                {/* Tuile floue toujours là, comme « Ma cuisine ». Rien de coché : une ligne
+                    discrète, sans bouton ; la flèche du titre ouvre la liste. */}
+                <div className={styles.navGroup}>
+                    {visible.length === 0 && (
+                        <div className={`${styles.navRow} ${styles.navRowMuted}`}>
+                            <span className={styles.navRowText}>Rien de coché</span>
+                        </div>
+                    )}
+                    {visible.map((o) => {
                             const on = selected.includes(o.token);
                             return (
                                 <button
@@ -227,9 +234,8 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     {on && <Check />}
                                 </button>
                             );
-                        })}
-                    </div>
-                )}
+                    })}
+                </div>
             </>
         );
     };
@@ -412,7 +418,6 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                             )}
 
                             <div className={styles.navSectionTitle}>Filtrer les recettes</div>
-                            <div className={styles.navSectionSub}>Coche ce que tu veux, puis touche le bouton en bas.</div>
                             <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
                             <Group title="Tendances" options={TREND_OPTIONS} />
                             <Group title="Pays" options={COUNTRY_OPTIONS} />
@@ -422,7 +427,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 {/* Une recette manque ? On l'envoie par courrier, tout
                                     est déjà écrit — il ne reste qu'à coller le lien. */}
                                 <a className={styles.navRow} href={MAIL_RECETTE}>
-                                    <Ic d="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" />
+                                    <Ic d={ICONS.mail} />
                                     <span className={styles.navRowText}>Ajouter une recette</span>
                                 </a>
                                 {/* Visite guidée DE L'APP MOBILE : celle du site desktop
