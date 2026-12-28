@@ -30,7 +30,7 @@ const MOTIFS: Record<string, RegExp> = {
     beurre: /\bbeurres?\b(?! (de cacahuetes?|de cacao|de karite|d amande|de sesame|de noix|de coco))/,
     oeuf: /\boeufs?\b|\bjaunes? d oeufs?\b|\bblancs? d oeufs?\b/,
     fromage: /\bfromages?\b|\b(parmesan|parmigiano|gruyere|emmental|comte|mozzarella|mozza|mascarpone|ricotta|feta|chevre|cheddar|reblochon|raclette|beaufort|roquefort|bleu|burrata|pecorino|edam|gouda|mimolette|cantal|morbier|brie|camembert|boursin|cancoillotte|tomme|provolone|scamorza|gorgonzola|manchego)s?\b/,
-    boeuf: /\bboeufs?\b|\bsteaks?\b|\bbavettes?\b|\bentrecotes?\b|\brumsteaks?\b|\brumsteck\b|\bfaux filets?\b|\bpaleron\b|\bonglets?\b|\bhampes?\b|\bjarrets?\b|\bviande hachee\b|\bhache de boeuf\b|\bjoues? de boeuf\b/,
+    boeuf: /\bboeufs?\b|\bsteaks?\b|\bbavettes?\b|\bentrecotes?\b|\brumsteaks?\b|\brumsteck\b|\bfaux[ -]filets?\b|\bpaleron\b|\bonglets?\b|\bhampes?\b|\bjarrets?\b|\bviandes? hachees?\b|\bhache de boeuf\b|\btournedos\b|\brosbif\b|\broast beef\b|\bmacreuses?\b|\bbasses? cotes?\b|\bqueues? de boeuf\b|\bcarne (molida|picada)\b|\bbrisket\b|\bjoues? de boeuf\b/,
     porc: /\bporcs?\b|\blardons?\b|\bjambons?\b|\bsaucisses?\b|\bchorizos?\b|\bpoitrines? fumees?\b|\bechines?\b|\bfilets? mignons?\b|\btravers\b|\brosettes?\b|\bsaucissons?\b|\blards?\b|\bbacons?\b|\bpalettes?\b|\bmerguez\b/,
     poisson: /\bpoissons?\b|\bsaumons?\b|\bthons?\b|\bcabillauds?\b|\bcolins?\b|\blieu noir\b|\bmerlus?\b|\bdorades?\b|\bsoles?\b|\btruites?\b|\bsardines?\b|\bmaquereaux?\b|\banchois\b|\blottes?\b|\bhaddocks?\b|\bmorues?\b|\bsaint jacques\b/,
 };
@@ -95,7 +95,9 @@ export function ingredientCorrespond(nomIngredient: string, terme: string): bool
             // Un kefta de poulet ou de dinde est de la volaille.
             texte = texte.replace(/\bkeftas? (de|d) (poulet|dinde|volaille)\b/g, ' ');
             // « viande hachée (porc ou poulet) » : seule la mention de bœuf ou d'agneau compte.
-            texte = texte.replace(/\bviandes? hachees?\s*\([^)]*\)/g, (m) => (/boeuf|agneau/.test(m) ? ' boeuf ' : ' '));
+            // Sans précision entre parenthèses (« pour la pâte »), c'est du bœuf : la viande hachée
+            // des lasagnes, du kebbé ou du chili. On l'écarte seulement si on nomme une autre viande.
+            texte = texte.replace(/\bviandes? hachees?\s*\([^)]*\)/g, (m) => (/(porc|poulet|dinde|veau|volaille)/.test(m) && !/boeuf|agneau/.test(m) ? ' ' : ' boeuf '));
         }
         if (famille === 'legume') texte = texte.replace(/\bpates? a choux\b/g, ' ');
         return MOTIFS[famille].test(texte);

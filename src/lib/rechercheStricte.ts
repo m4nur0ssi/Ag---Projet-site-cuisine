@@ -67,6 +67,9 @@ const ABSTRAITS = new Set([
     'festif', 'fete', 'dimanche', 'semaine', 'weekend', 'vite', 'healthy', 'equilibre', 'copieux', 'copieuse', 'fondant', 'fondante',
     'croustillant', 'croustillante', 'moelleux', 'moelleuse', 'cremeux', 'cremeuse', 'ultra', 'super', 'meilleur', 'meilleure', 'special',
     'speciale', 'classique', 'traditionnel', 'traditionnelle', 'inspire', 'inspiree', 'idee', 'nouveau', 'nouvelle', 'pratique', 'economique',
+    // « de la viande rouge en morceaux avec un accompagnement » : la forme du plat, pas un produit à trouver
+    // dans la fiche. Les plats complets (lasagnes, gratins) font partie de la réponse.
+    'accompagnement', 'accompagne', 'accompagnee', 'garniture', 'morceau', 'servi', 'sert',
 ]);
 
 /** Un produit en vaut un autre pour la même envie : « potiron » trouve aussi la courge. */
@@ -144,6 +147,11 @@ const TYPES: Record<string, { rx: RegExp; cats: string[] }> = {
 const EXPRESSIONS: [RegExp, string][] = [
     [/\bviandes?\s+rouges?\b/g, 'viande rouge'],
     [/\bviandes?\s+blanches?\b/g, 'viande blanche'],
+    // « steak haché » est du bœuf haché : il se trouve aussi dans les lasagnes, le chili, le hachis…
+    // et non dans « un steak » ET « un mot haché » pris séparément.
+    [/\bsteaks?\s+hache(?:e?s)?\b/g, 'boeuf'],
+    [/\bboeufs?\s+hache(?:e?s)?\b/g, 'boeuf'],
+    [/\bhache\s+de\s+boeuf\b/g, 'boeuf'],
 ];
 
 /** Mot de la demande → catégorie du site : « une pâtisserie au chocolat » = catégorie Pâtisseries. */
