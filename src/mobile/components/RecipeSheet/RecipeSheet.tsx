@@ -128,6 +128,10 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
      * bords. Résultat : un dégradé de couleurs d'une recette à l'autre, sans trait.
      */
     const [teintes, setTeintes] = useState<Record<string, string>>({});
+    // Pendant le glissé, les halos de chaque fiche sont éteints : leur bord, coupé à la limite
+    // de la fiche, faisait un trait. Seule la bande continue reste, et elle n'a pas de bord.
+    const [glisse, setGlisse] = useState(false);
+    useEffect(() => x.on('change', (v) => { const g = Math.abs(v) > 0.5; setGlisse((p) => (p === g ? p : g)); }), [x]);
 
     // Relève la teinte (déjà lue dans la photo par la fiche) de chaque fiche montée.
     useEffect(() => {
@@ -551,6 +555,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
 
                         <motion.div
                             className={styles.sheet}
+                            data-glisse={glisse ? '1' : '0'}
                             ref={sheetRef}
                             initial={{ y: '100%' }}
                             animate={{ y: 0 }}
@@ -603,7 +608,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                     if (!c) return null;
                                     const p = teintes[String(recipes[currentIdx - 1]?.id)] || c;
                                     const n = teintes[String(recipes[currentIdx + 1]?.id)] || c;
-                                    const al = 0.2;
+                                    const al = 0.32;
                                     return (
                                         <div
                                             aria-hidden

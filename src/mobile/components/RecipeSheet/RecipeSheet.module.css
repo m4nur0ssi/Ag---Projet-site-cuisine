@@ -288,3 +288,7 @@
 .plannerActions .plannerAdd { background: #d7472e; color: #fff; font-weight: 700; }
 
 :global([data-theme='light']) .plannerActions { background: #fff; color: #111; }
+
+/* Halos des fiches : fondus pendant le glissé (la bande de teinte prend le relais). */
+.sheet [class*="heroNewLayout"]::before { transition: opacity 0.2s ease; }
+.sheet[data-glisse="1"] [class*="heroNewLayout"]::before { opacity: 0; }
