@@ -106,9 +106,11 @@ export function penalite(c: Empreinte, deja: Empreinte[], ctx: Contexte = {}): n
     let p = 0;
     const nProt = compte(deja, (e) => e.prot === c.prot && c.prot !== 'vege');
     const nFam = compte(deja, (e) => e.famille === c.famille && c.famille !== 'vege');
-    p += 7 * nProt * nProt + (c.famille === 'rouge' ? 8 : 3) * nFam * nFam;
-    // Le végé n'a pas de plafond : c'est ce qui allège la semaine. Mais pas dix fois d'affilée.
-    if (c.famille === 'vege') p += 2 * compte(deja, (e) => e.famille === 'vege');
+    p += 7 * nProt * nProt + (c.famille === 'rouge' ? 16 : c.famille === 'poisson' ? 6 : 3) * nFam * nFam;
+    // Repas sans viande ni poisson : un ou deux dans la semaine allègent le menu, mais le
+    // plat du midi et du soir est d'abord un plat de viande ou de poisson avec sa garniture.
+    // (Sans ce frein, la variété seule remplissait la semaine de plats de légumes.)
+    if (c.famille === 'vege') { const nv = compte(deja, (e) => e.famille === 'vege'); p += 12 * nv * nv; }
 
     // Pays demandé par l'utilisateur : il est là pour toute la semaine, on ne le pénalise pas.
     if (c.pays && !(ctx.paysImposes || []).includes(c.pays)) {
@@ -134,6 +136,7 @@ export function penalite(c: Empreinte, deja: Empreinte[], ctx: Contexte = {}): n
     for (const j of ctx.memeJour || []) {
         if (j.prot === c.prot && c.prot !== 'vege') p += 40;
         if (j.famille === c.famille && c.famille === 'rouge') p += 15;
+        if (j.famille === 'vege' && c.famille === 'vege') p += 40;   // jamais midi ET soir sans viande
         if (c.pays && j.pays === c.pays && !(ctx.paysImposes || []).includes(c.pays)) p += 20;
         if (c.fec && j.fec === c.fec) p += 15;
         if (c.type && j.type === c.type) p += 25;
