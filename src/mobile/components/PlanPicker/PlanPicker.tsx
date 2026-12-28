@@ -31,6 +31,7 @@ import {
     chargerPlan, enregistrerPlan, lirePlan, placesPour, poserRecette, prendreEnMain, recetteEnMain, reposer, todayIndex,
     type Plan,
 } from '@/mobile/screens/tv/plan';
+import { useAmbianceImage } from '@/lib/useAmbianceImage';
 import styles from './PlanPicker.module.css';
 
 const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* noop */ } };
@@ -105,6 +106,8 @@ export default function PlanPicker({ recipe: recette, open, onClose, ouvrirPlani
     // se voie même quand la vignette met du temps à arriver.
     const [flash, setFlash] = useState<string | null>(null);
 
+    // Le volet prend la couleur de la photo de CETTE recette (comme le volet de l'accueil).
+    const ambiance = useAmbianceImage(recipe.image);
     const id = String(recipe.id);
     /** Faux tant que les ingrédients n'ont pas rejoint la recette. */
     const pret = (recipe.ingredients || []).length > 0 || detailsPrets();
@@ -294,6 +297,7 @@ export default function PlanPicker({ recipe: recette, open, onClose, ouvrirPlani
                 >
                     <motion.div
                         className={styles.sheet}
+                        style={ambiance ? ({ '--pp-amb': ambiance.accent } as React.CSSProperties) : undefined}
                         onClick={(e) => e.stopPropagation()}
                         initial={{ y: '100%' }}
                         /* `tire` suit le doigt quand on referme d'un glissé ; il vaut 0

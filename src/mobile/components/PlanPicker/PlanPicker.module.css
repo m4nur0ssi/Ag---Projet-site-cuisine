@@ -21,7 +21,10 @@
     max-height: 88vh;
     display: flex;
     flex-direction: column;
-    background: var(--color-bg-primary);
+    /* Couleur de la photo de la recette (--pp-amb), la même que le volet de l'accueil. */
+    background:
+        radial-gradient(130% 260px at 50% 0, color-mix(in srgb, var(--pp-amb, transparent) 26%, transparent), transparent 100%),
+        color-mix(in srgb, var(--pp-amb, transparent) 14%, var(--color-bg-primary));
     color: var(--color-text-primary);
     border-radius: 28px 28px 0 0;
     box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);

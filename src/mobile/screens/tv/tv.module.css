@@ -379,14 +379,11 @@
 .sheet {
     position: relative;
     z-index: 2;
-    /* Volet teinté par la photo à l'affiche (--tv-amb) au lieu du noir plat : une lueur en haut,
-       qui s'éteint doucement vers un fond sombre mais jamais mort. */
+    /* Volet teinté par la photo à l'affiche (--tv-amb) au lieu du noir plat : même teinte sur toute
+       la hauteur (plus de retour au noir en défilant), avec une lueur en plus tout en haut. */
     background:
         radial-gradient(130% 380px at 50% 0, color-mix(in srgb, var(--tv-amb) 26%, transparent), transparent 100%),
-        linear-gradient(180deg,
-            color-mix(in srgb, var(--tv-amb) 12%, #09090b) 0,
-            color-mix(in srgb, var(--tv-amb) 7%, #070708) 900px,
-            color-mix(in srgb, var(--tv-amb) 5%, #050506) 100%);
+        color-mix(in srgb, var(--tv-amb) 14%, #09090b);
     border-radius: 30px 30px 0 0;
     margin-top: -30px;
     padding: 8px 0 calc(130px + env(safe-area-inset-bottom, 0px));
