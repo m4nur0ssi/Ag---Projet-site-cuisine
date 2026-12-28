@@ -292,3 +292,9 @@
 /* Halos des fiches : fondus pendant le glissé (la bande de teinte prend le relais). */
 .sheet [class*="heroNewLayout"]::before { transition: opacity 0.2s ease; }
 .sheet[data-glisse="1"] [class*="heroNewLayout"]::before { opacity: 0; }
+
+/* Autres dessins teintés par fiche, coupés net à sa limite : éteints eux aussi pendant le
+   glissé (fond radial du bloc héros, lueur autour de la photo). */
+.sheet [class*="imageCardContainer"] { transition: box-shadow 0.2s ease; }
+.sheet[data-glisse="1"] [class*="heroNewLayout"] { background: transparent !important; }
+.sheet[data-glisse="1"] [class*="imageCardContainer"] { box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.8) !important; }

@@ -623,11 +623,11 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                         <div
                                             aria-hidden
                                             style={{
-                                                position: 'absolute', top: 0, left: '-100%', width: '300%', height: '76%',
+                                                position: 'absolute', top: 0, left: '-100%', width: '300%', height: '100%',
                                                 pointerEvents: 'none',
                                                 background: `linear-gradient(to right, rgba(${p},${al}) 0%, rgba(${p},${al}) 26%, rgba(${c},${al}) 40%, rgba(${c},${al}) 60%, rgba(${n},${al}) 74%, rgba(${n},${al}) 100%)`,
-                                                WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, transparent 100%)',
-                                                maskImage: 'linear-gradient(to bottom, #000 0%, transparent 100%)',
+                                                WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0.3) 100%)',
+                                                maskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0.3) 100%)',
                                             }}
                                         />
                                     );
