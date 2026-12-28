@@ -219,7 +219,7 @@ export default function RootLayout({
                     <div className="ab-rule" />
                 </div>
                 {/* Les trois « e » de « recettes » sautent chacun à la place du suivant (le dernier
-                    revient au premier), en boucle tant que l'écran d'attente est là. Script en
+                    revient au premier), une seule fois. Script en
                     ligne : il part avec le HTML, sans attendre React. Au repos rien ne change,
                     l'image de lancement iOS reste donc identique. */}
                 <script
@@ -227,7 +227,7 @@ export default function RootLayout({
                         __html: `(function(){try{
 var es=document.querySelectorAll('#app-boot .ab-e');
 if(es.length<2||!es[0].animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var D=950,PAUSE=650,n=es.length;
+var D=950,n=es.length;
 function tour(){
  var root=document.documentElement;
  if(root.classList.contains('app-ready')||root.classList.contains('app-boot-out'))return;
@@ -240,7 +240,6 @@ function tour(){
    {transform:'translate('+dx+'px,0) scale(1)'}
   ],{duration:D,easing:'cubic-bezier(0.34,1.4,0.64,1)',delay:j*70,fill:'none'});
  }
- setTimeout(tour,D+n*70+PAUSE);
 }
 setTimeout(tour,450);
 }catch(e){}})();`,
