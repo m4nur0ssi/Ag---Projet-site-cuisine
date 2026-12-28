@@ -3288,6 +3288,12 @@
     .modalMode .heroImageColumn { gap: 12px; }
     .modalMode .heroMainContent { margin-top: 12px; }
     .modalMode .heroTitleElegant { margin-top: 0; }
+    .modalMode .heroMainContent { margin-top: 28px; }
+    /* Titre : plus d'inclinaison par cisaillement (elle décalait chaque ligne d'un cran différent,
+       mots mal alignés). Italique de police à la place, lignes bien centrées. */
+    .modalMode .heroTitleElegant > a,
+    .modalMode .heroTitleElegant > a > div { width: 100%; justify-content: center; text-align: center; }
+    .modalMode .heroTitleElegant span { transform: none !important; font-style: italic; text-align: center; }
     .modalMode .heroTitleElegant {
         font-size: clamp(1.7rem, 7.6vw, 2.2rem);
         line-height: 1.05;
@@ -3297,4 +3303,12 @@
     .modalMode .heroDescription {
         margin-top: 40px;
     }
+}
+
+/* Hashtags : exactement la police de la pastille catégorie (un <button> n'hérite pas de la police). */
+.detailTag {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
