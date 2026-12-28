@@ -1234,12 +1234,15 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                                 </div>
                                             </div>
                                         </button>
-                                        <button className={styles.planSideChange} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal, side: true }); }}>
-                                            Changer
-                                        </button>
-                                        <button className={styles.planSideRemove} onClick={() => { haptic(10); setSide(day, meal, null); }}>
-                                            Retirer
-                                        </button>
+                                        {/* Mêmes pastilles, au même endroit que sur la carte du plat. */}
+                                        <div className={styles.planCardPills}>
+                                            <button className={styles.planPill} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal, side: true }); }}>
+                                                Changer
+                                            </button>
+                                            <button className={`${styles.planPill} ${styles.planPillDanger}`} onClick={() => { haptic(10); setSide(day, meal, null); }}>
+                                                Retirer
+                                            </button>
+                                        </div>
                                     </>
                                 ) : needsSide ? (
                                     /* Deux choix, côte à côte dans la même case :
