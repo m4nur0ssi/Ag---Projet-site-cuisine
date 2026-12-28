@@ -3250,3 +3250,12 @@
     flex: 0 0 auto;
 }
 .focusHeaderActions > button:not(.focusMic):not(.focusClose) { justify-content: center; }
+
+
+/* Dans la feuille de recettes : le halo s'efface sur les côtés. Au glissé, les halos de
+   deux fiches voisines ne se touchent plus sur une arête nette — la bande de teinte posée
+   derrière (RecipeSheet) fait le dégradé de l'une à l'autre. */
+.modalMode .heroNewLayout::before {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { flushSync } from 'react-dom';
-import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { Recipe } from '@/mobile/types';
 import Portal from '@/mobile/components/Portal';
 import styles from './RecipeSheet.module.css';
@@ -121,14 +121,35 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
     const y = useMotionValue(0);
     const x = useMotionValue(0); // Offset relatif au centre (0 = centré sur currentIdx)
     /*
-     * Ambiance derrière les fiches : la photo de la recette courante, et celle de sa
-     * voisine qui entre. Pendant le glissé, les deux se fondent l'une dans l'autre
-     * (flou, teinte sombre). L'espace entre deux fiches n'est plus noir mais un dégradé
-     * de leurs couleurs.
+     * Teintes des fiches. Chaque fiche a un halo coloré (lu dans sa photo) qui s'arrête net
+     * à son bord : côte à côte pendant le glissé, deux halos de couleurs différentes faisaient
+     * un trait vertical. On relève la teinte de chaque fiche montée, puis une bande continue
+     * (voir plus bas) passe d'une teinte à l'autre, tandis que les halos se fondent sur leurs
+     * bords. Résultat : un dégradé de couleurs d'une recette à l'autre, sans trait.
      */
-    const opPrec = useTransform(x, [0, 420], [0, 1]);
-    const opCour = useTransform(x, [-420, 0, 420], [0, 1, 0]);
-    const opSuiv = useTransform(x, [-420, 0], [1, 0]);
+    const [teintes, setTeintes] = useState<Record<string, string>>({});
+
+    // Relève la teinte (déjà lue dans la photo par la fiche) de chaque fiche montée.
+    useEffect(() => {
+        if (!isOpen) return;
+        const lire = () => {
+            const piste = trackRef.current;
+            if (!piste) return;
+            const trouvees: Record<string, string> = {};
+            piste.querySelectorAll<HTMLElement>('[data-slot-id]').forEach((slot) => {
+                const page = slot.querySelector<HTMLElement>('[style*="dynamic-accent-rgb"]');
+                const rgb = page ? getComputedStyle(page).getPropertyValue('--dynamic-accent-rgb').trim() : '';
+                if (rgb) trouvees[slot.dataset.slotId as string] = rgb;
+            });
+            setTeintes((prev) => {
+                const diff = Object.keys(trouvees).some((k) => prev[k] !== trouvees[k]);
+                return diff ? { ...prev, ...trouvees } : prev;
+            });
+        };
+        lire();
+        const t = [120, 400, 1000, 2000].map((ms) => setTimeout(lire, ms));
+        return () => t.forEach(clearTimeout);
+    }, [isOpen, currentIdx, montees]);
 
     // Gesture tracking
     const touchStartX = useRef(0);
@@ -551,28 +572,11 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
 
                             {/* Pas de pastille « n / total » : le balayage suffit. */}
 
-                            {/* AMBIANCE : photos floutées derrière les fiches, fondues au glissé. */}
-                            <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none', borderRadius: 'inherit' }}>
-                                {[
-                                    { src: recipes[currentIdx - 1]?.image, op: opPrec, k: 'prec' },
-                                    { src: recipes[currentIdx]?.image, op: opCour, k: 'cour' },
-                                    { src: recipes[currentIdx + 1]?.image, op: opSuiv, k: 'suiv' },
-                                ].map((c) => c.src ? (
-                                    <motion.img
-                                        key={`${c.k}-${c.src}`}
-                                        src={c.src}
-                                        alt=""
-                                        style={{ position: 'absolute', inset: '-8%', width: '116%', height: '116%', objectFit: 'cover', filter: 'blur(44px) saturate(1.25)', opacity: c.op }}
-                                    />
-                                ) : null)}
-                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,10,12,0.55) 0%, rgba(10,10,12,0.8) 60%, rgba(10,10,12,0.95) 100%)' }} />
-                            </div>
-
                             {/* TRACK PRINCIPAL */}
                             <motion.div 
                                 className={styles.swipeTrack}
                                 ref={brancherPiste}
-                                style={{ x, display: 'flex', width: '100%', height: onAddToPlanner ? 'calc(100% - 88px - env(safe-area-inset-bottom, 0px))' : '100%', position: 'relative', zIndex: 1 }}
+                                style={{ x, display: 'flex', width: '100%', height: onAddToPlanner ? 'calc(100% - 88px - env(safe-area-inset-bottom, 0px))' : '100%', position: 'relative' }}
                             >
                                 {/*
                                  * LES TROIS EMPLACEMENTS — précédent, courant, suivant.
@@ -592,6 +596,27 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                  * courant : React reconnaît les cartes déjà montées et se
                                  * contente de les déplacer.
                                  */}
+                                {/* Bande de teinte continue : de la couleur de la fiche précédente à celle de
+                                    la suivante, en passant par la courante. Elle suit la piste. */}
+                                {(() => {
+                                    const c = teintes[String(recipes[currentIdx]?.id)];
+                                    if (!c) return null;
+                                    const p = teintes[String(recipes[currentIdx - 1]?.id)] || c;
+                                    const n = teintes[String(recipes[currentIdx + 1]?.id)] || c;
+                                    const al = 0.2;
+                                    return (
+                                        <div
+                                            aria-hidden
+                                            style={{
+                                                position: 'absolute', top: 0, left: '-100%', width: '300%', height: '76%',
+                                                pointerEvents: 'none',
+                                                background: `linear-gradient(to right, rgba(${p},${al}) 0%, rgba(${p},${al}) 26%, rgba(${c},${al}) 40%, rgba(${c},${al}) 60%, rgba(${n},${al}) 74%, rgba(${n},${al}) 100%)`,
+                                                WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, transparent 100%)',
+                                                maskImage: 'linear-gradient(to bottom, #000 0%, transparent 100%)',
+                                            }}
+                                        />
+                                    );
+                                })()}
                                 {[-1, 0, 1].map((ecart) => {
                                     const idx = currentIdx + ecart;
                                     const r = recipes[idx];
@@ -600,6 +625,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                     return (
                                         <div
                                             key={r.id}
+                                            data-slot-id={String(r.id)}
                                             style={{
                                                 position: 'absolute',
                                                 left: `${ecart * 100}%`,
