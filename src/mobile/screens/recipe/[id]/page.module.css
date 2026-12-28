@@ -34,7 +34,7 @@
     -webkit-backdrop-filter: blur(12px);
     width: 100%;
     border-bottom: 1px solid var(--glass-border);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
 }
 
 @media (max-width: 768px) {
@@ -103,7 +103,7 @@
     margin: 0 0 30px 0; /* Unifié à 30px */
     width: fit-content;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     cursor: pointer;
     text-transform: uppercase;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -219,7 +219,7 @@
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: all 0.4s var(--ease-out) !important;
     color: white !important;
 }
 
@@ -280,7 +280,7 @@
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.25s var(--ease-spring);
 }
 
 .servingBtn svg {
@@ -323,7 +323,7 @@
     width: fit-content;
     margin-top: 40px; /* Pousse vers le bas */
     margin-bottom: 20px;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     cursor: pointer;
 }
 
@@ -337,7 +337,7 @@
     justify-content: center;
     color: white;
     box-shadow: var(--accent-glow);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.4s var(--ease-out);
 }
 
 .focusBtnText {
@@ -495,7 +495,7 @@
     background: var(--accent);
     border-radius: 20px;
     box-shadow: var(--accent-glow);
-    transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: left 0.4s var(--ease-spring), width 0.4s var(--ease-spring);
     z-index: 0;
 }
 
@@ -573,7 +573,7 @@
     border-radius: 100px;
     flex: none;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     cursor: pointer;
 }
 
@@ -610,7 +610,7 @@
     height: 100%;
     background: var(--accent);
     border-radius: 2px;
-    transition: width 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    transition: width 0.4s var(--ease-spring);
     box-shadow: var(--accent-glow);
 }
 
@@ -647,7 +647,7 @@
     font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
 }
@@ -693,7 +693,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -772,7 +772,7 @@
     justify-content: center;
     opacity: 0;
     transform: scale(0.5);
-    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
     box-shadow: 0 4px 10px rgba(40, 205, 65, 0.4);
 }
 
@@ -858,7 +858,7 @@
     height: 100%;
     background: linear-gradient(90deg, var(--accent) 0%, var(--color-accent-neon) 100%);
     border-radius: 3px;
-    transition: width 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    transition: width 0.5s var(--ease-spring);
     box-shadow: var(--accent-glow);
 }
 
@@ -892,7 +892,7 @@
     border-radius: 24px;
     padding: 24px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fadeIn 0.3s var(--ease-out);
     position: absolute;
     top: 100%;
     right: 0;
@@ -938,7 +938,7 @@
     font-weight: 900;
     font-size: 1rem;
     color: white;
-    transition: background 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: background 0.2s ease, transform 0.2s var(--ease-spring);
 }
 
 .stepDone .stepBubble {
@@ -1107,7 +1107,7 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: white;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     white-space: nowrap;
 }
 
@@ -1657,7 +1657,7 @@
     font-weight: 900;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
 }
 
 .focusClose:hover {
@@ -1679,7 +1679,7 @@
     height: 100%;
     background: var(--accent);
     box-shadow: var(--accent-glow);
-    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: width 0.6s var(--ease-out);
 }
 
 .focusContent {
@@ -1780,7 +1780,7 @@
     border: none;
     border-radius: 100px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     color: white !important;
 }
 
@@ -2002,7 +2002,7 @@
     text-decoration: none;
     border: 1px solid rgba(0,0,0,0.1);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
 }
 
 .primaryActionBtn:hover {

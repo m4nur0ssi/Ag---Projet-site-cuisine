@@ -47,7 +47,7 @@
     border-radius: 20px;
     font-size: 0.9rem;
     font-weight: 700;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     cursor: pointer;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -109,7 +109,7 @@
     border: 1px solid var(--glass-border);
     display: flex;
     flex-direction: column;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
 }
 
 .recipeGroup:hover {
@@ -134,7 +134,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    transition: transform 0.8s var(--ease-out), filter 0.4s ease;
 }
 
 .recipeGroup:hover .recipeImage {
@@ -170,7 +170,7 @@
     justify-content: center;
     border: 1px solid var(--glass-border);
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     flex-shrink: 0;
 }
 
@@ -197,7 +197,7 @@
     background: var(--color-bg-secondary);
     border: 1px solid var(--glass-border);
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
 }
 
 .ingItem:hover {
@@ -216,7 +216,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     background: var(--color-bg-secondary);
     margin-top: -2px;
 }
@@ -231,7 +231,7 @@
 .checkIcon {
     opacity: 0;
     transform: scale(0.3);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     color: white;
 }
 
@@ -295,7 +295,7 @@
     width: 32px;
     text-align: center;
     flex-shrink: 0;
-    transition: transform .2s cubic-bezier(0.23,1,0.32,1);
+    transition: transform .2s var(--ease-out);
 }
 .addItemBar:focus-within .addItemPreview { transform: scale(1.1); }
 .addItemInput {
@@ -340,7 +340,7 @@
     justify-content: center;
     background: linear-gradient(135deg,#8b5cf6,#6366f1);
     box-shadow: 0 4px 14px rgba(139,92,246,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
-    transition: transform .15s cubic-bezier(0.23,1,0.32,1), box-shadow .2s, opacity .2s;
+    transition: transform .15s var(--ease-out), box-shadow .2s, opacity .2s;
 }
 .addItemBtn:hover:not(:disabled) { transform: scale(1.08); box-shadow: 0 6px 20px rgba(139,92,246,0.55); }
 .addItemBtn:active:not(:disabled) { transform: scale(0.94); }
@@ -389,7 +389,7 @@
     border: none; background: transparent;
     color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: 700;
     padding: 8px 18px; border-radius: 12px; cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.23,1,0.32,1); white-space: nowrap;
+    transition: all 0.25s var(--ease-out); white-space: nowrap;
 }
 .modeBtn:hover { color: rgba(255,255,255,0.9); }
 .modeBtnActive {

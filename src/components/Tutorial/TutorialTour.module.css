@@ -33,7 +33,7 @@
     gap: 18px;
     max-width: 1240px;
     width: 100%;
-    animation: pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: pop 0.28s var(--ease-out);
 }
 
 @keyframes pop {

@@ -39,7 +39,7 @@
     backdrop-filter: blur(40px) saturate(200%);
     -webkit-backdrop-filter: blur(40px) saturate(200%);
     width: 100%;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
     padding-bottom: 5px;
 }
 
@@ -76,7 +76,7 @@
     font-size: 0.95rem;
     font-weight: 650;
     color: var(--color-text-secondary);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     cursor: pointer;
     letter-spacing: 0.5px;
     border: 1px solid transparent;
@@ -129,7 +129,7 @@
     border-radius: 100px;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     text-decoration: none;
     position: relative;
     color: var(--color-text-primary);
@@ -265,7 +265,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 32px;
     text-decoration: none;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
     align-items: center;
     justify-content: center;
     position: relative;
@@ -316,7 +316,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
     line-height: 1;
 }
@@ -396,7 +396,7 @@
     justify-content: center;
     padding: 24px 16px;
     text-align: center;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
     box-shadow: var(--shadow-premium);
 }
 
@@ -414,7 +414,7 @@
     height: 100%;
     object-fit: cover;
     z-index: 0;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.6s var(--ease-out);
 }
 
 .thematicCard:hover .thematicImage {

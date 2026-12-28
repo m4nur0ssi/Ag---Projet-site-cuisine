@@ -97,3 +97,11 @@
 
 .principal:active { transform: scale(0.97); }
 .secondaire:active { transform: scale(0.97); }
+
+/* Une seule sollicitation à la fois : pendant qu'un menu ou une fiche est ouvert, l'invitation
+   s'efface (sans être refusée) et revient à la fermeture. */
+:global(body):has([class*="navScroll"], [class*="RecipeSheet_sheet"]) .carte {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-rapide) var(--ease-out);
+}

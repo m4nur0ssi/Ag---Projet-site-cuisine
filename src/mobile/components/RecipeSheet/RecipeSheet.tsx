@@ -668,7 +668,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                             {onAddToPlanner && (
                                 <div className={styles.plannerActions}>
                                     <button type="button" onClick={onClose}>Retour aux résultats</button>
-                                    <button type="button" className={styles.plannerAdd} onClick={() => onAddToPlanner(recipes[currentIdx])}>Ajouter au planificateur</button>
+                                    <button type="button" className={styles.plannerAdd} onClick={() => onAddToPlanner(recipes[currentIdx])}>Planifier</button>
                                 </div>
                             )}
 

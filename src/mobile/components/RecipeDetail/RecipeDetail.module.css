@@ -154,7 +154,7 @@
     bottom: 4px;
     background: var(--liquid-highlight);
     border-radius: 10px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     z-index: 0;
 }
 
@@ -217,7 +217,7 @@
     align-items: center;
     text-align: center;
     gap: 12px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     cursor: pointer;
 }
 

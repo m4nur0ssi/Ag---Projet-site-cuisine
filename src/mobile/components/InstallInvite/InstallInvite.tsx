@@ -59,12 +59,14 @@ export default function InstallInvite() {
 
         /** Le bas de l'écran est-il libre de toute autre sollicitation ? */
         const placeLibre = () => !document.querySelector(
-            '[class*="CookieConsent_banner"], [class*="Tip_wrap"]',
+            '[class*="CookieConsent_banner"], [class*="Tip_wrap"], [class*="navScroll"], [class*="RecipeSheet_sheet"], [data-recipe-sheet]',
         );
 
         // Android : on capte l'invite du système et on la garde pour plus tard.
+        let captee = false;
         const capter = (e: Event) => {
             e.preventDefault();
+            captee = true;
             setInvite(e as Invite);
             // Android : on n'affiche que lorsque le bas de l'écran est libre.
             if (placeLibre()) setVisible(true);
@@ -85,7 +87,8 @@ export default function InstallInvite() {
             if (placeLibre()) {
                 window.clearInterval(guetter);
                 // iOS n'émettra jamais `beforeinstallprompt` : on montre le geste.
-                if (surIOS()) setVisible(true);
+                // Android : l'invite du système a pu arriver pendant qu'un menu était ouvert.
+                if (surIOS() || captee) setVisible(true);
             } else if (++essais > 30) window.clearInterval(guetter);
         }, 1000);
 

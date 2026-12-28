@@ -200,7 +200,7 @@
     border-radius: 999px;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s var(--ease-out);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 .explorerBtnPrimary:active { transform: scale(0.96); }
@@ -220,7 +220,7 @@
     border-radius: 999px;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+    transition: transform 0.2s var(--ease-out), background 0.2s ease;
 }
 .explorerBtn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.16); }
 

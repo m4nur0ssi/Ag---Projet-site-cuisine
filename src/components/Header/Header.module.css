@@ -1,7 +1,7 @@
 .header {
     width: 100%;
     background: transparent;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
     z-index: 100;
     pointer-events: none;
     position: sticky;
@@ -52,7 +52,7 @@
     justify-content: center;
     gap: 32px;
     pointer-events: auto;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.6s var(--ease-out);
 }
 
 .header.shrunk .container {
@@ -81,7 +81,7 @@
 .title {
     margin: 0;
     text-align: center;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.6s var(--ease-out);
 }
 
 .titleLink {
@@ -147,7 +147,7 @@
     color: var(--color-text-primary);
     font-size: 1.35rem;
     border-radius: 50%;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     position: relative;
     background: transparent;
     border: none;
@@ -171,7 +171,7 @@
     padding: 0;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    transition: transform 0.3s var(--ease-out);
 }
 
 .plannerIconBtn:hover { transform: scale(1.12); }
@@ -193,7 +193,7 @@
     justify-content: center;
     padding: 0 4px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-    animation: popBadge 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: popBadge 0.4s var(--ease-spring);
 }
 
 @keyframes popBadge {
@@ -241,7 +241,7 @@
 
 .capsuleMoon, .capsuleSun {
     font-size: 15px;
-    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.6s var(--ease-spring);
     color: var(--color-text-primary);
 }
 
@@ -322,7 +322,7 @@
 
 .toastEmoji {
     font-size: 1.3rem;
-    animation: popToast 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    animation: popToast 0.5s var(--ease-spring);
 }
 
 .toastMessage {

@@ -117,7 +117,7 @@
     -webkit-backdrop-filter: blur(40px) saturate(200%);
     width: 100%;
     border-bottom: 1px solid var(--glass-border);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
 }
 
 @media (max-width: 768px) {
@@ -195,7 +195,7 @@
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: all 0.4s var(--ease-out) !important;
     color: white !important;
 }
 
@@ -250,7 +250,7 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1.5px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     /* Aligné avec les boutons cœur/partage (grid centré) → symétrie. */
     margin: 0;
 }
@@ -442,7 +442,7 @@
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.25s var(--ease-spring);
 }
 
 .servingBtn svg {
@@ -503,7 +503,7 @@
     margin-top: 32px;
     margin-bottom: 20px;
     box-shadow: 0 12px 34px rgba(255, 90, 60, 0.32);
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s var(--ease-out);
     cursor: pointer;
 }
 
@@ -567,7 +567,7 @@
     border-radius: 20px;
     flex: 1;                    /* partage la largeur totale */
     min-height: 80px;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
 }
 
 .metaLabel {
@@ -645,7 +645,7 @@
     border: 1.5px solid rgba(0, 0, 0, 0.04);
     margin: 36px 0;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.4s var(--ease-out);
 }
 
 .addressDisplayLarge:hover {
@@ -703,7 +703,7 @@
     font-weight: 800;
     color: #1d1d1f;
     text-decoration: none;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
@@ -748,7 +748,7 @@
     border-radius: 24px;
     border: 1.2px solid rgba(0, 0, 0, 0.06);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
 }
 
 .serviceMiniCard:hover {
@@ -850,7 +850,7 @@
     background: #ffffff;
     border-radius: 20px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: left 0.4s var(--ease-spring), width 0.4s var(--ease-spring);
     z-index: 0;
 }
 
@@ -917,7 +917,7 @@
     border-radius: 100px;
     flex: none;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     cursor: pointer;
 }
 
@@ -954,7 +954,7 @@
     height: 100%;
     background: var(--accent);
     border-radius: 2px;
-    transition: width 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    transition: width 0.4s var(--ease-spring);
     box-shadow: var(--accent-glow);
 }
 
@@ -981,7 +981,7 @@
     font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
 }
@@ -1188,7 +1188,7 @@
     height: 100%;
     background: linear-gradient(90deg, var(--accent) 0%, var(--color-accent-neon) 100%);
     border-radius: 3px;
-    transition: width 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    transition: width 0.5s var(--ease-spring);
     box-shadow: var(--accent-glow);
 }
 
@@ -1221,7 +1221,7 @@
     border-radius: 24px;
     padding: 24px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fadeIn 0.3s var(--ease-out);
     position: absolute;
     top: 100%;
     right: 0;
@@ -1273,7 +1273,7 @@
     font-weight: 900;
     font-size: 1rem;
     color: white;
-    transition: background 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: background 0.2s ease, transform 0.2s var(--ease-spring);
 }
 
 .stepDone .stepBubble {
@@ -1442,7 +1442,7 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: white;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     white-space: nowrap;
 }
 
@@ -2022,7 +2022,7 @@
     font-weight: 900;
     font-size: 1.05rem;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
 }
 
 .focusClose:hover {
@@ -2044,7 +2044,7 @@
     height: 100%;
     background: var(--accent);
     box-shadow: var(--accent-glow);
-    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: width 0.6s var(--ease-out);
 }
 
 .focusContent {
@@ -2145,7 +2145,7 @@
     border: none;
     border-radius: 100px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     color: white !important;
 }
 
@@ -2277,7 +2277,7 @@
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     text-decoration: none;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -2705,7 +2705,7 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     font-weight: 800;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s var(--ease-out);
 }
 
 .heroPlanBtn:hover { transform: scale(1.03); }
@@ -2761,7 +2761,7 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     flex: 1;
     display: grid;
     transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.8s var(--ease-out);
 }
 .focusIngRetourne { transform: rotateY(180deg); }
 .focusIngFace {

@@ -15,7 +15,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     cursor: pointer;
-    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -27,7 +27,7 @@
 .boutonActif { border-color: var(--dynamic-accent, #ffb347); }
 
 .icone { flex: 0 0 auto; color: var(--dynamic-accent, #ffb347); }
-.eclat { transform-origin: 12px 10.6px; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.eclat { transform-origin: 12px 10.6px; transition: transform 0.6s var(--ease-out); }
 .bouton:hover .eclat, .boutonActif .eclat { transform: rotate(90deg) scale(1.15); }
 
 .panneau {
@@ -66,7 +66,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s var(--ease-out);
 }
 .micro:active { transform: scale(0.94); }
 .micro:disabled { opacity: 0.4; cursor: default; }

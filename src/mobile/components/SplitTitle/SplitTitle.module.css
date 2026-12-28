@@ -20,7 +20,7 @@
     letter-spacing: -0.5px;
     font-size: clamp(1.2rem, 4vw, 1.6rem);
     animation: rainbowShine 6s linear infinite;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.6s var(--ease-out);
 }
 
 .gradient {
@@ -35,7 +35,7 @@
     animation: rainbowShine 6s linear infinite;
     display: inline-block;
     padding-right: 0.05em;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.6s var(--ease-out);
 }
 
 @keyframes rainbowShine {

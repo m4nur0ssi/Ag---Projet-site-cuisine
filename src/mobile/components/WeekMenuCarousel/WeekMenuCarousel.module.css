@@ -15,7 +15,7 @@
     border: none; background: transparent;
     color: rgba(255,255,255,0.55); font-size: 0.8rem; font-weight: 700;
     padding: 7px 14px; border-radius: 11px; cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.23,1,0.32,1); white-space: nowrap;
+    transition: all 0.25s var(--ease-out); white-space: nowrap;
 }
 .segBtn:hover { color: rgba(255,255,255,0.85); }
 .segActive {
@@ -80,7 +80,7 @@
     border: none; padding: 0; cursor: pointer;
     border-radius: 16px; overflow: hidden;
     aspect-ratio: 16 / 10; background: rgba(255,255,255,0.05);
-    transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);
+    transition: transform 0.2s var(--ease-out);
 }
 .vignette:hover { transform: scale(1.02); }
 .vignette:active { transform: scale(0.98); }
@@ -102,7 +102,7 @@
     border: 1px solid rgba(34,197,94,0.3);
     background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(16,185,129,0.05));
     cursor: pointer;
-    transition: transform 0.18s cubic-bezier(0.23,1,0.32,1), border-color 0.18s;
+    transition: transform 0.18s var(--ease-out), border-color 0.18s;
 }
 .sideRow:hover { transform: translateY(-1px) scale(1.01); border-color: rgba(34,197,94,0.6); }
 .sideRowThumb { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
@@ -145,7 +145,7 @@
 .dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
 .dot {
     width: 7px; height: 7px; border-radius: 50%; border: none; cursor: pointer;
-    background: rgba(255,255,255,0.25); transition: all 0.25s cubic-bezier(0.23,1,0.32,1);
+    background: rgba(255,255,255,0.25); transition: all 0.25s var(--ease-out);
 }
 .dotActive { background: #fff; width: 22px; border-radius: 4px; }
 

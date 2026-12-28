@@ -324,6 +324,9 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 >
                                     <Ic d={ICONS.cart} /><span className={styles.navRowText}>Liste de courses</span>
                                 </button>
+                            </div>
+                            <div className={styles.navLabel}>Ma cuisine</div>
+                            <div className={styles.navGroup}>
                                 {/* Pas d'« Extension Chrome » ici : une extension ne
                                     s'installe pas sur un téléphone. L'entrée n'existe que
                                     dans le menu de l'ordinateur, là où elle sert. */}
@@ -368,6 +371,9 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     <Ic d={ICONS.video} />
                                     <span className={styles.navRowText}>J’ai vu une vidéo</span>
                                 </button>
+                            </div>
+                            <div className={styles.navLabel}>Aide</div>
+                            <div className={styles.navGroup}>
                                 {/* Une recette manque ? On l'envoie par courrier, tout
                                     est déjà écrit — il ne reste qu'à coller le lien. */}
                                 <a className={styles.navRow} href={MAIL_RECETTE}>

@@ -1086,8 +1086,8 @@
     opacity: 0;
     transform: translate3d(0, 34px, 0);
     transition:
-        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 1.05s var(--ease-out),
+        transform 1.05s var(--ease-out);
     will-change: opacity, transform;
 }
 .row[data-reveal][data-revealed] {
@@ -1098,8 +1098,8 @@
    lit le titre, les cartes arrivent dessous. */
 :global([data-reveal-ready]) .row[data-reveal] .rowScroll,
 :global([data-reveal-ready]) .row[data-reveal] .collection {
-    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.09s,
-                transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.09s;
+    transition: opacity 1.15s var(--ease-out) 0.09s,
+                transform 1.15s var(--ease-out) 0.09s;
     opacity: 0;
     transform: translate3d(0, 16px, 0);
 }

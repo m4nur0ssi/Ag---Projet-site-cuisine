@@ -20,7 +20,7 @@
     font-size: 0.9rem;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
 }
 .pill:hover {
     background: linear-gradient(135deg, #7f1d1d, #b91c1c);

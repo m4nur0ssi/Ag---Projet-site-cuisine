@@ -135,7 +135,7 @@ export default function RecipeMenu({ recipe, onClose, coll, onOpenRecipe, onOpen
                             propose pas une porte qui ne mène nulle part. */}
                         {planifiable(recipe) && (
                             <button className={styles.menuAction} onClick={() => { haptic(8); setPlanFor(recipe); }}>
-                                <MI d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" /><span>Ajouter au planificateur</span>
+                                <MI d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" /><span>Planifier</span>
                             </button>
                         )}
 

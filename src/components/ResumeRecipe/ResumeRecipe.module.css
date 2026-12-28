@@ -14,7 +14,7 @@
     text-decoration: none;
     color: inherit;
     transition: var(--transition-smooth);
-    animation: slideIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: slideIn 0.5s var(--ease-out);
 }
 
 @media (max-width: 768px) {

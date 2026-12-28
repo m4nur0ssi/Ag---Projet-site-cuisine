@@ -1739,7 +1739,7 @@ export default function TVDesktopHome() {
                                         sauce…) n'a rien à faire dans le planificateur. */}
                                     {planifiable(r) && (
                                         <button className={styles.ctxAction} onClick={() => { const rr = r; setMenu(null); setPlanFor(rr); }}>
-                                            <CtxIc d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" /><span>Ajouter au planificateur</span>
+                                            <CtxIc d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" /><span>Planifier</span>
                                         </button>
                                     )}
                                     <button className={styles.ctxAction} onClick={() => { setMenu(null); if (bebe) goTag('bebe', catName); else goCategory(cat, catName); }}>

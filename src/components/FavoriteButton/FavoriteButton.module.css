@@ -35,7 +35,7 @@
 }
 
 .isFavorite .icon {
-    animation: pop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    animation: pop 0.4s var(--ease-spring);
 }
 
 :global(.cardActionBtn).favoriteBtn {

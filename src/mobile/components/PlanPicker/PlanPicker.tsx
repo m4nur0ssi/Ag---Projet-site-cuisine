@@ -313,7 +313,7 @@ export default function PlanPicker({ recipe: recette, open, onClose, ouvrirPlani
                         <header className={styles.head} {...prise}>
                             {recipe.image && <img className={styles.thumb} src={recipe.image} alt="" draggable={false} />}
                             <div className={styles.headText}>
-                                <div className={styles.kicker}>Ajouter au planificateur</div>
+                                <div className={styles.kicker}>Planifier</div>
                                 <div className={styles.name}>{titre(recipe)}</div>
                             </div>
                         </header>

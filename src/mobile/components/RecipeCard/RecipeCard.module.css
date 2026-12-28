@@ -111,7 +111,7 @@
     color: white;
     box-shadow: 0 0 30px rgba(var(--dynamic-accent-rgb, 127, 13, 242), 0.5);
     transform: scale(0.9);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.3s var(--ease-spring);
     opacity: 0;
 }
 
@@ -378,7 +378,7 @@
     gap: 2px;
     z-index: 50;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s var(--ease-out);
     width: max-content;
 }
 
@@ -468,7 +468,7 @@
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    animation: badgePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+    animation: badgePop 0.4s var(--ease-spring) backwards;
 }
 
 .badge_vege {

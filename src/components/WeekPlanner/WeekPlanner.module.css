@@ -3,7 +3,7 @@
     width: 100%;
     background: var(--color-bg, #0a0a0a);
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    animation: slideDown 0.3s cubic-bezier(0.23,1,0.32,1);
+    animation: slideDown 0.3s var(--ease-out);
 }
 
 @keyframes slideDown {
@@ -39,7 +39,7 @@
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s cubic-bezier(0.23,1,0.32,1);
+    transition: all 0.15s var(--ease-out);
     white-space: nowrap;
 }
 .actionBtn:hover { background: rgba(255,255,255,0.16); color: white; transform: translateY(-1px); }
@@ -85,7 +85,7 @@
     justify-content: center;
     gap: 7px;
     margin-bottom: 14px;
-    animation: slideDown 0.2s cubic-bezier(0.23,1,0.32,1);
+    animation: slideDown 0.2s var(--ease-out);
 }
 
 /* ── Bascule de vue ── */
@@ -112,7 +112,7 @@
     padding: 8px 18px;
     border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.23,1,0.32,1);
+    transition: all 0.2s var(--ease-out);
     white-space: nowrap;
 }
 .viewBtn:hover { color: rgba(255,255,255,0.85); }
@@ -217,7 +217,7 @@
     height: 138px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.18s cubic-bezier(0.23,1,0.32,1), box-shadow 0.18s, border-color 0.18s;
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s, border-color 0.18s;
 }
 
 .clickable:hover {
@@ -268,7 +268,7 @@
     cursor: pointer;
     background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(16,185,129,0.06));
     border: 1px solid rgba(34,197,94,0.3);
-    transition: transform 0.18s cubic-bezier(0.23,1,0.32,1), border-color 0.18s, box-shadow 0.18s;
+    transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;
 }
 /* Bouton "+ Accompagnement" sous le plat (même esprit vert que le Menu IA) */
 .addSideBtn {
@@ -475,7 +475,7 @@
     display: flex;
     flex-direction: column;
     box-shadow: 0 40px 80px rgba(0,0,0,0.6);
-    animation: popIn 0.25s cubic-bezier(0.23,1,0.32,1);
+    animation: popIn 0.25s var(--ease-out);
 }
 
 @keyframes popIn {
@@ -767,7 +767,7 @@
     background: linear-gradient(135deg, #8b5cf6, #6366f1 55%, #ec4899);
     background-size: 180% 180%;
     box-shadow: 0 8px 24px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
-    transition: transform 0.15s cubic-bezier(0.23,1,0.32,1), box-shadow 0.2s;
+    transition: transform 0.15s var(--ease-out), box-shadow 0.2s;
     animation: gradientShift 6s ease infinite;
 }
 .randomBtn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(139,92,246,0.5); }
@@ -781,7 +781,7 @@
 .randomDice {
     font-size: 1.15rem;
     display: inline-block;
-    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    transition: transform 0.4s var(--ease-out);
 }
 .randomBtn:hover .randomDice { transform: rotate(180deg) scale(1.15); }
 
@@ -852,7 +852,7 @@
     flex-wrap: wrap;
     gap: 7px;
     padding-top: 2px;
-    animation: slideDown 0.2s cubic-bezier(0.23,1,0.32,1);
+    animation: slideDown 0.2s var(--ease-out);
 }
 
 .themeBubbles {
@@ -931,7 +931,7 @@
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.15s cubic-bezier(0.23,1,0.32,1);
+    transition: all 0.15s var(--ease-out);
 }
 .themeBubble:hover {
     background: rgba(255,255,255,0.18);

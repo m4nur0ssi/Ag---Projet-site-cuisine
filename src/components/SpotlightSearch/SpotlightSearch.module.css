@@ -26,7 +26,7 @@
     border-radius: 28px;
     box-shadow: var(--shadow-premium);
     overflow: hidden;
-    animation: modalIn 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: modalIn 0.3s var(--ease-out);
 }
 
 @keyframes modalIn {
