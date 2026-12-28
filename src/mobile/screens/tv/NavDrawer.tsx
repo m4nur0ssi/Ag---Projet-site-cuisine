@@ -54,6 +54,7 @@ const Check = () => (
 // bougent pas.
 import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS, avecSousTypes } from './filters';
 import { ecrireStock } from '@/lib/stockage';
+import { RESSORT_STANDARD } from '@/lib/mouvement';
 export { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS };
 
 interface NavDrawerProps {
@@ -441,7 +442,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     initial={{ y: 80, opacity: 0 }}
                                     animate={{ y: 0, opacity: 1 }}
                                     exit={{ y: 80, opacity: 0 }}
-                                    transition={{ type: 'spring', damping: 30, stiffness: 340 }}
+                                    transition={RESSORT_STANDARD}
                                 >
                                     <button className={styles.navClear} onClick={onClear}>Effacer</button>
                                     <button

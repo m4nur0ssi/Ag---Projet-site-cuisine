@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { RESSORT_RAPIDE } from '@/lib/mouvement';
 import { motion } from 'framer-motion';
 import { supabase } from '@/mobile/lib/supabase';
 import styles from './FavoriteButton.module.css';
@@ -25,6 +26,8 @@ export default function FavoriteButton({ recipeId, initialFavorite = false, imag
     const [isFavorite, setIsFavorite] = useState(initialFavorite);
     // Favoris réservés aux connectés → le cœur n'apparaît QUE si une session existe.
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    // Incrémenté à chaque ajout : déclenche la pulsation du cœur (jamais au chargement).
+    const [pulse, setPulse] = useState(0);
 
     useEffect(() => {
         // Source de vérité = Supabase (suit le compte).
@@ -76,6 +79,7 @@ export default function FavoriteButton({ recipeId, initialFavorite = false, imag
 
         const newState = !isFavorite;
         setIsFavorite(newState);
+        if (newState) setPulse((p) => p + 1);
 
         const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
         if (newState) {
@@ -107,13 +111,23 @@ export default function FavoriteButton({ recipeId, initialFavorite = false, imag
             className={`${styles.favoriteBtn} ${className || ''} ${isFavorite ? styles.isFavorite : ''}`}
             onClick={toggleFavorite}
             whileTap={{ scale: 0.8 }}
+            transition={RESSORT_RAPIDE}
             whileHover={{ scale: 1.1 }}
             role="button"
             tabIndex={0}
             aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.3s ease' }}
         >
-            <HeartIcon filled={isFavorite} />
+            {/* Pulsation à l'ajout : le cœur grossit une fois et revient. */}
+            <motion.span
+                key={pulse}
+                style={{ display: 'flex' }}
+                initial={false}
+                animate={pulse ? { scale: [1, 1.28, 1] } : undefined}
+                transition={{ duration: 0.4, ease: [0.34, 1.2, 0.64, 1] }}
+            >
+                <HeartIcon filled={isFavorite} />
+            </motion.span>
         </motion.div>
     );
 }

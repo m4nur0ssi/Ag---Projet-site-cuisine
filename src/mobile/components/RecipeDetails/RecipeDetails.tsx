@@ -47,6 +47,7 @@ import SplitTitle from '@/mobile/components/SplitTitle/SplitTitle';
 import { getIngredientVisual, translateIngredientName } from '@/mobile/lib/ingredient-utils';
 import { markCooking } from '@/mobile/screens/tv/progress';
 import dynamic from 'next/dynamic';
+import { origine } from '@/lib/mouvement';
 const RecipeShareCard = dynamic(() => import('@/mobile/components/RecipeShareCard/RecipeShareCard'), { ssr: false });
 import StarRating, { type NoteStats } from '@/mobile/components/StarRating/StarRating';
 import RestaurantGallery from '@/components/RestaurantGallery/RestaurantGallery';
@@ -79,6 +80,33 @@ interface RecipeDetailsProps {
 type TabId = 'ingredients' | 'steps' | 'video';
 
 export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isModal = false, hidePlanButton = false }: RecipeDetailsProps) {
+    /*
+     * Photo qui grandit depuis la vignette touchée : seulement pour la recette
+     * ouverte (pas les voisines de la fiche), et une seule fois.
+     */
+    const photoRef = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const el = photoRef.current;
+        if (!el || origine.id !== String(rawRecipe.id) || !origine.rect) return;
+        const depart = origine.rect;
+        origine.id = undefined;
+        origine.rect = undefined;
+        const cible = el.getBoundingClientRect();
+        if (!cible.width || !cible.height) return;
+        const dx = depart.left + depart.width / 2 - (cible.left + cible.width / 2);
+        const dy = depart.top + depart.height / 2 - (cible.top + cible.height / 2);
+        const sx = depart.width / cible.width;
+        const sy = depart.height / cible.height;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.animate(
+            [
+                { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: '12px' },
+                { transform: 'translate(0, 0) scale(1, 1)', borderRadius: '40px' },
+            ],
+            { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+        );
+    }, [rawRecipe.id]);
+
     const recipe = useMemo(() => ({ ...rawRecipe, ingredients: recipeIngredients(rawRecipe.ingredients) }), [rawRecipe]);
     // Volet « Ajouter au planificateur » ouvert depuis la fiche.
     const [planOpen, setPlanOpen] = useState(false);
@@ -1233,7 +1261,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             />
                         ) : (
                         /* 1. Carte Image avec bouton Flamme superposé */
-                        <div className={styles.imageCardContainer}>
+                        <div className={styles.imageCardContainer} ref={photoRef}>
                             {recipe.image ? (
                                 // La fiche montre UNE photo en grand : l'exemplaire 1200 px.
                                 <CookPhotoSwitcher

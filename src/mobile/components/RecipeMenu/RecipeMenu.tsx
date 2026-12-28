@@ -28,6 +28,7 @@ import {
     COLLECTION_LABEL, LATER_KEY, type Coll,
 } from '@/mobile/screens/tv/actions';
 import styles from '@/mobile/screens/tv/tv.module.css';
+import { RESSORT_STANDARD } from '@/lib/mouvement';
 
 const RecipeShareCard = dynamic(() => import('@/mobile/components/RecipeShareCard/RecipeShareCard'), { ssr: false });
 
@@ -121,7 +122,7 @@ export default function RecipeMenu({ recipe, onClose, coll, onOpenRecipe, onOpen
                     initial={{ scale: 0.88, opacity: 0, y: 10 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.92, opacity: 0 }}
-                    transition={{ type: 'spring', damping: 26, stiffness: 360 }}
+                    transition={RESSORT_STANDARD}
                 >
                     <img className={styles.menuPreview} src={recipe.image} alt="" draggable={false} />
                     <div className={styles.menuTitle}>{titreDe(recipe)}</div>

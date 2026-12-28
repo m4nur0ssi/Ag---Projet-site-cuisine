@@ -94,6 +94,7 @@ import Tip from '@/components/Tip/Tip';
 import TVToast from './TVToast';
 import { ecrireStock } from '@/lib/stockage';
 import { ouvrirClavier } from '@/lib/clavier';
+import { RESSORT_STANDARD } from '@/lib/mouvement';
 
 const TVSpotlight = dynamic(() => import('./TVSpotlight'), { ssr: false });
 const CookingTimeline = dynamic(() => import('@/mobile/components/CookingTimeline/CookingTimeline'), { ssr: false });
@@ -1737,7 +1738,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                             className={styles.composeCard}
                             onClick={(e) => e.stopPropagation()}
                             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 30, stiffness: 340 }}
+                            transition={RESSORT_STANDARD}
                         >
                             <div className={styles.composeHead}>
                                 <div>
@@ -1934,7 +1935,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                         initial={{ y: 90, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: 90, opacity: 0 }}
-                        transition={{ type: 'spring', damping: 30, stiffness: 340 }}
+                        transition={RESSORT_STANDARD}
                     >
                         <img src={enMain.image} alt="" className={styles.enMainVignette} draggable={false} />
                         <div className={styles.enMainTexte}>

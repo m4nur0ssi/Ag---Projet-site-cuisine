@@ -8,6 +8,7 @@ import type { ConsolItem } from '@/mobile/lib/ingredients';
 import ShopActions from '@/mobile/components/ShopActions/ShopActions';
 import styles from './WeekMenuCarousel.module.css';
 import { ecrireStock } from '@/lib/stockage';
+import { RESSORT_STANDARD } from '@/lib/mouvement';
 
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 const FULL: Record<string, string> = { Lun: 'Lundi', Mar: 'Mardi', Mer: 'Mercredi', Jeu: 'Jeudi', Ven: 'Vendredi', Sam: 'Samedi', Dim: 'Dimanche' };
@@ -108,7 +109,7 @@ function MealBlock({ day, label, recipe, slotKey, isSelected, onSelect, done, in
                                     key={key}
                                     className={`${styles.ingItem} ${isDone ? styles.ingChecked : ''} ${isSel ? styles.ingSelected : ''}`}
                                     variants={{ hidden: { opacity: 0, x: 12 }, show: { opacity: 1, x: 0 } }}
-                                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                                    transition={RESSORT_STANDARD}
                                 >
                                     {/* Clic nom/pilule = rayer (fait) */}
                                     <span className={styles.ingIcon} onClick={() => onToggleDone(key)}>{l.icon}</span>

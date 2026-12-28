@@ -190,6 +190,7 @@ import Tip from '@/components/Tip/Tip';
 import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import { ecrireStock } from '@/lib/stockage';
 import { titreTop, NB_MIEUX_NOTEES, NOTE_MIN_MIEUX_NOTEES } from '@/lib/classement';
+import { RESSORT_STANDARD, origine } from '@/lib/mouvement';
 // Loupe modernisée AppleTV+ (mêmes fonctions que SpotlightSearch prod, habillage TV).
 const TVSpotlight = dynamic(() => import('./TVSpotlight'), { ssr: false });
 // Visite guidée de l'app mobile : même lecteur « cinéma » que le bureau, étapes du téléphone.
@@ -538,9 +539,12 @@ function CollectionCard({ recipe, subtitle, onOpen, onLongPress, later, onToggle
         <div className={`${styles.card} ${styles.wide}`} {...lp.handlers}>
             <div
                 className={styles.thumb}
-                onClick={() => {
+                onClick={(e) => {
                     if (lp.consumed.current) { lp.consumed.current = false; return; }
                     haptic(8);
+                    // La photo de la fiche grandira depuis cette vignette.
+                    origine.id = String(recipe.id);
+                    origine.rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                     onOpen();   // l'image ouvre toujours la fiche, vidéo ou pas
                 }}
             >
@@ -2695,7 +2699,7 @@ export default function TVHome() {
                             initial={{ scale: 0.88, opacity: 0, y: 10 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.92, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 26, stiffness: 360 }}
+                            transition={RESSORT_STANDARD}
                         >
                             <img className={styles.menuPreview} src={menu.recipe.image} alt="" draggable={false} />
                             <div className={styles.menuTitle}>{label(menu.recipe)}</div>

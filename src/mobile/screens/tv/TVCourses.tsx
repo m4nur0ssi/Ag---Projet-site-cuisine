@@ -46,6 +46,7 @@ import { onStoreItemDone, obstacleAssistant } from '@/lib/storeFeedback';
 import Portal from '@/mobile/components/Portal';
 import { ouvrirClavier, clavierRepris } from '@/lib/clavier';
 import { useBackToClose } from './retour';
+import { RESSORT_STANDARD } from '@/lib/mouvement';
 
 
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'] as const;
@@ -1246,7 +1247,7 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
                             role="dialog" aria-modal="true" aria-labelledby="add-article-title"
                             onClick={(e) => e.stopPropagation()}
                             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 30, stiffness: 340 }}
+                            transition={RESSORT_STANDARD}
                         >
                             <button type="button" className={styles.courseAddClose} onClick={() => setAdding(false)} aria-label="Fermer l’ajout d’article">✕</button>
                             <div id="add-article-title" className={styles.composeTitle}>Ajouter un article</div>
