@@ -85,7 +85,6 @@ import { FILTER_GROUPS, type FilterGroup } from '@/lib/searchFilters';
 import { partagerMenu, preparerMenu } from '@/lib/partage-menu';
 import { supabase } from '@/mobile/lib/supabase';
 import { totalMinutes, formatMinutes } from './timing';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
 import { haptic } from './TVHome';
 import { readCart, removeCartRecipe, CART_EVENT, type CartRecipe } from './recipeCart';
 import { timingFromSteps, passiveLabelFor, COURSE_OFFSET, type TimelineInput } from '@/lib/cooking-timeline';
@@ -791,15 +790,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     // et on découvre après coup que la semaine est hors sujet.
     const [smart, setSmart] = useState({ express: false });
 
-    /* Durée totale estimée (préparation + cuisson) : c'est elle que « Express »
-       regarde. Deux paliers, pour ne pas renoncer d'un coup quand une tendance
-       ne contient rien sous la demi-heure. */
-    const dureeTotale = useCallback((r: Recipe) => {
-        const t = estimateRecipeTiming(r.steps);
-        return t.prepTime + t.cookTime;
-    }, []);
-    const EXPRESS_COURT = 30;
-    const EXPRESS_LARGE = 45;
+    /* Durée totale (préparation + cuisson) : c'est elle que « Express » regarde,
+       et c'est EXACTEMENT celle qu'affiche la fiche du planning (totalMinutes,
+       arrondie à 5 min) : un plat annoncé « 35 min » ne doit jamais passer le
+       filtre. Plafond strict, sans palier de repli : « Express » = 30 min max. */
+    const dureeTotale = useCallback((r: Recipe) => totalMinutes(r), []);
+    const EXPRESS_MAX = 30;
 
     const selMatches = useMemo(() => {
         const accepts = mode === 'semaine' ? isTVMain : (r: Recipe) => isCookable(r);
@@ -807,8 +803,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         // Express se CUMULE avec les tendances cochées : le compte annoncé sur le
         // bouton doit le montrer, sinon rien ne dit que l'option sert à quelque chose.
         if (!smart.express || mode !== 'semaine') return base.length;
-        const rapides = base.filter((r) => dureeTotale(r) <= EXPRESS_COURT);
-        return rapides.length || base.filter((r) => dureeTotale(r) <= EXPRESS_LARGE).length;
+        return base.filter((r) => dureeTotale(r) <= EXPRESS_MAX).length;
     }, [sel, mode, selFits, smart.express, dureeTotale]);
 
     // Nombre de créneaux à remplir : sert à prévenir quand la sélection est trop
@@ -935,7 +930,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         // laisser un trou dans la semaine, mais on doit le dire : sinon on
         // annonce « Express » et on sert un plat de trois quarts d'heure.
         let offTrend = 0;
-        /* Combien de créneaux n'ont rien trouvé d'assez rapide malgré « Express ». */
+        /* Combien de créneaux n'ont aucune recette de 30 min max malgré « Express ». */
         let offExpress = 0;
 
         const pickFrom = (accepts: (r: Recipe) => boolean, opts?: { lastProtein?: string; express?: boolean }): Recipe | null => {
@@ -945,18 +940,17 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
              * tombait dès que la variété des protéines avait déjà fait son tri.
              */
             const resserrer = (liste: Recipe[]): Recipe[] => {
-                if (!opts?.express || !liste.length) return liste;
-                const court = liste.filter((r) => dureeTotale(r) <= EXPRESS_COURT);
-                if (court.length) return court;
-                const large = liste.filter((r) => dureeTotale(r) <= EXPRESS_LARGE);
-                if (large.length) return large;
-                offExpress++;   // rien d'assez rapide ici : on le dira
-                return liste;
+                if (!opts?.express) return liste;
+                // Plafond STRICT : jamais de repli sur du plus long. Vide = on le dira.
+                return liste.filter((r) => dureeTotale(r) <= EXPRESS_MAX);
             };
             const onTrend = resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r) && fits(r)));
             if (!onTrend.length && tagged) offTrend++;
             const pool = onTrend.length ? onTrend : resserrer(CATALOGUE_AUTO.filter((r) => r.image && accepts(r)));
-            if (!pool.length) return null;
+            if (!pool.length) {
+                if (opts?.express) offExpress++;   // aucune recette de 30 min max : créneau laissé vide
+                return null;
+            }
 
             const fresh = pool.filter((r) => !used.has(String(r.id)));
             let from = fresh.length ? fresh : pool;
@@ -971,9 +965,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         };
 
         let sideIdx = 0;
-        const withSide = (main: Recipe): Slot => {
+        const withSide = (main: Recipe, express = false): Slot => {
             if (hasSideIncluded(main) || isSweet(main)) return main as Slot;
-            const side = sides[sideIdx++ % Math.max(1, sides.length)];
+            // Express : l'accompagnement compte aussi, il s'affiche avec sa durée.
+            const poolSides = express ? sides.filter((r) => dureeTotale(r) <= EXPRESS_MAX) : sides;
+            const side = poolSides.length ? poolSides[sideIdx++ % poolSides.length] : undefined;
             return side ? ({ ...main, side } as Slot) : (main as Slot);
         };
 
@@ -994,7 +990,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                     const pick = pickFrom(isTVMain, { lastProtein: last, express });
                     if (!pick) return;
                     last = proteinOf(pick);
-                    next[d][m] = withSide(pick);
+                    next[d][m] = withSide(pick, express);
                 });
                 if (!Object.keys(next[d]).length) delete next[d];
             });
@@ -1023,7 +1019,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             : offTrend > 0
             ? `${enTete} · ${filled} repas — ${offTrend} créneau${offTrend > 1 ? 'x' : ''} hors filtre, faute de recette`
             : offExpress > 0
-                ? `${enTete} · ${filled} repas — ${offExpress} créneau${offExpress > 1 ? 'x' : ''} au-delà de 45 min, faute de recette rapide`
+                ? `${enTete} · ${filled} repas — ${offExpress} créneau${offExpress > 1 ? 'x' : ''} laissé${offExpress > 1 ? 's' : ''} vide${offExpress > 1 ? 's' : ''}, faute de recette de 30 min max`
                 : `${enTete} · ${filled} repas composés`;
         window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: msg }));
     };
