@@ -39,7 +39,7 @@ import MagicConverter from '@/mobile/components/MagicConverter/MagicConverter';
 import PortionsControl from '@/components/PortionsControl/PortionsControl';
 import DifficultyMeter from '@/components/DifficultyMeter/DifficultyMeter';
 import Portal from '../Portal';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps } from '@/lib/recipe-timing';
 import WinePairing from '@/components/WinePairing/WinePairing';
 import CaveMatch from '@/components/CaveMatch/CaveMatch';
 import SplitTitle from '@/mobile/components/SplitTitle/SplitTitle';
@@ -252,7 +252,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
         [recipe.ingredients, ratio],
     );
     // Temps prépa/cuisson + difficulté recalculés depuis les étapes (valeurs WP incohérentes).
-    const timing = useMemo(() => estimateRecipeTiming(recipe.steps), [recipe.steps]);
+    const timing = useMemo(() => corrigerTemps(recipe.id, estimateRecipeTiming(recipe.steps)), [recipe.id, recipe.steps]);
 
     const calorieEstimate = useMemo(() =>
         recipe.category !== 'restaurant' && recipe.ingredients?.length > 0

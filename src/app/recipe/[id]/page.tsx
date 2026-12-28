@@ -4,7 +4,7 @@ import { mockRecipes } from '@/data/mockData';
 import type { Recipe } from '@/types';
 import FicheOuverte from './FicheOuverte';
 import { nomCategorie } from '@/lib/categories-seo';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps } from '@/lib/recipe-timing';
 
 const BASE = 'https://www.lesrecettesmagiques.fr';
 
@@ -53,7 +53,7 @@ function buildRecipeJsonLd(recipe: Recipe) {
     // Temps ESTIMÉS depuis les étapes : les champs WordPress valent 15 + 30 sur
     // les 617 recettes (valeurs par défaut du sync). Publier « PT45M » partout,
     // c'est envoyer une donnée fausse à Google sur chaque fiche.
-    const est = estimateRecipeTiming(recipe.steps);
+    const est = corrigerTemps(recipe.id, estimateRecipeTiming(recipe.steps));
     const prepMin = est.prepTime + est.cookTime > 0 ? est.prepTime : (recipe.prepTime || 0);
     const cookMin = est.prepTime + est.cookTime > 0 ? est.cookTime : (recipe.cookTime || 0);
     const prep = isoDuration(prepMin);

@@ -37942,10 +37942,10 @@ export const mockRecipes: Recipe[] = [
         ],
         "steps": [
             "Pour la sauce à la viande : Hacher les carottes, le céleri, l'oignon et l'ail. Faire revenir ces légumes dans une poêle. Ajouter la viande hachée et la faire dorer.",
-            "Incorporer le concentré de tomate, le vin rouge (si utilisé) et les tomates pelées. Assaisonner avec du sel, du poivre, du romarin et du thym. Laisser mijoter la sauce le plus longtemps possible pour un meilleur goût.",
+            "Incorporer le concentré de tomate, le vin rouge (si utilisé) et les tomates pelées. Assaisonner avec du sel, du poivre, du romarin et du thym. Laisser mijoter la sauce à feu doux pendant 2 h, le plus longtemps possible pour un meilleur goût.",
             "Pour la béchamel : Dans une casserole, faire fondre le beurre. Ajouter la farine et mélanger pour former un roux. Incorporer progressivement le lait en fouettant constamment jusqu'à épaississement. Saler, poivrer et ajouter une pincée de noix de muscade.",
             "Assembler les lasagnes : Dans un plat allant au four, alterner des couches de pâtes à lasagnes, de sauce à la viande, de béchamel et des fromages râpés (mozzarella, parmesan, gouda). Répéter l'opération jusqu'à épuisement des ingrédients, en terminant par une couche de béchamel et de fromage.",
-            "Cuisson : Faire cuire les lasagnes dans un four préchauffé selon les instructions des pâtes, jusqu'à ce qu'elles soient dorées et bouillonnantes."
+            "Cuisson : Faire cuire les lasagnes dans un four préchauffé pendant 30 min, jusqu'à ce qu'elles soient dorées et bouillonnantes."
         ],
         "tags": [
             "Gratins",

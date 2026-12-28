@@ -27,7 +27,7 @@ import { estimateRecipeCalories } from '@/mobile/lib/calories';
 import { motion, AnimatePresence } from 'framer-motion';
 import { mockRecipes } from '@/mobile/data/mockData';
 import styles from './page.module.css';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps } from '@/lib/recipe-timing';
 import { ecrireStock } from '@/lib/stockage';
 
 interface RecipeClientProps {
@@ -41,7 +41,7 @@ type TabId = 'ingredients' | 'steps' | 'video';
 export default function RecipeClient({ recipe, prevId, nextId }: RecipeClientProps) {
     // Temps et difficulté recalculés depuis les étapes : les champs WordPress
     // valent 15 + 30 et « moyen » sur les 617 recettes.
-    const timing = estimateRecipeTiming(recipe.steps);
+    const timing = corrigerTemps(recipe.id, estimateRecipeTiming(recipe.steps));
     const hasEstimate = timing.prepTime + timing.cookTime > 0;
     const tPrep = hasEstimate ? timing.prepTime : (recipe.prepTime || 0);
     const tCook = hasEstimate ? timing.cookTime : (recipe.cookTime || 0);

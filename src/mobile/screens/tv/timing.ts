@@ -10,7 +10,7 @@
 //   • difficulté  = nombre d'étapes (≥ 9 difficile, ≥ 5 moyen)
 
 import { Recipe } from '@/mobile/types';
-import { estimateRecipeTiming, sumStepMinutes, type RecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps, sumStepMinutes, type RecipeTiming } from '@/lib/recipe-timing';
 
 const cache = new WeakMap<Recipe, RecipeTiming>();
 
@@ -39,6 +39,7 @@ export function timingOf(recipe: Recipe): RecipeTiming {
                 difficulty: recipe.difficulty || 'facile',
                 steps: (recipe.steps || []).length,
             };
+        t = corrigerTemps(recipe.id, t);
         cache.set(recipe, t);
     }
     return t;

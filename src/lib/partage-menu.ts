@@ -13,7 +13,7 @@
 
 import { buildConsolidatedItems, type ConsolItem } from '@/lib/ingredients';
 import { RAYONS, RAYON_ORDER, rayonOf, readRayonOverrides } from '@/lib/rayons';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps } from '@/lib/recipe-timing';
 
 /** Un plat du menu, réduit à ce qu'une page publique montre. */
 export interface PlatPartage {
@@ -52,7 +52,7 @@ const NOMS_JOURS: Record<string, string> = {
  * portent « 15 + 30 », si bien qu'un menu entier annonçait « 45 min » partout.
  */
 const minutesDe = (r: any): number | undefined => {
-    const estime = estimateRecipeTiming(Array.isArray(r?.steps) ? r.steps : []);
+    const estime = corrigerTemps(r?.id, estimateRecipeTiming(Array.isArray(r?.steps) ? r.steps : []));
     const t = (estime.prepTime || 0) + (estime.cookTime || 0)
         || (Number(r?.prepTime) || 0) + (Number(r?.cookTime) || 0);
     return t > 0 ? t : undefined;

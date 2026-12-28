@@ -4,6 +4,20 @@
 //   • Préparation = estimation par mots-clés des étapes SANS durée (couper ≈ 5 min, etc.).
 //   • Difficulté  = surtout le nombre d'étapes (plus d'étapes = plus long/difficile).
 
+import { TEMPS_FORCES } from '../data/temps-forces';
+
+/*
+ * Temps imposés à la main, par id de recette (src/data/temps-forces.ts).
+ * Pour une recette dont les étapes ne disent pas la vérité sur les temps
+ * (ex. 2 h de mijotage + 30 min au four, sans durée écrite) : la correction
+ * l'emporte sur l'estimation. Elle est lue ici, donc elle survit à la synchro
+ * WordPress, qui réécrit les étapes mais pas ce fichier.
+ */
+export function corrigerTemps<T extends RecipeTiming>(id: string | number | undefined, t: T): T {
+    const f = id != null ? TEMPS_FORCES[String(id)] : undefined;
+    return f ? { ...t, prepTime: f.prepTime, cookTime: f.cookTime } : t;
+}
+
 // Somme de toutes les durées mentionnées dans un texte d'étape (minutes).
 export function sumStepMinutes(text: string): number {
     const clean = String(text || '').replace(/<[^>]*>/g, '');

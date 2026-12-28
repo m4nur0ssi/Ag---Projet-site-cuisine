@@ -38,7 +38,7 @@ import SmartText from '@/components/SmartText/SmartText';
 import MagicConverter from '@/components/MagicConverter/MagicConverter';
 import PortionsControl from '@/components/PortionsControl/PortionsControl';
 import DifficultyMeter from '@/components/DifficultyMeter/DifficultyMeter';
-import { estimateRecipeTiming } from '@/lib/recipe-timing';
+import { estimateRecipeTiming, corrigerTemps } from '@/lib/recipe-timing';
 import WinePairing from '@/components/WinePairing/WinePairing';
 import CaveMatch from '@/components/CaveMatch/CaveMatch';
 import SplitTitle from '@/components/SplitTitle/SplitTitle';
@@ -216,7 +216,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     );
 
     // Temps prépa/cuisson + difficulté recalculés depuis les étapes (valeurs WP incohérentes).
-    const timing = useMemo(() => estimateRecipeTiming(recipe.steps), [recipe.steps]);
+    const timing = useMemo(() => corrigerTemps(recipe.id, estimateRecipeTiming(recipe.steps)), [recipe.id, recipe.steps]);
 
     const [personalNote, setPersonalNote] = useLocalStorage<string>(`recipe-note-${recipe.id}`, '');
     const [noteExpanded, setNoteExpanded] = useState(false);
