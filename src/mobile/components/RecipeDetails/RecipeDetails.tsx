@@ -85,6 +85,41 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
      * ouverte (pas les voisines de la fiche), et une seule fois.
      */
     const photoRef = useRef<HTMLDivElement>(null);
+    /*
+     * Première vue de la fiche (téléphone) : la photo se règle pour que le TITRE se pose avec,
+     * au-dessous de lui, le même espace que celui qui sépare le haut de la fiche de la photo.
+     * Titre court → photo haute ; titre sur trois lignes → photo plus basse. Rien n'est coupé.
+     */
+    useLayoutEffect(() => {
+        const photo = photoRef.current;
+        if (!isModal || !photo) return;
+        const hero = photo.closest('[class*="heroNewLayout"]') as HTMLElement | null;
+        const zone = hero?.closest('[class*="scrollArea"]') as HTMLElement | null;
+        const titre = hero?.querySelector('h1') as HTMLElement | null;
+        if (!hero || !zone || !titre) return;
+        const regler = () => {
+            if (window.innerWidth >= 1024) { photo.style.height = ''; photo.style.aspectRatio = ''; return; }
+            for (let passe = 0; passe < 2; passe++) {
+                // Mesures insensibles aux transformations : l'animation « la photo grandit depuis la
+                // vignette » met la photo à l'échelle pendant 300 ms, ce qui faussait son rectangle.
+                const zr = zone.getBoundingClientRect();
+                const hr = hero.getBoundingClientRect();
+                const haut = hr.top - zr.top + zone.scrollTop + parseFloat(getComputedStyle(hero).paddingTop);
+                const basTitre = titre.getBoundingClientRect().bottom - zr.top + zone.scrollTop;
+                const voulu = zone.clientHeight - haut;
+                const hauteur = photo.offsetHeight - (basTitre - voulu);
+                const borne = Math.max(190, Math.min(440, hauteur));
+                photo.style.aspectRatio = 'auto';
+                photo.style.height = `${Math.round(borne)}px`;
+            }
+        };
+        regler();
+        const t1 = window.setTimeout(regler, 150);
+        const t2 = window.setTimeout(regler, 700);
+        window.addEventListener('resize', regler);
+        if (document.fonts?.ready) document.fonts.ready.then(regler).catch(() => {});
+        return () => { window.clearTimeout(t1); window.clearTimeout(t2); window.removeEventListener('resize', regler); };
+    }, [isModal, rawRecipe.id]);
     useLayoutEffect(() => {
         const el = photoRef.current;
         if (!el || origine.id !== String(rawRecipe.id) || !origine.rect) return;
