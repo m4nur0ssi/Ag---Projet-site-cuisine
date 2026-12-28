@@ -151,22 +151,25 @@ export default function BottomNav() {
      * reste préchargée, elle l'est juste une seconde plus tard.
      */
     useEffect(() => {
+        /*
+         * Plus de préchargement au démarrage. Le navigateur est inactif dès
+         * quelques centaines de ms : l'ancien rendez-vous tirait les pages
+         * Favoris et Planificateur (et donc le catalogue complet) pendant
+         * que l'accueil s'affichait. Désormais la page suivante se charge au
+         * premier appui sur la barre, c'est-à-dire seulement si l'on y va.
+         */
+        const nav = document.getElementById('bottom-nav');
+        if (!nav) return;
+        let fait = false;
         const lancer = () => {
-            ['/favorites', '/tv-courses', '/tv-planner', '/'].forEach((p) => {
+            if (fait) return;
+            fait = true;
+            ['/favorites', '/tv-courses', '/tv-planner'].forEach((p) => {
                 try { router.prefetch(p); } catch { /* noop */ }
             });
         };
-        const w = window as unknown as {
-            requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
-            cancelIdleCallback?: (id: number) => void;
-        };
-        if (typeof w.requestIdleCallback === 'function') {
-            const id = w.requestIdleCallback(lancer, { timeout: 5000 });
-            return () => { try { w.cancelIdleCallback?.(id); } catch { /* noop */ } };
-        }
-        // Safari d'avant 16.4 n'a pas ce rendez-vous : un délai fait l'affaire.
-        const t = setTimeout(lancer, 2500);
-        return () => clearTimeout(t);
+        nav.addEventListener('pointerdown', lancer, { once: true, passive: true });
+        return () => nav.removeEventListener('pointerdown', lancer);
     }, [router]);
 
     // Favoris + Liste + Menu réservés aux connectés : déconnecté = Accueil + Recherche seulement.

@@ -709,3 +709,37 @@ html[data-lite] *::after {
     backdrop-filter: none !important;
     will-change: auto !important;
 }
+
+/* ── Écran d'attente HTML (layout.tsx) ───────────────────────────────────
+   Affiché dès le premier octet, masqué quand l'accueil est monté. */
+#app-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: #08080b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+#app-boot img {
+    width: min(62vw, 300px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+#app-boot .app-boot-kicker {
+    color: #c9b48a;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+#app-boot .app-boot-title {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+}
+html.app-ready #app-boot { display: none; }

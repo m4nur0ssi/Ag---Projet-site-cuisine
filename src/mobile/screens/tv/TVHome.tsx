@@ -2028,10 +2028,21 @@ export default function TVHome() {
      * faire, donc après l'affichage des rangées, et bien avant le premier appui.
      */
     useEffect(() => {
-        const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
-        if (w.requestIdleCallback) w.requestIdleCallback(() => { void chargerVideos(); });
-        else setTimeout(() => { void chargerVideos(); }, 1200);
+        // Après le chargement complet et quelques secondes de calme : l'accueil
+        // doit être servi et utilisable avant que ces 340 ko ne partent.
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+        const lancer = () => {
+            if (w.requestIdleCallback) w.requestIdleCallback(() => { void chargerVideos(); }, { timeout: 4000 });
+            else setTimeout(() => { void chargerVideos(); }, 1200);
+        };
+        if (document.readyState === 'complete') { const t = setTimeout(lancer, 3000); return () => clearTimeout(t); }
+        const onLoad = () => { setTimeout(lancer, 3000); };
+        window.addEventListener('load', onLoad, { once: true });
+        return () => window.removeEventListener('load', onLoad);
     }, []);
+
+    // L'accueil est monté : on retire l'écran d'attente HTML (voir layout.tsx).
+    useEffect(() => { document.documentElement.classList.add('app-ready'); }, []);
 
     const openMenu = useCallback((recipe: Recipe, coll?: Coll) => setMenu({ recipe, coll }), []);
 

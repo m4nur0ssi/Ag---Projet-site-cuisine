@@ -168,6 +168,17 @@ for (const r of recettes) if (r.videoHtml) videos[r.id] = r.videoHtml;
  */
 const litteral = (donnees) => 'JSON.parse(' + JSON.stringify(JSON.stringify(donnees)) + ')';
 
+/*
+ * Écran d'attente HTML : la dernière recette (photo + titre), écrite dans un
+ * petit JSON que le layout serveur peut lire. Il ne faut pas importer
+ * home-recipes.ts ici : c'est un module client, il ne livrerait pas ses données.
+ */
+const derniere = recettes
+    .filter((r) => r.image && r.category !== 'restaurant')
+    .sort((a, b) => parseInt(b.id, 10) - parseInt(a.id, 10))[0];
+fs.writeFileSync(path.join(RACINE, 'src/lib/boot-recipe.json'),
+    JSON.stringify({ id: derniere.id, title: derniere.title, image: derniere.image }, null, 2) + '\n');
+
 const octets = (o) => JSON.stringify(o).length;
 const avant = octets(recettes);
 const apres = octets(allegees);

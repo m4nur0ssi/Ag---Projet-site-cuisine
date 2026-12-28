@@ -851,6 +851,8 @@ function SectionRail({ titres, index, ctl, ouvrir }: { titres: string[]; index: 
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function TVDesktopHome() {
+    // L'accueil est monté : on retire l'écran d'attente HTML (voir layout.tsx).
+    useEffect(() => { document.documentElement.classList.add('app-ready'); }, []);
     // Révélation des rangées au défilement (voir src/lib/scrollReveal.ts).
     useEffect(() => startScrollReveal(), []);
 

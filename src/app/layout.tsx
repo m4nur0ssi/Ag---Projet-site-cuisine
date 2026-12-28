@@ -80,6 +80,7 @@ import AppShell from '@/components/AppShell'
 import CookieConsent from '@/components/CookieConsent/CookieConsent'
 import { Analytics } from '@vercel/analytics/react'
 import { COMPAT_SCRIPT } from '@/lib/compatScript'
+import bootRecipe from '@/lib/boot-recipe.json'
 
 /* Identifiant de mesure Google Analytics 4 (propriété « Les Recettes Magiques »).
    Ce n'est pas un secret : il part dans le HTML de chaque page. Écrit ici pour
@@ -186,6 +187,8 @@ export default function RootLayout({
                                         t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
                                     }
                                     document.documentElement.setAttribute('data-theme', t);
+                                    /* Écran d'attente réservé à l'accueil : ailleurs, il n'a rien à faire. */
+                                    if (location.pathname !== '/') document.documentElement.classList.add('app-ready');
                                 } catch (e) {
                                     document.documentElement.setAttribute('data-theme', 'dark');
                                 }
@@ -203,6 +206,14 @@ export default function RootLayout({
                 />
             </head>
             <body>
+                {/* Écran d'attente : visible dès le HTML, avant tout JavaScript.
+                    La dernière recette (photo et titre) est écrite au build.
+                    Il disparaît quand l'accueil est monté (classe app-ready). */}
+                <div id="app-boot" aria-hidden="true">
+                    <img src={bootRecipe.image} alt="" width={300} height={400} fetchPriority="high" />
+                    <div className="app-boot-kicker">Les recettes</div>
+                    <div className="app-boot-title">Magiques</div>
+                </div>
                 {/* Identité du site pour Google (nom, adresse, recherche). */}
                 <script
                     type="application/ld+json"
