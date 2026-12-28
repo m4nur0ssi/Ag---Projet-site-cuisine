@@ -27,8 +27,9 @@ export const metadata: Metadata = {
     },
     icons: [
         { rel: 'icon', url: '/icons/icon-192x192.png', type: 'image/png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', url: '/icons/icon-180x180.png' },
-        { rel: 'apple-touch-icon', sizes: '192x192', url: '/icons/icon-192x192.png' },
+        // Une SEULE icône tactile, opaque, à une adresse neuve : iOS retombe sur une
+        // simple lettre si le téléchargement échoue, et garde l'échec en cache.
+        { rel: 'apple-touch-icon', sizes: '180x180', url: '/icons/apple-touch-icon-v2.png' },
         /*
          * Écrans de lancement iOS. Apple ne met pas ces images à l'échelle : il
          * faut la taille exacte de l'écran, sélectionnée par media query, sinon
