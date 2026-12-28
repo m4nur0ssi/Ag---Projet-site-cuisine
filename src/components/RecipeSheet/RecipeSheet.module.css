@@ -216,3 +216,19 @@
     backdrop-filter: blur(12px);
     pointer-events: none;
 }
+
+
+/* Fiche à deux colonnes (≥ 1024 px, tablette comprise) : la croix prend la même taille que les boutons
+   cœur · catégorie · partage et se place sur leur axe, dans l'espace libre à droite de la photo
+   (60 px entre le bord de la photo et celui de la fiche : 8 px de chaque côté de la croix). */
+@media (min-width: 1024px) {
+    .closeBtn {
+        top: 10px;
+        right: 8px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        aspect-ratio: auto;
+    }
+}

@@ -2950,3 +2950,65 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
 }
 /* La taille de la carte d'étape suit le réglage A− / A+ (variable --echelle). */
 .focusStepText { font-size: calc(clamp(1.4rem, 5.5vw, 2.6rem) * var(--echelle, 1)); }
+
+
+/* ══ Fiche ouverte (iPad / bureau) : une seule marge, de chaque côté, partout ══════════
+   Le titre et la photo sont à 40 px du bord de la fiche ; les tuiles de chiffres, le Nutri-Score,
+   « Mon carnet », les onglets et les ingrédients étaient à 20 px, 0 px ou 24 px, certains collés
+   au bord. Tout est maintenant à 40 px. */
+.modalMode .metaStrip { padding: 0 40px; }
+.modalMode .tabsBar { margin-left: 40px; margin-right: 40px; }
+.modalMode .stickyPanelHeader { padding-left: 40px; padding-right: 40px; }
+.modalMode .tabPanel { padding-left: 40px; padding-right: 40px; }
+.modalMode .carnetWrap { margin: 0 40px; }
+.modalMode .commentWrap { margin: 0 20px; }   /* la carte a déjà 20 px de marge propre */
+
+/* Haut de fiche : colonnes à la même hauteur, pour que la rangée « Planifier · Prix » (à gauche)
+   et les hashtags (à droite, sous la photo) tombent sur la MÊME ligne, en bas des deux colonnes. */
+.modalMode .heroGrid { align-items: stretch !important; }
+.modalMode .heroImageColumn { justify-content: space-between; }
+.heroMetaRow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.modalMode .heroMetaRow { margin-top: auto; flex-wrap: nowrap; }
+/* Les deux tuiles tiennent sur UNE ligne : elles mesurent ~312 px pour une colonne de 280 — elles
+   débordent d'un cran sur l'écart entre colonnes (sous la photo, rien à cet endroit). */
+.modalMode .heroTextColumn { min-width: 0; }
+
+/* Mêmes tuiles que les hashtags : police, graisse, espacement, fond, bordure, forme, hauteur. */
+.modalMode .heroMetaRow .heroPlanBtn,
+.modalMode .heroMetaRow .heroPrixTag {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    line-height: 1;
+    white-space: nowrap;
+}
+.modalMode .heroMetaRow .heroPlanBtn svg { width: 16px; height: 16px; }
+.modalMode .heroMetaRow .heroPrixTag > span { flex-direction: row; align-items: center; gap: 8px; }
+.modalMode .heroMetaRow .heroPrixTag span {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: inherit;
+    line-height: 1;
+}
+.modalMode .heroMetaRow .heroPlanBtn:hover,
+.modalMode .heroMetaRow .heroPlanBtn:active { transform: none; }
+.modalMode .heroMetaRow .heroPlanBtn:active { background: rgba(255, 255, 255, 0.14); }

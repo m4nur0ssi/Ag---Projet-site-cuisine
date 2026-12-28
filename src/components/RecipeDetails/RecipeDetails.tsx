@@ -1090,6 +1090,11 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             </button>
                         )}
 
+                        </div>
+
+                        {/* Planifier et prix : sur la MÊME LIGNE que les hashtags (à droite, sous la photo),
+                            dans les mêmes tuiles (voir .heroMetaRow). */}
+                        <div className={styles.heroMetaRow}>
                             {/* Caser le plat dans la semaine sans quitter sa fiche. Une
                                 recette qui n'entre dans aucun créneau (restaurant,
                                 sauce…) ne montre pas le bouton. */}
@@ -1107,7 +1112,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             )}
 
                             {/* Ce que le plat coûte à faire, à côté de ce qu'il demande de temps. */}
-                            <PrixMoyen prix={prix} />
+                            <PrixMoyen prix={prix} className={styles.heroPrixTag} />
                         </div>
                     </motion.div>
 
@@ -1234,7 +1239,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
             )}
 
             <Tip id={recipe.category === 'restaurant' ? 'resto' : 'fiche'} delay={1600} />
-            {recipe.category !== 'restaurant' && <CookingJournal recipeId={recipe.id} image={recipe.image} recipe={recipe} onPartager={() => setShowShareCard(true)} />}
+            {recipe.category !== 'restaurant' && <div className={styles.carnetWrap}><CookingJournal recipeId={recipe.id} image={recipe.image} recipe={recipe} onPartager={() => setShowShareCard(true)} /></div>}
 
             {/* Fiche « Comme au resto ». Même composant que sur le téléphone :
                 ces deux arbres divergent dès qu'on les laisse faire, et cette
@@ -1537,7 +1542,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
             )}
 
             {/* Commentaires : lisibles par tous. Publier reste réservé aux connectés (géré dans le composant). */}
-            {!focusMode && <CommentSection recipeId={String(recipe.id)} />}
+            {!focusMode && <div className={styles.commentWrap}><CommentSection recipeId={String(recipe.id)} /></div>}
 
             {miseEnPlace && !focusMode && (
                 <Portal>
