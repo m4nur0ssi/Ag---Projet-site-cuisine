@@ -756,6 +756,8 @@ html.app-ready #app-boot { display: none; }
     text-transform: uppercase;
     color: rgba(255, 207, 145, 0.78);
 }
+/* text-indent 0 : un inline-block hérite de l'indentation du kicker et décalait chaque « e » de 6,5 px. */
+#app-boot .ab-e { display: inline-block; text-indent: 0; will-change: transform; }
 #app-boot .ab-word {
     margin-top: 6px;
     font-family: 'Outfit', sans-serif;

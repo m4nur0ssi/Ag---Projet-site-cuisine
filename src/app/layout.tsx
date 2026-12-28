@@ -213,11 +213,39 @@ export default function RootLayout({
                     et même total de recettes. Il reste au moins 2 s puis s'efface
                     en fondu quand l'accueil est monté (voir lib/boot-ready.ts). */}
                 <div id="app-boot" aria-hidden="true">
-                    <div className="ab-kicker">Les recettes</div>
+                    <div className="ab-kicker">Les r<span className="ab-e">e</span>c<span className="ab-e">e</span>tt<span className="ab-e">e</span>s</div>
                     <div className="ab-word"><span>Magiques</span></div>
                     <div className="ab-count">{bootInfo.count} recettes</div>
                     <div className="ab-rule" />
                 </div>
+                {/* Les trois « e » de « recettes » sautent chacun à la place du suivant (le dernier
+                    revient au premier), en boucle tant que l'écran d'attente est là. Script en
+                    ligne : il part avec le HTML, sans attendre React. Au repos rien ne change,
+                    l'image de lancement iOS reste donc identique. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{
+var es=document.querySelectorAll('#app-boot .ab-e');
+if(es.length<2||!es[0].animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var D=950,PAUSE=650,n=es.length;
+function tour(){
+ var root=document.documentElement;
+ if(root.classList.contains('app-ready')||root.classList.contains('app-boot-out'))return;
+ var x=[];for(var i=0;i<n;i++)x.push(es[i].offsetLeft);
+ for(var j=0;j<n;j++){
+  var dx=x[(j+1)%n]-x[j],back=j===n-1,h=back?18:-16;
+  es[j].animate([
+   {transform:'translate(0,0) scale(1)'},
+   {transform:'translate('+(dx*0.5)+'px,'+h+'px) scale(1.25)',offset:0.5},
+   {transform:'translate('+dx+'px,0) scale(1)'}
+  ],{duration:D,easing:'cubic-bezier(0.34,1.4,0.64,1)',delay:j*70,fill:'none'});
+ }
+ setTimeout(tour,D+n*70+PAUSE);
+}
+setTimeout(tour,450);
+}catch(e){}})();`,
+                    }}
+                />
                 <AppShell>
                     {children}
                 </AppShell>
