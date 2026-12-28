@@ -372,21 +372,6 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     <span className={styles.navRowText}>J’ai vu une vidéo</span>
                                 </button>
                             </div>
-                            <div className={styles.navLabel}>Aide</div>
-                            <div className={styles.navGroup}>
-                                {/* Une recette manque ? On l'envoie par courrier, tout
-                                    est déjà écrit — il ne reste qu'à coller le lien. */}
-                                <a className={styles.navRow} href={MAIL_RECETTE}>
-                                    <Ic d="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" />
-                                    <span className={styles.navRowText}>Ajouter une recette</span>
-                                </a>
-                                {/* Visite guidée DE L'APP MOBILE : celle du site desktop
-                                    (components/Tutorial) décrivait des écrans qui
-                                    n'existent plus ici. */}
-                                <button className={styles.navRow} onClick={() => { onClose(); onTutorial(); }}>
-                                    <Ic d={ICONS.book} /><span className={styles.navRowText}>Visite guidée</span>
-                                </button>
-                            </div>
 
                             {/* Bibliothèque épinglée (synchro depuis le desktop). */}
                             {pinned.length > 0 && (
@@ -429,6 +414,22 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                             <Group title="Catégories" options={avecSousTypes(CATEGORY_OPTIONS)} />
                             <Group title="Tendances" options={TREND_OPTIONS} />
                             <Group title="Pays" options={COUNTRY_OPTIONS} />
+
+                            <div className={styles.navLabel}>Aide</div>
+                            <div className={styles.navGroup}>
+                                {/* Une recette manque ? On l'envoie par courrier, tout
+                                    est déjà écrit — il ne reste qu'à coller le lien. */}
+                                <a className={styles.navRow} href={MAIL_RECETTE}>
+                                    <Ic d="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" />
+                                    <span className={styles.navRowText}>Ajouter une recette</span>
+                                </a>
+                                {/* Visite guidée DE L'APP MOBILE : celle du site desktop
+                                    (components/Tutorial) décrivait des écrans qui
+                                    n'existent plus ici. */}
+                                <button className={styles.navRow} onClick={() => { onClose(); onTutorial(); }}>
+                                    <Ic d={ICONS.book} /><span className={styles.navRowText}>Visite guidée</span>
+                                </button>
+                            </div>
                         </nav>
 
                         {/* Barre d'action : n'apparaît qu'une fois un filtre coché. */}
