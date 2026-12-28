@@ -120,6 +120,15 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
     // MotionValues
     const y = useMotionValue(0);
     const x = useMotionValue(0); // Offset relatif au centre (0 = centré sur currentIdx)
+    /*
+     * Fondu entre deux fiches. Chaque recette a son fond ; côte à côte pendant le
+     * balayage, deux fonds différents laissaient un trait vertical net. Pendant le
+     * glissé, les bords de chaque fiche se fondent vers le fond commun de la feuille :
+     * le passage d'une couleur à l'autre devient un dégradé. À l'arrêt (x = 0) le fondu
+     * est à 0 : la fiche affichée garde ses bords pleins.
+     */
+    const [fondu, setFondu] = useState(0);
+    useEffect(() => x.on('change', (v) => { const f = Math.abs(v) > 0.5 ? 56 : 0; setFondu((p) => (p === f ? p : f)); }), [x]);
 
     // Gesture tracking
     const touchStartX = useRef(0);
@@ -580,6 +589,10 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                                 width: '100%',
                                                 height: '100%',
                                                 overflow: 'hidden',
+                                                ...(fondu ? (() => {
+                                                    const m = `linear-gradient(to right, transparent 0, #000 ${fondu}px, #000 calc(100% - ${fondu}px), transparent 100%)`;
+                                                    return { maskImage: m, WebkitMaskImage: m } as React.CSSProperties;
+                                                })() : null),
                                             }}
                                         >
                                             <div

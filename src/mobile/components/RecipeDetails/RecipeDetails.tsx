@@ -31,6 +31,7 @@ import { analyserCommande } from '@/lib/commandesVoix';
 import QuestionCuisine from '@/components/QuestionCuisine/QuestionCuisine';
 import TailleTexte from '@/components/TailleTexte/TailleTexte';
 import { useEchelle } from '@/lib/echelle-preparation';
+import { scaleStepText } from '@/lib/scale-step';
 import MinuteurEtape, { MiniMinuteur } from '@/components/Timer/MinuteurEtape';
 import minuteurStyles from '@/components/Timer/MinuteurEtape.module.css';
 import { decodeHtml } from '@/mobile/lib/utils';
@@ -698,7 +699,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     const texteEtape = (i: number) => {
         const n = recipe.steps.length;
         const rang = n <= 1 ? '' : i === n - 1 ? `Dernière étape. ` : `Étape ${i + 1} sur ${n}. `;
-        return rang + stripHtml(recipe.steps[i] || '');
+        return rang + scaleStepText(stripHtml(recipe.steps[i] || ''), ratio);
     };
 
     /**
@@ -1536,7 +1537,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                                 )}
                                             </div>
                                             <div className={styles.stepBody}>
-                                                <SmartText text={step} />
+                                                <SmartText text={scaleStepText(step, ratio)} />
                                             </div>
                                         </div>
                                     ))}
@@ -1698,7 +1699,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                     )}
                                 </div>
                                 <h2 className={styles.focusStepText}>
-                                    <SmartText text={recipe.steps[activeStepIndex]} />
+                                    <SmartText text={scaleStepText(recipe.steps[activeStepIndex], ratio)} />
                                 </h2>
                             </motion.div>
                         </AnimatePresence>
@@ -1744,12 +1745,12 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                             ) : ingredientsEtape.length > 0 ? (
                                                 <ul className={`${styles.focusIngList} ${ingredientsEtape.length > 3 ? styles.focusIngDeuxCol : ''}`}>
                                                     {ingredientsEtape.map((ing, i) => {
-                                                        const nom = (ing.name || '').replace(/\s*\([^)]*\)/g, '').replace(/^(?:de\s+|d'|du\s+|des\s+)/i, '').trim();
+                                                        const l = libelleIngredient(ing.name, ing.quantity, (q) => scaleQuantity(q, ratio)); const nom = l.nom;
                                                         return (
                                                             <li key={`${nom}-${i}`} className={styles.focusIngItem}>
-                                                                <span className={styles.focusIngName}>{nom.charAt(0).toUpperCase() + nom.slice(1)}</span>
-                                                                {ing.quantity && (
-                                                                    <span className={styles.focusIngQty}>{scaleQuantity(ing.quantity, ratio)}</span>
+                                                                <span className={styles.focusIngName}>{nom}</span>
+                                                                {l.quantite && (
+                                                                    <span className={styles.focusIngQty}>{l.quantite}</span>
                                                                 )}
                                                             </li>
                                                         );

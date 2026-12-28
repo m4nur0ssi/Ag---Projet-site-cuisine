@@ -26,6 +26,7 @@ import { analyserCommande, LIBELLE_COMMANDE } from '@/lib/commandesVoix';
 import QuestionCuisine from '@/components/QuestionCuisine/QuestionCuisine';
 import TailleTexte from '@/components/TailleTexte/TailleTexte';
 import { useEchelle } from '@/lib/echelle-preparation';
+import { scaleStepText } from '@/lib/scale-step';
 import MinuteurEtape, { MiniMinuteur } from '@/components/Timer/MinuteurEtape';
 import minuteurStyles from '@/components/Timer/MinuteurEtape.module.css';
 import { libelleMinuteur, nomPourAnnonce } from '@/lib/ingredients-etape';
@@ -389,7 +390,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
         // La VOIX D'ABORD, le micro ensuite (il s'ouvre à la fin
         // de la lecture) : ouvrir le micro avant met la sortie
         // audio en mode enregistrement et la voix ne sort pas.
-        speak(recipe.steps[0]);
+        speak(scaleStepText(recipe.steps[0], ratio));
     };
 
     const triggerHaptic = () => {
@@ -759,7 +760,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     };
 
     const handleRepeatStep = () => {
-        speak(recipe.steps[activeStepIndex]);
+        speak(scaleStepText(recipe.steps[activeStepIndex], ratio));
     };
 
     // « Ingrédients » : on lit ce qu'il faut sortir pour CETTE étape, quantités ajustées aux portions.
@@ -919,7 +920,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
         if (!focusMode) { spokenRef.current = null; return; }
         if (spokenRef.current === activeStepIndex) return;
         spokenRef.current = activeStepIndex;
-        speak(recipe.steps[activeStepIndex]);
+        speak(scaleStepText(recipe.steps[activeStepIndex], ratio));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [activeStepIndex, focusMode]);
 
@@ -1449,7 +1450,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                                 )}
                                             </div>
                                             <div className={styles.stepBody}>
-                                                <SmartText text={step} />
+                                                <SmartText text={scaleStepText(step, ratio)} />
                                             </div>
                                         </div>
                                     ))}
@@ -1621,7 +1622,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                     )}
                                 </div>
                                 <h2 className={styles.focusStepText}>
-                                    <SmartText text={recipe.steps[activeStepIndex]} />
+                                    <SmartText text={scaleStepText(recipe.steps[activeStepIndex], ratio)} />
                                 </h2>
                             </motion.div>
                         </AnimatePresence>
@@ -1642,6 +1643,14 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                                     >
                                         <div className={styles.focusIngKicker}>Pour cette étape</div>
+                                        {tiktokId && (
+                                            <button type="button" className={styles.focusIngVideo} tabIndex={videoPlein ? -1 : 0} onClick={() => { ouvrirVideo(); triggerHaptic(); }}>
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                                                    <polygon points="6 3 20 12 6 21 6 3" />
+                                                </svg>
+                                                <span>Voir la vidéo</span>
+                                            </button>
+                                        )}
                                         {chronoEtape ? (
                                             <MinuteurEtape
                                                 key={chronoEtape.id}
@@ -1655,12 +1664,12 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                         ) : ingredientsEtape.length > 0 ? (
                                             <ul className={styles.focusIngList}>
                                                 {ingredientsEtape.map((ing, i) => {
-                                                    const nom = (ing.name || '').replace(/\s*\([^)]*\)/g, '').replace(/^(?:de\s+|d'|du\s+|des\s+)/i, '').trim();
+                                                    const l = libelleIngredient(ing.name, ing.quantity, (q) => scaleQuantity(q, ratio)); const nom = l.nom;
                                                     return (
                                                         <li key={`${nom}-${i}`} className={styles.focusIngItem}>
-                                                            <span className={styles.focusIngName}>{nom.charAt(0).toUpperCase() + nom.slice(1)}</span>
-                                                            {ing.quantity && (
-                                                                <span className={styles.focusIngQty}>{scaleQuantity(ing.quantity, ratio)}</span>
+                                                            <span className={styles.focusIngName}>{nom}</span>
+                                                            {l.quantite && (
+                                                                <span className={styles.focusIngQty}>{l.quantite}</span>
                                                             )}
                                                         </li>
                                                     );
@@ -1693,14 +1702,6 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                                     <circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" />
                                                 </svg>
                                                 <span>Lancer le minuteur · {dureeEtape} min</span>
-                                            </button>
-                                        )}
-                                        {tiktokId && (
-                                            <button type="button" className={styles.focusIngVideo} tabIndex={videoPlein ? -1 : 0} onClick={() => { ouvrirVideo(); triggerHaptic(); }}>
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                                                    <polygon points="6 3 20 12 6 21 6 3" />
-                                                </svg>
-                                                <span>Voir la vidéo</span>
                                             </button>
                                         )}
                                     </motion.div>
