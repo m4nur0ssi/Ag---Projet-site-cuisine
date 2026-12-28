@@ -814,3 +814,12 @@ html.app-ready #app-boot { display: none; }
     #app-boot .ab-count, #app-boot .ab-rule { animation: none; }
     #app-boot .ab-word span { animation: none; }
 }
+
+/* Réduire les animations (iOS) : les durées communes tombent à zéro, partout où elles servent. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapide: 0.01s;
+    --dur-standard: 0.01s;
+    --dur-ample: 0.01s;
+  }
+}
