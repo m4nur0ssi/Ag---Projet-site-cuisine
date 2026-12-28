@@ -506,19 +506,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             : DAYS.reduce((n, d) => n + Object.keys(plan[d] || {}).length, 0);
         if (isJourJ) delete next[JOUR_J];
         else DAYS.forEach((d) => delete next[d]);
-        // Filet : le plan d'avant est gardé le temps du message. Effacer quatorze
-        // repas sans recours ne vaut pas mieux que la fenêtre qu'on a retirée.
-        const avant: Plan = JSON.parse(JSON.stringify(plan));
+        // Suppression DÉFINITIVE, sans bouton « Annuler » (décision du 2026-12-28) :
+        // le message dit seulement ce qui a disparu.
         save(next);
         setRecap(null);
         window.dispatchEvent(new CustomEvent('magic-toast-notify', {
-            detail: {
-                text: isJourJ
-                    ? `Menu du Menu spécial effacé · ${retires} plat${retires > 1 ? 's' : ''} retiré${retires > 1 ? 's' : ''}`
-                    : `Semaine effacée · ${retires} repas retiré${retires > 1 ? 's' : ''}`,
-                undoLabel: 'Annuler',
-                onUndo: () => { save(avant); haptic(8); },
-            },
+            detail: isJourJ
+                ? `Menu du Menu spécial effacé · ${retires} plat${retires > 1 ? 's' : ''} retiré${retires > 1 ? 's' : ''}`
+                : `Semaine effacée · ${retires} repas retiré${retires > 1 ? 's' : ''}`,
         }));
     };
 
