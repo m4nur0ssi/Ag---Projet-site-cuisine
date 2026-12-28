@@ -71,10 +71,11 @@ export const viewport = {
     maximumScale: 1,
     userScalable: false,
     viewportFit: 'cover',
-    themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#f5f5f7' },
-        { media: '(prefers-color-scheme: dark)', color: '#000000' },
-    ],
+    /* Noir au départ, quelle que soit la préférence du téléphone : c'est la couleur que la vue web
+       montre avant son premier affichage. En clair elle valait #f5f5f7 → un voile gris par-dessus
+       l'image de lancement, juste avant l'écran d'attente (le « flash »). La couleur « clair »
+       est rétablie une fois l'écran d'attente parti (voir lib/boot-ready.ts et le script ci-dessous). */
+    themeColor: '#000000',
 }
 
 import AppShell from '@/components/AppShell'
@@ -98,7 +99,20 @@ export default function RootLayout({
         <html lang="fr" suppressHydrationWarning>
             <head>
                 <link rel="preload" href="/fonts/outfit-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-                {/* Rattrapage des vieux appareils : en tout premier, avant tout autre script. */}
+                {/* Premier affichage tout noir, avant même la feuille de style. */}
+                <style dangerouslySetInnerHTML={{ __html: 'html:not(.app-boot-out):not(.app-ready){background:#000}' }} />
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{
+var h=document.documentElement;
+/* App installée : la vue web peut démarrer plus courte que l'écran, puis se redimensionner — le
+   titre centré montait de ~30 px avant de retomber. On cale l'écran d'attente sur la hauteur
+   RÉELLE de l'écran, comme l'image de lancement iOS. */
+if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){h.style.setProperty('--boot-h',Math.max(screen.height,innerHeight)+'px');}
+}catch(e){}})();`,
+                    }}
+                />
+{/* Rattrapage des vieux appareils : en tout premier, avant tout autre script. */}
                 <script dangerouslySetInnerHTML={{ __html: COMPAT_SCRIPT }} />
                 {/* Google Consent Mode v2 — refus par défaut tant que l'utilisateur n'a pas consenti.
                     Aucun cookie de mesure/pub n'est autorisé avant le clic sur "Accepter". */}
@@ -243,6 +257,12 @@ function tour(){
 }
 setTimeout(tour,450);
 }catch(e){}})();`,
+                    }}
+                />
+                {/* Hors accueil (pas d'écran d'attente) : la couleur de la barre suit le téléphone, comme avant. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{if(location.pathname==='/')return;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',matchMedia('(prefers-color-scheme: light)').matches?'#f5f5f7':'#000000');}catch(e){}})();`,
                     }}
                 />
                 <AppShell>

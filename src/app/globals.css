@@ -732,6 +732,9 @@ html[data-lite] *::after {
 #app-boot {
     position: fixed;
     inset: 0;
+    /* App installée : hauteur réelle de l'écran (posée par le script du <head>), sinon tout le viewport. */
+    bottom: auto;
+    height: var(--boot-h, 100%);
     /* Au-dessus de TOUT : la barre du bas (z 25000) et la carte « installer l'app » (z 9000,
        plus tard dans la page) apparaissaient par-dessus l'écran d'attente — le « sursaut ». */
     z-index: 2147483000;

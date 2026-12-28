@@ -38,6 +38,11 @@ export function retirerEcranAttente(): void {
         const photosOk = photosPretes() || maintenant - montee >= ATTENTE_PHOTOS_MAX;
         if (dureeAtteinte && photosOk) {
             racine.classList.add('app-boot-out');
+            // La couleur de la barre redevient celle du téléphone (clair/sombre) : elle est noire pendant l'attente.
+            try {
+                const m = document.querySelector('meta[name="theme-color"]');
+                if (m) m.setAttribute('content', window.matchMedia('(prefers-color-scheme: light)').matches ? '#f5f5f7' : '#000000');
+            } catch { /* sans effet */ }
             setTimeout(() => racine.classList.add('app-ready'), FONDU);
         } else {
             setTimeout(attendre, 100);
