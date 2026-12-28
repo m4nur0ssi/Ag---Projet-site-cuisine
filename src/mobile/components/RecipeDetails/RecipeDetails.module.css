@@ -3268,4 +3268,10 @@
     border-radius: 20px;
 }
 /* La tuile des outils garde les marges latérales de la page. */
-.stickyPanelHeader:has(.tuileOutils) { padding: 0 16px 14px 16px; }
+.stickyPanelHeader:has(.tuileOutils) { padding: 0 16px 12px 16px; }
+
+/* Un seul espace, fin mais net, entre toutes les tuiles de la fiche : 12 px.
+   (Avant : 8, 25, 30 et 30 px selon l'endroit.) */
+.metaStrip { gap: 12px; margin-bottom: 12px; }
+.tabsBar { margin: 0 16px 12px; } /* même largeur que les tuiles */
+.tabPanel:has(.tuileIngredients) { padding-top: 0; }

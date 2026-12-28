@@ -1310,7 +1310,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
             {/* Meta Strip - Hidden for restaurants as they are not recipes */}
             {recipe.category !== 'restaurant' && (
                 <div className={styles.metaStrip}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
                         {/* Ligne 1 */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%' }}>
                             <div className={styles.metaItem} style={{ flex: 1 }}>
