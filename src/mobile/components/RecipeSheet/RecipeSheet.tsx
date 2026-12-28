@@ -42,6 +42,13 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
     const sheetRef = useRef<HTMLDivElement>(null);
     // Resync quand on ouvre une nouvelle fiche (props changent).
     useEffect(() => { setRecipes(baseRecipes.map(completer)); }, [baseRecipes]);
+    /*
+     * La sélection BOUCLE : après la dernière recette, la suivante est la première ; avant
+     * la première, la dernière. Il faut au moins trois recettes (avec deux, la précédente
+     * et la suivante seraient la même fiche).
+     */
+    const boucle = recipes.length >= 3;
+    const voisin = (i: number, ecart: number) => boucle ? (((i + ecart) % recipes.length) + recipes.length) % recipes.length : i + ecart;
 
     /*
      * Rendre à la recette ses étapes, ses ingrédients et sa VIDÉO.
@@ -275,7 +282,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
     useEffect(() => {
         if (!isOpen) { setMontees([]); return; }
         const monter = () => setMontees((deja) => {
-            const voulues = [currentIdx - 1, currentIdx, currentIdx + 1]
+            const voulues = [voisin(currentIdx, -1), currentIdx, voisin(currentIdx, 1)]
                 .map((i) => recipes[i]?.id)
                 .filter(Boolean)
                 .map(String);
@@ -311,13 +318,13 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
         animate(x, 0, { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.3 });
     }, [x, y]);
 
-    const goToIndex = useCallback((newIdx: number) => {
+    const goToIndex = useCallback((newIdx: number, sens?: 1 | -1) => {
         if (newIdx === currentIdx) {
             snapBack();
             return;
         }
         
-        const direction = newIdx > currentIdx ? 1 : -1;
+        const direction = sens ?? (newIdx > currentIdx ? 1 : -1);
         const width = pasDuCarrousel();
         
         if (navigator.vibrate) navigator.vibrate(10);
@@ -356,8 +363,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
         const onKey = (e: KeyboardEvent) => {
             const cible = e.target as HTMLElement | null;
             if (cible && /^(INPUT|TEXTAREA|SELECT)$/.test(cible.tagName)) return;
-            if (e.key === 'ArrowRight' && currentIdx < recipes.length - 1) goToIndex(currentIdx + 1);
-            else if (e.key === 'ArrowLeft' && currentIdx > 0) goToIndex(currentIdx - 1);
+            if (e.key === 'ArrowRight' && (boucle || currentIdx < recipes.length - 1)) goToIndex(voisin(currentIdx, 1), 1);
+            else if (e.key === 'ArrowLeft' && (boucle || currentIdx > 0)) goToIndex(voisin(currentIdx, -1), -1);
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
@@ -420,9 +427,9 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
             
             // Résistance aux bords (plus faible à gauche pour le geste de retour)
             let dragX = dx;
-            if (currentIdx === recipes.length - 1 && dx < 0) {
+            if (!boucle && currentIdx === recipes.length - 1 && dx < 0) {
                 dragX = dx * 0.2;
-            } else if (currentIdx === 0 && dx > 0) {
+            } else if (!boucle && currentIdx === 0 && dx > 0) {
                 // On laisse plus de liberté au début pour le swipe de retour
                 dragX = dx * 0.8; 
             }
@@ -447,10 +454,13 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
 
         if (gestureType.current === 'horizontal' && isDraggingX.current) {
             if (dx < -width * SWIPE_THRESHOLD || vx < -2) {
-                if (currentIdx < recipes.length - 1) goToIndex(currentIdx + 1);
+                if (boucle) goToIndex(voisin(currentIdx, 1), 1);
+                else if (currentIdx < recipes.length - 1) goToIndex(currentIdx + 1);
                 else snapBack();
             } else if (dx > width * SWIPE_THRESHOLD || vx > 2) {
-                if (currentIdx > 0) {
+                if (boucle) {
+                    goToIndex(voisin(currentIdx, -1), -1);
+                } else if (currentIdx > 0) {
                     goToIndex(currentIdx - 1);
                 } else {
                     // Geste de retour : on ferme la fiche
@@ -606,8 +616,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                 {(() => {
                                     const c = teintes[String(recipes[currentIdx]?.id)];
                                     if (!c) return null;
-                                    const p = teintes[String(recipes[currentIdx - 1]?.id)] || c;
-                                    const n = teintes[String(recipes[currentIdx + 1]?.id)] || c;
+                                    const p = teintes[String(recipes[voisin(currentIdx, -1)]?.id)] || c;
+                                    const n = teintes[String(recipes[voisin(currentIdx, 1)]?.id)] || c;
                                     const al = 0.32;
                                     return (
                                         <div
@@ -623,7 +633,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                                     );
                                 })()}
                                 {[-1, 0, 1].map((ecart) => {
-                                    const idx = currentIdx + ecart;
+                                    const idx = voisin(currentIdx, ecart);
                                     const r = recipes[idx];
                                     if (!r) return null;
                                     const courante = ecart === 0;
