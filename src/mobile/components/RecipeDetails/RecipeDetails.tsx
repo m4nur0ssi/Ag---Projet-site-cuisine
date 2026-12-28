@@ -1196,6 +1196,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                     imageUrl={recipe.image}
                                     className={styles['favorite-btn-action']}
                                     alwaysShow
+                                    grosCoeur
                                 />
                             </div>
 
