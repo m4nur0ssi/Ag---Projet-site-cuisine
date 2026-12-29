@@ -202,7 +202,7 @@ export const SAVORY_TITLE = new RegExp(
  * fouillé ci-dessous. Une recette venue d'ailleurs (desktop, fiche, planning)
  * n'a pas ces champs et suit l'ancien chemin, intact.
  */
-type PreCalculee = Recipe & { tagsStricts?: string[]; tagsLarges?: string[]; sale?: boolean; legumes?: string[] };
+type PreCalculee = Recipe & { tagsStricts?: string[]; tagsLarges?: string[]; motsCles?: string[]; sale?: boolean; legumes?: string[] };
 
 export function isSavoryMiscat(recipe: Recipe): boolean {
     const pre = (recipe as PreCalculee).sale;
@@ -271,6 +271,11 @@ export function matchesTag(
     if (tag.toLowerCase() === TAG_TARTE.toLowerCase()) return estUneTarte(recipe);
     if (tag.toLowerCase() === TAG_BISCUIT.toLowerCase()) return estUnBiscuit(recipe);
     if (pre.tagsStricts && pre.tagsLarges) {
+        // Hashtag libre (« chocolat ») : pré-calculé au build sur le texte complet.
+        const t = tag.toLowerCase();
+        if (pre.motsCles?.includes(t)) return true;
+        // Un tag que la recette porte elle-même (hors recettes de bébé, qui n'ont qu'un rayon).
+        if (!(pre as { bebe?: boolean }).bebe && (pre.tags || []).some((x) => String(x).toLowerCase().trim() === t)) return true;
         const liste = opts?.ignoreCategoryGuards ? pre.tagsLarges : pre.tagsStricts;
         return liste.includes(tag.toLowerCase());
     }

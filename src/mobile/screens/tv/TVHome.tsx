@@ -2209,8 +2209,13 @@ export default function TVHome() {
             const theme = THEMES.find((t) => t.tag.toLowerCase() === low)
                 || THEMES.find((t) => t.title.toLowerCase() === low);
             const list = mockRecipes.filter((r) => r.image && matchesTag(r, theme?.tag || d.tag));
-            if (!list.length) return;
+            // L'accueil répond TOUJOURS : sans réponse, ouvrirTag recharge tout le site
+            // sur /?tag=…, qui retrouve la même liste vide.
             d.pris = true;
+            if (!list.length) {
+                window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: `Aucune recette pour #${d.tag}` }));
+                return;
+            }
             setSheet(null);
             setSearchOpen(false);
             openAll(theme?.title || d.tag.charAt(0).toUpperCase() + d.tag.slice(1), list);

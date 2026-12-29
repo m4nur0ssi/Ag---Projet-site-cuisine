@@ -110,6 +110,34 @@ const universe = [...new Set([
 ])].filter((tag) => tag !== TAG_SAISON); // « 100 % de saison » dépend du mois : jamais figé au build.
 
 const recettes = lireRecettes();
+
+/*
+ * TAGS LIBRES : les hashtags posés sur les recettes (« chocolat », « healthy »…)
+ * et qui ne sont ni une rangée, ni un pays, ni une collection. Ils n'étaient
+ * pré-calculés nulle part : sur l'accueil, qui n'a plus ni étapes ni
+ * ingrédients, `matchesTag` répondait « non » pour TOUTES les recettes, la grille
+ * s'ouvrait vide et le site se rechargeait sur /?tag=chocolat, vide lui aussi.
+ * Pour chacun, on garde ici la liste des recettes dont le tag, le titre, la
+ * description, les ingrédients ou les étapes parlent vraiment du mot.
+ */
+const universeSet = new Set(universe.map((t) => t.toLowerCase()));
+const tagsLibres = [...new Set(recettes.flatMap((r) => (r.tags || []).map((t) => String(t).toLowerCase().trim())))]
+    .filter((t) => t.length >= 3 && !universeSet.has(t));
+
+// Seuls les mots trouvés dans le TEXTE sont stockés : un tag que la recette porte
+// elle-même se lit directement sur la recette (voir `matchesTag`).
+// « À base de » : on cherche dans les INGRÉDIENTS, le titre et la description,
+// pas dans les étapes — « décorer de chocolat » ne fait pas une recette au chocolat.
+const sansAccent = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const motEntier = (tag) => new RegExp('(^|[^a-z])' + sansAccent(tag).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?([^a-z]|$)');
+const motsDe = new Map(tagsLibres.map((t) => [t, motEntier(t)]));
+const libres = (r) => {
+    if (estRecetteBebe(r) || String(r.category || '').toLowerCase() === 'restaurant') return [];
+    const siens = new Set((r.tags || []).map((t) => String(t).toLowerCase().trim()));
+    const texte = sansAccent(`${r.title || ''} ${r.description || ''} ${(r.ingredients || []).map((i) => i?.name || '').join(' ')}`);
+    return tagsLibres.filter((tag) => !siens.has(tag) && motsDe.get(tag).test(texte));
+};
+
 const allegees = recettes.map((r) => {
     const { videoHtml, steps, ingredients, ...reste } = r;
     const id = String(videoHtml || '').match(/data-video-id="(\d+)"/)?.[1] || null;
@@ -126,12 +154,14 @@ const allegees = recettes.map((r) => {
      */
     const strict = universe.filter((tag) => matchesTag(r, tag));
     const large = universe.filter((tag) => matchesTag(r, tag, { ignoreCategoryGuards: true }));
+    const motsCles = libres(r);
     return {
         ...reste,
         ...(id ? { tiktokId: id } : {}),
         est: estimateRecipeTiming(r.steps),
         timed: (r.steps || []).reduce((n, step) => n + sumStepMinutes(step), 0),
         tagsStricts: strict,
+        ...(motsCles.length ? { motsCles } : {}),
         tagsLarges: large,
         sale: isSavoryMiscat(r),
         // Recette de bébé : décidé ici, étapes en main. L'accueil ne les a
@@ -201,6 +231,8 @@ export type HomeRecipe = Recipe & {
     /** Recette de bébé : ne vit que dans « Pour les bébés ». */
     bebe?: boolean;
     /** Légumes principaux identifiés (ids de src/lib/saison.ts). */
+    /** Hashtags libres (« chocolat ») dont cette recette parle vraiment. */
+    motsCles?: string[];
     legumes?: string[];
 };
 
