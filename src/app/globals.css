@@ -840,3 +840,6 @@ html.app-ready #app-boot { display: none; }
     initial-value: #3b2a1d;
 }
 html { transition: --tv-amb 0.9s ease; }
+
+@property --tvd-amb { syntax: '<color>'; inherits: true; initial-value: #000000; }
+html { transition: --tv-amb 0.9s ease, --tvd-amb 0.9s ease; }   /* les deux, sur le même élément */

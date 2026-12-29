@@ -49,6 +49,7 @@ const TYPES_PATISSERIE = {
 };
 import { tiktokAllowed, tiktokPlayed, tiktokFailed, tiktokSignal } from '@/lib/tiktok-consent';
 import { startScrollReveal } from '@/lib/scrollReveal';
+import { useAmbianceImage } from '@/lib/useAmbianceImage';
 import { startSectionSnap, SnapController } from '@/lib/sectionSnap';
 import { personalizedRecipes } from '@/lib/personalize';
 import { inProgressRecipes, clearProgress, PROGRESS_EVENT } from '@/mobile/screens/tv/progress';
@@ -574,6 +575,14 @@ function Hero({ recipes, total, onMenu }: { recipes: Recipe[]; total: number; on
     const [videoOn, setVideoOn] = useState(false);
 
     const current = recipes[Math.min(index, recipes.length - 1)];
+    // Couleur de la photo à l'affiche, publiée pour tout ce qui est SOUS le héros (--tvd-amb,
+    // voir .content) : en descendant, le fond garde la teinte de la recette, il ne retombe plus au noir.
+    const ambiance = useAmbianceImage(current?.image);
+    useEffect(() => {
+        const racine = document.documentElement;
+        if (ambiance) racine.style.setProperty('--tvd-amb', ambiance.accent);
+        return () => { racine.style.removeProperty('--tvd-amb'); };
+    }, [ambiance]);
     const currentVid = current ? tiktokId(current) : null;
 
     // Rotation auto : suspendue au survol du héros, et pendant une lecture vidéo.
