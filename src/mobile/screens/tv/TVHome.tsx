@@ -2260,6 +2260,33 @@ export default function TVHome() {
 
     // Ouvre la fiche ET ses voisines de la même rangée : swipe horizontal dans le
     // sheet pour parcourir la catégorie sans revenir à l'accueil.
+    /*
+     * D'où s'ouvre la fiche ? De la PHOTO touchée — carte d'une rangée, d'une
+     * catégorie (« Tout afficher »), d'un résultat de recherche ou affiche du
+     * héros. On relève son cadre au toucher ; `openSheet` le lit aussitôt.
+     */
+    useEffect(() => {
+        const releve = (e: Event) => {
+            // On remonte du point touché jusqu'à la CARTE : le premier ancêtre qui contient
+            // une photo (≤ 3, sinon on est dans une liste entière et on s'arrête).
+            let el = e.target as HTMLElement | null;
+            let img: HTMLImageElement | null = null;
+            for (let i = 0; i < 7 && el; i++, el = el.parentElement) {
+                const imgs = el.querySelectorAll('img');
+                if (imgs.length === 0) continue;
+                if (imgs.length <= 3) img = imgs[0];
+                break;
+            }
+            if (!img) return;
+            const b = img.getBoundingClientRect();
+            if (b.width < 40 || b.height < 40) return;
+            origineAffiche = { x: b.left, y: b.top, w: b.width, h: b.height };
+            window.setTimeout(() => { origineAffiche = null; }, 700);
+        };
+        document.addEventListener('click', releve, true);
+        return () => document.removeEventListener('click', releve, true);
+    }, []);
+
     const openSheet = useCallback<OpenSheet>((list, index) => {
         // Toute recette consultée alimente « Reprendre la cuisine ».
         const opened = list[index];
@@ -2290,7 +2317,9 @@ export default function TVHome() {
     const openSelection = useCallback<OpenSheet>((list, index) => {
         const opened = list[index];
         if (opened) pushSeen(String(opened.id));
-        setSheet({ recipes: list.map(completer), index, fleches: list.length > 1 });
+        const origine = origineAffiche;
+        origineAffiche = null;
+        setSheet({ recipes: list.map(completer), index, fleches: list.length > 1, origine });
         if (!detailsPrets()) {
             chargerVideos().then(() => {
                 setSheet((ouvert) => (ouvert ? { ...ouvert, recipes: ouvert.recipes.map(completer) } : ouvert));

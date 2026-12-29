@@ -47,6 +47,8 @@ const SWIPE_VELOCITY = 400;
 export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recipeIndex = 0, onAddToPlanner, fleches = false, origine = null }: RecipeSheetProps) {
     // Ouverture depuis une affiche : une fois seulement, à la première apparition.
     const [deploiement] = useState(() => (origine && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? cadreDe(origine) : null));
+    // Le zoom se pose depuis le centre de la photo touchée : la fiche « sort » de l'image.
+    const centre = origine ? `${Math.round(origine.x + origine.w / 2)}px ${Math.round(origine.y + origine.h / 2)}px` : '50% 50%';
     const baseRecipes = useMemo(() => allRecipes && allRecipes.length > 0 ? allRecipes : [recipe], [allRecipes, recipe]);
     const [recipes, setRecipes] = useState(baseRecipes);
     const [currentIdx, setCurrentIdx] = useState(recipeIndex);
@@ -578,8 +580,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                             className={styles.sheet}
                             data-glisse={glisse ? '1' : '0'}
                             ref={sheetRef}
-                            initial={deploiement ? { y: 0, clipPath: deploiement } : { y: '100%' }}
-                            animate={deploiement ? { y: 0, clipPath: PLEIN } : { y: 0 }}
+                            initial={deploiement ? { y: 0, clipPath: deploiement, scale: 1.07 } : { y: '100%' }}
+                            animate={deploiement ? { y: 0, clipPath: PLEIN, scale: 1 } : { y: 0 }}
                             /*
                              * Sortie en tween court plutôt qu'au ressort : après un
                              * balayage, la fiche est DÉJÀ hors écran (dismiss l'y a
@@ -588,8 +590,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                              * son ressort, elle.
                              */
                             exit={{ y: '105%', transition: { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.18 } }}
-                            style={hauteur ? { y, height: `${hauteur}px` } : { y }}
-                            transition={deploiement ? { clipPath: { type: 'tween', duration: 0.62, ease: [0.22, 1, 0.36, 1] }, y: { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 } } : { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
+                            style={hauteur ? { y, height: `${hauteur}px`, ...(deploiement ? { transformOrigin: centre, willChange: 'clip-path, transform' } : null) } : { y, ...(deploiement ? { transformOrigin: centre, willChange: 'clip-path, transform' } : null) }}
+                            transition={deploiement ? { clipPath: { type: 'tween', duration: 0.62, ease: [0.22, 1, 0.36, 1] }, scale: { type: 'tween', duration: 0.7, ease: [0.22, 1, 0.36, 1] }, y: { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 } } : { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
                         >
                             <div className={styles.dragHandleContainer} />
                             {/* La croix vit sur la FICHE, pas dans le contenu qui défile :

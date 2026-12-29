@@ -7156,8 +7156,9 @@
         gap: 8px 18px; width: 100%;
     }
     .spSearchControls .spFilterRow.spFilterRowSans .spSans .spSansAdd {
-        width: auto; flex: 0 0 auto; min-width: 116px; height: 46px; min-height: 46px;
-        padding: 0 20px; font-size: 16px; font-weight: 600;
+        /* Même gabarit que les pilules du dessus : 40 px de haut, 14 px. */
+        width: auto; flex: 0 0 auto; min-width: 104px; height: 40px; min-height: 40px;
+        padding: 0 20px; font-size: 14px; font-weight: 600;
     }
     .spSearchControls .spSans .spResultCount { margin: 0; gap: 8px; align-items: baseline; }
     .spSearchControls .spSans .spResultCount strong { font-size: clamp(36px, 11.5vw, 46px); }
