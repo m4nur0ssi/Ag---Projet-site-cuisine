@@ -101,7 +101,7 @@
             rgba(var(--dynamic-accent-rgb), 0.20) 38%,
             rgba(var(--dynamic-accent-rgb), 0.06) 62%,
             transparent 82%);
-    transition: background 520ms ease;
+    /* Pas de transition : le halo prend la couleur de la photo d'un coup (un fondu partait de la couleur de repli, d'où le flash sombre). */
 }
 
 /* Le contenu passe DEVANT le halo : sans cela, la photo et les pilules

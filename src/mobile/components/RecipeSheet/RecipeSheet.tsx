@@ -9,6 +9,7 @@ import { estRetourInterne } from '@/mobile/screens/tv/retour';
 import RecipeDetails from '@/mobile/components/RecipeDetails/RecipeDetails';
 import { demarrerDiagnosticAnimations } from '@/mobile/lib/diag-animations';
 import { chargerVideos, completer, detailsPrets } from '@/mobile/data/videos-embed';
+import { lireAmbiance } from '@/lib/couleur-image';
 
 interface RecipeSheetProps {
     recipe: Recipe;
@@ -47,11 +48,18 @@ const SWIPE_VELOCITY = 400;
 export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recipeIndex = 0, onAddToPlanner, fleches = false, origine = null }: RecipeSheetProps) {
     // Ouverture depuis une affiche : une fois seulement, à la première apparition.
     const [deploiement] = useState(() => (origine && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? cadreDe(origine) : null));
-    // Le zoom se pose depuis le centre de la photo touchée : la fiche « sort » de l'image.
-    const centre = origine ? `${Math.round(origine.x + origine.w / 2)}px ${Math.round(origine.y + origine.h / 2)}px` : '50% 50%';
     const baseRecipes = useMemo(() => allRecipes && allRecipes.length > 0 ? allRecipes : [recipe], [allRecipes, recipe]);
     const [recipes, setRecipes] = useState(baseRecipes);
     const [currentIdx, setCurrentIdx] = useState(recipeIndex);
+    // Couleur de la fiche précédente et de la suivante lue AVANT le balayage : la fiche qui
+    // arrive part de sa vraie couleur, sans passer par la couleur de repli (le « flash »).
+    useEffect(() => {
+        if (!isOpen) return;
+        [-2, -1, 1, 2].forEach((ecart) => {
+            const r = recipes[voisin(currentIdx, ecart)];
+            if (r?.image) void lireAmbiance(r.image);
+        });
+    }, [isOpen, currentIdx, recipes]);
     const sheetRef = useRef<HTMLDivElement>(null);
     // Resync quand on ouvre une nouvelle fiche (props changent).
     useEffect(() => { setRecipes(baseRecipes.map(completer)); }, [baseRecipes]);
@@ -580,8 +588,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                             className={styles.sheet}
                             data-glisse={glisse ? '1' : '0'}
                             ref={sheetRef}
-                            initial={deploiement ? { y: 0, scale: 0.86, opacity: 0 } : { y: '100%' }}
-                            animate={deploiement ? { y: 0, scale: 1, opacity: 1 } : { y: 0 }}
+                            initial={deploiement ? { y: 0, opacity: 0 } : { y: '100%' }}
+                            animate={deploiement ? { y: 0, opacity: 1 } : { y: 0 }}
                             /*
                              * Sortie en tween court plutôt qu'au ressort : après un
                              * balayage, la fiche est DÉJÀ hors écran (dismiss l'y a
@@ -590,8 +598,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                              * son ressort, elle.
                              */
                             exit={{ y: '105%', transition: { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.18 } }}
-                            style={hauteur ? { y, height: `${hauteur}px`, ...(deploiement ? { transformOrigin: centre, willChange: 'transform, opacity' } : null) } : { y, ...(deploiement ? { transformOrigin: centre, willChange: 'transform, opacity' } : null) }}
-                            transition={deploiement ? { scale: { type: 'tween', duration: 0.46, ease: [0.22, 1, 0.36, 1] }, opacity: { type: 'tween', duration: 0.22, ease: 'easeOut' }, y: { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 } } : { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
+                            style={hauteur ? { y, height: `${hauteur}px` } : { y }}
+                            transition={deploiement ? { opacity: { type: 'tween', duration: 0.26, ease: 'easeOut' }, y: { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 } } : { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
                         >
                             <div className={styles.dragHandleContainer} />
                             {/* La croix vit sur la FICHE, pas dans le contenu qui défile :
