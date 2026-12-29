@@ -141,3 +141,48 @@
 }
 .kickerMob,
 .sub { color: rgba(255, 207, 145, 0.72); }
+
+
+/* ── Téléphone : le même en-tête que les catégories (« Tout afficher ») ──────
+   Flèche ‹ de 34 px, titre doré 24 px, filet doré, puis « N recettes » à droite,
+   mêmes espacements. Le shell desktop (.emb) garde son en-tête. */
+.countMot { display: none; }
+.page:not(.emb) { padding-top: 0; }
+.page:not(.emb) .head {
+    position: relative;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding: calc(30px + env(safe-area-inset-top, 0px)) 2px 12px;
+}
+.page:not(.emb) .back {
+    width: 34px; height: 34px;
+    background: rgba(120, 120, 128, 0.28);
+    font-size: 20px; line-height: 1;
+}
+.page:not(.emb) .title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px; font-weight: 800; line-height: 1.2;
+    letter-spacing: -0.02em; text-transform: none;
+    transform: none;
+}
+.page:not(.emb) .head::after {
+    content: '';
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 38px;
+    height: 1px;
+    margin-left: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 205, 136, 0.52), rgba(255, 205, 136, 0.08), transparent);
+}
+.page:not(.emb) .count {
+    order: 3;
+    margin-left: 12px;
+    min-width: 0; height: auto; padding: 0;
+    background: none; border-radius: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.72);
+}
+.page:not(.emb) .count .countMot { display: inline; }

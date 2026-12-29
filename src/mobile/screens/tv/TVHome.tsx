@@ -1818,6 +1818,7 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
                                 recipeId={String(current.id)}
                                 imageUrl={current.image}
                                 alwaysShow
+                                grosCoeur
                                 className={styles.heroFavSplit}
                             />
                         </div>

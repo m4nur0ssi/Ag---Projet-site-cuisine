@@ -148,18 +148,20 @@ export default function FavoritesPage({ embedded = false }: { embedded?: boolean
             <header className={styles.head}>
                 {!embedded && (
                     <button className={styles.back} onClick={() => router.push('/')} aria-label="Retour">
-                        <svg viewBox="0 0 8 14" width="13" height="13" fill="none"><path d="M7 1L1 7l6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        ‹
                     </button>
                 )}
                 {/* Même en-tête partout (encastré ou plein écran) : gros titre,
                     sous-titre en dessous — le moule commun aux panneaux TV+. */}
                 <div>
-                    <div className={styles.kickerMob}>Mes préférés</div>
+                    {embedded && <div className={styles.kickerMob}>Mes préférés</div>}
                     <h1 className={styles.title}>Favoris</h1>
                     <p className={styles.sub}>Mes préférés</p>
                 </div>
                 {!loading && favoriteRecipes.length > 0 && (
-                    <span className={styles.count}>{favoriteRecipes.length}</span>
+                    <span className={styles.count}>
+                        {favoriteRecipes.length}<span className={styles.countMot}> recette{favoriteRecipes.length > 1 ? 's' : ''}</span>
+                    </span>
                 )}
             </header>
 
