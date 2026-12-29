@@ -6662,6 +6662,20 @@
     .spRoot { left: 0; right: 0; width: 100%; border-left: none; border-right: none; border-radius: 28px 28px 0 0; }
 }
 
+/* Téléphone : la recherche prend la couleur de la photo à l'affiche de l'accueil (--tv-amb),
+   comme le volet de la page d'accueil, au lieu du noir plat : lueur en haut, lueur plus douce
+   en bas, même teinte de fond sur toute la hauteur. Le liseré du haut suit la teinte. */
+@media (max-width: 767px) {
+    .spRoot:not(.spEnPanneau) {
+        background:
+            radial-gradient(130% 420px at 50% 0, color-mix(in srgb, var(--tv-amb) 34%, transparent), transparent 100%),
+            radial-gradient(120% 340px at 50% 100%, color-mix(in srgb, var(--tv-amb) 22%, transparent), transparent 100%),
+            color-mix(in srgb, var(--tv-amb) 16%, #09090b);
+        border-top-color: color-mix(in srgb, var(--tv-amb) 40%, rgba(255, 255, 255, 0.2));
+        box-shadow: 0 -22px 70px color-mix(in srgb, var(--tv-amb) 28%, transparent);
+    }
+}
+
 /* Partager la sélection : à côté du nombre de recettes. */
 .spShare {
     flex: 0 0 auto;
