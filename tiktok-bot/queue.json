@@ -1,20 +1,6 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGdVDCHeH/",
-      "country": "Poissons et crustacés",
-      "timestamp": "2026-12-29T00:03:58.190Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
-    {
-      "videoUrl": "https://vm.tiktok.com/ZGd4kkuLR/",
-      "country": "Apéritifs",
-      "timestamp": "2026-12-04T09:39:01.920Z",
-      "essais": 1,
-      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
-      "quand": "2026-12-04T09:40:12.158Z"
-    },
     {
       "videoUrl": "https://vm.tiktok.com/ZGd4HSCke/",
       "country": "Pâtisserie",
@@ -168,6 +154,14 @@
       "essais": 1,
       "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
       "quand": "2026-12-29T00:01:45.211Z"
+    },
+    {
+      "videoUrl": "https://vm.tiktok.com/ZGdVDCHeH/",
+      "country": "Poissons et crustacés",
+      "timestamp": "2026-12-29T00:03:58.190Z",
+      "essais": 1,
+      "raison": "l'IA n'a pas reconnu une recette dans cette vidéo",
+      "quand": "2026-12-29T00:05:29.403Z"
     }
   ]
 }
