@@ -7475,3 +7475,25 @@
 @media (prefers-reduced-motion: reduce) {
     .row[data-reveal][data-revealed] .rowScroll > * { animation: none; }
 }
+
+/* ── Recherche : une seule police (Outfit) partout ────────────────────────────
+   Les puces étaient en Outfit, mais le champ « Sans… », ses propositions, les
+   suggestions d'ingrédients et la zone de saisie restaient en police système :
+   trois polices sur le même écran. Texte tapé et propositions plus lisibles. */
+.spInput,
+.spSansInput,
+.spSuggestions .courseSuggItem,
+.spSuggestions .courseSuggNom {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.01em;
+}
+.spInput { font-size: 17px; font-weight: 500; }
+.spSearchControls .spSansInput,
+.spSansInput {
+    font-size: 14px; font-weight: 600; line-height: 1.2;
+    color: #fff;
+}
+.spSansInput::placeholder { color: rgba(255, 255, 255, 0.6); font-weight: 500; }
+.spInput::placeholder { color: rgba(255, 255, 255, 0.6); }
+.spSuggestions .courseSuggItem { font-size: 15px; font-weight: 600; }
+:global([data-theme='light']) .spSansInput::placeholder { color: rgba(60, 60, 67, 0.6); }
