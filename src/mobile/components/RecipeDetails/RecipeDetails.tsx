@@ -1964,10 +1964,10 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
             {/* Carnet "J'ai cuisiné" + note perso : connectés uniquement (composant auto-gaté). */}
             {/* Une adresse et une recette n'appellent pas le même conseil. */}
             <Tip id={recipe.category === 'restaurant' ? 'resto' : 'fiche'} delay={1600} />
-            {!focusMode && recipe.category !== 'restaurant' && <CookingJournal recipeId={recipe.id} image={recipe.image} recipe={recipe} onPartager={() => setShowShareCard(true)} />}
+            {!focusMode && recipe.category !== 'restaurant' && <div className={styles.blocBas}><CookingJournal recipeId={recipe.id} image={recipe.image} recipe={recipe} onPartager={() => setShowShareCard(true)} /></div>}
 
             {/* Commentaires : lisibles par tous. Publier reste réservé aux connectés (géré dans le composant). */}
-            {!focusMode && <CommentSection recipeId={String(recipe.id)} />}
+            {!focusMode && <div className={styles.blocBas}><CommentSection recipeId={String(recipe.id)} /></div>}
         </div>
 
         {showShareCard && <RecipeShareCard recipe={rawRecipe} onClose={() => setShowShareCard(false)} />}

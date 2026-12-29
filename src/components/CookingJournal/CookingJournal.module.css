@@ -14,7 +14,7 @@
     padding: 10px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    background: rgba(255, 255, 255, 0.14);
     color: #fff;
     font-weight: 700;
     cursor: pointer;
@@ -35,7 +35,7 @@
 }
 .formRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .file { flex: 1; min-width: 140px; color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; }
-.save { background: #10b981; border: none; color: #fff; border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.save { background: rgba(255, 255, 255, 0.92); border: none; color: #111; border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
 .save:disabled { opacity: 0.6; }
 .cancel { background: rgba(255, 255, 255, 0.1); border: none; color: rgba(255,255,255,0.8); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
 
@@ -50,7 +50,7 @@
 }
 .thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
 .entryBody { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.entryDate { font-size: 0.78rem; font-weight: 700; color: #c4b5fd; }
+.entryDate { font-size: 0.78rem; font-weight: 700; color: rgba(255, 255, 255, 0.7); }
 .entryNote { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); }
 .del { background: none; border: none; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 0.85rem; flex-shrink: 0; }
 .del:hover { color: #ef4444; }

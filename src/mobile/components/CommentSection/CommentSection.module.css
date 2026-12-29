@@ -1,5 +1,5 @@
 .section {
-    margin: 60px 20px;
+    margin: 60px 0;
     padding: 30px;
     background: rgba(255, 255, 255, 0.03);
     border-radius: 32px;
@@ -29,9 +29,9 @@
 }
 
 .addBtn {
-    background: rgba(127, 13, 242, 0.15);
-    color: var(--color-accent-purple-light);
-    border: 1.5px solid rgba(127, 13, 242, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
     padding: 8px 18px;
     border-radius: 100px;
     font-size: 0.85rem;
@@ -43,10 +43,9 @@
 }
 
 .addBtn:hover {
-    background: var(--color-accent-purple);
-    color: white;
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(127, 13, 242, 0.3);
 }
 
 .carousel {
@@ -111,7 +110,7 @@
 .activeDot {
     width: 20px;
     border-radius: 100px;
-    background: var(--color-accent-purple-light);
+    background: rgba(255, 255, 255, 0.55);
 }
 
 .addForm {
@@ -134,7 +133,7 @@
 }
 
 .pseudoInput:focus {
-    border-color: var(--color-accent-purple-light);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .pseudoDisplay {
@@ -161,7 +160,7 @@
 
 .textarea:focus {
     background: rgba(255, 255, 255, 0.08);
-    border-color: var(--color-accent-purple-light);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .emojiPicker {
@@ -200,21 +199,21 @@
 }
 
 .submitBtn {
-    background: var(--color-accent-purple);
-    color: white;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
     border: none;
     padding: 8px 20px;
     border-radius: 100px;
     font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 5px 15px rgba(127, 13, 242, 0.3);
+    
 }
 
 @media (max-width: 768px) {
     .section {
         padding: 20px;
-        margin: 40px 16px;
+        margin: 40px 0;
     }
     
     .carousel {
@@ -241,3 +240,6 @@
         font-size: 1.2rem;
     }
 }
+
+:root[data-theme='light'] .addBtn { background: rgba(0,0,0,0.06); color: #111; border-color: rgba(0,0,0,0.12); }
+:root[data-theme='light'] .submitBtn { background: #111; color: #fff; }
