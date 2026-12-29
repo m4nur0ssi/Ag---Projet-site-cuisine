@@ -5728,10 +5728,15 @@
 }
 
 .pagePlanner .planDays {
-    padding-top: 8px;
+    /* Barre collée tout en haut, zone de l'encoche comprise, et OPAQUE :
+       rien (photo, titre) ne doit se voir au-dessus ni à travers. */
+    top: 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
     background:
-        linear-gradient(180deg, rgba(12, 9, 7, 0.92), rgba(12, 9, 7, 0.72)),
-        linear-gradient(90deg, rgba(255, 183, 101, 0.10), rgba(184, 214, 109, 0.06));
+        linear-gradient(90deg, rgba(255, 183, 101, 0.10), rgba(184, 214, 109, 0.06)),
+        #0c0907;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border-bottom: 1px solid rgba(255, 216, 161, 0.10);
 }
 
