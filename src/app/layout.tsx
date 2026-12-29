@@ -241,7 +241,11 @@ if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches
                         __html: `(function(){try{
 var es=document.querySelectorAll('#app-boot .ab-e');
 if(es.length<2||!es[0].animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var D=950,n=es.length;
+var D=950,n=es.length,DEPART=250;
+/* Date de FIN de l'animation, lue par lib/boot-ready.ts : l'écran d'attente ne part pas avant.
+   En app installée le HTML arrive tard : l'écran était retiré (2,5 s après le début de la
+   navigation) alors que l'animation commençait à peine. */
+window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70;
 function tour(){
  var root=document.documentElement;
  if(root.classList.contains('app-ready')||root.classList.contains('app-boot-out'))return;
@@ -255,7 +259,16 @@ function tour(){
   ],{duration:D,easing:'cubic-bezier(0.34,1.4,0.64,1)',delay:j*70,fill:'none'});
  }
 }
-setTimeout(tour,450);
+/* Lancement d'app installée : la page peut être encore cachée (écran de lancement système).
+   On attend qu'elle soit visible pour que l'animation soit VUE, puis on recale la fin. */
+function go(){
+ window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70;
+ setTimeout(tour,DEPART);
+}
+if(document.hidden){
+ var vis=function(){if(document.hidden)return;document.removeEventListener('visibilitychange',vis);go();};
+ document.addEventListener('visibilitychange',vis);
+}else go();
 }catch(e){}})();`,
                     }}
                 />
