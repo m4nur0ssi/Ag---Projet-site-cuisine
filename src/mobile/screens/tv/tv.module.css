@@ -7711,6 +7711,68 @@
     background: linear-gradient(120deg, #c98a2b, #e8b254);
     box-shadow: 0 0 8px rgba(224, 169, 74, 0.7);
 }
+/* ── Téléphone : « Sans… » et « Rechercher » côte à côte, avec leur mot ──────────
+   Deux pastilles de 48 px, moitié-moitié, au gabarit des onglets du dessus (même fond, même
+   arrondi). Touchée, l'une prend toute la largeur (champ) et l'autre s'efface ; elle se replie
+   à la validation. */
+.spDuoNeutre { display: contents; }
+/* Animation longue et douce (≈0,75 s) : la pastille touchée s'étire, l'autre se replie
+   en fondu, puis le contenu du champ apparaît avec un léger glissement. Le geste est
+   posé par deux classes (spDuoLoupe / spDuoSans) : rien n'est démonté, donc tout
+   s'anime dans les deux sens. */
+.spDuo {
+    display: flex; align-items: flex-start;
+    gap: 10px;
+    transition: gap .75s cubic-bezier(.22, 1, .36, 1);
+}
+.spDuo > .spHead {
+    flex: 1 1 0; min-width: 0; padding: 0 0 14px;
+    transition:
+        flex-grow .75s cubic-bezier(.22, 1, .36, 1),
+        opacity .5s ease .08s,
+        transform .75s cubic-bezier(.22, 1, .36, 1),
+        padding .75s cubic-bezier(.22, 1, .36, 1);
+}
+.spDuo > .spHead .spField { flex: 1 1 auto; transition: background .5s ease, box-shadow .5s ease; }
+.spDuo > .spHead .spField > .spInput { animation: spDuoEntree .55s cubic-bezier(.22, 1, .36, 1) .18s both; }
+@keyframes spDuoEntree {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: none; }
+}
+/* La pastille repliée de l'autre : elle glisse hors de la ligne et disparaît. */
+.spDuoLoupe > .spHeadSans,
+.spDuoSans > .spHead:not(.spHeadSans) {
+    flex-grow: 0; min-width: 0; width: 0; overflow: hidden;
+    opacity: 0; transform: translateX(-14px) scale(.92);
+    padding: 0; pointer-events: none;
+    transition-delay: 0s, 0s, 0s, 0s;
+}
+.spDuoLoupe, .spDuoSans { gap: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .spDuo, .spDuo > .spHead, .spDuo > .spHead .spField { transition: none; }
+    .spDuo > .spHead .spField > .spInput { animation: none; }
+}
+.spSearchControls .spDuo .spHeadCompact { justify-content: stretch; }
+.spSearchControls .spDuo .spHeadCompact .spField {
+    width: 100%; height: 48px; border-radius: 24px;
+}
+.spSearchControls .spDuo .spHeadCompact .spFieldReplie {
+    flex-direction: row; gap: 8px; padding: 0 12px; justify-content: center;
+}
+.spSearchControls .spDuo .spHeadCompact .spFieldReplie .spFieldIcon { width: 19px; height: 19px; flex: 0 0 auto; }
+.spSearchControls .spDuo > .spHeadCompact .spFieldReplie > .spFieldLib {
+    position: static; width: auto; height: auto; opacity: 1; overflow: visible; pointer-events: none;
+}
+.spFieldLib {
+    font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: #fff;
+    white-space: nowrap; letter-spacing: -0.01em;
+}
+.spSearchControls .spDuo .spFieldPoint { top: 8px; right: 12px; }
+.spSearchControls .spHeadCompact .spFieldReplie > :not(.spFieldIcon):not(.spFieldPoint):not(.spFieldLib) {
+    position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;
+}
+:global([data-theme='light']) .spFieldLib { color: #111; }
+
 /* Partager, au même gabarit que la loupe repliée. */
 .spSearchControls .spShare.spShareTete { width: 46px; height: 46px; min-width: 46px; padding: 0; flex: 0 0 auto; }
 @media (prefers-reduced-motion: reduce) {

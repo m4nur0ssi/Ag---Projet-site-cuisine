@@ -1368,9 +1368,11 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                         </div>
                     )}
 
-                    {/* Téléphone : « Sans » a son propre bouton à icône, AU-DESSUS de la loupe, même
-                        gabarit et même geste : un rond qui s'allonge en champ au toucher et se replie
-                        à la validation. Les propositions s'ouvrent juste dessous. */}
+                    {/* Téléphone : « Sans… » et « Rechercher » côte à côte, chacun avec son mot, au
+                        gabarit des onglets du dessus. On touche l'un : il s'allonge en champ et laisse
+                        toute la largeur ; à la validation, il se replie. Les propositions de « Sans »
+                        s'ouvrent juste dessous. */}
+                    <div className={compact ? `${styles.spDuo} ${champOuvert ? styles.spDuoLoupe : ''} ${exclusOuvert ? styles.spDuoSans : ''}` : styles.spDuoNeutre}>
                     {compact && (
                         <div className={`${styles.spHead} ${styles.spHeadCompact} ${styles.spHeadSans}`}>
                             <div
@@ -1386,6 +1388,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                     <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.9" />
                                     <path d="M6 6l12 12" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
                                 </svg>
+                                {!exclusOuvert && <span className={styles.spFieldLib}>Sans…</span>}
                                 {!exclusOuvert && exclus.length > 0 && <span className={styles.spFieldPoint} aria-hidden />}
                                 {exclusOuvert && (
                                     <input
@@ -1405,24 +1408,6 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                             </div>
                         </div>
                     )}
-                        {compact && exclusOuvert && propositionsSans.length > 0 && (
-                            // Même tuile et mêmes lignes que les suggestions d'ingrédients.
-                            <ul className={`${styles.spSuggestions} ${styles.spSansListe}`} role="listbox" aria-label="Aliments à exclure">
-                                {propositionsSans.map((nom) => (
-                                    <li key={nom} role="option" aria-selected={false}>
-                                        <button
-                                            type="button"
-                                            className={styles.courseSuggItem}
-                                            // Garde le focus sur le champ : sans ça, le toucher le fermerait avant d'ajouter.
-                                            onMouseDown={(e) => e.preventDefault()}
-                                            onClick={() => { haptic(8); validerExclu(nom); }}
-                                        >
-                                            <span className={styles.courseSuggNom}>{nom}</span><span className={styles.courseSuggPlus}>+</span>
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
 
                     {/* Recherche et nombre de résultats */}
                     <div className={`${styles.spHead} ${compact ? styles.spHeadCompact : ''}`}>
@@ -1438,6 +1423,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" className={styles.spFieldIcon} aria-hidden>
                                 <path d="M21 21l-4.3-4.3M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
+                            {replie && <span className={styles.spFieldLib}>Rechercher</span>}
                             {replie && query.trim() && <span className={styles.spFieldPoint} aria-hidden />}
                             {mode === 'assistant' ? (
                                 <input
@@ -1521,6 +1507,26 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                         {/* Partager la sélection affichée : à côté du compteur, sauf en mode Recette sur téléphone (il est à droite de la 2e rangée). */}
                         {!compact && partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
                     </div>
+
+                    </div>
+                    {compact && exclusOuvert && propositionsSans.length > 0 && (
+                        // Même tuile et mêmes lignes que les suggestions d'ingrédients.
+                        <ul className={`${styles.spSuggestions} ${styles.spSansListe}`} role="listbox" aria-label="Aliments à exclure">
+                            {propositionsSans.map((nom) => (
+                                <li key={nom} role="option" aria-selected={false}>
+                                    <button
+                                        type="button"
+                                        className={styles.courseSuggItem}
+                                        // Garde le focus sur le champ : sans ça, le toucher le fermerait avant d'ajouter.
+                                        onMouseDown={(e) => e.preventDefault()}
+                                        onClick={() => { haptic(8); validerExclu(nom); }}
+                                    >
+                                        <span className={styles.courseSuggNom}>{nom}</span><span className={styles.courseSuggPlus}>+</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
 
                     {suggestions.length > 0 && (
                         <ul id="planner-ingredient-suggestions" className={styles.spSuggestions} role="listbox" aria-label="Suggestions d’ingrédients">
