@@ -7497,3 +7497,22 @@
 .spInput::placeholder { color: rgba(255, 255, 255, 0.6); }
 .spSuggestions .courseSuggItem { font-size: 15px; font-weight: 600; }
 :global([data-theme='light']) .spSansInput::placeholder { color: rgba(60, 60, 67, 0.6); }
+
+/* « + Sans… » ouvert : le champ a EXACTEMENT le gabarit des pilules du dessus
+   (40 px de haut, même fond, même rayon, même liseré) au lieu d'une barre fine. */
+.spSearchControls .spSansField {
+    display: flex; align-items: center;
+    width: 100%; height: 40px; min-height: 40px; box-sizing: border-box; padding: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+.spSearchControls .spSansInput {
+    flex: 1 1 auto; width: 100%; min-width: 0;
+    height: 40px; min-height: 40px; box-sizing: border-box;
+    padding: 0 16px;
+    border: none; border-radius: 999px;
+    background: transparent; box-shadow: none;
+    font-size: 14px; font-weight: 600; text-align: left;
+}
+:global([data-theme='light']) .spSearchControls .spSansField { background: rgba(0, 0, 0, 0.06); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1); }
