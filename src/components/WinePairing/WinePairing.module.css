@@ -58,6 +58,8 @@
     width: min(520px, 100vw);
     max-height: 86vh;
     overflow-y: auto;
+    /* Au-dessus de son voile (99998) : sans cela la fenêtre restait cachée dessous. */
+    z-index: 99999;
     /* Couleur de la photo de la recette (--wp-amb) : même teinte plate que le volet de l'accueil, avec un halo en haut. */
     background:
         radial-gradient(130% 240px at 50% 0, color-mix(in srgb, var(--wp-amb, #8a5a2b) 26%, transparent), transparent 100%),
