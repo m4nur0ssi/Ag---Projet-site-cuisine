@@ -1103,6 +1103,22 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         setSlot(day, meal, pick);
     };
 
+    /** « Surprends-moi » pour l'accompagnement : la garniture qui complète le mieux le plat du créneau. */
+    const surpriseSide = (day: string, meal: string) => {
+        const main = plan[day]?.[meal];
+        if (!main) return;
+        let side: Recipe | undefined;
+        let min = Infinity;
+        for (const c of sidePool(CATALOGUE_AUTO)) {
+            if (!c.image || c.id === main.side?.id) continue;
+            const sc = penaliteAccompagnement(c, main, [], []) + Math.random() * 4;
+            if (sc < min) { min = sc; side = c; }
+        }
+        if (!side) return;
+        haptic(8);
+        setSide(day, meal, side);
+    };
+
     // ── Rendu d'un créneau (semaine ou Menu spécial) ─────────────────────────────
     /**
      * Poser la recette qu'on tient dans ce créneau.
@@ -1262,6 +1278,9 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                             <button className={`${styles.planPill} ${styles.planPillDanger}`} onClick={() => { haptic(10); setSide(day, meal, null); }}>
                                                 Retirer
                                             </button>
+                                            <button className={styles.planPill} onClick={() => surpriseSide(day, meal)}>
+                                                Surprends-moi
+                                            </button>
                                         </div>
                                     </>
                                 ) : needsSide ? (
@@ -1285,6 +1304,13 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                         >
                                             100 % légumes de saison
                                         </button>
+                                        <button
+                                            type="button"
+                                            className={styles.planSideSaison}
+                                            onClick={() => surpriseSide(day, meal)}
+                                        >
+                                            Surprends-moi
+                                        </button>
                                     </div>
                                 ) : (
                                     /* Le plat porte déjà sa garniture (gratin, salade
@@ -1296,6 +1322,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                         <span className={styles.planSideAddLite}>
                                             + En ajouter un quand même
                                         </span>
+                                        <button
+                                            type="button"
+                                            className={styles.planSideSaison}
+                                            onClick={(e) => { e.stopPropagation(); surpriseSide(day, meal); }}
+                                            onKeyDown={(e) => e.stopPropagation()}
+                                        >
+                                            Surprends-moi
+                                        </button>
                                     </div>
                                 )}
                             </div>
@@ -1676,15 +1710,21 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                             {MEALS.map((meal) => plan[day]?.[meal] ? (
                                                 <SlotView key={meal} day={day} meal={meal} accepts={posableEnSemaine} surprend={isTVMain} sideable />
                                             ) : (
-                                                <button
-                                                    key={meal}
-                                                    data-creneau={`${day}|${meal}`}
-                                                    className={styles.planAjoutRepas}
-                                                    onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}
-                                                >
-                                                    <span className={styles.planPlus}>+</span>
-                                                    Ajouter le repas du {meal.toLowerCase()}
-                                                </button>
+                                                <div key={meal} data-creneau={`${day}|${meal}`} className={styles.planAjoutLigne}>
+                                                    <button
+                                                        className={styles.planAjoutRepas}
+                                                        onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}
+                                                    >
+                                                        <span className={styles.planPlus}>+</span>
+                                                        Ajouter le repas du {meal.toLowerCase()}
+                                                    </button>
+                                                    <button
+                                                        className={styles.planAjoutSurprise}
+                                                        onClick={() => surprise(day, meal, isTVMain, true)}
+                                                    >
+                                                        Surprends-moi
+                                                    </button>
+                                                </div>
                                             ))}
                                         </>
                                     );

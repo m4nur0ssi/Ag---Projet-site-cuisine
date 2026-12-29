@@ -941,6 +941,30 @@
     -webkit-tap-highlight-color: transparent;
     transition: background 0.18s ease, color 0.18s ease;
 }
+/* La ligne porte aussi « Surprends-moi » : on tire un plat sans passer par la
+   liste. Elle porte le repère de dépôt (data-creneau), pas le bouton. */
+.planAjoutLigne {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+.planAjoutLigne .planAjoutRepas { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; }
+.planAjoutSurprise {
+    flex: 0 0 auto;
+    padding: 0 16px;
+    border: 1px dashed rgba(255, 190, 117, 0.32);
+    border-radius: 16px;
+    background: rgba(255, 244, 228, 0.075);
+    color: rgba(255, 244, 228, 0.9);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.planAjoutSurprise:active { transform: scale(0.96); }
 .planAjoutRepas:active { transform: scale(0.985); }
 .planAjoutRepas:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
@@ -5449,6 +5473,7 @@
     .semaineGrid .planSlot:focus-within .planSlotActions { opacity: 1; }
     /* Le bouton « Ajouter le repas du soir » occupe sa propre case de grille. */
     .semaineGrid .planAjoutRepas { margin: 0; }
+    .semaineGrid .planAjoutLigne { margin: 0; }
 }
 
 
