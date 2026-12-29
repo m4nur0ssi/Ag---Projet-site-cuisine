@@ -838,6 +838,41 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
 
     const [composer, setComposer] = useState(false);
     /*
+     * Téléphone : la page s'ouvre sur la barre des jours, collée en haut ; l'en-tête
+     * (titre, prix, bilan, Semaine / Menu spécial) se découvre en remontant.
+     * Une seule fois à l'arrivée sur la page : on ne reprend jamais la main sur le
+     * doigt de l'utilisateur ensuite.
+     */
+    const ouvertureFaite = useRef(false);
+    useEffect(() => {
+        if (embedded || mode !== 'semaine' || ouvertureFaite.current) return;
+        if (!window.matchMedia('(max-width: 700px)').matches) return;
+        const aller = () => {
+            const jours = document.querySelector<HTMLElement>('[data-plan-jours]');
+            if (!jours) return false;
+            const cible = Math.round(jours.getBoundingClientRect().top + window.scrollY);
+            const page = jours.closest<HTMLElement>('[data-plan-page]');
+            // Page trop courte (peu de repas) : on la rallonge pour que la cible soit atteignable.
+            if (page && document.documentElement.scrollHeight < cible + window.innerHeight) {
+                page.style.minHeight = `${cible + window.innerHeight}px`;
+            }
+            window.scrollTo(0, cible);
+            return true;
+        };
+        // Le pager et les polices arrivent un peu après le premier rendu : on recale
+        // tant que la main n'a pas bougé.
+        const ids: number[] = [];
+        let derniere = -1;
+        const tick = () => { if (aller()) derniere = window.scrollY; };
+        tick();
+        [80, 250, 600].forEach((d) => ids.push(window.setTimeout(() => {
+            if (Math.abs(window.scrollY - derniere) < 2 || window.scrollY < 2) tick();
+            if (d === 600) ouvertureFaite.current = true;
+        }, d)));
+        return () => ids.forEach(clearTimeout);
+    }, [embedded, mode]);
+
+    /*
      * La feuille « Composer » part dans <body>. Posée dans la page, elle
      * atterrissait EN BAS : le planificateur crée son propre contexte (verre
      * dépoli, calques fixes) et `position: fixed` n'y couvre plus l'écran.
@@ -1445,7 +1480,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     );
 
     return (
-        <div className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
+        <div data-plan-page className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
             <header className={styles.planHead}>
                 {/* Dans le shell desktop, la sidebar gère le retour : pas de flèche ici. */}
                 {!embedded && (
@@ -1648,7 +1683,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             ) : mode === 'semaine' ? (
                 <>
                     {/* Barre des jours : repère fixe pendant qu'on balaie. */}
-                    <div className={styles.planDays}>
+                    <div className={styles.planDays} data-plan-jours>
                         {DAYS.map((d, i) => (
                             <button
                                 key={d}
