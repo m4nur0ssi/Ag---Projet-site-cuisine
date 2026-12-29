@@ -217,6 +217,10 @@ const dateCourte = (ms: number) => {
 /** Ouvre une fiche + ses voisines : dans le sheet, on swipe d'une recette à l'autre. */
 type OpenSheet = (list: Recipe[], index: number) => void;
 
+/** Rectangle de l'affiche touchée : la fiche s'en détache à l'ouverture. */
+export type OrigineAffiche = { x: number; y: number; w: number; h: number };
+let origineAffiche: OrigineAffiche | null = null;
+
 // ── Favoris & « À faire plus tard » ────────────────────────────────────────
 
 /** Liste locale « à faire plus tard » (test de design : pas de table dédiée). */
@@ -1713,9 +1717,12 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
                                  * ou par « Voir la recette », juste en dessous — le
                                  * visuel appartient à la vidéo, comme partout ailleurs.
                                  */
-                                onClick={() => {
+                                onClick={(ev) => {
                                     haptic(8);
                                     if (!on) { setIndex(real); return; }
+                                    // Origine visuelle : la fiche se déploie depuis CETTE affiche.
+                                    const b = (ev.currentTarget as HTMLElement).getBoundingClientRect();
+                                    origineAffiche = { x: b.left, y: b.top, w: b.width, h: b.height };
                                     onOpen(recipes, real);
                                 }}
                                 aria-label={
@@ -1839,7 +1846,7 @@ export default function TVHome() {
     /** Sous-filtre de la grille Pâtisseries : « Les bases », « Entremets », « Gâteaux ». */
     const [sousType, setSousType] = useState<'bases' | 'entremets' | 'gateaux' | 'tartes' | 'biscuits' | null>(null);
     const [triTop, setTriTop] = useState<'note' | 'date'>('note');
-    const [sheet, setSheet] = useState<{ recipes: Recipe[]; index: number; fleches?: boolean } | null>(null);
+    const [sheet, setSheet] = useState<{ recipes: Recipe[]; index: number; fleches?: boolean; origine?: OrigineAffiche | null } | null>(null);
     const [menu, setMenu] = useState<{ recipe: Recipe; coll?: Coll } | null>(null);
     // Recette à caser dans la semaine (volet « Ajouter au planificateur »).
     const [planFor, setPlanFor] = useState<Recipe | null>(null);
@@ -2265,7 +2272,9 @@ export default function TVHome() {
          * moment d'ouvrir. S'ils ne sont pas encore arrivés (ouverture dans la
          * première seconde), la fiche s'affiche et se complète juste après.
          */
-        setSheet({ recipes: list.slice(start, start + SHEET_WINDOW).map(completer), index: index - start, fleches: list.length > 1 });
+        const origine = origineAffiche;
+        origineAffiche = null;
+        setSheet({ recipes: list.slice(start, start + SHEET_WINDOW).map(completer), index: index - start, fleches: list.length > 1, origine });
         if (!detailsPrets()) {
             chargerVideos().then(() => {
                 setSheet((ouvert) => (ouvert ? { ...ouvert, recipes: ouvert.recipes.map(completer) } : ouvert));
@@ -2830,6 +2839,7 @@ export default function TVHome() {
                     allRecipes={sheet.recipes}
                     recipeIndex={sheet.index}
                     fleches={!!sheet.fleches}
+                    origine={sheet.origine ?? null}
                     onClose={() => setSheet(null)}
                 />
             )}

@@ -23,7 +23,16 @@ interface RecipeSheetProps {
      * pas, les flèches le disent.
      */
     fleches?: boolean;
+    /** Rectangle de l'affiche d'où la fiche s'ouvre : elle s'en déploie (sinon, glissement). */
+    origine?: { x: number; y: number; w: number; h: number } | null;
 }
+
+/** Ouverture « déployée » : la fiche part du cadre de l'affiche et s'étend à tout l'écran. */
+function cadreDe(o: { x: number; y: number; w: number; h: number }) {
+    const W = window.innerWidth, H = window.innerHeight;
+    return `inset(${o.y}px ${Math.max(0, W - o.x - o.w)}px ${Math.max(0, H - o.y - o.h)}px ${o.x}px round 16px)`;
+}
+const PLEIN = 'inset(0px 0px 0px 0px round 0px)';
 
 /** Au-delà, une rangée de points déborde de l'écran : on affiche « 3 / 42 ». */
 const MAX_POINTS = 15;
@@ -35,7 +44,9 @@ const DISMISS_V = 600;
 const SWIPE_THRESHOLD = 0.25; 
 const SWIPE_VELOCITY = 400;
 
-export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recipeIndex = 0, onAddToPlanner, fleches = false }: RecipeSheetProps) {
+export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recipeIndex = 0, onAddToPlanner, fleches = false, origine = null }: RecipeSheetProps) {
+    // Ouverture depuis une affiche : une fois seulement, à la première apparition.
+    const [deploiement] = useState(() => (origine && typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? cadreDe(origine) : null));
     const baseRecipes = useMemo(() => allRecipes && allRecipes.length > 0 ? allRecipes : [recipe], [allRecipes, recipe]);
     const [recipes, setRecipes] = useState(baseRecipes);
     const [currentIdx, setCurrentIdx] = useState(recipeIndex);
@@ -567,8 +578,8 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                             className={styles.sheet}
                             data-glisse={glisse ? '1' : '0'}
                             ref={sheetRef}
-                            initial={{ y: '100%' }}
-                            animate={{ y: 0 }}
+                            initial={deploiement ? { y: 0, clipPath: deploiement } : { y: '100%' }}
+                            animate={deploiement ? { y: 0, clipPath: PLEIN } : { y: 0 }}
                             /*
                              * Sortie en tween court plutôt qu'au ressort : après un
                              * balayage, la fiche est DÉJÀ hors écran (dismiss l'y a
@@ -578,7 +589,7 @@ export default function RecipeSheet({ recipe, isOpen, onClose, allRecipes, recip
                              */
                             exit={{ y: '105%', transition: { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.18 } }}
                             style={hauteur ? { y, height: `${hauteur}px` } : { y }}
-                            transition={{ type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
+                            transition={deploiement ? { clipPath: { type: 'tween', duration: 0.62, ease: [0.22, 1, 0.36, 1] }, y: { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 } } : { type: 'spring', damping: 35, stiffness: 400, mass: 0.6 }}
                         >
                             <div className={styles.dragHandleContainer} />
                             {/* La croix vit sur la FICHE, pas dans le contenu qui défile :
