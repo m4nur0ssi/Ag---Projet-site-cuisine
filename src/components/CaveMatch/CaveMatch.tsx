@@ -6,6 +6,7 @@
  * la dernière part dans « Goûté & approuvé »), Non ne touche à rien. Cave vide
  * → invite à en ajouter.
  */
+import { useAmbianceImage } from '@/lib/useAmbianceImage';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
@@ -22,7 +23,9 @@ const COLOR_LABEL: Record<WineColor, string> = {
 };
 const vivino = (w: CaveWine) => `https://www.vivino.com/search/wines?q=${encodeURIComponent(`${w.name} ${w.region || ''}`.trim())}`;
 
-export default function CaveMatch({ recipe }: { recipe: { title?: string; category?: string; tags?: string[]; ingredients?: any[] } }) {
+export default function CaveMatch({ recipe }: { recipe: { title?: string; category?: string; tags?: string[]; ingredients?: any[]; image?: string } }) {
+    // La fenêtre prend la couleur de la photo de la recette, comme le volet de l'accueil.
+    const ambiance = useAmbianceImage(recipe.image);
     const [open, setOpen] = useState(false);
     // Le vin choisi, en attente du « Oui / Non », puis le mot qui confirme.
     const [choisi, setChoisi] = useState<CaveWine | null>(null);
@@ -61,7 +64,7 @@ export default function CaveMatch({ recipe }: { recipe: { title?: string; catego
 
             {open && createPortal(
                 <div className={styles.backdrop} onClick={fermer}>
-                    <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
+                    <div className={styles.sheet} onClick={(e) => e.stopPropagation()} style={ambiance ? ({ '--cm-amb': ambiance.accent } as React.CSSProperties) : undefined}>
                         <div className={styles.head}>
                             <div>
                                 <div className={styles.kick}>Dans ta cave</div>

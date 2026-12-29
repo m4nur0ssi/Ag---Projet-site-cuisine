@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useAmbianceImage } from '@/lib/useAmbianceImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import Portal from '@/components/Portal';
 import styles from './WinePairing.module.css';
@@ -25,6 +26,7 @@ interface Props {
     category?: string;
     ingredients: { name?: string }[] | string[];
     compact?: boolean;
+    image?: string | null;
 }
 
 // Teintes réalistes de la robe du vin.
@@ -41,7 +43,9 @@ const cacheKey = (id: string) => `wine-pairing-v1-${id}`;
 const vivinoUrl = (w: Wine) =>
     `https://www.vivino.com/search/wines?q=${encodeURIComponent(`${w.name} ${w.region || ''}`.trim())}`;
 
-export default function WinePairing({ recipeId, title, category, ingredients, compact = false }: Props) {
+export default function WinePairing({ recipeId, title, category, ingredients, compact = false, image }: Props) {
+    // La fenêtre prend la couleur de la photo de la recette, comme le volet de l'accueil.
+    const ambiance = useAmbianceImage(image);
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [wines, setWines] = useState<Wine[] | null>(null);
@@ -110,6 +114,7 @@ export default function WinePairing({ recipeId, title, category, ingredients, co
                             />
                             <motion.div
                                 className={styles.sheet}
+                                style={ambiance ? ({ '--wp-amb': ambiance.accent } as React.CSSProperties) : undefined}
                                 initial={{ y: '100%', opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
                                 exit={{ y: '100%', opacity: 0 }}

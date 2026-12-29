@@ -52,21 +52,21 @@
 }
 
 .titre {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
-    line-height: 1;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
+    line-height: 1.2;
 }
-[data-theme='light'] .titre { color: rgba(0, 0, 0, 0.45); }
+[data-theme='light'] .titre { color: #111; }
 
 .legende {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 0.9rem;
+    font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.01em;
-    color: var(--color-text-primary);
+    color: rgba(255, 255, 255, 0.55);
 }
 
 /* ── L'échelle A–E ───────────────────────────────────────────────────────── */
@@ -251,3 +251,5 @@
 @media (prefers-reduced-motion: reduce) {
     .lettre, .lettreActive, .jaugeBonne, .jaugeMauvaise, .chevron, .panneau { transition: none !important; }
 }
+
+[data-theme='light'] .legende { color: rgba(0, 0, 0, 0.55); }

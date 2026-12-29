@@ -2916,19 +2916,19 @@
 .similarSection { padding: 0 0 8px; }
 
 .similarKicker {
-    padding: 0 20px 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-text-tertiary);
+    padding: 0 16px 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
 }
 
 .similarGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    padding: 0 20px 4px;
+    padding: 0 16px 4px;
 }
 
 .similarCard {

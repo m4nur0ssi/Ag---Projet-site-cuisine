@@ -1501,7 +1501,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                 )}
                                 <PortionsControl value={servings} base={recipe.servings || 4} onChange={setServings} compact />
                                 <MagicConverter />
-                                <WinePairing recipeId={recipe.id} title={recipe.title} category={recipe.category} ingredients={rawRecipe.ingredients} compact />
+                                <WinePairing recipeId={recipe.id} title={recipe.title} category={recipe.category} ingredients={rawRecipe.ingredients} compact  image={recipe.image} />
                                 <CaveMatch recipe={rawRecipe} />
                             </div>
                         </div>

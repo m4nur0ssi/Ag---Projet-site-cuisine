@@ -1318,6 +1318,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                         title={recipe.title}
                                         category={recipe.category}
                                         ingredients={rawRecipe.ingredients}
+                                        image={recipe.image}
                                     />
                                     <CaveMatch recipe={rawRecipe} />
                                 </div>
