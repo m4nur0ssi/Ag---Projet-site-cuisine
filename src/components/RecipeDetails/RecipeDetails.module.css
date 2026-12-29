@@ -2974,8 +2974,8 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
 .modalMode .heroTextColumn { min-width: 0; }
 
 /* Mêmes tuiles que les hashtags : police, graisse, espacement, fond, bordure, forme, hauteur. */
-.modalMode .heroMetaRow .heroPlanBtn,
-.modalMode .heroMetaRow .heroPrixTag {
+.modalMode .heroBasRang .heroPlanBtn,
+.modalMode .heroBasRang .heroPrixTag {
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -2998,9 +2998,9 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     line-height: 1;
     white-space: nowrap;
 }
-.modalMode .heroMetaRow .heroPlanBtn svg { width: 16px; height: 16px; }
-.modalMode .heroMetaRow .heroPrixTag > span { flex-direction: row; align-items: center; gap: 8px; }
-.modalMode .heroMetaRow .heroPrixTag span {
+.modalMode .heroBasRang .heroPlanBtn svg { width: 16px; height: 16px; }
+.modalMode .heroBasRang .heroPrixTag > span { flex-direction: row; align-items: center; gap: 8px; }
+.modalMode .heroBasRang .heroPrixTag span {
     font-family: inherit;
     font-size: 14px;
     font-weight: 800;
@@ -3009,6 +3009,23 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     color: inherit;
     line-height: 1;
 }
-.modalMode .heroMetaRow .heroPlanBtn:hover,
-.modalMode .heroMetaRow .heroPlanBtn:active { transform: none; }
-.modalMode .heroMetaRow .heroPlanBtn:active { background: rgba(255, 255, 255, 0.14); }
+.modalMode .heroBasRang .heroPlanBtn:hover,
+.modalMode .heroBasRang .heroPlanBtn:active { transform: none; }
+.modalMode .heroBasRang .heroPlanBtn:active { background: rgba(255, 255, 255, 0.14); }
+
+
+/* Rangée du bas de l'en-tête (grand écran) : Planifier · Prix moyen · hashtags, sur UNE ligne,
+   même écart (12 px) entre toutes les tuiles, mêmes marges de chaque côté, le tout centré. */
+.heroBasRang {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 12px; width: 100%; box-sizing: border-box;
+    padding: 0; margin: 24px auto 0;   /* les 40 px de marge sont ceux de la fiche */
+    position: relative; z-index: 2;
+}
+.heroBasRang .heroPlanBtn, .heroBasRang .heroPrixTag { margin: 0; }
+
+/* Même hauteur pour toutes les tuiles de la rangée (Planifier, Prix, hashtags). */
+.modalMode .heroBasRang .detailTag {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 32px; padding: 0 12px; box-sizing: border-box; margin: 0;
+}

@@ -41,15 +41,15 @@ interface Body {
 }
 
 // --- Appels fournisseurs : renvoient le texte brut du modèle ---
-async function callGroq(userMsg: string): Promise<{ text?: string; error?: string; status?: number }> {
+async function callGroq(userMsg: string, model: string = GROQ_MODEL, modeJson = true): Promise<{ text?: string; error?: string; status?: number }> {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${GROQ_KEY}` },
         body: JSON.stringify({
-            model: GROQ_MODEL,
+            model,
             temperature: 0.8,
             max_tokens: 1024,
-            response_format: { type: 'json_object' },
+            ...(modeJson ? { response_format: { type: 'json_object' } } : {}),
             messages: [
                 { role: 'system', content: SYSTEM },
                 { role: 'user', content: userMsg },
@@ -144,29 +144,48 @@ export async function POST(req: NextRequest) {
          * Chaque fournisseur a droit à deux essais : Groq rend par moments un
          * 400 sur une requête pourtant valable, et le second essai passe.
          */
+        /*
+         * Groq répond parfois 400 « json_validate_failed » à la MÊME requête qui passe une
+         * minute plus tard. Deux essais identiques échouaient donc ensemble. Chaque essai
+         * est désormais différent : le mode JSON strict, puis le texte libre sur un autre
+         * modèle (dont le JSON est extrait ensuite), puis les autres fournisseurs.
+         */
         const chain: Array<() => Promise<{ text?: string; error?: string; status?: number }>> = [];
-        if (GROQ_KEY) chain.push(() => callGroq(userMsg));
+        if (GROQ_KEY) {
+            chain.push(() => callGroq(userMsg));
+            chain.push(() => callGroq(userMsg, 'openai/gpt-oss-120b', false));
+            chain.push(() => callGroq(userMsg, 'openai/gpt-oss-120b'));
+            chain.push(() => callGroq(userMsg, GROQ_MODEL, false));
+        }
         if (GEMINI_KEY) chain.push(() => callGemini(userMsg));
         if (ANTHROPIC_KEY) chain.push(() => callAnthropic(userMsg));
 
-        let out: { text?: string; error?: string; status?: number } = {};
+        /*
+         * Un essai ne « réussit » que si son texte donne bien trois vins lisibles : un JSON
+         * tronqué ou mal formé passe à l'essai suivant au lieu de faire échouer la demande.
+         */
+        let wines: unknown[] = [];
         let lastError = '';
         for (const call of chain) {
-            for (let attempt = 0; attempt < 2 && !out.text; attempt++) {
-                out = await call();
-                if (!out.text) lastError = out.error || 'réponse vide';
+            const out = await call();
+            if (!out.text) { lastError = out.error || 'réponse vide'; continue; }
+            const match = out.text.match(/\{[\s\S]*\}/);
+            if (!match) { lastError = 'Réponse non parsable'; continue; }
+            try {
+                const parsed = JSON.parse(match[0]);
+                const liste = Array.isArray(parsed?.wines) ? parsed.wines.slice(0, 3) : [];
+                // Trois vins attendus : un essai qui n'en rend qu'un ou deux est gardé en réserve
+                // et on tente le suivant.
+                if (liste.length > wines.length) wines = liste;
+                if (liste.length >= 3) break;
+                if (!liste.length) lastError = 'Aucun vin';
+            } catch {
+                lastError = 'JSON mal formé';
             }
-            if (out.text) break;
         }
-        if (!out.text) {
+        if (!wines.length) {
             return NextResponse.json({ error: lastError || 'Réponse vide' }, { status: 502 });
         }
-        const match = out.text.match(/\{[\s\S]*\}/);
-        if (!match) return NextResponse.json({ error: 'Réponse non parsable' }, { status: 502 });
-
-        const parsed = JSON.parse(match[0]);
-        const wines = Array.isArray(parsed?.wines) ? parsed.wines.slice(0, 3) : [];
-        if (!wines.length) return NextResponse.json({ error: 'Aucun vin' }, { status: 502 });
 
         return NextResponse.json({ wines });
     } catch (e: any) {

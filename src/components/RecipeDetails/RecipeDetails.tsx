@@ -1092,28 +1092,6 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
 
                         </div>
 
-                        {/* Planifier et prix : sur la MÊME LIGNE que les hashtags (à droite, sous la photo),
-                            dans les mêmes tuiles (voir .heroMetaRow). */}
-                        <div className={styles.heroMetaRow}>
-                            {/* Caser le plat dans la semaine sans quitter sa fiche. Une
-                                recette qui n'entre dans aucun créneau (restaurant,
-                                sauce…) ne montre pas le bouton. */}
-                            {!focusMode && planifiable(recipe) && (
-                                <button
-                                    type="button"
-                                    className={styles.heroPlanBtn}
-                                    onClick={() => setPlanOpen(true)}
-                                >
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden>
-                                        <path d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                    <span>Planifier</span>
-                                </button>
-                            )}
-
-                            {/* Ce que le plat coûte à faire, à côté de ce qu'il demande de temps. */}
-                            <PrixMoyen prix={prix} className={styles.heroPrixTag} />
-                        </div>
                     </motion.div>
 
                     {/* Colonne DROITE : Photo avec Actions interactives */}
@@ -1157,8 +1135,30 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                         </div>
                         )}
 
-                        {/* 2. Hashtags centrés sous la photo */}
-                        <div className={styles.detailsHashtags}>
+                    </div>
+                </div>
+
+                {/* Une seule rangée, sous les deux colonnes : Planifier · Prix · hashtags,
+                    au même écart, aux mêmes marges, centrée. */}
+                <div className={styles.heroBasRang}>
+                            {/* Caser le plat dans la semaine sans quitter sa fiche. Une
+                                recette qui n'entre dans aucun créneau (restaurant,
+                                sauce…) ne montre pas le bouton. */}
+                            {!focusMode && planifiable(recipe) && (
+                                <button
+                                    type="button"
+                                    className={styles.heroPlanBtn}
+                                    onClick={() => setPlanOpen(true)}
+                                >
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden>
+                                        <path d="M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 12v5M9.5 14.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>Planifier</span>
+                                </button>
+                            )}
+
+                            {/* Ce que le plat coûte à faire, à côté de ce qu'il demande de temps. */}
+                            <PrixMoyen prix={prix} className={styles.heroPrixTag} />
                             {tagsSpeciaux(recipe, (recipe.tags || []).filter(t => !countryFlags[t.toLowerCase()])).slice(0, 3).map(tag => (
                                 <button
                                     key={tag}
@@ -1170,8 +1170,6 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                     #{tag.toUpperCase()}
                                 </button>
                             ))}
-                        </div>
-                    </div>
                 </div>
             </div>
 
