@@ -1359,7 +1359,12 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                     },
                                 }))}
                             />
-                            {!embedded && <span className={styles.spSegCale} aria-hidden />}
+                            {/* Téléphone : « Partager » prend la place de la cale, à droite de Tendances,
+                                dans la colonne de la croix. Sans sélection, la cale garde l'alignement. */}
+                            {!embedded && (
+                                (compact && partageNode(`${styles.spShare} ${styles.spShareCale}`))
+                                || <span className={styles.spSegCale} aria-hidden />
+                            )}
                         </div>
                     )}
 
@@ -1367,7 +1372,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                     <div className={`${styles.spHead} ${compact ? styles.spHeadCompact : ''}`}>
                         <div
                             className={`${styles.spField} ${replie ? styles.spFieldReplie : ''}`}
-                            style={compact && !replie ? { width: partageNode('x') ? 'calc(100% - 54px)' : '100%' } : undefined}
+                            style={compact && !replie ? { width: '100%' } : undefined}
                             {...(replie ? {
                                 role: 'button', tabIndex: 0, 'aria-label': 'Rechercher une recette', 'aria-expanded': false,
                                 onClick: () => { haptic(8); setChampOuvert(true); inputRef.current?.focus(); },
@@ -1457,10 +1462,8 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                 </button>
                             )}
                         </div>
-                        {/* Partager la sélection affichée : à côté du compteur, sauf en mode Recette sur téléphone (il passe sous la croix). */}
-                        {compact
-                            ? partageNode(`${styles.spShare} ${styles.spShareTete}`)
-                            : partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
+                        {/* Partager la sélection affichée : à côté du compteur, sauf en mode Recette sur téléphone (il est à droite de la 2e rangée). */}
+                        {!compact && partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
                     </div>
 
                     {suggestions.length > 0 && (

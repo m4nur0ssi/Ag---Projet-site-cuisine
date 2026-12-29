@@ -7178,7 +7178,8 @@
 .spSearchControls .spSansListe { grid-column: 1 / -1; margin: 0; max-height: min(260px, 34vh); max-height: min(260px, 34dvh); }
 
 /* Partager : sous la croix, à droite de Tendances, même gabarit que la croix. */
-.spSearchControls .spShare.spShareCale { width: 40px; height: 40px; min-width: 40px; padding: 0; margin: 0 0 14px; flex: 0 0 auto; }
+.spSearchControls .spShare.spShareCale { width: auto; height: 40px; min-width: 40px; padding: 0; margin: 0 0 14px; flex: 0 0 auto; }
+.spSearchControls .spShare.spShareCale .spShareMsg { padding: 0 10px; }
 
 /* Menu replié : le titre de « Extension Chrome » se pose à droite du bouton, comme les autres. */
 .extEmbedded .extTitle { padding-left: var(--tvd-inset, 0px); }
@@ -7685,8 +7686,8 @@
 .spSearchControls .spHeadCompact .spField {
     position: relative;
     flex: 0 0 auto; flex-basis: auto;
-    width: 46px; height: 46px;
-    border-radius: 23px;
+    width: 54px; height: 54px;
+    border-radius: 27px;
     overflow: hidden;
     transition:
         width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -7699,12 +7700,13 @@
 }
 .spSearchControls .spHeadCompact .spFieldReplie:active { transform: scale(0.92); }
 .spSearchControls .spHeadCompact .spFieldReplie .spFieldIcon { color: #fff; }
+.spSearchControls .spHeadCompact .spFieldReplie .spFieldIcon { width: 23px; height: 23px; }
 /* L'entrée reste dans la page (elle doit pouvoir prendre le focus au toucher) mais disparaît. */
 .spSearchControls .spHeadCompact .spFieldReplie > :not(.spFieldIcon):not(.spFieldPoint) {
     position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;
 }
 .spFieldPoint {
-    position: absolute; top: 9px; right: 9px;
+    position: absolute; top: 12px; right: 12px;
     width: 8px; height: 8px; border-radius: 50%;
     background: linear-gradient(120deg, #c98a2b, #e8b254);
     box-shadow: 0 0 8px rgba(224, 169, 74, 0.7);
