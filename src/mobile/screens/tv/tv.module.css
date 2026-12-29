@@ -7682,7 +7682,7 @@
 /* ── Recherche de recettes : une pastille « loupe » + « Partager », centrées ──────────
    Repliée : deux ronds de 46 px au milieu de la carte. On touche la loupe : elle s'allonge en
    champ de recherche (Partager reste à droite). À la validation, elle se replie. */
-.spSearchControls .spHeadCompact { flex-wrap: nowrap; justify-content: center; gap: 8px; }
+.spSearchControls .spHeadCompact { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
 .spSearchControls .spHeadCompact .spField {
     position: relative;
     flex: 0 0 auto; flex-basis: auto;

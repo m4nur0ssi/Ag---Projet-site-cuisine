@@ -1368,6 +1368,62 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                         </div>
                     )}
 
+                    {/* Téléphone : « Sans » a son propre bouton à icône, AU-DESSUS de la loupe, même
+                        gabarit et même geste : un rond qui s'allonge en champ au toucher et se replie
+                        à la validation. Les propositions s'ouvrent juste dessous. */}
+                    {compact && (
+                        <div className={`${styles.spHead} ${styles.spHeadCompact} ${styles.spHeadSans}`}>
+                            <div
+                                className={`${styles.spField} ${!exclusOuvert ? styles.spFieldReplie : ''}`}
+                                style={exclusOuvert ? { width: '100%' } : undefined}
+                                {...(!exclusOuvert ? {
+                                    role: 'button', tabIndex: 0, 'aria-label': 'Exclure des aliments (sans…)', 'aria-expanded': false,
+                                    onClick: () => { haptic(8); setExclusOuvert(true); },
+                                    onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExclusOuvert(true); } },
+                                } : {})}
+                            >
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" className={styles.spFieldIcon} aria-hidden>
+                                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.9" />
+                                    <path d="M6 6l12 12" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                                </svg>
+                                {!exclusOuvert && exclus.length > 0 && <span className={styles.spFieldPoint} aria-hidden />}
+                                {exclusOuvert && (
+                                    <input
+                                        className={styles.spInput}
+                                        placeholder="Sans… arachide, gluten"
+                                        value={exclusInput}
+                                        autoFocus
+                                        onChange={(e) => setExclusInput(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); validerExclu(); }
+                                            if (e.key === 'Escape') { setExclusOuvert(false); setExclusInput(''); }
+                                        }}
+                                        onBlur={() => { ajouterExclu(); setExclusOuvert(false); }}
+                                        enterKeyHint="done" autoComplete="off" autoCorrect="off" spellCheck={false}
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    )}
+                        {compact && exclusOuvert && propositionsSans.length > 0 && (
+                            // Même tuile et mêmes lignes que les suggestions d'ingrédients.
+                            <ul className={`${styles.spSuggestions} ${styles.spSansListe}`} role="listbox" aria-label="Aliments à exclure">
+                                {propositionsSans.map((nom) => (
+                                    <li key={nom} role="option" aria-selected={false}>
+                                        <button
+                                            type="button"
+                                            className={styles.courseSuggItem}
+                                            // Garde le focus sur le champ : sans ça, le toucher le fermerait avant d'ajouter.
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            onClick={() => { haptic(8); validerExclu(nom); }}
+                                        >
+                                            <span className={styles.courseSuggNom}>{nom}</span><span className={styles.courseSuggPlus}>+</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
                     {/* Recherche et nombre de résultats */}
                     <div className={`${styles.spHead} ${compact ? styles.spHeadCompact : ''}`}>
                         <div
@@ -1498,6 +1554,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
 
                             {exclusOuvert ? (
                                 <>
+                                {!compact && (
                                 <span className={styles.spSansField}>
                                     <input
                                         className={styles.spSansInput}
@@ -1513,8 +1570,9 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                         enterKeyHint="done" autoComplete="off" autoCorrect="off" spellCheck={false}
                                     />
                                 </span>
+                                )}
                                 {compteur}
-                                    {propositionsSans.length > 0 && (
+                                    {!compact && propositionsSans.length > 0 && (
                                         // Même tuile et mêmes lignes que les suggestions d'ingrédients.
                                         <ul className={`${styles.spSuggestions} ${styles.spSansListe}`} role="listbox" aria-label="Aliments à exclure">
                                             {propositionsSans.map((nom) => (
@@ -1533,7 +1591,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                         </ul>
                                     )}
                                 </>
-                            ) : (
+                            ) : compact ? null : (
                                 <button
                                     className={styles.spSansAdd}
                                     onClick={() => { haptic(8); setExclusOuvert(true); }}
