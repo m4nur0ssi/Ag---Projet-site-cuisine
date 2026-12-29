@@ -2,11 +2,104 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 28/12/2026 10:55:25
- * Total: 1005 recettes
+ * Dernière mise à jour: 29/12/2026 00:19:18
+ * Total: 1006 recettes
  */
-export const exportSyncId = "1798455325459";
+export const exportSyncId = "1798503558211";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8679",
+        "title": "Poulet sauce miel et moutarde",
+        "description": "Découvrez une recette ultra gourmande de hauts de cuisse de poulet marinés, saisis à la poêle puis mijotés dans une sauce crémeuse et onctueuse au miel, à la moutarde et au vin blanc.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7723616630189722913\" data-video-id=\"7723616630189722913\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7723616630189722913\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍗\n             6 hauts de cuisse de poulet désossés"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             ½ oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             2 gousses d'ail"
+            },
+            {
+                "quantity": "",
+                "name": "🥫\n             2 cuillères à soupe de moutarde de Dijon"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             2 cuillères à soupe de miel"
+            },
+            {
+                "quantity": "",
+                "name": "💧\n             100 ml de vin blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🍗\n             200 ml de bouillon de poulet"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 ml de crème liquide entière"
+            },
+            {
+                "quantity": "",
+                "name": "🌿\n             Persil frais"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel et poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à café de paprika doux"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 c. à café d'ail en poudre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             ½ c. à café de poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive vierge extra"
+            }
+        ],
+        "steps": [
+            "Assaisonnez les hauts de cuisse de poulet avec le paprika, l'ail en poudre, le sel, le poivre et un filet d'huile d'olive. Mélangez bien et laissez mariner deux heures au frais.",
+            "Faites dorer le poulet dans une poêle à feu vif des deux côtés, puis réservez-le.",
+            "Dans la même poêle, faites revenir l'oignon et l'ail finement hachés.",
+            "Déglacez avec le vin blanc et laissez réduire à feu vif.",
+            "Ajoutez la moutarde et le miel, mélangez bien, puis remettez le poulet dans la poêle.",
+            "Versez le bouillon de poulet, couvrez et laissez mijoter à feu doux pendant environ 20 minutes.",
+            "Ajoutez la crème liquide et laissez épaissir à feu moyen jusqu'à l'obtention d'une sauce bien onctueuse.",
+            "Parsemez de persil frais avant de servir."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "Pas cher",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8649",
         "title": "Crème anglaise",
@@ -37942,10 +38035,10 @@ export const mockRecipes: Recipe[] = [
         ],
         "steps": [
             "Pour la sauce à la viande : Hacher les carottes, le céleri, l'oignon et l'ail. Faire revenir ces légumes dans une poêle. Ajouter la viande hachée et la faire dorer.",
-            "Incorporer le concentré de tomate, le vin rouge (si utilisé) et les tomates pelées. Assaisonner avec du sel, du poivre, du romarin et du thym. Laisser mijoter la sauce à feu doux pendant 2 h, le plus longtemps possible pour un meilleur goût.",
+            "Incorporer le concentré de tomate, le vin rouge (si utilisé) et les tomates pelées. Assaisonner avec du sel, du poivre, du romarin et du thym. Laisser mijoter la sauce le plus longtemps possible pour un meilleur goût.",
             "Pour la béchamel : Dans une casserole, faire fondre le beurre. Ajouter la farine et mélanger pour former un roux. Incorporer progressivement le lait en fouettant constamment jusqu'à épaississement. Saler, poivrer et ajouter une pincée de noix de muscade.",
             "Assembler les lasagnes : Dans un plat allant au four, alterner des couches de pâtes à lasagnes, de sauce à la viande, de béchamel et des fromages râpés (mozzarella, parmesan, gouda). Répéter l'opération jusqu'à épuisement des ingrédients, en terminant par une couche de béchamel et de fromage.",
-            "Cuisson : Faire cuire les lasagnes dans un four préchauffé pendant 30 min, jusqu'à ce qu'elles soient dorées et bouillonnantes."
+            "Cuisson : Faire cuire les lasagnes dans un four préchauffé selon les instructions des pâtes, jusqu'à ce qu'elles soient dorées et bouillonnantes."
         ],
         "tags": [
             "Gratins",
