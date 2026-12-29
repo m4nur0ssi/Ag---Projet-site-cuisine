@@ -111,12 +111,15 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                 // vignette » met la photo à l'échelle pendant 300 ms, ce qui faussait son rectangle.
                 const zr = zone.getBoundingClientRect();
                 const hr = hero.getBoundingClientRect();
-                const haut = hr.top - zr.top + zone.scrollTop + parseFloat(getComputedStyle(hero).paddingTop);
-                const basTitre = titre.getBoundingClientRect().bottom - zr.top + zone.scrollTop;
+                // La fiche s'ouvre avec un léger zoom (échelle 1,07 → 1) : on ramène les rectangles
+                // à l'échelle réelle, sinon la photo se règle sur une fiche agrandie.
+                const k = zone.offsetHeight > 0 ? zr.height / zone.offsetHeight : 1;
+                const haut = (hr.top - zr.top) / k + zone.scrollTop + parseFloat(getComputedStyle(hero).paddingTop);
+                const basTitre = (titre.getBoundingClientRect().bottom - zr.top) / k + zone.scrollTop;
                 // Blanc sous la zone du titre : 44 px (84 avant) → photo plus haute, titre plus près du bas.
                 const voulu = zone.clientHeight - 44;
                 const hauteur = photo.offsetHeight - (basTitre - voulu);
-                const borne = Math.max(190, Math.min(440, hauteur));
+                const borne = Math.max(190, Math.min(520, hauteur));
                 photo.style.aspectRatio = 'auto';
                 photo.style.height = `${Math.round(borne)}px`;
             }

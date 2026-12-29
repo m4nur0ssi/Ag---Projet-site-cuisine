@@ -3288,7 +3288,7 @@
     .modalMode .heroImageColumn { gap: 12px; }
     .modalMode .heroMainContent { margin-top: 12px; }
     .modalMode .heroTitleElegant { margin-top: 0; }
-    .modalMode .heroMainContent { margin-top: 28px; }
+    .modalMode .heroMainContent { margin-top: 12px; gap: 0; }
     /* Titre : plus d'inclinaison par cisaillement (elle décalait chaque ligne d'un cran différent,
        mots mal alignés). Italique de police à la place, lignes bien centrées. */
     .modalMode .heroTitleElegant > a,
@@ -3321,8 +3321,19 @@
         display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
         gap: 8px; min-height: 70px; flex-wrap: nowrap;
     }
-    .modalMode .heroTitleElegant { min-height: 90px; align-items: center; }
+    /* Titre : réserve de deux lignes seulement (et non plus trois, 90 px) — l'espace perdu
+       au-dessus du titre revient à la photo. */
+    .modalMode .heroTitleElegant { min-height: 62px; align-items: center; }
     .modalMode .heroTitleElegant > a { align-self: center; }
+}
+
+/* Cœur de la fiche ouverte sur téléphone : PLUS DENSE. Le haut (croix, marge) et le bas (blanc
+   sous le titre) ne bougent pas ; entre les deux, photo → étiquettes → boutons → titre sont
+   séparés d'un même petit blanc de 12 px, et la photo prend tout ce qui est gagné. */
+@media (max-width: 1023px) {
+    .modalMode .heroGrid { gap: 12px !important; }
+    .modalMode .categoryCommandCenter { margin-bottom: 0 !important; }
+    .modalMode .heroTextColumn { min-height: 0 !important; }
 }
 
 /* Carnet et commentaires : même marge latérale (16px) que les tuiles et les onglets. */
