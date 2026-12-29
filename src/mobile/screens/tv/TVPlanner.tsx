@@ -1411,7 +1411,10 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     );
 
     return (
-        <div className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
+        <div className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''} ${mode === 'semaine' ? styles.pageTenue : ''}`}>
+            {/* Haut de page fixe (téléphone) : en-tête, onglets et jours restent en place pendant
+                qu'on balaie ; sur grand écran le conteneur s'efface (display: contents). */}
+            <div className={styles.planHaut}>
             <header className={styles.planHead}>
                 {/* Dans le shell desktop, la sidebar gère le retour : pas de flèche ici. */}
                 {!embedded && (
@@ -1429,15 +1432,46 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                     {planned} {mode === 'jourj' ? 'plat' : 'repas'}<br />planifié{planned > 1 ? 's' : ''}
                 </div>
             </header>
+            <div className={styles.planModes}>
+                {(['semaine', 'jourj'] as const).map((m) => (
+                    <button
+                        key={m}
+                        className={`${styles.planMode} ${mode === m ? styles.planModeOn : ''}`}
+                        onClick={() => { haptic(6); setMode(m); setRecap(null); }}
+                    >
+                        {m === 'semaine' ? 'Semaine' : 'Menu spécial'}
+                    </button>
+                ))}
+                {/* 3ᵉ onglet : n'apparaît que si on a choisi des ingrédients dans une recette. */}
+                {cart.length > 0 && (
+                    <button
+                        className={`${styles.planMode} ${mode === 'panier' ? styles.planModeOn : ''}`}
+                        onClick={() => { haptic(6); setMode('panier'); setRecap(null); }}
+                    >
+                        Mes recettes
+                    </button>
+                )}
+            </div>
+                {/* Barre des jours : repère fixe pendant qu'on balaie. */}
+                {mode === 'semaine' && (
+            <div className={styles.planDays}>
+                {DAYS.map((d, i) => (
+                    <button
+                        key={d}
+                        className={`${styles.planDay} ${i === index ? styles.planDayOn : ''}`}
+                        onClick={() => { haptic(6); goToDay(i); }}
+                    >
+                        {d}
+                        {Object.keys(plan[d] || {}).length > 0 && (
+                            /* Rouge tant qu'il reste un plat à cuisiner ; vert quand tous les plats du jour sont cochés « fait ». */
+                            <i className={`${styles.planDot} ${Object.values(plan[d] || {}).every((s: any) => s?.fait) ? styles.planDotFait : ''}`} />
+                        )}
+                    </button>
+                ))}
+            </div>
+                )}
+            </div>
 
-            {/* Ce que le plan coûte : la question vient tout de suite après « combien
-                de repas ». Rien de planifié, rien à afficher.
-
-                Le partage vit DANS cette pastille, à droite du chiffre : c'est le
-                même objet — « voilà ce qu'on mange, et voilà ce que ça coûte » —
-                et l'en-tête n'a plus deux boutons qui se disputent le coin droit.
-                Le prix peut manquer (recettes sans ingrédients chiffrables) ; le
-                bouton, lui, doit rester : il part alors seul sur la même ligne. */}
             {/* Colonne de droite au bureau : le prix, puis les trois actions
                 juste dessous. Sur téléphone, `display: contents` rend ce
                 conteneur transparent — le prix reste sous le titre et la barre
@@ -1569,26 +1603,6 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             )}
             </div>
 
-            <div className={styles.planModes}>
-                {(['semaine', 'jourj'] as const).map((m) => (
-                    <button
-                        key={m}
-                        className={`${styles.planMode} ${mode === m ? styles.planModeOn : ''}`}
-                        onClick={() => { haptic(6); setMode(m); setRecap(null); }}
-                    >
-                        {m === 'semaine' ? 'Semaine' : 'Menu spécial'}
-                    </button>
-                ))}
-                {/* 3ᵉ onglet : n'apparaît que si on a choisi des ingrédients dans une recette. */}
-                {cart.length > 0 && (
-                    <button
-                        className={`${styles.planMode} ${mode === 'panier' ? styles.planModeOn : ''}`}
-                        onClick={() => { haptic(6); setMode('panier'); setRecap(null); }}
-                    >
-                        Mes recettes
-                    </button>
-                )}
-            </div>
 
 
             {mode === 'panier' ? (
@@ -1613,23 +1627,6 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 </section>
             ) : mode === 'semaine' ? (
                 <>
-                    {/* Barre des jours : repère fixe pendant qu'on balaie. */}
-                    <div className={styles.planDays}>
-                        {DAYS.map((d, i) => (
-                            <button
-                                key={d}
-                                className={`${styles.planDay} ${i === index ? styles.planDayOn : ''}`}
-                                onClick={() => { haptic(6); goToDay(i); }}
-                            >
-                                {d}
-                                {Object.keys(plan[d] || {}).length > 0 && (
-                                    /* Rouge tant qu'il reste un plat à cuisiner ; vert quand tous les plats du jour sont cochés « fait ». */
-                                    <i className={`${styles.planDot} ${Object.values(plan[d] || {}).every((s: any) => s?.fait) ? styles.planDotFait : ''}`} />
-                                )}
-                            </button>
-                        ))}
-                    </div>
-
                     <div className={styles.planPager} ref={pagerRef}>
                         {DAYS.map((day) => (
                             <section className={styles.planSlide} key={day}>
