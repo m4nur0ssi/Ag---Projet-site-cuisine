@@ -5913,6 +5913,50 @@
         color: #170f08;
         box-shadow: 0 15px 35px rgba(255, 160, 82, 0.3), 0 0 1px rgba(255, 255, 255, 0.4) inset;
     }
+
+    /* ── Écran d'ouverture : les jours + DEUX blocs, jamais plus ─────────────
+       À l'arrivée, la page est calée sur la barre des jours. Sous elle, il doit
+       tenir exactement deux blocs propres : midi + soir quand les plats n'ont
+       pas de carte d'accompagnement, ou le plat du midi + sa carte
+       d'accompagnement. Le reste se découvre en défilant.
+       --zone = hauteur libre entre la barre des jours et les trois boutons du
+       bas, titre du jour retiré (barre 60 px + encoche, boutons 136 px collés
+       au menu, titre 50 px). */
+    .pagePlanner .planPager .planSlide {
+        --zone: calc(100dvh - 246px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) * 0.25);
+        /* Cas 1 : midi et soir, chacun avec sa case d'accompagnement de 86 px
+           (deux étiquettes de 26 px, 9 px sous chaque plat, 18 px entre repas). */
+        --carte-h: clamp(140px, calc((var(--zone) - 79px - 86px) / 2), 300px);
+    }
+    /* Cas 2 : une carte d'accompagnement existe : plat + carte = les deux blocs. */
+    .pagePlanner .planPager .planSlide:has(.planSideCard) {
+        --carte-h: clamp(140px, calc((var(--zone) - 35px) / 2), 300px);
+    }
+    .pagePlanner .planPager .planSlide .planCard,
+    .pagePlanner .planPager .planSlide .planSideCard {
+        aspect-ratio: auto;
+        height: var(--carte-h);
+    }
+    /* Case d'accompagnement sans carte : une hauteur fixe, deux lignes. */
+    .pagePlanner .planPager .planSlide .planSide:not(:has(.planSideCard)) {
+        box-sizing: border-box;
+        height: 86px;
+        padding: 10px 14px;
+        overflow: hidden;
+        align-items: flex-start;
+    }
+    .pagePlanner .planPager .planSideNone {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 0;
+    }
+    .pagePlanner .planPager .planSideNone .planSideKicker { display: none; }
+    .pagePlanner .planPager .planSideNone .planSideNoneText { flex: 1 0 100%; font-size: 13.5px; }
+    .pagePlanner .planPager .planSideNone .planSideAddLite { margin: 0; font-size: 12.5px; }
+    .pagePlanner .planPager .planSideChoix { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .pagePlanner .planPager .planSideChoix .planSideAdd { flex: 1 0 100%; padding: 0; }
 }
 
 @media (min-width: 1024px) {
