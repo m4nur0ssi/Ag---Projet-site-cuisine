@@ -7633,24 +7633,19 @@
     .planHaut .planModes { margin-bottom: 8px; }
 }
 
-/* ── Planificateur, téléphone : la semaine tient sur UN écran, sans défilement ──────────────
-   La page fait la hauteur de l'écran ; le haut est fixe, le pied (Composer…) aussi, et le jour
-   se partage ce qui reste : les deux repas prennent chacun la moitié, leurs photos s'ajustent. */
+/* ── Planificateur, téléphone : un jour SANS accompagnement tient sur l'écran ───────────────
+   Même mise en page qu'avant (midi au-dessus du soir, prix et bilan au-dessus). Quand le jour
+   n'a que des plats, les deux cartes se partagent la hauteur qui reste ; s'il y a un
+   accompagnement (ou si l'écran est trop bas), la page défile comme d'habitude. */
 @media (max-width: 1023px) {
     .pageTenue {
+        /* Hauteur de l'écran, mais jamais moins que ce qu'il faut pour deux cartes lisibles :
+           en dessous, la page dépasse et on défile. */
         height: 100vh; height: 100dvh;
-        min-height: 0;
+        min-height: calc(800px + env(safe-area-inset-top, 0px));
         display: flex; flex-direction: column;
-        overflow: hidden;
     }
     .pageTenue > * { flex: 0 0 auto; }
-    /* Bilan des familles : une ligne compacte au lieu d'une colonne de six lignes. */
-    .pageTenue .planStats {
-        max-width: none;
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 10px;
-        padding: 6px 10px;
-    }
-    .pageTenue .planPrixStats { padding-top: 0; padding-bottom: 6px; }
     .pageTenue .planPager {
         flex: 1 1 0; min-height: 0;
         overflow-y: hidden;
@@ -7658,88 +7653,23 @@
     .pageTenue .planSlide {
         height: 100%;
         display: flex; flex-direction: column;
-        /* Le pied fixe (boutons + barre de menu) occupe le bas de l'écran. */
-        padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
     }
     .pageTenue .planDayHead { flex: 0 0 auto; }
-    .pageTenue .planDayTitle { font-size: 26px; margin-bottom: 6px; }
-    .pageTenue .semaineGrid {
-        flex: 1 1 0; min-height: 0;
-        display: flex; flex-direction: column; gap: 8px;
-    }
+    .pageTenue .planDayTitle { margin-bottom: 8px; }
+    .pageTenue .semaineGrid { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
     .pageTenue .planSlot { flex: 1 1 0; min-height: 0; margin-bottom: 0; display: flex; flex-direction: column; }
-    .pageTenue .planSlotHead { flex: 0 0 auto; margin-bottom: 3px; }
-    .pageTenue .planPair { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pageTenue .planSlotHead { flex: 0 0 auto; margin-bottom: 4px; }
+    .pageTenue .planPair { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
     .pageTenue .planCardWrap { flex: 1 1 0; min-height: 0; }
     .pageTenue .planCard { height: 100%; aspect-ratio: auto; }
     .pageTenue .planEmpty { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
-    .pageTenue .planSide { flex: 0 0 auto; margin-top: 0; padding: 6px 12px; }
+    .pageTenue .planSide { flex: 0 0 auto; margin-top: 6px; padding: 7px 12px; }
     .pageTenue .planSideKicker { display: none; }
-    .pageTenue .planAjoutRepas { flex: 0 0 auto; }
-}
-
-/* Midi et soir côte à côte : deux vraies cartes lisibles plutôt que deux bandeaux écrasés. */
-@media (max-width: 1023px) {
-    .pageTenue .planSlide { padding-bottom: calc(182px + env(safe-area-inset-bottom, 0px)); }
-    .pageTenue .semaineGrid {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-        grid-template-rows: minmax(0, 1fr);
-    }
-    .pageTenue .planSlot { min-width: 0; }
-    .pageTenue .planCardTitle { font-size: 13px; line-height: 1.15; }
-    .pageTenue .planCardMeta { font-size: 10.5px; }
-    .pageTenue .planCardText { padding: 0 10px 10px; }
-    .pageTenue .planCardPills { top: 6px; left: 6px; gap: 4px; flex-wrap: wrap; max-width: calc(100% - 38px); }
-    .pageTenue .planPill { height: 24px; padding: 0 8px; font-size: 10.5px; }
-    .pageTenue .planFait { top: 6px; right: 6px; }
-    .pageTenue .planSide { padding: 6px 9px; }
-    .pageTenue .planSideNone { gap: 1px; }
-    .pageTenue .planSideNoneText { font-size: 11.5px; line-height: 1.2; }
-    .pageTenue .planSideAddLite { font-size: 10.5px; }
-    .pageTenue .planAjoutRepas { align-self: start; }
-}
-
-/* Créneau vide dans la carte étroite : « Choisir » au-dessus, « Surprends-moi » dessous, pleine largeur. */
-@media (max-width: 1023px) {
-    .pageTenue .planEmpty { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px; }
-    .pageTenue .planEmpty .planAdd { flex: 1 1 0; min-height: 0; height: auto; }
-    .pageTenue .planEmpty .planSurprise { flex: 0 0 36px; padding: 0 8px; align-self: stretch; }
-}
-
-/* ── Version retenue : midi AU-DESSUS du soir, et le bilan de la semaine à droite ─────────
-   Deux colonnes : les repas du jour à gauche (empilés, midi puis soir), le prix et la carte
-   « Ce que contient le menu » (viande rouge, blanche, poisson…) à droite, toujours visibles. */
-@media (max-width: 1023px) {
-    .pageTenue {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 168px;
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-    .pageTenue > .planHaut { grid-column: 1 / -1; grid-row: 1; }
-    .pageTenue > .planPager { grid-column: 1; grid-row: 2; }
-    .pageTenue .planPrix {
-        grid-column: 2; grid-row: 2; align-self: start;
-        flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px;
-        padding: 8px 14px 0 0;
-    }
-    .pageTenue:not(:has(.planPrix)) > .planPager { grid-column: 1 / -1; }
-    /* La carte du bilan reprend son dessin d'origine (barres), un peu resserrée. */
-    .pageTenue .planStats {
-        display: flex; flex-direction: column; gap: 5px;
-        max-width: none; padding: 8px 10px;
-    }
-    .pageTenue .planStat { grid-template-columns: 62px minmax(0, 1fr) 12px; gap: 5px; }
-    .pageTenue .planPrixStats { padding-bottom: 0; }
-
-    /* Les deux repas s'empilent : midi, puis soir. */
-    .pageTenue .planSlide { padding: 0 8px calc(182px + env(safe-area-inset-bottom, 0px)) 18px; }
-    .pageTenue .semaineGrid {
-        display: flex; flex-direction: column; gap: 8px;
-        grid-template-columns: none; grid-template-rows: none;
-    }
-    .pageTenue .planCardPills { flex-wrap: nowrap; max-width: none; gap: 3px; }
-    .pageTenue .planPill { padding: 0 6px; font-size: 10px; height: 22px; }
-    .pageTenue .planCardText { padding: 0 8px 8px; }
+    /* Plat seul : la ligne « accompagnement » se réduit à son invitation, sur une ligne. */
     .pageTenue .planSideNoneText { display: none; }
-    .pageTenue .planSide { padding: 5px 9px; }
+    .pageTenue .planSide { padding: 5px 12px; margin-top: 5px; }
+    .pageTenue .planCardTitle { font-size: 15px; }
+    .pageTenue .planCardMeta { font-size: 11px; }
+    .pageTenue .planAjoutRepas { flex: 0 0 auto; }
 }

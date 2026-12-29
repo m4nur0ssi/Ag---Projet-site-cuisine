@@ -1411,7 +1411,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     );
 
     return (
-        <div className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''} ${mode === 'semaine' ? styles.pageTenue : ''}`}>
+        <div className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''} ${mode === 'semaine' && !Object.values(plan[DAYS[index]] || {}).some((sl: any) => sl?.side) ? styles.pageTenue : ''}`}>
             {/* Haut de page fixe (téléphone) : en-tête, onglets et jours restent en place pendant
                 qu'on balaie ; sur grand écran le conteneur s'efface (display: contents). */}
             <div className={styles.planHaut}>
