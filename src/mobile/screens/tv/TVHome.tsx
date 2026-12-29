@@ -480,6 +480,16 @@ function Card({
                         )}
                     </button>
                 )}
+                {/* Trois points : ouvre le même menu que l'appui long, pour qui ne le connaît pas. */}
+                <button
+                    type="button"
+                    className={styles.moreBtn}
+                    onClick={(e) => { e.stopPropagation(); haptic(10); onLongPress(); }}
+                    aria-label="Plus d’actions"
+                    aria-haspopup="menu"
+                >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden><circle cx="5.5" cy="12" r="2.1" /><circle cx="12" cy="12" r="2.1" /><circle cx="18.5" cy="12" r="2.1" /></svg>
+                </button>
             </div>
             {/* Vitrine : le voile et le titre sont FRÈRES du visuel, jamais dedans —
                 c'est la seule façon qu'ils restent devant la vidéo sur Safari. */}
@@ -579,6 +589,16 @@ function CollectionCard({ recipe, subtitle, onOpen, onLongPress, later, onToggle
                         )}
                     </button>
                 )}
+                {/* Trois points : ouvre le même menu que l'appui long, pour qui ne le connaît pas. */}
+                <button
+                    type="button"
+                    className={styles.moreBtn}
+                    onClick={(e) => { e.stopPropagation(); haptic(10); onLongPress(); }}
+                    aria-label="Plus d’actions"
+                    aria-haspopup="menu"
+                >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden><circle cx="5.5" cy="12" r="2.1" /><circle cx="12" cy="12" r="2.1" /><circle cx="18.5" cy="12" r="2.1" /></svg>
+                </button>
             </div>
             {/* Le titre ouvre la fiche — c'est lui qu'on vise pour « voir la recette ». */}
             <button

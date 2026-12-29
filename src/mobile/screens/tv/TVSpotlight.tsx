@@ -46,6 +46,7 @@ import { timingOf, totalMinutes, formatMinutes } from './timing';
 import { matchesTag } from './themes';
 import { estRecettePates } from '@/lib/pates';
 import styles from './tv.module.css';
+import SegmentGlissant from './SegmentGlissant';
 import Tip from '@/components/Tip/Tip';
 import { readCave, drinkWindow, type CaveWine } from '@/lib/cave';
 import { intentionVin, compacterCave, accordLocal } from '@/lib/accordCave';
@@ -276,6 +277,9 @@ const ResultItem = memo(function ResultItem({ recipe, meta, note, onPick }: { re
 export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tagsInitiaux, hint, initialMode, autoVoice, initialQuery, initialIngredients, embedded = false, panneau = false, previewBeforeSelect = false, retainOnSelect = false, suspended = false, fermable = false, entete }: TVSpotlightProps) {
     const [query, setQuery] = useState('');
     const [mode, setMode] = useState<Mode>('recipe');
+    // Recherche de recettes sur téléphone : repliée en une pastille « loupe » (avec « Partager »
+    // à côté, le tout centré) ; elle s'allonge en champ quand on la touche et se replie à la validation.
+    const [champOuvert, setChampOuvert] = useState(false);
     const [ingTags, setIngTags] = useState<string[]>([]);
     const [ingInput, setIngInput] = useState('');
     const [preview, setPreview] = useState<Recipe | null>(null);
@@ -1252,6 +1256,8 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
         </button>
     ) : null);
 
+    const compact = mode === 'recipe' && !embedded;
+    const replie = compact && !champOuvert;
     const nbResultats = mode === 'recipe' ? filteredRecipes.length : mode === 'ingredients' ? ingredientResults.length : aiVisibles.length;
     const compteur = (
         <div className={styles.spResultCount} role="status" aria-live="polite">
@@ -1295,19 +1301,19 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                     >
                     <div className={styles.spModeRow}>
                     {/* Segmented control : mode */}
-                    <div className={styles.spSegment}>
-                        {([['recipe', 'Recette'], ['ingredients', 'Ingrédients'], ['assistant', 'Assistant']] as [Mode, string][]).map(([m, lbl]) => (
-                            <button
-                                key={m}
-                                className={`${styles.spSeg} ${mode === m ? styles.spSegOn : ''}`}
-                                onClick={() => {
-                                    haptic(8);
-                                    setMode(m); setActiveGroup(null); setActiveFilters([]);
-                                    setTimeout(() => inputRef.current?.focus(), 50);
-                                }}
-                            >{lbl}</button>
-                        ))}
-                    </div>
+                    <SegmentGlissant
+                        items={([['recipe', 'Recette'], ['ingredients', 'Ingrédients'], ['assistant', 'Assistant']] as [Mode, string][]).map(([m, lbl]) => ({
+                            key: m,
+                            label: lbl,
+                            active: mode === m,
+                            onSelect: (viaGlisse: boolean) => {
+                                haptic(8);
+                                setMode(m); setActiveGroup(null); setActiveFilters([]);
+                                // Pas de clavier qui surgit pendant qu'on glisse.
+                                if (!viaGlisse) setTimeout(() => inputRef.current?.focus(), 50);
+                            },
+                        }))}
+                    />
                     {/* La croix : la carte de recherche s'ouvre par-dessus un écran
                         (le planificateur, l'accueil) et doit dire comment y revenir.
                         Le geste retour suffisait au bureau, pas au téléphone. */}
@@ -1331,35 +1337,47 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                         rangée du dessus pour que les deux restent alignés). */}
                     {mode === 'recipe' && (
                         <div className={styles.spModeRow}>
-                            <div className={styles.spSegment}>
-                                {(['categorie', 'pays', 'tendances'] as FilterGroup[]).map((g) => (
-                                    <button
-                                        key={g}
-                                        className={`${styles.spSeg} ${activeGroup === g ? styles.spSegOn : ''}`}
-                                        onClick={() => {
-                                            haptic(8);
-                                            // On ne vide PAS les filtres : ils sont cumulatifs entre groupes.
-                                            if (activeGroup === g) setActiveGroup(null);
-                                            else { setActiveGroup(g); setQuery(''); }
-                                        }}
-                                    >{g === 'categorie' ? 'Catégorie' : g === 'pays' ? 'Pays' : 'Tendances'}
-                                        {(() => {
-                                            const n = FILTER_GROUPS[g].filter((f: any) => activeFilters.includes(f.tag)).length;
-                                            return n > 0 ? <span className={styles.spGroupBadge}>{n}</span> : null;
-                                        })()}
-                                    </button>
-                                ))}
-                            </div>
-                            {!embedded && (partageNode(`${styles.spShare} ${styles.spShareCale}`) || <span className={styles.spSegCale} aria-hidden />)}
+                            <SegmentGlissant
+                                items={(['categorie', 'pays', 'tendances'] as FilterGroup[]).map((g) => ({
+                                    key: g,
+                                    active: activeGroup === g,
+                                    label: (
+                                        <>
+                                            {g === 'categorie' ? 'Catégorie' : g === 'pays' ? 'Pays' : 'Tendances'}
+                                            {(() => {
+                                                const n = FILTER_GROUPS[g].filter((f: any) => activeFilters.includes(f.tag)).length;
+                                                return n > 0 ? <span className={styles.spGroupBadge}>{n}</span> : null;
+                                            })()}
+                                        </>
+                                    ),
+                                    onSelect: (viaGlisse: boolean) => {
+                                        haptic(8);
+                                        // On ne vide PAS les filtres : ils sont cumulatifs entre groupes.
+                                        // Au toucher, le même onglet se referme ; en glissant, il reste choisi.
+                                        if (activeGroup === g && !viaGlisse) setActiveGroup(null);
+                                        else if (activeGroup !== g) { setActiveGroup(g); setQuery(''); }
+                                    },
+                                }))}
+                            />
+                            {!embedded && <span className={styles.spSegCale} aria-hidden />}
                         </div>
                     )}
 
                     {/* Recherche et nombre de résultats */}
-                    <div className={styles.spHead}>
-                        <div className={styles.spField}>
+                    <div className={`${styles.spHead} ${compact ? styles.spHeadCompact : ''}`}>
+                        <div
+                            className={`${styles.spField} ${replie ? styles.spFieldReplie : ''}`}
+                            style={compact && !replie ? { width: partageNode('x') ? 'calc(100% - 54px)' : '100%' } : undefined}
+                            {...(replie ? {
+                                role: 'button', tabIndex: 0, 'aria-label': 'Rechercher une recette', 'aria-expanded': false,
+                                onClick: () => { haptic(8); setChampOuvert(true); inputRef.current?.focus(); },
+                                onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setChampOuvert(true); inputRef.current?.focus(); } },
+                            } : {})}
+                        >
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" className={styles.spFieldIcon} aria-hidden>
                                 <path d="M21 21l-4.3-4.3M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
+                            {replie && query.trim() && <span className={styles.spFieldPoint} aria-hidden />}
                             {mode === 'assistant' ? (
                                 <input
                                     ref={attachInput} type="text" className={styles.spInput}
@@ -1373,6 +1391,10 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                                     ref={attachInput} type="text" className={styles.spInput}
                                     placeholder="Rechercher une recette"
                                     value={query} onChange={(e) => setQuery(e.target.value)}
+                                    onFocus={() => { if (compact) setChampOuvert(true); }}
+                                    onBlur={() => { if (compact && !isListening) setChampOuvert(false); }}
+                                    // Valider : le clavier se ferme et la pastille se replie.
+                                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
                                     enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false}
                                 />
                             ) : (
@@ -1423,6 +1445,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                             {(mode === 'assistant' || mode === 'recipe') && (
                                 <button
                                     className={`${styles.spMic} ${isListening ? styles.spMicOn : ''}`}
+                                    onMouseDown={(e) => e.preventDefault()}
                                     onClick={toggleVoice}
                                     aria-label={isListening ? "Couper le micro" : "Dicter ma recherche"}
                                     title={isListening ? "Couper le micro" : "Dicter ma recherche"}
@@ -1435,7 +1458,9 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                             )}
                         </div>
                         {/* Partager la sélection affichée : à côté du compteur, sauf en mode Recette sur téléphone (il passe sous la croix). */}
-                        {!(mode === 'recipe' && !embedded) && partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
+                        {compact
+                            ? partageNode(`${styles.spShare} ${styles.spShareTete}`)
+                            : partageNode(`${styles.spShare} ${styles.spShareGauche}`)}
                     </div>
 
                     {suggestions.length > 0 && (
