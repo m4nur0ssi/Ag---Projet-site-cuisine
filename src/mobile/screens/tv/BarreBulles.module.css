@@ -202,11 +202,3 @@
     .vide .coche path { animation: none; stroke-dashoffset: 0; }
     .eclat { display: none; }
 }
-
-/* Planificateur : quand la barre du menu se replie, ces trois actions y migrent. */
-:global(html[data-barre-replie]) .barre {
-    opacity: 0;
-    transform: translateY(24px);
-    pointer-events: none;
-}
-:global(html[data-barre-replie]) .barre > * { pointer-events: none; }

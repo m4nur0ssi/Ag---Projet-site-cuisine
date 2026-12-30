@@ -134,9 +134,7 @@ export default function BottomNav() {
     const inCave = pathname === '/ma-cave';
     /*
      * Planificateur : barre repliée, la dernière recette cède sa place aux trois actions
-     * du bas de page (Composer, Effacer, Liste de courses). Elles sont masquées de la
-     * page tant que la barre est repliée (voir BarreBulles.module.css) pour ne pas les
-     * voir deux fois.
+     * du bas de page (Composer, Effacer, Liste de courses).  Elles ne sont plus dans la page : seulement ici.
      */
     const inPlanner = pathname === '/tv-planner';
     const [planPlanne, setPlanPlanne] = useState(true);
@@ -348,12 +346,6 @@ export default function BottomNav() {
         window.addEventListener('planner-etat', onEtat);
         return () => window.removeEventListener('planner-etat', onEtat);
     }, []);
-    useEffect(() => {
-        const racine = document.documentElement;
-        if (replie && inPlanner) racine.setAttribute('data-barre-replie', '1');
-        else racine.removeAttribute('data-barre-replie');
-        return () => racine.removeAttribute('data-barre-replie');
-    }, [replie, inPlanner]);
 
     useEffect(() => {
         setMounted(true);
