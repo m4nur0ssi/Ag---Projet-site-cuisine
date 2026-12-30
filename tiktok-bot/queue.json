@@ -1,19 +1,5 @@
 {
-  "queue": [
-    {
-      "videoUrl": "https://vm.tiktok.com/YG7w4572Y/",
-      "country": "Accompagnements",
-      "timestamp": "2026-12-30T14:12:55.756Z",
-      "essais": 2,
-      "derniereRaison": "quota IA épuisé",
-      "derniereTentative": "2026-12-30T16:00:51.196Z"
-    },
-    {
-      "videoUrl": "https://vm.tiktok.com/YG7wKfxan/",
-      "country": "Accompagnements",
-      "timestamp": "2026-12-30T16:20:20.108Z"
-    }
-  ],
+  "queue": [],
   "echecs": [
     {
       "videoUrl": "https://vm.tiktok.com/ZGd4HNC3C/",
