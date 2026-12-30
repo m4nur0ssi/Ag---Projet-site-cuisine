@@ -366,6 +366,14 @@ export default function BottomNav() {
             const delta = y - derniereY;
             derniereY = y;
             if (y <= 80) { coteHaut = coteBas = 0; setIsMiniMode(false); return; }
+            /*
+             * Tout en bas de page : barre complète, toujours. Sur iPhone, arrivé au bout la page
+             * « rebondit » : la position REMONTE de quelques pixels, ce qui passait pour un geste
+             * vers le haut et repliait la barre (avec ses trois boutons dans le planificateur) alors
+             * qu'on venait de descendre. La barre ne se replie qu'au milieu de la page.
+             */
+            const maxY = document.documentElement.scrollHeight - window.innerHeight;
+            if (y >= maxY - 60) { coteHaut = coteBas = 0; setIsMiniMode(false); return; }
             if (delta < 0) {
                 coteBas = 0;
                 coteHaut += -delta;

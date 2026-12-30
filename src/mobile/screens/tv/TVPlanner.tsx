@@ -1596,7 +1596,13 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         if (!pager || window.innerWidth >= 1024) return;
         const jour = pager.children[index] as HTMLElement | undefined;
         if (!jour) return;
-        const ajuster = () => { pager.style.height = `${jour.offsetHeight}px`; };
+        const ajuster = () => {
+            pager.style.height = `${jour.offsetHeight}px`;
+            // La page raccourcit : on ramène NOUS-MÊMES la position dans les limites, au lieu de
+            // laisser le navigateur la plafonner plus tard (la barre du bas se décalait sur iPhone).
+            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            if (window.scrollY > maxY) window.scrollTo(0, maxY);
+        };
         ajuster();
         const veille = new ResizeObserver(ajuster);
         veille.observe(jour);

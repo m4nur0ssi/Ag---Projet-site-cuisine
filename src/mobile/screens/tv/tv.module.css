@@ -7973,4 +7973,6 @@
     .pagePlanner .planSlide .semaineGrid .planSideCard { height: var(--carte-h); aspect-ratio: auto; }
     .pagePlanner .planSlide .semaineGrid .planSide { margin-top: 0; }
     .pagePlanner .planSlide .semaineGrid .planSlotHead { margin-bottom: -2px; }
+    /* Midi vide : la rangée « Ajouter le repas du midi » ne doit pas coller au titre du jour. */
+    .pagePlanner .planSlide .semaineGrid > .planAjoutLigne:first-child { margin-top: 14px; }
 }
