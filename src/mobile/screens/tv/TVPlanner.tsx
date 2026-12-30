@@ -567,10 +567,17 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         // « Semaine / Menu spécial », comme à l'arrivée — même si on avait défilé dans le jour d'avant.
         let jourPose = Math.round(el.scrollLeft / largeurPage(el));
         let repos = 0;
+        let doigtPose = false;
         const poseJour = () => {
             const L = largeurPage(el);
             const f = el.scrollLeft / L;
-            if (Math.abs(f - Math.round(f)) > 0.02) return;   // encore en mouvement
+            if (doigtPose) return;
+            const ecart = Math.abs(f - Math.round(f));
+            if (ecart > 0.004) {
+                // Arrêté entre deux jours (le défilement a été interrompu) : on recentre le jour le plus proche.
+                el.scrollTo({ left: Math.round(f) * L, behavior: 'smooth' });
+                return;
+            }
             const j = Math.round(f);
             if (j === jourPose) return;
             jourPose = j;
@@ -591,20 +598,29 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
          * vers la droite → dimanche. Le défilement natif butte aux extrémités : on saute d'un coup à
          * l'autre bout, avec un fondu qui rentre du bon côté.
          */
-        let dep: { x: number; y: number; debut: number } | null = null;
+        let dep: { x: number; y: number; debut: number; dx: number; dy: number } | null = null;
         const touchDebut = (e: TouchEvent) => {
             const t = e.touches[0];
-            dep = { x: t.clientX, y: t.clientY, debut: Math.round(el.scrollLeft / largeurPage(el)) };
+            doigtPose = true;
+            dep = { x: t.clientX, y: t.clientY, debut: Math.round(el.scrollLeft / largeurPage(el)), dx: 0, dy: 0 };
         };
-        const touchFin = (e: TouchEvent) => {
+        const touchBouge = (e: TouchEvent) => {
+            if (!dep) return;
+            const t = e.touches[0];
+            dep.dx = t.clientX - dep.x;
+            dep.dy = t.clientY - dep.y;
+        };
+        // Sur iPhone le navigateur reprend parfois la main (touchcancel) : on se fie au dernier point suivi.
+        const touchFin = () => {
+            doigtPose = false;
+            clearTimeout(repos);
+            repos = window.setTimeout(poseJour, 120);
             const d = dep; dep = null;
             if (!d) return;
-            const t = e.changedTouches[0];
-            const dx = t.clientX - d.x;
-            const dy = t.clientY - d.y;
+            const { dx, dy } = d;
             const L = largeurPage(el);
             const dernier = DAYS.length - 1;
-            if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
             const maintenant = Math.round(el.scrollLeft / L);
             let vers = -1;
             if (d.debut === dernier && maintenant === dernier && dx < 0) vers = 0;
@@ -620,10 +636,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             );
         };
         el.addEventListener('touchstart', touchDebut, { passive: true });
+        el.addEventListener('touchmove', touchBouge, { passive: true });
         el.addEventListener('touchend', touchFin, { passive: true });
+        el.addEventListener('touchcancel', touchFin, { passive: true });
         return () => {
             el.removeEventListener('touchstart', touchDebut);
+            el.removeEventListener('touchmove', touchBouge);
             el.removeEventListener('touchend', touchFin);
+            el.removeEventListener('touchcancel', touchFin);
             el.removeEventListener('scroll', onScroll);
             if (raf) cancelAnimationFrame(raf);
             clearTimeout(repos);
