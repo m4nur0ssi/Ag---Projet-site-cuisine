@@ -1347,19 +1347,22 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                         {/* Les actions sont des pastilles SUR la photo, comme celles de
                             l'accompagnement — plus une rangée de liens au-dessus. */}
                         <div className={styles.planCardPills}>
-                            <button className={styles.planPill} onClick={() => { haptic(8); prendreEnMain(slot, undefined, true); }}>
-                                Copier
+                            <button className={styles.planPill} aria-label="Copier" title="Copier" onClick={() => { haptic(8); prendreEnMain(slot, undefined, true); }}>
+                                <IconePastille nom="copier" />
                             </button>
                             {enMain && creneauAccepte(enMain, day, meal) && (
-                                <button className={`${styles.planPill} ${styles.planPillPoser}`} onClick={() => poserEnMain(day, meal)}>
-                                    Coller
+                                <button className={`${styles.planPill} ${styles.planPillPoser}`} aria-label="Coller" title="Coller" onClick={() => poserEnMain(day, meal)}>
+                                    <IconePastille nom="coller" />
                                 </button>
                             )}
-                            <button className={styles.planPill} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}>
-                                Changer
+                            <button className={styles.planPill} aria-label="Changer" title="Changer" onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal }); }}>
+                                <IconePastille nom="changer" />
                             </button>
-                            <button className={`${styles.planPill} ${styles.planPillDanger}`} onClick={() => { haptic(10); sideable ? retirerPlat(day, meal) : setSlot(day, meal, null); }}>
-                                Retirer
+                            <button className={`${styles.planPill} ${styles.planPillSurprise}`} aria-label="Surprends-moi" title="Surprends-moi" onClick={() => surprise(day, meal, surprend || accepts, !!sideable)}>
+                                <IconePastille nom="surprise" />
+                            </button>
+                            <button className={`${styles.planPill} ${styles.planPillDanger}`} aria-label="Retirer" title="Retirer" onClick={() => { haptic(10); sideable ? retirerPlat(day, meal) : setSlot(day, meal, null); }}>
+                                <IconePastille nom="retirer" />
                             </button>
                         </div>
                         </div>
@@ -1406,14 +1409,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                         </button>
                                         {/* Mêmes pastilles, au même endroit que sur la carte du plat. */}
                                         <div className={styles.planCardPills}>
-                                            <button className={styles.planPill} onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal, side: true }); }}>
-                                                Changer
+                                            <button className={styles.planPill} aria-label="Changer" title="Changer" onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal, side: true }); }}>
+                                                <IconePastille nom="changer" />
                                             </button>
-                                            <button className={`${styles.planPill} ${styles.planPillDanger}`} onClick={() => { haptic(10); setSide(day, meal, null); }}>
-                                                Retirer
+                                            <button className={`${styles.planPill} ${styles.planPillSurprise}`} aria-label="Surprends-moi" title="Surprends-moi" onClick={() => surpriseSide(day, meal)}>
+                                                <IconePastille nom="surprise" />
                                             </button>
-                                            <button className={styles.planPill} onClick={() => surpriseSide(day, meal)}>
-                                                Surprends-moi
+                                            <button className={`${styles.planPill} ${styles.planPillDanger}`} aria-label="Retirer" title="Retirer" onClick={() => { haptic(10); setSide(day, meal, null); }}>
+                                                <IconePastille nom="retirer" />
                                             </button>
                                         </div>
                                     </>
@@ -2178,4 +2181,22 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             <TVToast />
         </div>
     );
+}
+
+
+/** Icônes des pastilles posées sur les photos du planificateur (trait arrondi, comme le reste du site). */
+function IconePastille({ nom }: { nom: 'copier' | 'coller' | 'changer' | 'surprise' | 'retirer' }) {
+    const props = { viewBox: '0 0 24 24', width: 17, height: 17, fill: 'none', stroke: 'currentColor', strokeWidth: 2.1, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
+    switch (nom) {
+        case 'copier':
+            return <svg {...props}><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" /></svg>;
+        case 'coller':
+            return <svg {...props}><rect x="6" y="5" width="12" height="16" rx="2.5" /><path d="M9.5 5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1" /></svg>;
+        case 'changer':
+            return <svg {...props}><path d="M17 4l3 3-3 3M20 7H8a4 4 0 0 0-4 4M7 20l-3-3 3-3M4 17h12a4 4 0 0 0 4-4" /></svg>;
+        case 'surprise':
+            return <svg {...props}><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="8.8" cy="8.8" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="15.2" cy="15.2" r="1" fill="currentColor" stroke="none" /></svg>;
+        case 'retirer':
+            return <svg {...props}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>;
+    }
 }
