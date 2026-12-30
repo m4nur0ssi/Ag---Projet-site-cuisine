@@ -2,11 +2,49 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 30/12/2026 14:40:29
- * Total: 1010 recettes
+ * Dernière mise à jour: 30/12/2026 16:36:05
+ * Total: 1011 recettes
  */
-export const exportSyncId = "1798641629396";
+export const exportSyncId = "1798648565373";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8693",
+        "title": "Les meilleures frites du monde croustillantes et fondantes",
+        "description": "Découvrez la méthode en trois cuissons dans de la graisse de bœuf pour obtenir des frites parfaitement dorées, croustillantes à l'extérieur et fondantes à l'intérieur.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7567443397934337302\" data-video-id=\"7567443397934337302\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7567443397934337302\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             Pommes de terre de Bretagne (variété Agatha)"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             Graisse de bœuf"
+            }
+        ],
+        "steps": [
+            "Taillez les pommes de terre en bâtonnets de 12 mm sur 12 mm pour obtenir une épaisseur généreuse.",
+            "Plongez les frites une première fois à 140 °C dans de la graisse de bœuf pendant 6 minutes pour assurer le fondant.",
+            "Laissez reposer les frites pendant 30 minutes minimum.",
+            "Procédez à une deuxième cuisson à 190 °C, toujours dans la graisse de bœuf, pour former la croûte croustillante.",
+            "Laissez redescendez légèrement la température des frites.",
+            "Effectuez une troisième et dernière cuisson à 190 °C pour une croustillance ultime."
+        ],
+        "tags": [
+            "Accompagnements",
+            "France",
+            "Pas cher"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8691",
         "title": "Riz blanc cuit à la vapeur",
