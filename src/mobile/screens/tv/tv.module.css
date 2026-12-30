@@ -7830,18 +7830,24 @@
    l'accueil, au lieu du noir plat. Lueur dorée en haut, plus douce en bas, teinte chaude partout. */
 .page.pageCourses {
     --tv-bg: #2a1d09;
-    background: var(--tv-or-page);
-    background-attachment: fixed;
+    background: transparent;
 }
 
-/* Le fond doré, d'un bout à l'autre de la page : des paliers verticaux (pas des halos de quelques
-   centaines de pixels) pour que le jaune se voie en haut, au milieu ET tout en bas, quelle que soit
-   la longueur de la page et même quand le navigateur ignore `background-attachment: fixed`. */
-.page {
-    --tv-or-page:
+/* Le fond doré, d'un bout à l'autre de l'écran, d'UN SEUL tenant : il est posé sur le corps de page
+   (donc sur toute la fenêtre, zones de sécurité du haut et du bas comprises), fixe, et les pages le
+   laissent voir. Posé sur la page seule, il s'arrêtait au-dessus de la marge de sécurité du bas : une
+   bande plus sombre, comme un trait, apparaissait sous la barre du menu. */
+:global(body):has(.pagePlanner:not(.embedded)),
+:global(body):has(.pageCourses) {
+    background:
         radial-gradient(120% 34% at 50% 0%, rgba(255, 205, 80, 0.42), transparent 100%),
         radial-gradient(120% 34% at 50% 100%, rgba(255, 195, 70, 0.38), transparent 100%),
-        linear-gradient(180deg, #5c4212 0%, #4a350f 32%, #44320e 62%, #58400f 100%);
+        linear-gradient(180deg, #5c4212 0%, #4a350f 32%, #44320e 62%, #58400f 100%) fixed;
+    background-color: #4a350f;
+}
+:global(html):has(.pagePlanner:not(.embedded)),
+:global(html):has(.pageCourses) {
+    background: #4a350f;
 }
 .page.pagePlanner,
 .page.pageCourses {
@@ -7850,8 +7856,7 @@
 }
 .page.pagePlanner {
     --tv-bg: #2a1d09;
-    background: var(--tv-or-page);
-    background-attachment: fixed;
+    background: transparent;
 }
 /* Les voiles de la page du planificateur restent légers : ils ne doivent plus la noircir. */
 .pagePlanner::before { opacity: 0.12; }
@@ -7879,8 +7884,9 @@
     .pagePlanner .planDays .planDay { pointer-events: auto; }
     .pagePlanner .planDays[data-colle="1"] {
         pointer-events: auto;
-        background: rgba(58, 41, 13, 0.94);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-        backdrop-filter: blur(18px) saturate(140%);
+        /* Même teinte que le fond (translucide, flou) : plus de bandeau plus sombre en haut. */
+        background: rgba(98, 71, 20, 0.52);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
     }
 }
