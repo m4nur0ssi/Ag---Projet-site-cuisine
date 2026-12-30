@@ -886,11 +886,8 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         };
         let cible = -1;        // où la page était calée la dernière fois
         const poser = (h: number) => {
-            const page = document.querySelector<HTMLElement>('[data-plan-page]');
-            // Page trop courte (peu de repas) : on la rallonge pour que la cible soit atteignable.
-            if (page && document.documentElement.scrollHeight < h + window.innerHeight) {
-                page.style.minHeight = `${h + window.innerHeight}px`;
-            }
+            // Page courte : on ne la rallonge PAS. On ne doit jamais pouvoir défiler plus bas
+            // que la dernière carte ; le navigateur plafonne tout seul la position.
             window.scrollTo(0, h);
             cible = h;
         };
@@ -915,10 +912,6 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             if (!vaSoir || !soir || !jours) return;
             const cibleSoir = Math.round(soir.getBoundingClientRect().top + window.scrollY - jours.offsetHeight - 8);
             if (cibleSoir <= h) return;
-            const page = document.querySelector<HTMLElement>('[data-plan-page]');
-            if (page && document.documentElement.scrollHeight < cibleSoir + window.innerHeight) {
-                page.style.minHeight = `${cibleSoir + window.innerHeight}px`;
-            }
             window.scrollTo(0, cibleSoir);
         };
         const aller = () => {
@@ -1531,6 +1524,23 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     // Desktop : choisir une recette se fait EN PLACE dans le panneau, comme la
     // page Recherche (barre latérale à gauche), pas en calque plein écran.
     // La croix en haut à droite ramène au planificateur.
+    /*
+     * Téléphone : le pager prend la hauteur du jour AFFICHÉ, pas celle du jour le plus
+     * rempli de la semaine. Sinon un lundi à deux cartes se défilait sur la hauteur d'un
+     * mercredi à quatre, avec du vide sous la dernière carte.
+     */
+    useEffect(() => {
+        const pager = pagerRef.current;
+        if (!pager || window.innerWidth >= 1024) return;
+        const jour = pager.children[index] as HTMLElement | undefined;
+        if (!jour) return;
+        const ajuster = () => { pager.style.height = `${jour.offsetHeight}px`; };
+        ajuster();
+        const veille = new ResizeObserver(ajuster);
+        veille.observe(jour);
+        return () => { veille.disconnect(); pager.style.height = ''; };
+    }, [index, mode]);
+
     if (embedded && picker) {
         const quoi = picker.side ? 'un accompagnement' : picker.meal === 'Plat' ? 'un plat' : 'une recette';
         return (

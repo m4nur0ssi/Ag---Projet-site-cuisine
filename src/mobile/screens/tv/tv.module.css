@@ -2517,6 +2517,12 @@
     scrollbar-width: none;
 }
 .planPager::-webkit-scrollbar { display: none; }
+/* Téléphone : chaque jour garde SA hauteur (les jours ne s'étirent plus à celle du plus
+   rempli) et le pager épouse le jour affiché (voir TVPlanner.tsx) : on ne défile jamais
+   plus bas que la dernière carte. */
+@media (max-width: 1023.98px) {
+    .planPager { align-items: flex-start; overflow-y: hidden; }
+}
 
 /* ── « Mes recettes » : panier d'ingrédients choisis à la main ───────────── */
 .cartList { display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; }
@@ -2557,7 +2563,9 @@
     width: 100%;
     scroll-snap-align: center;
     scroll-snap-stop: always;
-    padding: 0 18px calc(190px + env(safe-area-inset-bottom, 0px));
+    /* Plus de barre de boutons flottante : on ne réserve que la place de la barre du menu
+       (72 px) et un peu d'air. La dernière carte finit juste au-dessus d'elle, sans vide. */
+    padding: 0 18px calc(92px + env(safe-area-inset-bottom, 0px) * 0.25);
 }
 
 .planDayTitle {
