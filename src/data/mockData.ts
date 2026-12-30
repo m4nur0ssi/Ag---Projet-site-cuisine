@@ -2,11 +2,83 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 30/12/2026 16:52:32
- * Total: 1011 recettes
+ * Dernière mise à jour: 30/12/2026 17:57:43
+ * Total: 1012 recettes
  */
-export const exportSyncId = "1798649552531";
+export const exportSyncId = "1798653463979";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8697",
+        "title": "Briks croustillantes à la viande hachée et pomme de terre",
+        "description": "De délicieuses briks croustillantes farcies de pommes de terre fondantes, de viande hachée épicée et de Vache qui rit, parfaites à tremper dans de la harissa.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7577076090196266262\" data-video-id=\"7577076090196266262\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7577076090196266262\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             4 pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             300 g de viande hachée"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 cuillère à café de poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             2 cuillères à café de paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5 portions de Vache qui rit"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Feuilles de brik"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile pour la cuisson"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Harissa et citron pour servir"
+            }
+        ],
+        "steps": [
+            "Épluchez les pommes de terre et découpez-les en morceaux. Faites-les cuire dans de l'eau bouillante pendant environ 20 minutes jusqu'à ce qu'elles soient bien fondantes.",
+            "Pendant ce temps, émincez l'oignon et faites-le suer dans un filet d'huile d'olive jusqu'à ce qu'il devienne transparent.",
+            "Ajoutez la viande hachée, puis assaisonnez avec le sel, le poivre et le paprika. Veillez à ne pas trop cuire la viande pour garder une farce moelleuse.",
+            "Écrasez les pommes de terre cuites en purée, ajoutez la viande hachée préparée ainsi que les portions de Vache qui rit, puis rectifiez l'assaisonnement en sel et poivre.",
+            "Découpez les feuilles de brik en deux et pliez-les en bandes dans la longueur. Déposez un peu de farce à l'extrémité et pliez en triangles (ou en forme de cigares).",
+            "Faites frire les briks dans un bain d'huile chaude jusqu'à ce qu'elles soient bien dorées des deux côtés.",
+            "Servez chaud avec un peu de jus de citron et de la harissa."
+        ],
+        "tags": [
+            "épicé",
+            "Orient",
+            "Pas cher",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8695",
         "title": "Frites maison à la double cuisson",
