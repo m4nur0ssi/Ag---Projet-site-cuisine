@@ -201,7 +201,7 @@ export const mockRecipes: Recipe[] = [
             "Garnissez avec un peu de miel et des noix concassées sur le dessus avant de servir."
         ],
         "tags": [
-            "France",
+            "Orient",
             "Pas cher",
             "Plats",
             "Végé"
@@ -212,7 +212,7 @@ export const mockRecipes: Recipe[] = [
     },
     {
         "id": "8699",
-        "title": "Samoussas à la viande hachée et au Kiri",
+        "title": "Briks à la viande hachée et au Kiri",
         "description": "Une recette croustillante et économique de samoussas garnis d'une farce savoureuse à la viande hachée et de fromage Kiri fondant.",
         "image": "/recipes-ia/8699-carte.webp",
         "category": "plats",

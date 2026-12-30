@@ -191,6 +191,13 @@ const PORTUGAL_MARKERS = [
  */
 function normalizeCountryTags(tags, title) {
     const t = (title || '').toLowerCase();
+    // Briks / bricks : plat du Moyen-Orient (pays « Orient » sur le site). Un tag « France »
+    // posé à tort sur WordPress est retiré.
+    if (/\bbri(?:c)?ks?\b/.test(t)) {
+        const out = (tags || []).filter(x => !['france', 'espagne'].includes(String(x).toLowerCase()));
+        if (!out.some(x => String(x).toLowerCase() === 'orient')) out.push('Orient');
+        return out;
+    }
     if (!PORTUGAL_MARKERS.some(m => t.includes(m))) return tags;
     let out = (tags || []).filter(x => String(x).toLowerCase() !== 'espagne');
     if (!out.some(x => String(x).toLowerCase() === 'portugal')) out.push('Portugal');
@@ -393,7 +400,7 @@ function extractRecipeData(post) {
         ingredients: ingredients.length > 0 ? ingredients : [{ quantity: "", name: "Ingrédients détaillés dans la vidéo" }],
         steps: steps.length > 0 ? steps : ["Suivre les instructions détaillées dans la vidéo"],
         tags: (() => {
-            const base = normalizeCountryTags(post._embedded?.['wp:term']?.[1]?.map(tag => tag.name) || [], decodeHtmlEntities(post.title.rendered));
+            const base = normalizeCountryTags(post._embedded?.['wp:term']?.[1]?.map(tag => tag.name) || [], TITRES_FORCES[String(post.id)] || decodeHtmlEntities(post.title.rendered));
             const info = post.categories?.includes(WP_RESTAURANT_CAT) ? RESTAURANTS_INFO[String(post.id)] : null;
             if (info?.subType) { const t = `resto-${info.subType}`; if (!base.includes(t)) base.push(t); }
             // Recette de pâtes → toujours aussi dans le thème "Pâtes" (en plus de sa
