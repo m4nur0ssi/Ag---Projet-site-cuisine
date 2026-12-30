@@ -2,10 +2,10 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 30/12/2026 14:26:18
+ * Dernière mise à jour: 30/12/2026 14:40:29
  * Total: 1010 recettes
  */
-export const exportSyncId = "1798640778003";
+export const exportSyncId = "1798641629396";
 export const mockRecipes: Recipe[] = [
     {
         "id": "8691",
