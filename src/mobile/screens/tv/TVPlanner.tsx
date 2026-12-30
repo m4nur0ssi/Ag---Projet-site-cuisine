@@ -843,6 +843,35 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
      * Une seule fois à l'arrivée sur la page : on ne reprend jamais la main sur le
      * doigt de l'utilisateur ensuite.
      */
+    /*
+     * Barre des jours : transparente tant qu'elle est à sa place (le dégradé de la page passe
+     * dessous, sans coupure), opaque seulement une fois collée en haut (rien ne doit passer
+     * derrière). Le CSS lit `data-colle`.
+     */
+    useEffect(() => {
+        if (embedded || mode !== 'semaine') return;
+        let raf = 0;
+        const maj = () => {
+            raf = 0;
+            const sentinelle = document.querySelector<HTMLElement>('[data-plan-sentinelle]');
+            const jours = document.querySelector<HTMLElement>('[data-plan-jours]');
+            if (!sentinelle || !jours) return;
+            const colle = sentinelle.getBoundingClientRect().top <= 0.5;
+            if (jours.dataset.colle !== (colle ? '1' : '0')) jours.dataset.colle = colle ? '1' : '0';
+        };
+        const planifier = () => { if (!raf) raf = requestAnimationFrame(maj); };
+        maj();
+        const iv = window.setInterval(maj, 250);   // filet : l'en-tête peut changer de taille sans défilement
+        window.addEventListener('scroll', planifier, { passive: true });
+        window.addEventListener('resize', planifier);
+        return () => {
+            if (raf) cancelAnimationFrame(raf);
+            clearInterval(iv);
+            window.removeEventListener('scroll', planifier);
+            window.removeEventListener('resize', planifier);
+        };
+    }, [embedded, mode]);
+
     const ouvertureFaite = useRef(false);
     useEffect(() => {
         if (embedded || mode !== 'semaine') return;

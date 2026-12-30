@@ -7828,3 +7828,20 @@
         #17110a;
     background-attachment: fixed;
 }
+
+/* Téléphone : la barre des jours n'est plus un bandeau à part. À sa place elle est transparente (le
+   dégradé de la page continue dessous, sans coupure ni liseré) ; collée en haut elle devient opaque
+   avec les mêmes halos que la page (lueur du haut, ombre des côtés), pour que rien ne passe derrière
+   sans qu'on voie une limite. `data-colle` est posé par TVPlanner. */
+@media (max-width: 700px) {
+    .pagePlanner .planDays {
+        background: transparent;
+        border-bottom: 0;
+    }
+    .pagePlanner .planDays[data-colle="1"] {
+        background:
+            linear-gradient(180deg, rgba(255, 219, 168, 0.10) 0, rgba(255, 219, 168, 0) 220px),
+            linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.22) 100%),
+            #0c0a08;
+    }
+}
