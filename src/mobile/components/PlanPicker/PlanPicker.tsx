@@ -444,6 +444,18 @@ export default function PlanPicker({ recipe: recette, open, onClose, ouvrirPlani
                                     else prendreEnMain(recipe);
                                     window.dispatchEvent(new Event(FERMER_FICHE));
                                     if (ouvrirPlanificateur) { onClose(); ouvrirPlanificateur(); }
+                                    else if (window.location.pathname.startsWith('/tv-planner')) {
+                                        /*
+                                         * Déjà dans le planificateur : la fiche a été ouverte DEPUIS
+                                         * lui, par son propre hôte, qui n'écoute pas `FERMER_FICHE`.
+                                         * `router.push` vers la page courante ne fait rien : le
+                                         * bouton paraissait mort. On referme le volet ET la fiche
+                                         * (`magic-close-sheet`, que toute fiche écoute) : la semaine,
+                                         * déjà derrière, apparaît.
+                                         */
+                                        onClose();
+                                        window.dispatchEvent(new Event('magic-close-sheet'));
+                                    }
                                     else router.push('/tv-planner');
                                 }}
                             >
