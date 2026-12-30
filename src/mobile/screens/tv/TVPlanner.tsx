@@ -1793,7 +1793,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             ) : mode === 'semaine' ? (
                 <>
                     {/* Repère sans hauteur : la place NATURELLE de la barre des jours, même quand elle est collée en haut. */}
-                    <div data-plan-sentinelle aria-hidden style={{ height: 0, margin: 0, padding: 0, pointerEvents: 'none' }} />
+                    <div data-plan-sentinelle aria-hidden className={styles.planSentinelle} />
                     {/* Barre des jours : repère fixe pendant qu'on balaie. */}
                     <div className={styles.planDays} data-plan-jours>
                         {DAYS.map((d, i) => (

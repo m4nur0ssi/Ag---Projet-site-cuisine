@@ -2470,6 +2470,9 @@
 }
 .planDays::-webkit-scrollbar { display: none; }
 
+/* Repère sans hauteur de la place naturelle de la barre des jours. */
+.planSentinelle { height: 0; margin: 0; padding: 0; pointer-events: none; }
+
 .planDay {
     position: relative;
     flex: 1 0 auto;
@@ -7834,11 +7837,19 @@
    avec les mêmes halos que la page (lueur du haut, ombre des côtés), pour que rien ne passe derrière
    sans qu'on voie une limite. `data-colle` est posé par TVPlanner. */
 @media (max-width: 700px) {
+    /* La réserve de l'encoche (padding-top de la barre) ne sert qu'une fois collée. À sa place, elle
+       creusait un grand vide sous « Semaine / Menu spécial » : on remonte le repère, et la barre avec
+       lui, d'autant. Les deux restent alignés, le calage à l'ouverture et `data-colle` sont inchangés. */
+    .pagePlanner .planSentinelle { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
     .pagePlanner .planDays {
         background: transparent;
         border-bottom: 0;
+        /* Sa réserve transparente passe sur les onglets : elle doit laisser passer le doigt. */
+        pointer-events: none;
     }
+    .pagePlanner .planDays .planDay { pointer-events: auto; }
     .pagePlanner .planDays[data-colle="1"] {
+        pointer-events: auto;
         background:
             linear-gradient(180deg, rgba(255, 219, 168, 0.10) 0, rgba(255, 219, 168, 0) 220px),
             linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.22) 100%),
