@@ -556,6 +556,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 n.style.transform = `scale(${(1 - t * 0.06).toFixed(4)})`;
                 n.style.transformOrigin = 'center top';
             });
+            // Pendant le glissement, le pager prend la hauteur du plus haut des DEUX jours visibles :
+            // sinon le jour qui arrive, plus long que l'autre, était coupé net (une carte à moitié).
+            const f = el.scrollLeft / L;
+            const bas = el.children[Math.max(0, Math.floor(f + 0.001))] as HTMLElement | undefined;
+            const haut = el.children[Math.min(el.children.length - 1, Math.ceil(f - 0.001))] as HTMLElement | undefined;
+            if (telephone && bas && haut) el.style.height = `${Math.max(bas.offsetHeight, haut.offsetHeight)}px`;
         };
         const onScroll = () => {
             const i = Math.min(DAYS.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
@@ -1593,28 +1599,41 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     }, [index, mode, plan, embedded]);
 
     /*
-     * Téléphone : la page se pose soit tout en haut (en-tête, prix, bilan), soit calée sur
-     * « Semaine / Menu spécial » — jamais entre les deux, où l'on ne voyait que le bas des tuiles
-     * de l'en-tête. L'aimantation est « de proximité » : elle ne touche pas au défilement dans les
-     * repas, plus bas.
+     * Téléphone : quand le doigt s'arrête dans l'en-tête (entre le haut de page et « Semaine / Menu
+     * spécial »), la page glisse doucement vers l'un des deux — plus de bas de tuiles à moitié
+     * visible. Ce n'est PAS de l'aimantation CSS : elle retenait le défilement et obligeait à
+     * insister. Ici on ne fait rien tant que le doigt bouge, ni plus bas dans les repas.
      */
     useEffect(() => {
         if (embedded || mode !== 'semaine' || !window.matchMedia('(max-width: 700px)').matches) return;
-        const racine = document.documentElement;
-        racine.style.scrollSnapType = 'y proximity';
-        const entete = document.querySelector<HTMLElement>('[data-plan-page] > header');
-        const modes = document.querySelector<HTMLElement>('[data-plan-modes]');
-        if (entete) entete.style.scrollSnapAlign = 'start';
-        if (modes) {
-            modes.style.scrollSnapAlign = 'start';
-            modes.style.scrollMarginTop = `${8 + zoneHaute()}px`;
-        }
-        return () => {
-            racine.style.scrollSnapType = '';
-            if (entete) entete.style.scrollSnapAlign = '';
-            if (modes) { modes.style.scrollSnapAlign = ''; modes.style.scrollMarginTop = ''; }
+        let doigt = false;
+        let minuteur = 0;
+        const calage = () => {
+            const m = document.querySelector<HTMLElement>('[data-plan-modes]');
+            return m ? Math.max(0, Math.round(m.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute())) : null;
         };
-    }, [embedded, mode, plan]);
+        const poser = () => {
+            if (doigt) return;
+            const c = calage();
+            const y = window.scrollY;
+            if (c === null || y < 2 || y > c - 4) return;
+            window.scrollTo({ top: y < c / 2 ? 0 : c, behavior: 'smooth' });
+        };
+        const onScroll = () => { clearTimeout(minuteur); minuteur = window.setTimeout(poser, 160); };
+        const debut = () => { doigt = true; clearTimeout(minuteur); };
+        const fin = () => { doigt = false; clearTimeout(minuteur); minuteur = window.setTimeout(poser, 160); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('touchstart', debut, { passive: true });
+        window.addEventListener('touchend', fin, { passive: true });
+        window.addEventListener('touchcancel', fin, { passive: true });
+        return () => {
+            clearTimeout(minuteur);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('touchstart', debut);
+            window.removeEventListener('touchend', fin);
+            window.removeEventListener('touchcancel', fin);
+        };
+    }, [embedded, mode]);
 
     /*
      * Téléphone : le pager prend la hauteur du jour AFFICHÉ, pas celle du jour le plus
@@ -1627,9 +1646,26 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const jour = pager.children[index] as HTMLElement | undefined;
         if (!jour) return;
         const ajuster = () => {
-            pager.style.height = `${jour.offsetHeight}px`;
-            // La page raccourcit : on ramène NOUS-MÊMES la position dans les limites, au lieu de
-            // laisser le navigateur la plafonner plus tard (la barre du bas se décalait sur iPhone).
+            // En plein glissement (deux jours à moitié visibles) on garde la hauteur du plus haut des
+            // deux : changer d'index à mi-course raccourcissait le cadre et coupait la carte qui arrive.
+            const L = largeurPage(pager);
+            const f = pager.scrollLeft / L;
+            const enGlisse = Math.abs(f - Math.round(f)) > 0.004;
+            if (enGlisse) {
+                const a = pager.children[Math.floor(f)] as HTMLElement | undefined;
+                const b = pager.children[Math.ceil(f)] as HTMLElement | undefined;
+                if (a && b) pager.style.height = `${Math.max(a.offsetHeight, b.offsetHeight)}px`;
+                return;
+            }
+            pager.style.height = `${(pager.children[Math.round(f)] as HTMLElement | undefined)?.offsetHeight ?? jour.offsetHeight}px`;
+            // La page est toujours assez haute pour être calée sur « Semaine / Menu spécial » : sur un
+            // jour court, le navigateur ne ramène plus la position tout en haut à l'arrivée du jour.
+            const m = document.querySelector<HTMLElement>('[data-plan-modes]');
+            const page = document.querySelector<HTMLElement>('[data-plan-page]');
+            if (m && page) {
+                const calage = Math.max(0, m.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute());
+                page.style.minHeight = `${Math.ceil(calage + window.innerHeight)}px`;
+            }
             const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             if (window.scrollY > maxY) window.scrollTo(0, maxY);
         };
