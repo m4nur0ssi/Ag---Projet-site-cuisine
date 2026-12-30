@@ -518,9 +518,7 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
         }
         persistDone(restant);
         setVidage(lireVidage());
-        window.dispatchEvent(new CustomEvent('magic-toast-notify', {
-            detail: { text: `${barres.length} article${barres.length > 1 ? 's' : ''} barré${barres.length > 1 ? 's' : ''} effacé${barres.length > 1 ? 's' : ''} — « Retrouver ma liste » les ramène`, duree: 3200 },
-        }));
+        // Pas de bulle : l'interrupteur et l'encart « Retrouver ma liste » le disent déjà.
     };
 
     const nbBarres = items.filter((it) => isItemDone(it, done)).length;
