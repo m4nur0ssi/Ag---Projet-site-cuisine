@@ -1,6 +1,11 @@
 .page {
     min-height: 100vh;
-    background: radial-gradient(120% 70% at 50% -8%, #1c1526 0%, rgba(8,8,11,0) 55%), #08080b;
+    /* Même fond jaune doré en dégradé que la liste de courses (.pageCourses dans tv.module.css). */
+    background:
+        radial-gradient(130% 460px at 50% 0, rgba(240, 180, 60, 0.36), transparent 100%),
+        radial-gradient(120% 380px at 50% 100%, rgba(224, 160, 50, 0.20), transparent 100%),
+        #17110a;
+    background-attachment: fixed;
     color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
     /* La barre d'état iPhone est transparente (black-translucent) : sans
