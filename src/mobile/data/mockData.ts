@@ -2,11 +2,50 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 30/12/2026 10:23:58
- * Total: 1009 recettes
+ * Dernière mise à jour: 30/12/2026 14:26:18
+ * Total: 1010 recettes
  */
-export const exportSyncId = "1798626238804";
+export const exportSyncId = "1798640778003";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8691",
+        "title": "Riz blanc cuit à la vapeur",
+        "description": "Apprenez à cuire le riz blanc parfaitement grâce à une méthode simple par absorption et cuisson vapeur.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7588229040767536406\" data-video-id=\"7588229040767536406\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7588229040767536406\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍚\n             Riz"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Eau"
+            }
+        ],
+        "steps": [
+            "Lavez le riz à l'eau claire en répétant l'opération entre 3 et 5 fois jusqu'à ce que l'eau soit limpide.",
+            "Versez la dose de riz dans une casserole, puis ajoutez 1 dose et demie d'eau pour 1 dose de riz.",
+            "Portez l'eau à ébullition.",
+            "Dès que l'eau bout, coupez le feu, couvrez la casserole et laissez cuire à l'étouffée pendant 10 à 15 minutes pour une cuisson vapeur.",
+            "Retirez le couvercle et servez."
+        ],
+        "tags": [
+            "Accompagnements",
+            "Asie",
+            "Healthy",
+            "Pas cher",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8679",
         "title": "Poulet sauce miel et moutarde",
