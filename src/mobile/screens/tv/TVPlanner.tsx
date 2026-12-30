@@ -586,7 +586,44 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             if (telephone) { clearTimeout(repos); repos = window.setTimeout(poseJour, 90); }
         };
         el.addEventListener('scroll', onScroll, { passive: true });
+        /*
+         * Boucle : dernier jour (dimanche) + glissement vers la gauche → lundi ; premier jour + glissement
+         * vers la droite → dimanche. Le défilement natif butte aux extrémités : on saute d'un coup à
+         * l'autre bout, avec un fondu qui rentre du bon côté.
+         */
+        let dep: { x: number; y: number; debut: number } | null = null;
+        const touchDebut = (e: TouchEvent) => {
+            const t = e.touches[0];
+            dep = { x: t.clientX, y: t.clientY, debut: Math.round(el.scrollLeft / largeurPage(el)) };
+        };
+        const touchFin = (e: TouchEvent) => {
+            const d = dep; dep = null;
+            if (!d) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - d.x;
+            const dy = t.clientY - d.y;
+            const L = largeurPage(el);
+            const dernier = DAYS.length - 1;
+            if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            const maintenant = Math.round(el.scrollLeft / L);
+            let vers = -1;
+            if (d.debut === dernier && maintenant === dernier && dx < 0) vers = 0;
+            else if (d.debut === 0 && maintenant === 0 && dx > 0) vers = dernier;
+            if (vers < 0) return;
+            const sens = vers === 0 ? 1 : -1;   // d'où le nouveau jour arrive
+            el.style.scrollSnapType = 'none';
+            el.scrollLeft = vers * L;
+            requestAnimationFrame(() => { el.style.scrollSnapType = ''; });
+            el.animate(
+                [{ opacity: 0, transform: `translateX(${sens * 56}px)` }, { opacity: 1, transform: 'none' }],
+                { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            );
+        };
+        el.addEventListener('touchstart', touchDebut, { passive: true });
+        el.addEventListener('touchend', touchFin, { passive: true });
         return () => {
+            el.removeEventListener('touchstart', touchDebut);
+            el.removeEventListener('touchend', touchFin);
             el.removeEventListener('scroll', onScroll);
             if (raf) cancelAnimationFrame(raf);
             clearTimeout(repos);
@@ -1493,7 +1530,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                        de laisser une moitié vide sans explication. */
                                     <div className={styles.planSideNone}>
                                         <span className={styles.planSideKicker}>Accompagnement</span>
-                                        <span className={styles.planSideNoneText}>Ce plat se suffit à lui-même.</span>
+                                        <span className={styles.planSideNoneText}>Ce plat {meal === MEALS[0] ? 'du midi' : 'du soir'} se suffit à lui-même.</span>
                                         <span className={styles.planSideAddLite}>
                                             + En ajouter un quand même
                                         </span>
