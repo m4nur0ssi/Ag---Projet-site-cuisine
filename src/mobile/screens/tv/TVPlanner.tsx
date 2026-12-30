@@ -94,6 +94,7 @@ import Tip from '@/components/Tip/Tip';
 import TVToast from './TVToast';
 import { ecrireStock } from '@/lib/stockage';
 import { ouvrirClavier } from '@/lib/clavier';
+import BarreBulles, { ICONE_ETOILES, ICONE_PANIER } from './BarreBulles';
 import { RESSORT_STANDARD } from '@/lib/mouvement';
 
 const TVSpotlight = dynamic(() => import('./TVSpotlight'), { ssr: false });
@@ -127,6 +128,9 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
      * liste qui déroule en bas) mais la PAGE Recherche : sur-titre discret,
      * grand titre doré en haut à gauche, résultats en colonnes.
      */
+    // Même règle que la liste de courses : un ordinateur, quelle que soit la largeur de la fenêtre.
+    const surOrdinateur = typeof navigator !== 'undefined'
+        && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     const [grandEcran, setGrandEcran] = useState(false);
     useEffect(() => {
         const mq = window.matchMedia('(min-width: 1024px)');
@@ -1639,7 +1643,18 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             {/* Les trois actions. Au bureau elles vivent dans le panneau de
                 droite, sous le prix ; sur téléphone, la barre reste fixée en
                 bas de l'écran. */}
-            {mode !== 'panier' && (
+            {/* Téléphone : la même barre de bulles que la liste de courses. */}
+            {mode !== 'panier' && !surOrdinateur && (
+                <BarreBulles
+                    gauche={{ libelle: 'Composer', icone: ICONE_ETOILES, onClick: () => { haptic(8); setFamOpen(true); setComposer(true); } }}
+                    vider={{
+                        libelle: planned ? (mode === 'jourj' ? 'Effacer le menu spécial' : 'Effacer la semaine') : 'Effacer : rien de planifié',
+                        nb: planned, onVider: clearAll,
+                    }}
+                    droite={{ libelle: planned ? 'Remplir ma liste de courses' : 'Rien de planifié', icone: ICONE_PANIER, onClick: validate, disabled: !planned }}
+                />
+            )}
+            {mode !== 'panier' && surOrdinateur && (
                 <div className={styles.planFooter}>
                     {/* Téléphone : de petites bulles avec un logo (le mot reste pour les lecteurs d'écran et le bureau). */}
                     <button className={styles.planCompose} aria-label="Composer" title="Composer" onClick={() => { haptic(8); setFamOpen(true); setComposer(true); }}>
