@@ -1173,6 +1173,22 @@ function WineCard({ wine, onPair, onRemove, onOpen, onZoom, onMenu, bureau = fal
                     balayant l'étagère (« qu'est-ce qu'il me reste ? »). Les
                     boutons + et −, eux, n'ont pas à occuper une ligne sous
                     chaque bouteille : ils viennent au survol. */}
+                {/* Téléphone : le stock dans une bulle en haut à droite de l'affiche,
+                    avec − et + pour l'ajuster sans ouvrir la fiche. Les boutons
+                    n'enclenchent ni le glissé ni l'appui long de la carte. */}
+                {!bureau && shelf === 'cave' && (
+                    <div
+                        className={styles.qtyBulle}
+                        role="group"
+                        aria-label={`${wine.qty ?? 1} bouteille${(wine.qty ?? 1) > 1 ? 's' : ''} en cave`}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button type="button" onClick={() => { navigator.vibrate?.(8); setQty(wine.id, (wine.qty ?? 1) - 1); }} aria-label="Une bouteille de moins">−</button>
+                        <span aria-hidden>{wine.qty ?? 1}</span>
+                        <button type="button" onClick={() => { navigator.vibrate?.(8); setQty(wine.id, (wine.qty ?? 1) + 1); }} aria-label="Une bouteille de plus">+</button>
+                    </div>
+                )}
                 {bureau && shelf === 'cave' && (wine.qty ?? 1) !== 1 && (
                     <span className={styles.qtyBadge} aria-label={`${wine.qty ?? 1} bouteilles`}>{wine.qty ?? 1}</span>
                 )}
@@ -1270,11 +1286,7 @@ function WineCard({ wine, onPair, onRemove, onOpen, onZoom, onMenu, bureau = fal
                     reste — plus de pile de dalles sous chaque bouteille. */}
                 <div className={styles.stockRow}>
                     {shelf === 'cave' ? (
-                        <div className={styles.stepper}>
-                            <button onClick={(e) => { e.stopPropagation(); setQty(wine.id, (wine.qty ?? 1) - 1); }} aria-label="Moins">−</button>
-                            <span>{wine.qty ?? 1}</span>
-                            <button onClick={(e) => { e.stopPropagation(); setQty(wine.id, (wine.qty ?? 1) + 1); }} aria-label="Plus">+</button>
-                        </div>
+                        <span />   /* le stock est dans la bulle de l'affiche */
                     ) : (
                         <button className={styles.openBtn} onClick={(e) => { e.stopPropagation(); moveToCave(wine.id); }}>+ Ma cave</button>
                     )}

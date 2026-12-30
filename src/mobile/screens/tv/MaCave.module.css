@@ -1628,3 +1628,50 @@ img.menuBouteille {
     background: radial-gradient(60% 55% at 50% 60%, rgba(201, 138, 43, .28), transparent 70%), #16110c;
     box-sizing: border-box;
 }
+
+
+/* Téléphone : bulle de stock en haut à droite de l'affiche, avec − et +. */
+.qtyBulle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 2px;
+    border-radius: 999px;
+    background: rgba(18, 12, 8, .62);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: inset 0 0 0 .5px rgba(255, 214, 160, .32), 0 4px 14px rgba(0, 0, 0, .35);
+    color: #fff;
+}
+.qtyBulle button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gold-2, #ffd08e);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, transform .15s ease;
+}
+.qtyBulle button:active { background: rgba(255, 255, 255, .2); transform: scale(.88); }
+.qtyBulle span {
+    min-width: 16px;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
