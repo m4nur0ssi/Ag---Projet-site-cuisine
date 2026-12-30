@@ -104,6 +104,16 @@ const RecipeSheet = dynamic(() => import('@/mobile/components/RecipeSheet/Recipe
 
 const label = (r: Recipe) => decodeHtml(r.title || '');
 
+/** Hauteur de la zone d'encoche / barre d'état en haut de l'écran (iPhone en PWA), en px. */
+function zoneHaute(): number {
+    const sonde = document.createElement('div');
+    sonde.style.cssText = 'position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none';
+    document.body.appendChild(sonde);
+    const h = sonde.getBoundingClientRect().height;
+    sonde.remove();
+    return Math.round(h) || 0;
+}
+
 export default function TVPlanner({ embedded = false }: { embedded?: boolean }) {
     const router = useRouter();
     const params = useSearchParams();
@@ -884,7 +894,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             // On cale la page sur « Semaine / Menu spécial » (collé en haut), la barre des
             // jours et les deux premières cartes juste dessous : rien d'autre à l'écran.
             const m = document.querySelector<HTMLElement>('[data-plan-modes]');
-            return m ? Math.max(0, Math.round(m.getBoundingClientRect().top + window.scrollY - 14)) : null;
+            return m ? Math.max(0, Math.round(m.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute())) : null;
         };
         let cible = -1;        // où la page était calée la dernière fois
         const poser = (h: number) => {
@@ -1530,6 +1540,52 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     // Desktop : choisir une recette se fait EN PLACE dans le panneau, comme la
     // page Recherche (barre latérale à gauche), pas en calque plein écran.
     // La croix en haut à droite ramène au planificateur.
+    /*
+     * Téléphone : les deux premières cartes du jour affiché doivent finir JUSTE au-dessus de la
+     * barre du menu, quand la page est calée sur « Semaine / Menu spécial » (voir `haut()` plus
+     * bas). On mesure la vraie barre et la vraie zone d'encoche au lieu de les supposer : la
+     * hauteur des cartes (`--carte-h`) est corrigée d'après l'écart constaté.
+     */
+    useEffect(() => {
+        if (embedded || mode !== 'semaine' || !window.matchMedia('(max-width: 700px)').matches) return;
+        const ajuster = () => {
+            const pager = pagerRef.current;
+            const grille = pager?.children[index]?.querySelector<HTMLElement>('[class*="semaineGrid"]');
+            const modes = document.querySelector<HTMLElement>('[data-plan-modes]');
+            const barre = document.getElementById('bottom-nav')?.querySelector<HTMLElement>('[class*="multiPillContainer"]');
+            if (!grille || !modes || !barre) return;
+            const pose = (h: number) => grille.style.setProperty('--carte-h', `${Math.round(h)}px`);
+            const calage = modes.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute();   // scrollY d'arrivée
+            const cibleBas = calage + barre.getBoundingClientRect().top - 8;                          // en coordonnées de page
+            const nomExact = (e: HTMLElement, nom: string) => Array.from(e.classList).some((c) => c === nom || c.includes(`_${nom}__`));
+            const items = () => Array.from(grille.querySelectorAll<HTMLElement>('div, button'))
+                .filter((e) => (nomExact(e, 'planCardWrap') || nomExact(e, 'planSide') || nomExact(e, 'planAjoutLigne'))
+                    && !e.querySelector('[class*="planSideNone"]') && e.getBoundingClientRect().height > 20)
+                .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+                .slice(0, 2);
+            const mesurer = () => {
+                const deux = items();
+                if (deux.length < 2) return null;
+                const bas = deux[1].getBoundingClientRect().bottom + window.scrollY;
+                const nb = deux.filter((e) => nomExact(e, 'planCardWrap') || !!e.querySelector('[class*="planSideCard"]')).length;
+                return { ecart: cibleBas - bas, nb };
+            };
+            let h = parseFloat(getComputedStyle(grille).getPropertyValue('--carte-h')) || 200;
+            for (let i = 0; i < 2; i++) {
+                const m = mesurer();
+                if (!m || !m.nb || Math.abs(m.ecart) < 1) break;
+                h = Math.max(110, Math.min(560, h + m.ecart / m.nb));
+                pose(h);
+            }
+        };
+        let r1 = 0, r2 = 0;
+        const planifier = () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(ajuster); }); };
+        planifier();
+        const t = window.setTimeout(planifier, 700);   // polices et images arrivent un peu après
+        window.addEventListener('resize', planifier);
+        return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); clearTimeout(t); window.removeEventListener('resize', planifier); };
+    }, [index, mode, plan, embedded]);
+
     /*
      * Téléphone : le pager prend la hauteur du jour AFFICHÉ, pas celle du jour le plus
      * rempli de la semaine. Sinon un lundi à deux cartes se défilait sur la hauteur d'un

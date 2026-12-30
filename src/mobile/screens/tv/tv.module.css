@@ -7973,8 +7973,4 @@
     .pagePlanner .planSlide .semaineGrid .planSideCard { height: var(--carte-h); aspect-ratio: auto; }
     .pagePlanner .planSlide .semaineGrid .planSide { margin-top: 0; }
     .pagePlanner .planSlide .semaineGrid .planSlotHead { margin-bottom: -2px; }
-    /* Soir vide : la rangée « Ajouter le repas du soir » est la 2e « carte », plus basse
-       qu'une vraie carte. Le plat prend la place libre pour que le bloc d'accompagnement
-       reste sous la barre du menu. */
-    .pagePlanner .planSlide:has(.planAjoutLigne) .semaineGrid .planCardWrap { height: calc(var(--carte-h) * 2 + 24px); }
 }
