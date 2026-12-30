@@ -15,6 +15,7 @@
        reste translucide : le fond jaune se voit jusqu'en bas au lieu d'un bloc noir. */
     background: linear-gradient(0deg, rgba(var(--barre-voile, 12, 9, 5), var(--barre-voile-a, 1)) calc(100% - 26px), rgba(var(--barre-voile, 12, 9, 5), calc(var(--barre-voile-a, 1) * 0.9)) calc(100% - 12px), rgba(var(--barre-voile, 12, 9, 5), 0) 100%);
     pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .barre > * { pointer-events: auto; }
 .barre svg { width: 22px; height: 22px; flex: 0 0 auto; }
@@ -201,3 +202,11 @@
     .vide .coche path { animation: none; stroke-dashoffset: 0; }
     .eclat { display: none; }
 }
+
+/* Planificateur : quand la barre du menu se replie, ces trois actions y migrent. */
+:global(html[data-barre-replie]) .barre {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+}
+:global(html[data-barre-replie]) .barre > * { pointer-events: none; }

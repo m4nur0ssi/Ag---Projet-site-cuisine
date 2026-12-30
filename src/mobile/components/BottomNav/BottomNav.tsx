@@ -132,6 +132,14 @@ export default function BottomNav() {
      * qu'on vient faire ici neuf fois sur dix.
      */
     const inCave = pathname === '/ma-cave';
+    /*
+     * Planificateur : barre repliée, la dernière recette cède sa place aux trois actions
+     * du bas de page (Composer, Effacer, Liste de courses). Elles sont masquées de la
+     * page tant que la barre est repliée (voir BarreBulles.module.css) pour ne pas les
+     * voir deux fois.
+     */
+    const inPlanner = pathname === '/tv-planner';
+    const [planPlanne, setPlanPlanne] = useState(true);
     const [showTimerMode, setShowTimerMode] = useState(false);
     const [isTimerExpanded, setIsTimerExpanded] = useState(false);
     const { activeTimer, timers, stopTimer } = useTimer();
@@ -333,6 +341,19 @@ export default function BottomNav() {
     // Le panneau de recherche descend dès que le fil est libre : à la première
     // loupe, il ne se fait plus attendre une seconde.
     useEffect(() => prechargerRechercheAuRepos(), []);
+
+    // Le planificateur dit s'il y a quelque chose de planifié (Effacer / Liste s'éteignent sinon).
+    useEffect(() => {
+        const onEtat = (e: Event) => setPlanPlanne(!!(e as CustomEvent).detail?.planne);
+        window.addEventListener('planner-etat', onEtat);
+        return () => window.removeEventListener('planner-etat', onEtat);
+    }, []);
+    useEffect(() => {
+        const racine = document.documentElement;
+        if (replie && inPlanner) racine.setAttribute('data-barre-replie', '1');
+        else racine.removeAttribute('data-barre-replie');
+        return () => racine.removeAttribute('data-barre-replie');
+    }, [replie, inPlanner]);
 
     useEffect(() => {
         setMounted(true);
@@ -564,6 +585,38 @@ export default function BottomNav() {
                                             </svg>
                                         </button>
                                     </div>
+                                ) : inPlanner ? (
+                                    <div className={styles.planZone} data-barre-planner><div className={styles.planPilule} role="group" aria-label="Actions du planificateur">
+                                        <button
+                                            className={styles.planBtn}
+                                            aria-label="Composer"
+                                            onClick={() => { handleVibrate(12); window.dispatchEvent(new Event('planner-composer')); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                                                <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            className={`${styles.planBtn} ${!planPlanne ? styles.planBtnEteint : ''}`}
+                                            aria-label="Effacer la semaine"
+                                            onClick={() => { handleVibrate(12); window.dispatchEvent(new Event('planner-vider')); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            className={`${styles.planBtn} ${styles.planBtnClair} ${!planPlanne ? styles.planBtnEteint : ''}`}
+                                            aria-label="Remplir ma liste de courses"
+                                            onClick={() => { handleVibrate(12); window.dispatchEvent(new Event('planner-courses')); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2" />
+                                                <circle cx="9.5" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" />
+                                            </svg>
+                                        </button>
+                                    </div></div>
                                 ) : (
                                 <div 
                                     className={styles.miniCenter}
