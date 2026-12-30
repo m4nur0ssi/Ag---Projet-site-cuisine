@@ -862,10 +862,38 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             window.scrollTo(0, h);
             cible = h;
         };
+        // Le repas à voir en premier, calé sous la barre des jours (aujourd'hui seulement) :
+        //  - deux repas posés : le MIDI jusqu'à 13 h (il est déjà en haut), le SOIR après ;
+        //  - un seul repas posé : celui-là, quelle que soit l'heure ;
+        //  - aucun : rien ne bouge.
+        // On lit l'écran (une carte existe-t-elle ?) : le planning arrive parfois après le premier
+        // rendu ; `decide` ne passe à vrai qu'une fois une carte vue, on réessaie jusque-là.
+        let decide = false;
+        const t0 = performance.now();
+        const versSoir = (h: number) => {
+            if (index !== todayIndex()) { decide = true; return; }
+            const creneau = (m: string) => document.querySelector<HTMLElement>(`[data-creneau="${DAYS[index]}|${m}"]`);
+            const midi = creneau(MEALS[0]);
+            const soir = creneau(MEALS[MEALS.length - 1]);
+            const pose = (el: HTMLElement | null) => !!el?.querySelector('button[class*="planCard"]');
+            if (!pose(midi) && !pose(soir)) return;
+            decide = true;
+            const vaSoir = pose(soir) && (!pose(midi) || new Date().getHours() >= 13);
+            const jours = document.querySelector<HTMLElement>('[data-plan-jours]');
+            if (!vaSoir || !soir || !jours) return;
+            const cibleSoir = Math.round(soir.getBoundingClientRect().top + window.scrollY - jours.offsetHeight - 8);
+            if (cibleSoir <= h) return;
+            const page = document.querySelector<HTMLElement>('[data-plan-page]');
+            if (page && document.documentElement.scrollHeight < cibleSoir + window.innerHeight) {
+                page.style.minHeight = `${cibleSoir + window.innerHeight}px`;
+            }
+            window.scrollTo(0, cibleSoir);
+        };
         const aller = () => {
             const h = haut();
             if (h === null) return false;
             poser(h);
+            versSoir(h);
             return true;
         };
         // Le pager et les polices arrivent un peu après le premier rendu : on recale
@@ -875,9 +903,10 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const tick = () => { if (aller()) derniere = window.scrollY; };
         if (!ouvertureFaite.current) {
             tick();
-            [80, 250, 600].forEach((d) => ids.push(window.setTimeout(() => {
+            // Jusqu'à 1,6 s : le planning (cartes midi / soir) se charge après le premier rendu.
+            [80, 250, 600, 1000, 1600].forEach((d) => ids.push(window.setTimeout(() => {
                 if (Math.abs(window.scrollY - derniere) < 2 || window.scrollY < 2) tick();
-                if (d === 600) ouvertureFaite.current = true;
+                if (d === 1600) ouvertureFaite.current = true;
             }, d)));
         }
         /*
@@ -892,6 +921,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const ancrage = document.documentElement.style.overflowAnchor;
         document.documentElement.style.overflowAnchor = 'none';
         const suivre = window.setInterval(() => {
+            // Planning arrivé après l'ouverture : on choisit le repas à ce moment-là, si la main n'a pas bougé.
+            if (!decide && performance.now() - t0 < 6000 && cible >= 0 && Math.abs(window.scrollY - cible) < 4) {
+                const hh = haut();
+                if (hh !== null) versSoir(hh);
+            }
             const h = haut();
             if (h === null || cible < 0 || h === cible) return;
             // Calée : sur la place mémorisée, ou rabattue contre le bas d'une page devenue plus courte
