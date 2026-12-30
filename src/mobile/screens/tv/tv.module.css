@@ -7869,3 +7869,16 @@
         backdrop-filter: blur(22px) saturate(150%);
     }
 }
+
+/* Liste de courses : titre unique « Ma liste de courses » (un peu plus petit pour tenir sur une ligne
+   à côté du compteur), et le partage à droite du bouton « semaine », rond, de même hauteur, centré. */
+.courseTitreLong { font-size: 22px; white-space: nowrap; }
+.courseLigneSemaine {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.courseLigneSemaine .courseJourJLigne { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; margin-bottom: 0; }
+.coursePartage.coursePartageLigne { width: 44px; height: 44px; flex: 0 0 44px; align-self: center; }

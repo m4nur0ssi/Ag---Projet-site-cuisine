@@ -762,10 +762,9 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
                     </button>
                 )}
                 <div className={styles.courseTitreBloc}>
-                    <div className={styles.planKicker}>Courses</div>
                     <div className={styles.courseTitreLigne}>
-                        <h1 className={styles.planTitle}>Ma liste</h1>
-                        {activeItems.length > 0 && (
+                        <h1 className={`${styles.planTitle} ${styles.courseTitreLong}`}>Ma liste de courses</h1>
+                        {surOrdinateur && activeItems.length > 0 && (
                             <button
                                 className={styles.coursePartage}
                                 onClick={partagerListe}
@@ -811,14 +810,31 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
 
             {mode === 'semaine' ? (
                 <div className={styles.courseBody}>
-                    {hasWeek && (
-                        <button
-                            className={`${styles.courseJourJ} ${withWeek ? styles.courseJourJOn : ''}`}
-                            onClick={() => { haptic(8); ecrireStock('week-in-fused', withWeek ? 'false' : 'true'); setWithWeek(!withWeek); window.dispatchEvent(new Event('shoppingListUpdated')); }}
-                        >
-                            <span className={styles.courseJourJDot} />
-                            {withWeek ? 'Semaine incluse dans la liste' : 'Afficher les ingrédients de la semaine'}
-                        </button>
+                    {/* Téléphone : le partage est à droite du bouton « semaine », même hauteur, centré sur lui. */}
+                    {(hasWeek || (!surOrdinateur && activeItems.length > 0)) && (
+                        <div className={styles.courseLigneSemaine}>
+                            {hasWeek && (
+                                <button
+                                    className={`${styles.courseJourJ} ${styles.courseJourJLigne} ${withWeek ? styles.courseJourJOn : ''}`}
+                                    onClick={() => { haptic(8); ecrireStock('week-in-fused', withWeek ? 'false' : 'true'); setWithWeek(!withWeek); window.dispatchEvent(new Event('shoppingListUpdated')); }}
+                                >
+                                    <span className={styles.courseJourJDot} />
+                                    {withWeek ? 'Semaine incluse dans la liste' : 'Afficher les ingrédients de la semaine'}
+                                </button>
+                            )}
+                            {!surOrdinateur && activeItems.length > 0 && (
+                                <button
+                                    className={`${styles.coursePartage} ${styles.coursePartageLigne}`}
+                                    onClick={partagerListe}
+                                    aria-label="Partager ma liste"
+                                    title="Partager ma liste"
+                                >
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 15V3" /><path d="m8 7 4-4 4 4" /><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" />
+                                    </svg>
+                                </button>
+                            )}
+                        </div>
                     )}
                     {hasJourJ && (
                         <button
