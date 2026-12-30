@@ -563,15 +563,33 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             const haut = el.children[Math.min(el.children.length - 1, Math.ceil(f - 0.001))] as HTMLElement | undefined;
             if (telephone && bas && haut) el.style.height = `${Math.max(bas.offsetHeight, haut.offsetHeight)}px`;
         };
+        // Jour posé (glissement fini) : s'il a changé, la page se recale en douceur sur
+        // « Semaine / Menu spécial », comme à l'arrivée — même si on avait défilé dans le jour d'avant.
+        let jourPose = Math.round(el.scrollLeft / largeurPage(el));
+        let repos = 0;
+        const poseJour = () => {
+            const L = largeurPage(el);
+            const f = el.scrollLeft / L;
+            if (Math.abs(f - Math.round(f)) > 0.02) return;   // encore en mouvement
+            const j = Math.round(f);
+            if (j === jourPose) return;
+            jourPose = j;
+            const m = document.querySelector<HTMLElement>('[data-plan-modes]');
+            if (!m) return;
+            const cible = Math.max(0, Math.round(m.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute()));
+            if (Math.abs(window.scrollY - cible) > 2) window.scrollTo({ top: cible, behavior: 'smooth' });
+        };
         const onScroll = () => {
             const i = Math.min(DAYS.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
             setIndex((prev) => (prev === i ? prev : i));
             if (telephone && !raf) raf = requestAnimationFrame(animer);
+            if (telephone) { clearTimeout(repos); repos = window.setTimeout(poseJour, 90); }
         };
         el.addEventListener('scroll', onScroll, { passive: true });
         return () => {
             el.removeEventListener('scroll', onScroll);
             if (raf) cancelAnimationFrame(raf);
+            clearTimeout(repos);
             Array.from(el.children).forEach((c) => { (c as HTMLElement).style.opacity = ''; (c as HTMLElement).style.transform = ''; });
         };
     }, [mode]);
