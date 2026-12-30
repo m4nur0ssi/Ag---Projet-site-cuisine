@@ -752,7 +752,7 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
     );
 
     return (
-        <div className={`${styles.page} ${embedded ? styles.embedded : styles.pageCourses}`} {...(embedded ? {} : { 'data-fond-recette': '' })}>
+        <div className={`${styles.page} ${embedded ? `${styles.embedded} ${styles.embeddedFond}` : styles.pageCourses}`} {...(embedded ? {} : { 'data-fond-recette': '' })}>
             <header className={styles.planHead}>
                 {!embedded && (
                     <button className={styles.planBack} onClick={() => router.push('/')} aria-label="Retour">

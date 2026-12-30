@@ -1366,3 +1366,20 @@
     border-radius: 2px;
     background: rgba(255, 205, 136, 0.35);
 }
+
+
+/* Planificateur, Liste de courses et Favoris : le même fond brun chocolat que la
+   fiche recette et que sur téléphone (voir `data-fond-recette`, globals.css) —
+   clair en haut, jamais noir, un seul dégradé sur toute la hauteur. */
+.shellBrun {
+    background:
+        radial-gradient(125% 80% at 50% -6%,
+            rgba(160, 90, 52, 0.42) 0%,
+            rgba(160, 90, 52, 0.22) 38%,
+            rgba(160, 90, 52, 0.08) 68%,
+            transparent 100%),
+        linear-gradient(180deg, #34211a 0%, #2b1c14 45%, #261a13 75%, #2d1d15 100%);
+    background-color: #2b1c14;
+}
+.shellBrun .sidebar { background: rgba(43, 28, 20, 0.55); }
+.shellBrun .content { background: transparent; }

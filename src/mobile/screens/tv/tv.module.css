@@ -5644,6 +5644,20 @@
     }
     /* L'accompagnement respire davantage — sans jamais rivaliser avec le plat. */
     .semaineGrid .planSideCard { height: clamp(110px, calc(var(--pastille-h) * 0.32), 180px); aspect-ratio: auto; }
+    /* L'enveloppe de la carte est l'élément flex : sans hauteur bornée, la photo
+       (ratio auto) gardait sa taille naturelle et débordait de la pastille. */
+    .semaineGrid .planPairSplit > .planCardWrap {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .semaineGrid .planPairSplit > .planCardWrap > .planCard {
+        flex: 1 1 0;
+        min-height: 0;
+        height: 100%;
+    }
+    .semaineGrid .planCardImg { height: 100%; }
 }
 
 /* ── Direction artistique du planificateur : cuisine TV premium ─────────── */
@@ -7882,3 +7896,17 @@
 }
 .courseLigneSemaine .courseJourJLigne { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; margin-bottom: 0; }
 .coursePartage.coursePartageLigne { width: 44px; height: 44px; flex: 0 0 44px; align-self: center; }
+
+/* Grand écran : même barre des jours que sur téléphone — transparente en place (le dégradé brun de
+   la coquille continue dessous), translucide une fois collée. */
+@media (min-width: 701px) {
+    .pagePlanner .planDays { background: transparent; border-bottom: 0; }
+    .pagePlanner .planDays[data-colle="1"] {
+        background: rgba(58, 37, 25, 0.55);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
+    }
+}
+
+/* Liste de courses intégrée au bureau : transparente, le fond brun de la coquille passe derrière. */
+.page.embeddedFond { background: transparent; }
