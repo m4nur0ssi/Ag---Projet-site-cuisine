@@ -5636,6 +5636,16 @@
         min-height: 0;
         aspect-ratio: auto;
     }
+    /* Même hauteur pour l'accompagnement du midi et du soir, quel que soit son contenu
+       (« se suffit à lui-même » ou « Ajouter un accompagnement » + pastilles) : sinon
+       l'un des deux plats perd de la hauteur et les deux photos ne sont plus jumelles. */
+    .semaineGrid .planPairSplit .planSide:not(:has(.planSideCard)) {
+        flex: 0 0 auto;
+        height: clamp(132px, calc(var(--pastille-h) * 0.3), 170px);
+        box-sizing: border-box;
+        margin-top: 10px;
+        overflow: hidden;
+    }
     .semaineGrid .planPairSplit .planSide {
         flex: 0 0 auto;
         height: auto;
@@ -7910,3 +7920,14 @@
 
 /* Liste de courses intégrée au bureau : transparente, le fond brun de la coquille passe derrière. */
 .page.embeddedFond { background: transparent; }
+
+
+/* Grand écran : plus d'ombre portée sur les pastilles du jour. Le panneau qui les contient
+   rogne tout ce qui dépasse, et l'ombre y dessinait un rectangle à bords droits derrière
+   la pastille arrondie. Le relief reste porté par le liseré et le flou. */
+@media (min-width: 1024px) {
+    .pagePlanner .semaineGrid,
+    .pagePlanner .jourjGrid {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    }
+}
