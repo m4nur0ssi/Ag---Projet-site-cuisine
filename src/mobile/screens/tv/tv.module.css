@@ -6618,6 +6618,109 @@
     letter-spacing: -0.01em;
     line-height: 1.2;
 }
+/* ── Liste de courses, téléphone : mêmes petites bulles que le planificateur ──
+   46 px, même verre, même place juste au-dessus du menu. */
+.planFooter.courseFooter { align-items: center; gap: 16px; }
+.courseFooter .planBtnIco { display: block; }
+.courseFooter .planCompose,
+.courseFooter .planValidate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    min-width: 0;
+    padding: 0;
+    flex: 0 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+.courseFooter .planCompose {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+.courseFooter .planValidate {
+    background: linear-gradient(135deg, #fff2dc 0%, #ffb66e 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #170f08;
+    box-shadow: 0 15px 35px rgba(255, 160, 82, 0.3), 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+@media (max-width: 700px) {
+    .planFooter.courseFooter {
+        padding-top: 18px;
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px) * 0.25);
+        background: linear-gradient(0deg, #120d05 calc(100% - 26px), rgba(18, 13, 5, 0.92) calc(100% - 12px), rgba(18, 13, 5, 0) 100%);
+    }
+}
+
+/* Le message fugitif se pose AU-DESSUS des bulles : il cachait l'interrupteur en train de glisser. */
+:global(body):has(.courseFooter) .tvToast { bottom: calc(142px + env(safe-area-inset-bottom, 0px)); }
+
+/* L'interrupteur « Vider » : le rond (corbeille) glisse à droite, la piste rougit, il revient. */
+.viderSwitch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 92px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+.viderRond {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+    transition: transform 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), background 0.3s ease, color 0.3s ease;
+}
+/* Combien d'articles barrés vont partir. */
+.viderNb {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255, 207, 145, 0.9);
+    transition: opacity 0.15s ease;
+}
+.viderSwitchOn {
+    background: linear-gradient(135deg, #ff6b57 0%, #e93f33 100%);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+.viderSwitchOn .viderRond { transform: translateX(46px); background: #fff; color: #e2382c; }
+.viderSwitchOn .viderNb { opacity: 0; }
+.viderSwitchVide:not(.viderSwitchOn) .viderRond { color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.09); }
+.viderSwitchRien .viderRond { animation: viderRien 0.4s ease; }
+@keyframes viderRien {
+    0%, 100% { transform: translateX(0); }
+    40% { transform: translateX(14px); }
+    70% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .viderRond { transition: none; }
+    .viderSwitchRien .viderRond { animation: none; }
+}
+
 /* La hauteur est celle du visualViewport, donc de l'écran AU-DESSUS du clavier. */
 .courseAddDialog {
     padding: 16px; box-sizing: border-box;

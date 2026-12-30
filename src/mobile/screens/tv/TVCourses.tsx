@@ -519,6 +519,33 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
         }));
     };
 
+    /*
+     * Interrupteur « Vider » (téléphone). Le rond glisse d'abord, la liste se vide quand
+     * il touche le bord droit, puis il revient tout seul. Rien de barré : il esquisse le
+     * geste, recule, et `clearAll` explique pourquoi.
+     */
+    const nbBarres = items.filter((it) => isItemDone(it, done)).length;
+    const [glisse, setGlisse] = useState<'repos' | 'vide' | 'rien'>('repos');
+    const minuteursVider = useRef<number[]>([]);
+    const viderCourant = useRef(clearAll);   // toujours la dernière version : la liste peut bouger pendant la glisse
+    viderCourant.current = clearAll;
+    useEffect(() => () => minuteursVider.current.forEach(clearTimeout), []);
+    const glisserVider = () => {
+        if (glisse !== 'repos') return;
+        haptic(8);
+        if (!nbBarres) {
+            setGlisse('rien');
+            clearAll();
+            minuteursVider.current = [window.setTimeout(() => setGlisse('repos'), 420)];
+            return;
+        }
+        setGlisse('vide');
+        minuteursVider.current = [
+            window.setTimeout(() => viderCourant.current(), 340),
+            window.setTimeout(() => setGlisse('repos'), 950),
+        ];
+    };
+
     /** Remet la liste : les ajouts à la main reviennent, « Tout acheter » se remplit (les barrés restent barrés). */
     const retrouverListe = () => {
         haptic(10);
@@ -1224,11 +1251,34 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
               * lui, a rejoint le titre. Le bureau garde l'ensemble.
               */}
 
+            {/* Téléphone : mêmes petites bulles à logo que le planificateur. « Vider » est un
+                interrupteur : le rond glisse à droite, les articles barrés partent, il revient. */}
             {!surOrdinateur && <div className={`${styles.planFooter} ${styles.courseFooter}`}>
-                <button className={styles.planCompose} onClick={openAddArticle}>Ajouter</button>
-                <button className={styles.planClear} onClick={clearAll} disabled={!items.some((it) => isItemDone(it, done))}>Vider</button>
-                <button className={styles.planValidate} onClick={() => router.push('/tv-planner')}>
-                    Planificateur
+                <button className={styles.planCompose} aria-label="Ajouter un article" title="Ajouter" onClick={openAddArticle}>
+                    <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
+                <button
+                    className={`${styles.viderSwitch} ${nbBarres ? '' : styles.viderSwitchVide} ${glisse === 'vide' ? styles.viderSwitchOn : ''} ${glisse === 'rien' ? styles.viderSwitchRien : ''}`}
+                    role="switch"
+                    aria-checked={glisse === 'vide'}
+                    aria-label={nbBarres ? `Vider les articles barrés (${nbBarres})` : 'Vider : aucun article barré'}
+                    title="Vider les articles barrés"
+                    onClick={glisserVider}
+                >
+                    {nbBarres > 0 && <span className={styles.viderNb} aria-hidden>{nbBarres}</span>}
+                    <span className={styles.viderRond} aria-hidden>
+                        <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                        </svg>
+                    </span>
+                </button>
+                <button className={styles.planValidate} aria-label="Planificateur" title="Planificateur" onClick={() => router.push('/tv-planner')}>
+                    <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                        <path d="M3.5 10h17M8 3v4M16 3v4" />
+                    </svg>
                 </button>
             </div>}
 
