@@ -361,18 +361,32 @@ export default function BottomNav() {
         let derniereY = window.scrollY;
         let coteHaut = 0;   // distance remontée depuis le dernier point de repère
         let coteBas = 0;    // distance redescendue depuis le dernier point de repère
+        /*
+         * Planificateur : une fois repliée (on a remonté la page), la barre RESTE repliée — ses trois
+         * boutons (Composer, Effacer, Liste de courses) restent sous la main, qu'on redescende ou
+         * qu'on arrive tout en bas. Elle ne redevient la barre classique qu'une fois tout en haut.
+         */
+        const collee = pathname === '/tv-planner';
+        if (collee) setIsMiniMode(false);   // on arrive avec la barre classique
         const handleScroll = () => {
             const y = window.scrollY;
             const delta = y - derniereY;
             derniereY = y;
             if (y <= 80) { coteHaut = coteBas = 0; setIsMiniMode(false); return; }
-            /*
-             * Tout en bas de page : barre complète, toujours. Sur iPhone, arrivé au bout la page
-             * « rebondit » : la position REMONTE de quelques pixels, ce qui passait pour un geste
-             * vers le haut et repliait la barre (avec ses trois boutons dans le planificateur) alors
-             * qu'on venait de descendre. La barre ne se replie qu'au milieu de la page.
-             */
             const maxY = document.documentElement.scrollHeight - window.innerHeight;
+            // Tout en bas, la page « rebondit » (iPhone) : la position remonte sans que la main y soit
+            // pour rien. Ce n'est pas un geste vers le haut.
+            const rebond = y >= maxY - 1 && delta < 0;
+            if (collee) {
+                if (rebond) return;
+                if (delta < 0) {
+                    coteHaut += -delta;
+                    if (coteHaut > 6) setIsMiniMode(true);
+                } else if (delta > 0) {
+                    coteHaut = 0;   // redescendre ne ramène PAS la barre classique
+                }
+                return;
+            }
             if (y >= maxY - 60) { coteHaut = coteBas = 0; setIsMiniMode(false); return; }
             if (delta < 0) {
                 coteBas = 0;

@@ -907,34 +907,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             window.scrollTo(0, h);
             cible = h;
         };
-        // Le repas à voir en premier, calé sous la barre des jours (aujourd'hui seulement) :
-        //  - deux repas posés : le MIDI jusqu'à 13 h (il est déjà en haut), le SOIR après ;
-        //  - un seul repas posé : celui-là, quelle que soit l'heure ;
-        //  - aucun : rien ne bouge.
-        // On lit l'écran (une carte existe-t-elle ?) : le planning arrive parfois après le premier
-        // rendu ; `decide` ne passe à vrai qu'une fois une carte vue, on réessaie jusque-là.
-        let decide = false;
-        const t0 = performance.now();
-        const versSoir = (h: number) => {
-            if (index !== todayIndex()) { decide = true; return; }
-            const creneau = (m: string) => document.querySelector<HTMLElement>(`[data-creneau="${DAYS[index]}|${m}"]`);
-            const midi = creneau(MEALS[0]);
-            const soir = creneau(MEALS[MEALS.length - 1]);
-            const pose = (el: HTMLElement | null) => !!el?.querySelector('button[class*="planCard"]');
-            if (!pose(midi) && !pose(soir)) return;
-            decide = true;
-            const vaSoir = pose(soir) && (!pose(midi) || new Date().getHours() >= 13);
-            const jours = document.querySelector<HTMLElement>('[data-plan-jours]');
-            if (!vaSoir || !soir || !jours) return;
-            const cibleSoir = Math.round(soir.getBoundingClientRect().top + window.scrollY - jours.offsetHeight - 8);
-            if (cibleSoir <= h) return;
-            window.scrollTo(0, cibleSoir);
-        };
+        // Plus de saut vers le repas du soir : on arrive TOUJOURS calé sur « Semaine / Menu spécial »,
+        // les deux premières cartes dessous (voir l'ajustement des cartes plus haut).
         const aller = () => {
             const h = haut();
             if (h === null) return false;
             poser(h);
-            versSoir(h);
             return true;
         };
         // Le pager et les polices arrivent un peu après le premier rendu : on recale
@@ -962,10 +940,13 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const ancrage = document.documentElement.style.overflowAnchor;
         document.documentElement.style.overflowAnchor = 'none';
         const suivre = window.setInterval(() => {
-            // Planning arrivé après l'ouverture : on choisit le repas à ce moment-là, si la main n'a pas bougé.
-            if (!decide && performance.now() - t0 < 6000 && cible >= 0 && Math.abs(window.scrollY - cible) < 4) {
-                const hh = haut();
-                if (hh !== null) versSoir(hh);
+            // Planning vide à l'ouverture : « Semaine / Menu spécial » n'existait pas encore, donc pas de
+            // calage. Dès que le premier repas est posé, on cale la page dessus, comme à l'arrivée
+            // (sinon on voyait le bilan et les cartes d'en-tête au-dessus du jour).
+            if (cible < 0) {
+                const h0 = haut();
+                if (h0 !== null) poser(h0);
+                return;
             }
             const h = haut();
             if (h === null || cible < 0 || h === cible) return;
