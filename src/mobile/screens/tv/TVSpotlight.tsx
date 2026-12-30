@@ -1224,11 +1224,15 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
         };
     }, [open, embedded]);
     const keyboardOpen = !!searchViewport && window.innerHeight - searchViewport.height > 120;
+    // iOS pose sa barre ^ v ✓ AU-DESSUS du clavier, hors du visualViewport : la carte s'arrêtait
+    // juste au-dessus et l'accueil défilait dans l'interstice. On la prolonge sous cette barre
+    // (le clavier la recouvre) et on garde le contenu au-dessus avec le même retrait en bas.
+    const BARRE_CLAVIER = 76;
     const searchStyle = {
-        ...(keyboardOpen ? { paddingBottom: 12 } : {}),
+        ...(keyboardOpen ? { paddingBottom: 12 + BARRE_CLAVIER } : {}),
         ...(searchViewport ? {
             top: `calc(${searchViewport.top}px + env(safe-area-inset-top, 0px) + 8px)`,
-            height: `calc(${searchViewport.height}px - env(safe-area-inset-top, 0px) - 8px)`,
+            height: `calc(${searchViewport.height}px - env(safe-area-inset-top, 0px) - 8px + ${keyboardOpen ? BARRE_CLAVIER : 0}px)`,
             bottom: 'auto',
         } : {}),
         ...((preview || suspended) ? { visibility: 'hidden' as const, pointerEvents: 'none' as const } : {}),
