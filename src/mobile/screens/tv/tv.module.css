@@ -5946,8 +5946,10 @@
            (deux étiquettes de 26 px, 9 px sous chaque plat, 18 px entre repas). */
         --carte-h: clamp(140px, calc((var(--zone) - 79px - 86px) / 2), 300px);
     }
-    /* Cas 2 : une carte d'accompagnement existe : plat + carte = les deux blocs. */
-    .pagePlanner .planPager .planSlide:has(.planSideCard) {
+    /* Cas 2 : le MIDI a une carte d'accompagnement : plat + carte = les deux blocs. Une carte
+       d'accompagnement du SOIR ne compte pas : elle est sous le pli, et le midi n'a alors que sa case
+       de 86 px entre lui et le plat du soir (cas 1, deux plats visibles sans défiler). */
+    .pagePlanner .planPager .planSlide:has([data-creneau$="|Midi"] .planSideCard) {
         --carte-h: clamp(140px, calc((var(--zone) - 35px) / 2), 300px);
     }
     /* Cas 3 : un repas posé sans carte d'accompagnement et l'autre encore à ajouter (une ligne de
