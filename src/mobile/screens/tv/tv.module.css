@@ -5932,6 +5932,11 @@
     .pagePlanner .planPager .planSlide:has(.planSideCard) {
         --carte-h: clamp(140px, calc((var(--zone) - 35px) / 2), 300px);
     }
+    /* Cas 3 : un repas posé sans carte d'accompagnement et l'autre encore à ajouter (une ligne de
+       56 px) : plat + case d'accompagnement + ligne remplissent la zone, comme les deux blocs des autres cas. */
+    .pagePlanner .planPager .planSlide:has(.planAjoutLigne):not(:has(.planSideCard)) {
+        --carte-h: clamp(140px, calc(var(--zone) - 200px), 300px);
+    }
     .pagePlanner .planPager .planSlide .planCard,
     .pagePlanner .planPager .planSlide .planSideCard {
         aspect-ratio: auto;

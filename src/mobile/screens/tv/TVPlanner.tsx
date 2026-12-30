@@ -845,18 +845,27 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
      */
     const ouvertureFaite = useRef(false);
     useEffect(() => {
-        if (embedded || mode !== 'semaine' || ouvertureFaite.current) return;
+        if (embedded || mode !== 'semaine') return;
         if (!window.matchMedia('(max-width: 700px)').matches) return;
-        const aller = () => {
-            const jours = document.querySelector<HTMLElement>('[data-plan-jours]');
-            if (!jours) return false;
-            const cible = Math.round(jours.getBoundingClientRect().top + window.scrollY);
-            const page = jours.closest<HTMLElement>('[data-plan-page]');
+        // Place naturelle de la barre des jours (le repère sans hauteur n'est jamais collé).
+        const haut = () => {
+            const s = document.querySelector<HTMLElement>('[data-plan-sentinelle]');
+            return s ? Math.round(s.getBoundingClientRect().top + window.scrollY) : null;
+        };
+        let cible = -1;        // où la page était calée la dernière fois
+        const poser = (h: number) => {
+            const page = document.querySelector<HTMLElement>('[data-plan-page]');
             // Page trop courte (peu de repas) : on la rallonge pour que la cible soit atteignable.
-            if (page && document.documentElement.scrollHeight < cible + window.innerHeight) {
-                page.style.minHeight = `${cible + window.innerHeight}px`;
+            if (page && document.documentElement.scrollHeight < h + window.innerHeight) {
+                page.style.minHeight = `${h + window.innerHeight}px`;
             }
-            window.scrollTo(0, cible);
+            window.scrollTo(0, h);
+            cible = h;
+        };
+        const aller = () => {
+            const h = haut();
+            if (h === null) return false;
+            poser(h);
             return true;
         };
         // Le pager et les polices arrivent un peu après le premier rendu : on recale
@@ -864,12 +873,35 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const ids: number[] = [];
         let derniere = -1;
         const tick = () => { if (aller()) derniere = window.scrollY; };
-        tick();
-        [80, 250, 600].forEach((d) => ids.push(window.setTimeout(() => {
-            if (Math.abs(window.scrollY - derniere) < 2 || window.scrollY < 2) tick();
-            if (d === 600) ouvertureFaite.current = true;
-        }, d)));
-        return () => ids.forEach(clearTimeout);
+        if (!ouvertureFaite.current) {
+            tick();
+            [80, 250, 600].forEach((d) => ids.push(window.setTimeout(() => {
+                if (Math.abs(window.scrollY - derniere) < 2 || window.scrollY < 2) tick();
+                if (d === 600) ouvertureFaite.current = true;
+            }, d)));
+        }
+        /*
+         * Ensuite : l'en-tête change de taille (« Semaine / Menu spécial » et le bilan n'existent
+         * qu'une fois un repas posé ; ils disparaissent avec « Effacer »). La barre des jours
+         * descend ou monte, mais le défilement, lui, ne bouge pas : on la voyait quitter le haut.
+         * Tant que l'on est calé sur elle (à 4 px près), on suit sa nouvelle place. Si la main
+         * est ailleurs (remontée dans l'en-tête, ou plus bas dans les repas), on n'y touche pas.
+         */
+        // Le navigateur « ancre » le défilement sur un élément visible et le décale quand l'en-tête grandit
+        // (164 → 207 sans que la main bouge) : on le coupe, la barre suit par le code ci-dessous.
+        const ancrage = document.documentElement.style.overflowAnchor;
+        document.documentElement.style.overflowAnchor = 'none';
+        const suivre = window.setInterval(() => {
+            const h = haut();
+            if (h === null || cible < 0 || h === cible) return;
+            // Calée : sur la place mémorisée, ou rabattue contre le bas d'une page devenue plus courte
+            // (le navigateur ramène alors le défilement sous la cible, sans que la main y soit pour rien).
+            const bas = document.documentElement.scrollHeight - window.innerHeight;
+            const calee = Math.abs(window.scrollY - cible) < 4 || (window.scrollY <= cible && window.scrollY >= bas - 2);
+            if (calee) poser(h);
+            else cible = h;       // on mémorise la nouvelle place sans bouger
+        }, 120);
+        return () => { ids.forEach(clearTimeout); clearInterval(suivre); document.documentElement.style.overflowAnchor = ancrage; };
     }, [embedded, mode]);
 
     /*
@@ -1682,6 +1714,8 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 </section>
             ) : mode === 'semaine' ? (
                 <>
+                    {/* Repère sans hauteur : la place NATURELLE de la barre des jours, même quand elle est collée en haut. */}
+                    <div data-plan-sentinelle aria-hidden style={{ height: 0, margin: 0, padding: 0, pointerEvents: 'none' }} />
                     {/* Barre des jours : repère fixe pendant qu'on balaie. */}
                     <div className={styles.planDays} data-plan-jours>
                         {DAYS.map((d, i) => (
