@@ -1418,7 +1418,7 @@ export default function TVDesktopHome() {
 
     return (
         <NotesCtx.Provider value={stats}>
-        <div className={`${styles.shell} ${sidebarOpen ? '' : styles.shellClosed} ${(panel === 'planner' || panel === 'courses' || panel === 'favoris') ? styles.shellBrun : ''}`}>
+        <div className={`${styles.shell} ${sidebarOpen ? '' : styles.shellClosed} ${panel !== 'none' ? styles.shellBrun : ''}`}>
             {/* Rouvrir la barre latérale quand elle est repliée. */}
             {!sidebarOpen && (
                 <button className={styles.sidebarOpenBtn} onClick={() => setSidebarOpen(true)} aria-label="Ouvrir le menu">

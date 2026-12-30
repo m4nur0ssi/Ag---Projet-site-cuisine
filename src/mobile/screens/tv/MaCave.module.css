@@ -1675,3 +1675,6 @@ img.menuBouteille {
     font-weight: 800;
     font-variant-numeric: tabular-nums;
 }
+
+/* Encastré au bureau : transparent, le fond brun commun de la coquille passe derrière (la règle `.page` ci-dessus, plus bas dans le fichier, rendait le fond noir). */
+.page.emb { background: none; }
