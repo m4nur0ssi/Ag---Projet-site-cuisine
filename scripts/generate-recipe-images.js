@@ -2239,7 +2239,19 @@ function pointerVers(id, chemin) {
         try {
             // Regarde la vidéo TikTok pour décrire le vrai plat (si --video).
             let descPlat = null;
-            if (aOption('--video')) {
+            /*
+             * `--descriptions fichier.json` : { "<id>": "description du plat fini" }.
+             * Pour les vidéos où le cuisinier est à l'image et où la vision répond NONE : la
+             * description est écrite à la main d'après les 4 premières et 4 dernières secondes,
+             * et remplace la lecture automatique de la vidéo.
+             */
+            if (valeur('--descriptions')) {
+                try {
+                    const d = JSON.parse(fs.readFileSync(valeur('--descriptions'), 'utf8'))[String(r.id)];
+                    if (d) { descPlat = d; console.log(`  ✍️ ${r.id} description fournie`); }
+                } catch (e) { console.log('  ⚠️ --descriptions illisible :', e.message); }
+            }
+            if (!descPlat && aOption('--video')) {
                 descPlat = await descriptionDepuisVideo(r);
                 console.log(`  🎬 ${r.id} vidéo : ${descPlat ? descPlat.slice(0, 90) + '…' : 'AUCUNE description'}`);
                 /*

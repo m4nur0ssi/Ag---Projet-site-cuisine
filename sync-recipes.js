@@ -477,6 +477,16 @@ async function syncRecipes() {
             rawPosts = rawPosts.filter((p) => !vus.has(p.id) && vus.add(p.id));
             if (rawPosts.length !== avant) console.log(`   🧹 ${avant - rawPosts.length} doublon(s) WordPress écarté(s).`);
         }
+        // Recettes retirées du site mais toujours présentes dans WordPress (suppression à la source
+        // impossible ou pas encore faite) : on ne les remet pas à chaque synchro complète.
+        {
+            let ecartees = [];
+            try { ecartees = JSON.parse(fs.readFileSync(path.join(__dirname, 'recettes-supprimees.json'), 'utf8')).map(String); } catch (_) {}
+            if (DELETE_ID) ecartees.push(String(DELETE_ID));
+            const avant = rawPosts.length;
+            rawPosts = rawPosts.filter((p) => !ecartees.includes(String(p.id)));
+            if (rawPosts.length !== avant) console.log(`   🗑️ ${avant - rawPosts.length} recette(s) supprimée(s) écartée(s).`);
+        }
         allPosts = rawPosts.map(extractRecipeData);
 
         // Sauvegarde mockData.ts
