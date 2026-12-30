@@ -7829,12 +7829,36 @@
 /* Liste de courses (page seule, pas intégrée) : fond jaune doré en dégradé, comme la recherche et
    l'accueil, au lieu du noir plat. Lueur dorée en haut, plus douce en bas, teinte chaude partout. */
 .page.pageCourses {
-    --tv-bg: #120d05;
-    background:
-        radial-gradient(130% 460px at 50% 0, rgba(240, 180, 60, 0.36), transparent 100%),
-        radial-gradient(120% 380px at 50% 100%, rgba(224, 160, 50, 0.20), transparent 100%),
-        #17110a;
+    --tv-bg: #2a1d09;
+    background: var(--tv-or-page);
     background-attachment: fixed;
+}
+
+/* Le fond doré, d'un bout à l'autre de la page : des paliers verticaux (pas des halos de quelques
+   centaines de pixels) pour que le jaune se voie en haut, au milieu ET tout en bas, quelle que soit
+   la longueur de la page et même quand le navigateur ignore `background-attachment: fixed`. */
+.page {
+    --tv-or-page:
+        radial-gradient(120% 34% at 50% 0%, rgba(255, 205, 80, 0.42), transparent 100%),
+        radial-gradient(120% 34% at 50% 100%, rgba(255, 195, 70, 0.38), transparent 100%),
+        linear-gradient(180deg, #5c4212 0%, #4a350f 32%, #44320e 62%, #58400f 100%);
+}
+.page.pagePlanner,
+.page.pageCourses {
+    --barre-voile: 88, 64, 16;
+    --barre-voile-a: 0.55;
+}
+.page.pagePlanner {
+    --tv-bg: #2a1d09;
+    background: var(--tv-or-page);
+    background-attachment: fixed;
+}
+/* Les voiles de la page du planificateur restent légers : ils ne doivent plus la noircir. */
+.pagePlanner::before { opacity: 0.12; }
+.pagePlanner::after {
+    background:
+        linear-gradient(180deg, rgba(255, 219, 168, 0.08) 0%, rgba(255, 219, 168, 0) 220px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.10) 100%);
 }
 
 /* Téléphone : la barre des jours n'est plus un bandeau à part. À sa place elle est transparente (le
@@ -7855,9 +7879,8 @@
     .pagePlanner .planDays .planDay { pointer-events: auto; }
     .pagePlanner .planDays[data-colle="1"] {
         pointer-events: auto;
-        background:
-            linear-gradient(180deg, rgba(255, 219, 168, 0.10) 0, rgba(255, 219, 168, 0) 220px),
-            linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.22) 100%),
-            #0c0a08;
+        background: rgba(58, 41, 13, 0.94);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
     }
 }

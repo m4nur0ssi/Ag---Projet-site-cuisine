@@ -11,7 +11,9 @@
     gap: 16px;
     /* 10 px au-dessus de la barre du menu (72 px, décollée de 25 % de l'encoche du bas). */
     padding: 18px 14px calc(82px + env(safe-area-inset-bottom, 0px) * 0.25);
-    background: linear-gradient(0deg, #0c0905 calc(100% - 26px), rgba(12, 9, 5, 0.92) calc(100% - 12px), rgba(12, 9, 5, 0) 100%);
+    /* Le voile prend la teinte de la page (`--barre-voile`, doré sur le planificateur et la liste) et
+       reste translucide : le fond jaune se voit jusqu'en bas au lieu d'un bloc noir. */
+    background: linear-gradient(0deg, rgba(var(--barre-voile, 12, 9, 5), var(--barre-voile-a, 1)) calc(100% - 26px), rgba(var(--barre-voile, 12, 9, 5), calc(var(--barre-voile-a, 1) * 0.9)) calc(100% - 12px), rgba(var(--barre-voile, 12, 9, 5), 0) 100%);
     pointer-events: none;
 }
 .barre > * { pointer-events: auto; }
