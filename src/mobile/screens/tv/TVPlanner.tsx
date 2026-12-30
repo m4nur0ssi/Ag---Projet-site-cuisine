@@ -537,12 +537,37 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     useEffect(() => {
         const el = pagerRef.current;
         if (!el || mode !== 'semaine') return;
+        const telephone = window.matchMedia('(max-width: 700px)').matches;
+        let raf = 0;
+        /*
+         * Téléphone : pendant le glissement d'un jour à l'autre, chaque jour s'efface et rétrécit un
+         * peu en s'éloignant du centre (au lieu de montrer deux jours coupés côte à côte). Au repos,
+         * on retire tout style pour ne pas laisser de couche de composition inutile.
+         */
+        const animer = () => {
+            raf = 0;
+            const L = largeurPage(el);
+            Array.from(el.children).forEach((c, k) => {
+                const n = c as HTMLElement;
+                const a = Math.abs(k - el.scrollLeft / L);
+                if (a < 0.003) { n.style.opacity = ''; n.style.transform = ''; return; }
+                const t = Math.min(1, a);
+                n.style.opacity = String(Math.max(0, 1 - t * 1.15).toFixed(3));
+                n.style.transform = `scale(${(1 - t * 0.06).toFixed(4)})`;
+                n.style.transformOrigin = 'center top';
+            });
+        };
         const onScroll = () => {
             const i = Math.min(DAYS.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
             setIndex((prev) => (prev === i ? prev : i));
+            if (telephone && !raf) raf = requestAnimationFrame(animer);
         };
         el.addEventListener('scroll', onScroll, { passive: true });
-        return () => el.removeEventListener('scroll', onScroll);
+        return () => {
+            el.removeEventListener('scroll', onScroll);
+            if (raf) cancelAnimationFrame(raf);
+            Array.from(el.children).forEach((c) => { (c as HTMLElement).style.opacity = ''; (c as HTMLElement).style.transform = ''; });
+        };
     }, [mode]);
 
     const goToDay = (i: number) => {
@@ -1566,6 +1591,30 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         window.addEventListener('resize', planifier);
         return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); clearTimeout(t); window.removeEventListener('resize', planifier); };
     }, [index, mode, plan, embedded]);
+
+    /*
+     * Téléphone : la page se pose soit tout en haut (en-tête, prix, bilan), soit calée sur
+     * « Semaine / Menu spécial » — jamais entre les deux, où l'on ne voyait que le bas des tuiles
+     * de l'en-tête. L'aimantation est « de proximité » : elle ne touche pas au défilement dans les
+     * repas, plus bas.
+     */
+    useEffect(() => {
+        if (embedded || mode !== 'semaine' || !window.matchMedia('(max-width: 700px)').matches) return;
+        const racine = document.documentElement;
+        racine.style.scrollSnapType = 'y proximity';
+        const entete = document.querySelector<HTMLElement>('[data-plan-page] > header');
+        const modes = document.querySelector<HTMLElement>('[data-plan-modes]');
+        if (entete) entete.style.scrollSnapAlign = 'start';
+        if (modes) {
+            modes.style.scrollSnapAlign = 'start';
+            modes.style.scrollMarginTop = `${8 + zoneHaute()}px`;
+        }
+        return () => {
+            racine.style.scrollSnapType = '';
+            if (entete) entete.style.scrollSnapAlign = '';
+            if (modes) { modes.style.scrollSnapAlign = ''; modes.style.scrollMarginTop = ''; }
+        };
+    }, [embedded, mode, plan]);
 
     /*
      * Téléphone : le pager prend la hauteur du jour AFFICHÉ, pas celle du jour le plus
