@@ -1501,6 +1501,34 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         );
     };
 
+    /*
+     * Barre du menu, repliée (on remonte la page) : « Composer », « Effacer » et « Liste de
+     * courses » prennent la place de la dernière recette. La barre du menu n'a pas accès à
+     * ces fonctions : elle envoie un signal, on y répond ici avec l'état du moment.
+     */
+    const actionsBarre = useRef({ composer: () => {}, vider: () => {}, courses: () => {} });
+    actionsBarre.current = {
+        composer: () => { haptic(8); setFamOpen(true); setComposer(true); },
+        vider: () => { if (planned) clearAll(); },
+        courses: () => { if (planned) validate(); },
+    };
+    useEffect(() => {
+        const composerFn = () => actionsBarre.current.composer();
+        const viderFn = () => actionsBarre.current.vider();
+        const coursesFn = () => actionsBarre.current.courses();
+        window.addEventListener('planner-composer', composerFn);
+        window.addEventListener('planner-vider', viderFn);
+        window.addEventListener('planner-courses', coursesFn);
+        return () => {
+            window.removeEventListener('planner-composer', composerFn);
+            window.removeEventListener('planner-vider', viderFn);
+            window.removeEventListener('planner-courses', coursesFn);
+        };
+    }, []);
+    useEffect(() => {
+        window.dispatchEvent(new CustomEvent('planner-etat', { detail: { planne: !!planned } }));
+    }, [planned]);
+
     // Desktop : choisir une recette se fait EN PLACE dans le panneau, comme la
     // page Recherche (barre latérale à gauche), pas en calque plein écran.
     // La croix en haut à droite ramène au planificateur.
@@ -1580,34 +1608,6 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             )}
         </button>
     );
-
-    /*
-     * Barre du menu, repliée (on remonte la page) : « Composer », « Effacer » et « Liste de
-     * courses » prennent la place de la dernière recette. La barre du menu n'a pas accès à
-     * ces fonctions : elle envoie un signal, on y répond ici avec l'état du moment.
-     */
-    const actionsBarre = useRef({ composer: () => {}, vider: () => {}, courses: () => {} });
-    actionsBarre.current = {
-        composer: () => { haptic(8); setFamOpen(true); setComposer(true); },
-        vider: () => { if (planned) clearAll(); },
-        courses: () => { if (planned) validate(); },
-    };
-    useEffect(() => {
-        const composerFn = () => actionsBarre.current.composer();
-        const viderFn = () => actionsBarre.current.vider();
-        const coursesFn = () => actionsBarre.current.courses();
-        window.addEventListener('planner-composer', composerFn);
-        window.addEventListener('planner-vider', viderFn);
-        window.addEventListener('planner-courses', coursesFn);
-        return () => {
-            window.removeEventListener('planner-composer', composerFn);
-            window.removeEventListener('planner-vider', viderFn);
-            window.removeEventListener('planner-courses', coursesFn);
-        };
-    }, []);
-    useEffect(() => {
-        window.dispatchEvent(new CustomEvent('planner-etat', { detail: { planne: !!planned } }));
-    }, [planned]);
 
     return (
         <div data-plan-page {...(embedded ? {} : { 'data-fond-recette': '' })} className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
