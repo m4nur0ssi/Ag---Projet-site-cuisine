@@ -2791,6 +2791,7 @@
     pointer-events: none;
 }
 .planFooter > * { pointer-events: auto; }
+.planBtnIco { display: none; width: 22px; height: 22px; flex: 0 0 auto; }
 
 .planCompose {
     flex: 0 0 auto;
@@ -5906,6 +5907,23 @@
         background: rgba(255, 255, 255, 0.07);
         color: #fff;
     }
+
+    /* Petites bulles rondes avec un logo, sans mot : 46 px, même verre et mêmes couleurs qu'avant. */
+    .pagePlanner .planFooter { gap: 16px; }
+    .pagePlanner .planCompose,
+    .pagePlanner .planClear,
+    .pagePlanner .planValidate {
+        width: 46px;
+        height: 46px;
+        min-width: 0;
+        padding: 0;
+        flex: 0 0 auto;
+        border-radius: 50%;
+    }
+    .pagePlanner .planBtnIco { display: block; }
+    .pagePlanner .planBtnLib,
+    .pagePlanner .planValidateLong,
+    .pagePlanner .planValidateShort { display: none; }
 
     .pagePlanner .planValidate {
         background: linear-gradient(135deg, #fff2dc 0%, #ffb66e 100%);

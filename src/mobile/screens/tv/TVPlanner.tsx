@@ -1578,11 +1578,26 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 bas de l'écran. */}
             {mode !== 'panier' && (
                 <div className={styles.planFooter}>
-                    <button className={styles.planCompose} onClick={() => { haptic(8); setFamOpen(true); setComposer(true); }}>
-                        Composer
+                    {/* Téléphone : de petites bulles avec un logo (le mot reste pour les lecteurs d'écran et le bureau). */}
+                    <button className={styles.planCompose} aria-label="Composer" title="Composer" onClick={() => { haptic(8); setFamOpen(true); setComposer(true); }}>
+                        <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                            <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
+                        </svg>
+                        <span className={styles.planBtnLib}>Composer</span>
                     </button>
-                    <button className={styles.planClear} onClick={clearAll} disabled={!planned}>Effacer</button>
-                    <button className={styles.planValidate} onClick={validate} disabled={!planned}>
+                    <button className={styles.planClear} aria-label="Effacer" title="Effacer" onClick={clearAll} disabled={!planned}>
+                        <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                        </svg>
+                        <span className={styles.planBtnLib}>Effacer</span>
+                    </button>
+                    <button className={styles.planValidate} aria-label={planned ? 'Remplir ma liste de courses' : 'Rien de planifié'} title={planned ? 'Liste de courses' : 'Rien de planifié'} onClick={validate} disabled={!planned}>
+                        <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2" />
+                            <circle cx="9.5" cy="19.5" r="1.3" />
+                            <circle cx="17" cy="19.5" r="1.3" />
+                        </svg>
                         {/* Au téléphone, « Remplir ma liste de courses » ne tient pas sur la
                             ligne des trois boutons : il passait à trois lignes et la barre
                             grimpait au milieu des cartes. Le libellé court prend le relais
@@ -1592,7 +1607,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                 <span className={styles.planValidateLong}>Remplir ma liste de courses</span>
                                 <span className={styles.planValidateShort}>Liste de courses</span>
                             </>
-                        ) : 'Rien de planifié'}
+                        ) : <span className={styles.planBtnLib}>Rien de planifié</span>}
                     </button>
                     {/* Ce que ce bouton va déverser dans la liste, annoncé
                         avant de cliquer : le nombre de lignes fusionnées et
