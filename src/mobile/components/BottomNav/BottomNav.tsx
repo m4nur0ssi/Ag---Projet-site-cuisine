@@ -338,9 +338,30 @@ export default function BottomNav() {
         setMounted(true);
 
         // Handle scroll for Mini Mode
+        /*
+         * Selon le SENS du défilement, pas seulement la position :
+         *  - on remonte (au-delà de 80 px du haut) → barre réduite (dernière recette) ;
+         *  - on redescend, même un peu → barre complète revient ;
+         *  - tout en haut de page → barre complète.
+         * Un petit seuil par sens évite le clignotement sur les micro-mouvements.
+         */
+        let derniereY = window.scrollY;
+        let coteHaut = 0;   // distance remontée depuis le dernier point de repère
+        let coteBas = 0;    // distance redescendue depuis le dernier point de repère
         const handleScroll = () => {
-            const threshold = 80;
-            setIsMiniMode(window.scrollY > threshold);
+            const y = window.scrollY;
+            const delta = y - derniereY;
+            derniereY = y;
+            if (y <= 80) { coteHaut = coteBas = 0; setIsMiniMode(false); return; }
+            if (delta < 0) {
+                coteBas = 0;
+                coteHaut += -delta;
+                if (coteHaut > 6) setIsMiniMode(true);
+            } else if (delta > 0) {
+                coteHaut = 0;
+                coteBas += delta;
+                if (coteBas > 8) setIsMiniMode(false);
+            }
         };
         window.addEventListener('scroll', handleScroll);
 
