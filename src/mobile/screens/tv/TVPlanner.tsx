@@ -881,13 +881,19 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         if (!window.matchMedia('(max-width: 700px)').matches) return;
         // Place naturelle de la barre des jours (le repère sans hauteur n'est jamais collé).
         const haut = () => {
-            const s = document.querySelector<HTMLElement>('[data-plan-sentinelle]');
-            return s ? Math.round(s.getBoundingClientRect().top + window.scrollY) : null;
+            // On cale la page sur « Semaine / Menu spécial » (collé en haut), la barre des
+            // jours et les deux premières cartes juste dessous : rien d'autre à l'écran.
+            const m = document.querySelector<HTMLElement>('[data-plan-modes]');
+            return m ? Math.max(0, Math.round(m.getBoundingClientRect().top + window.scrollY - 14)) : null;
         };
         let cible = -1;        // où la page était calée la dernière fois
         const poser = (h: number) => {
-            // Page courte : on ne la rallonge PAS. On ne doit jamais pouvoir défiler plus bas
-            // que la dernière carte ; le navigateur plafonne tout seul la position.
+            // Peu de repas : la page est trop courte pour caler « Semaine / Menu spécial » en
+            // haut. On la rallonge juste ce qu'il faut, UNE fois, à l'arrivée.
+            const page = document.querySelector<HTMLElement>('[data-plan-page]');
+            if (page && document.documentElement.scrollHeight < h + window.innerHeight) {
+                page.style.minHeight = `${h + window.innerHeight}px`;
+            }
             window.scrollTo(0, h);
             cible = h;
         };
@@ -1794,7 +1800,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             )}
             </div>
 
-            <div className={styles.planModes}>
+            <div className={styles.planModes} data-plan-modes>
                 {(['semaine', 'jourj'] as const).map((m) => (
                     <button
                         key={m}

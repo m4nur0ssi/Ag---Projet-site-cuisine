@@ -7953,3 +7953,28 @@
 }
 .planPillSurprise { color: #ffd08e; }
 .planCardPills { gap: 7px; }
+
+/* ── Téléphone : à l'arrivée, « Semaine / Menu spécial », la barre des jours et DEUX cartes ──
+   Le midi (plat + son accompagnement) ; sans accompagnement, le midi puis le soir : le petit
+   bloc « Ce plat se suffit à lui-même » passe sous le repas du soir. Les cartes se partagent
+   la hauteur restante de la fenêtre, pour que la 2e finisse juste au-dessus de la barre du menu. */
+@media (max-width: 700px) {
+    .pagePlanner .planSlide .semaineGrid {
+        --carte-h: clamp(120px, calc((100dvh - 316px - env(safe-area-inset-bottom, 0px) * 0.25) / 2), 300px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .pagePlanner .planSlide .semaineGrid > .planSlot,
+    .pagePlanner .planSlide .semaineGrid .planPair { display: contents; }
+    .pagePlanner .planSlide .semaineGrid .planSide:has(.planSideNone) { order: 20; margin-top: 0; }
+    .pagePlanner .planSlide .semaineGrid .planCardWrap { height: var(--carte-h); }
+    .pagePlanner .planSlide .semaineGrid .planCard { height: 100%; aspect-ratio: auto; }
+    .pagePlanner .planSlide .semaineGrid .planSideCard { height: var(--carte-h); aspect-ratio: auto; }
+    .pagePlanner .planSlide .semaineGrid .planSide { margin-top: 0; }
+    .pagePlanner .planSlide .semaineGrid .planSlotHead { margin-bottom: -2px; }
+    /* Soir vide : la rangée « Ajouter le repas du soir » est la 2e « carte », plus basse
+       qu'une vraie carte. Le plat prend la place libre pour que le bloc d'accompagnement
+       reste sous la barre du menu. */
+    .pagePlanner .planSlide:has(.planAjoutLigne) .semaineGrid .planCardWrap { height: calc(var(--carte-h) * 2 + 24px); }
+}
