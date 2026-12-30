@@ -144,7 +144,7 @@ export default function FavoritesPage({ embedded = false }: { embedded?: boolean
     };
 
     return (
-        <div className={`${styles.page} ${embedded ? styles.emb : ''}`}>
+        <div className={`${styles.page} ${embedded ? styles.emb : ''}`} {...(embedded ? {} : { 'data-fond-recette': '' })}>
             <header className={styles.head}>
                 {!embedded && (
                     <button className={styles.back} onClick={() => router.push('/')} aria-label="Retour">

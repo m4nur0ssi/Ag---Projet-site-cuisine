@@ -1579,7 +1579,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     );
 
     return (
-        <div data-plan-page className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
+        <div data-plan-page {...(embedded ? {} : { 'data-fond-recette': '' })} className={`${styles.page} ${styles.pagePlanner} ${embedded ? styles.embedded : ''} ${enMain ? styles.pageEnMain : ''}`}>
             <header className={styles.planHead}>
                 {/* Dans le shell desktop, la sidebar gère le retour : pas de flèche ici. */}
                 {!embedded && (

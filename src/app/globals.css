@@ -843,3 +843,21 @@ html { transition: --tv-amb 0.9s ease; }
 
 @property --tvd-amb { syntax: '<color>'; inherits: true; initial-value: #000000; }
 html { transition: --tv-amb 0.9s ease, --tvd-amb 0.9s ease; }   /* les deux, sur le même élément */
+
+/* ── Le fond des pages Favoris, Liste de courses et Planificateur ───────────────
+   Exactement celui de la fiche recette : un noir chaud (#0a0a0c) teinté par la couleur de la photo —
+   ici le brun chocolat des Brownies de Noël (160, 90, 52) —, plus clair en haut, plus sombre en bas,
+   MAIS sans jamais retomber au noir. Posé sur le corps de page (donc sur tout l'écran, zones de
+   sécurité comprises) et fixe : un seul dégradé, aucune coupure, aucune bande. Les pages portent
+   `data-fond-recette` et restent transparentes. */
+body:has([data-fond-recette]) {
+  background:
+    radial-gradient(125% 80% at 50% -6%,
+      rgba(160, 90, 52, 0.42) 0%,
+      rgba(160, 90, 52, 0.22) 38%,
+      rgba(160, 90, 52, 0.08) 68%,
+      transparent 100%),
+    linear-gradient(180deg, #34211a 0%, #2b1c14 45%, #261a13 75%, #2d1d15 100%) fixed;
+  background-color: #2b1c14;
+}
+html:has([data-fond-recette]) { background: #2b1c14; }

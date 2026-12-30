@@ -1,11 +1,7 @@
 .page {
     min-height: 100vh;
-    /* Même fond jaune doré en dégradé que la liste de courses (.pageCourses dans tv.module.css). */
-    background:
-        radial-gradient(130% 460px at 50% 0, rgba(240, 180, 60, 0.36), transparent 100%),
-        radial-gradient(120% 380px at 50% 100%, rgba(224, 160, 50, 0.20), transparent 100%),
-        #17110a;
-    background-attachment: fixed;
+    /* Fond : posé sur le corps de page (`[data-fond-recette]`, globals.css), commun à Favoris, Liste et Planificateur. */
+    background: transparent;
     color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
     /* La barre d'état iPhone est transparente (black-translucent) : sans
