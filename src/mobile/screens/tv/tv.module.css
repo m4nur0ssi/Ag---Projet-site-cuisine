@@ -7967,7 +7967,8 @@
     }
     .pagePlanner .planSlide .semaineGrid > .planSlot,
     .pagePlanner .planSlide .semaineGrid .planPair { display: contents; }
-    .pagePlanner .planSlide .semaineGrid .planSide:has(.planSideNone) { order: 20; margin-top: 0; }
+    /* Le bloc « Ce plat se suffit » reste juste sous SA carte (midi sous midi, soir sous soir). */
+    .pagePlanner .planSlide .semaineGrid .planSide:has(.planSideNone) { margin-top: 0; }
     .pagePlanner .planSlide .semaineGrid .planCardWrap { height: var(--carte-h); }
     .pagePlanner .planSlide .semaineGrid .planCard { height: 100%; aspect-ratio: auto; }
     .pagePlanner .planSlide .semaineGrid .planSideCard { height: var(--carte-h); aspect-ratio: auto; }
