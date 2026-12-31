@@ -2,11 +2,88 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 31/12/2026 10:18:39
- * Total: 1015 recettes
+ * Dernière mise à jour: 31/12/2026 17:52:33
+ * Total: 1016 recettes
  */
-export const exportSyncId = "1798712319255";
+export const exportSyncId = "1798739553844";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8711",
+        "title": "Focaccia à l'huile pimentée, cheddar et oignons verts",
+        "description": "Une délicieuse focaccia moelleuse et alvéolée garnie d'huile pimentée à l'ail, de dés de cheddar fondant et d'oignons verts.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7724843024475295007\" data-video-id=\"7724843024475295007\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7724843024475295007\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "💧\n             540 g d'eau tiède"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             12 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             740 g de farine tout usage"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 sachets de levure de boulanger instantanée"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             ⅔ tasse d'huile pimentée à l'ail (divisée)"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             3 tasses de cheddar fort en dés"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             5 à 6 oignons verts émincés (divisés)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1 à 2 cuillères à soupe de graines de sésame noir"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Fleur de sel"
+            }
+        ],
+        "steps": [
+            "Pétrir les ingrédients de la pâte dans un robot pâtissier pendant environ 6 minutes, jusqu'à l'obtention d'une pâte lisse et extensible. Elle sera humide et collante, mais doit se tenir.",
+            "Verser environ 4 cuillères à soupe d'huile pimentée dans une plaque de cuisson à rebords. Y déposer la pâte et la retourner pour l'enrober des deux côtés.",
+            "L'étirer délicatement, puis saupoudrer la moitié du cheddar et environ les deux tiers des oignons verts.",
+            "Effectuer un pliage en portefeuille et placer la pâte soudure vers le bas.",
+            "Couvrir et laisser lever jusqu'à ce que la pâte ait doublé de volume et soit bien gonflée.",
+            "Préchauffer le four à 190°C (375°F).",
+            "Badigeonner le reste de l'huile pimentée sur la pâte. Ajouter la fleur de sel, les graines de sésame noir et le reste des oignons verts.",
+            "Former des fossettes avec les doigts huilés, puis répartir le reste du cheddar sur le dessus.",
+            "Faire cuire au four pendant 30 à 35 minutes, jusqu'à ce qu'elle soit bien dorée avec des bords de fromage croustillants et bouillonnants.",
+            "Laisser tiédir légèrement, puis couper en morceaux et déguster !"
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "épicé",
+            "Gratins",
+            "pâtisserie",
+            "USA",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8697",
         "title": "Briks croustillantes à la viande hachée et pomme de terre",
