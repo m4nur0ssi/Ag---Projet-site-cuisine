@@ -1969,8 +1969,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                     {/* Téléphone : de petites bulles avec un logo (le mot reste pour les lecteurs d'écran et le bureau). */}
                     <button className={styles.planCompose} aria-label="Composer" title="Composer" onClick={() => { haptic(8); setFamOpen(true); setComposer(true); }}>
                         <svg className={styles.planBtnIco} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
-                            <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
+                            <path d="M16 3h5v5" />
+                            <path d="M4 20L21 3" />
+                            <path d="M21 16v5h-5" />
+                            <path d="M15 15l6 6" />
+                            <path d="M4 4l5 5" />
                         </svg>
                         <span className={styles.planBtnLib}>Composer</span>
                     </button>
