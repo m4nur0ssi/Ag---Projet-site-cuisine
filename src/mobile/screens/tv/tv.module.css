@@ -7977,3 +7977,22 @@
     /* Midi vide : la rangée « Ajouter le repas du midi » ne doit pas coller au titre du jour. */
     .pagePlanner .planSlide .semaineGrid > .planAjoutLigne:first-child { margin-top: 14px; }
 }
+
+/* Recherche ouverte depuis le Planificateur, Favoris ou la Liste de courses : exactement le fond de ces pages
+   (même dégradé brun, fixe sur tout l'écran, voir `body:has([data-fond-recette])` dans globals.css) — plus de noir. */
+@media (max-width: 767px) {
+    body:has([data-fond-recette]) .spRoot:not(.spEnPanneau) {
+        background:
+            radial-gradient(125% 80% at 50% -6%,
+                rgba(160, 90, 52, 0.42) 0%,
+                rgba(160, 90, 52, 0.22) 38%,
+                rgba(160, 90, 52, 0.08) 68%,
+                transparent 100%),
+            linear-gradient(180deg, #34211a 0%, #2b1c14 45%, #261a13 75%, #2d1d15 100%) fixed;
+        background-color: #2b1c14;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border-top-color: rgba(255, 190, 140, 0.22);
+        box-shadow: 0 -22px 70px rgba(160, 90, 52, 0.22);
+    }
+}
