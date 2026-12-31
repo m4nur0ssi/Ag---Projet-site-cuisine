@@ -32,7 +32,6 @@ import { getIngredientVisual } from '@/mobile/lib/ingredient-utils';
 import { RAYON_BY_ID, RAYON_ORDER, rayonOf, readRayonOverrides } from '@/lib/rayons';
 import { decodeHtml } from '@/mobile/lib/utils';
 import { haptic } from './TVHome';
-import BarreBulles, { ICONE_PLUS, ICONE_CALENDRIER } from './BarreBulles';
 import { readCart, removeCartRecipe, CART_EVENT, type CartRecipe } from './recipeCart';
 import styles from './tv.module.css';
 import Tip from '@/components/Tip/Tip';
@@ -667,6 +666,31 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
     // mobile, mais c'est bien un ordinateur, avec l'extension possible.
     const surOrdinateur = typeof navigator !== 'undefined'
         && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    /*
+     * Téléphone : les trois actions (Ajouter, Vider, Planificateur) vivent dans la barre du bas
+     * globale, comme au planificateur. Elle nous envoie ses clics par événements ; on lui dit
+     * combien d'articles barrés peuvent partir.
+     */
+    const actionsRef = useRef({ ajouter: openAddArticle, vider: clearAll });
+    actionsRef.current = { ajouter: openAddArticle, vider: clearAll };
+    useEffect(() => {
+        if (embedded || surOrdinateur) return;
+        const ajouter = () => actionsRef.current.ajouter();
+        const vider = () => actionsRef.current.vider();
+        window.addEventListener('courses-ajouter', ajouter);
+        window.addEventListener('courses-vider', vider);
+        return () => {
+            window.removeEventListener('courses-ajouter', ajouter);
+            window.removeEventListener('courses-vider', vider);
+            (window as any).__coursesEtat = null;
+            window.dispatchEvent(new CustomEvent('courses-etat', { detail: { barre: false, nb: 0 } }));
+        };
+    }, [embedded, surOrdinateur]);
+    useEffect(() => {
+        if (embedded || surOrdinateur) return;
+        (window as any).__coursesEtat = { barre: true, nb: nbBarres };
+        window.dispatchEvent(new CustomEvent('courses-etat', { detail: { barre: true, nb: nbBarres } }));
+    }, [embedded, surOrdinateur, nbBarres]);
     const ciblesMagasin = activeItems;
     const ciblesRef = useRef(ciblesMagasin);
     ciblesRef.current = ciblesMagasin;
@@ -1243,18 +1267,6 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
               * le bouton ne tenait sa promesse sur aucun téléphone. Le partage,
               * lui, a rejoint le titre. Le bureau garde l'ensemble.
               */}
-
-            {/* Téléphone : la même barre de bulles que le planificateur. */}
-            {!surOrdinateur && (
-                <BarreBulles
-                    gauche={{ libelle: 'Ajouter un article', icone: ICONE_PLUS, onClick: openAddArticle }}
-                    vider={{
-                        libelle: nbBarres ? `Vider les articles barrés (${nbBarres})` : 'Vider : aucun article barré',
-                        nb: nbBarres, onVider: clearAll, onRien: clearAll,
-                    }}
-                    droite={{ libelle: 'Planificateur', icone: ICONE_CALENDRIER, onClick: () => router.push('/tv-planner') }}
-                />
-            )}
 
             <Portal>
             <AnimatePresence>

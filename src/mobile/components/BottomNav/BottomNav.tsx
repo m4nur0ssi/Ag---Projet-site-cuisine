@@ -137,6 +137,15 @@ export default function BottomNav() {
      * du bas de page (Composer, Effacer, Liste de courses).  Elles ne sont plus dans la page : seulement ici.
      */
     const inPlanner = pathname === '/tv-planner';
+    /*
+     * Liste de courses (téléphone) : même barre que le planificateur — Ajouter, Vider, Planificateur
+     * au centre, accueil et loupe en bulles séparées. La page dit si elle veut cette barre (pas sur
+     * ordinateur) et combien d'articles barrés peuvent partir.
+     */
+    const [coursesBarre, setCoursesBarre] = useState(false);
+    const [coursesNb, setCoursesNb] = useState(0);
+    const inCourses = pathname === '/tv-courses' && coursesBarre;
+    const inActions = inPlanner || inCourses;
     const [planPlanne, setPlanPlanne] = useState(true);
     const [showTimerMode, setShowTimerMode] = useState(false);
     const [isTimerExpanded, setIsTimerExpanded] = useState(false);
@@ -350,6 +359,20 @@ export default function BottomNav() {
     }, []);
 
     useEffect(() => {
+        const onCourses = (e: Event) => {
+            const d = (e as CustomEvent).detail || {};
+            setCoursesBarre(!!d.barre);
+            setCoursesNb(Number(d.nb) || 0);
+        };
+        // La page a pu parler avant que cette barre (chargée à part) soit prête : on relit son dernier état.
+        const deja = (window as any).__coursesEtat;
+        if (deja) onCourses(new CustomEvent('courses-etat', { detail: deja }));
+        window.addEventListener('courses-etat', onCourses);
+        return () => window.removeEventListener('courses-etat', onCourses);
+    }, []);
+    useEffect(() => { if (pathname !== '/tv-courses') setCoursesBarre(false); }, [pathname]);
+
+    useEffect(() => {
         setMounted(true);
 
         // Handle scroll for Mini Mode
@@ -368,7 +391,7 @@ export default function BottomNav() {
          * boutons (Composer, Effacer, Liste de courses) restent sous la main, qu'on redescende ou
          * qu'on arrive tout en bas. Elle ne redevient la barre classique qu'une fois tout en haut.
          */
-        const collee = pathname === '/tv-planner';
+        const collee = inActions;
         /*
          * Planificateur : la barre se transforme (animation) dès l'arrivée et reste ainsi tant qu'on y
          * est, quoi qu'on fasse (défilement, glissement entre jours). Ailleurs, accueil compris, elle
@@ -462,7 +485,7 @@ export default function BottomNav() {
             window.removeEventListener('shoppingListUpdated', updateStats);
             window.removeEventListener('magic-favorite-change', updateStats);
         };
-    }, [pathname]);
+    }, [pathname, inActions]);
 
 
     const handlePointerMove = (e: React.PointerEvent) => {
@@ -567,7 +590,7 @@ export default function BottomNav() {
                                 exit={{ opacity: 0, y: 30 }}
                                 transition={{ type: "spring", damping: 25, stiffness: 350 }}
                             >
-                                <div className={`${styles.miniLeft} ${inPlanner ? styles.accueilBulle : ''}`} onClick={() => router.push('/')}>
+                                <div className={`${styles.miniLeft} ${inActions ? styles.accueilBulle : ''}`} onClick={() => router.push('/')}>
                                     <StorefrontIcon />
                                 </div>
 
@@ -610,8 +633,37 @@ export default function BottomNav() {
                                             </svg>
                                         </button>
                                     </div>
-                                ) : inPlanner ? (
-                                    <div className={styles.planZone} data-barre-planner><div className={styles.planPilule} role="group" aria-label="Actions du planificateur">
+                                ) : inActions ? (
+                                    <div className={styles.planZone} data-barre-planner><div className={styles.planPilule} role="group" aria-label={inPlanner ? 'Actions du planificateur' : 'Actions de la liste de courses'}>
+                                        {inCourses ? (<>
+                                        <button
+                                            className={styles.planBtn}
+                                            aria-label="Ajouter un article"
+                                            onClick={() => { handleVibrate(12); window.dispatchEvent(new Event('courses-ajouter')); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M12 5v14M5 12h14" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            className={`${styles.planBtn} ${!coursesNb ? styles.planBtnEteint : ''}`}
+                                            aria-label={coursesNb ? `Vider les articles barrés (${coursesNb})` : 'Vider : aucun article barré'}
+                                            onClick={() => { handleVibrate(12); window.dispatchEvent(new Event('courses-vider')); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            className={`${styles.planBtn} ${styles.planBtnClair}`}
+                                            aria-label="Planificateur"
+                                            onClick={() => { handleVibrate(12); router.push('/tv-planner'); }}
+                                        >
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+                                            </svg>
+                                        </button>
+                                        </>) : (<>
                                         <button
                                             className={styles.planBtn}
                                             aria-label="Composer"
@@ -641,6 +693,7 @@ export default function BottomNav() {
                                                 <circle cx="9.5" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" />
                                             </svg>
                                         </button>
+                                        </>)}
                                     </div></div>
                                 ) : (
                                 <div 
@@ -667,7 +720,7 @@ export default function BottomNav() {
 
                                 <motion.div
                                     data-tour="search"
-                                    className={`${styles.miniRight} ${inPlanner ? styles.miniRightRouge : ''}`}
+                                    className={`${styles.miniRight} ${inActions ? styles.miniRightRouge : ''}`}
                                     onClick={handleSearchOrTimerClick}
                                     onPointerDown={startSearchLp}
                                     onPointerUp={endSearchLp}
