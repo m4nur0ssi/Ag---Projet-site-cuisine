@@ -2,11 +2,279 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 31/12/2026 17:52:33
- * Total: 1016 recettes
+ * Dernière mise à jour: 31/12/2026 18:09:11
+ * Total: 1019 recettes
  */
-export const exportSyncId = "1798739553844";
+export const exportSyncId = "1798740551681";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8717",
+        "title": "Gnudi à la courge butternut, beurre noisette et sauge",
+        "description": "Découvrez ces délicieux gnudi italiens à la courge butternut rôtie, servis avec une sauce au beurre noisette et des feuilles de sauge croustillantes. Des petits coussinets moelleux sans pâte à ravioli !",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7702914708835142943\" data-video-id=\"7702914708835142943\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7702914708835142943\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             1 courge butternut moyenne (environ 1,2 à 1,3 kg), coupée en deux dans le sens de la longueur"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             2 cuillères à café d'huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de sel pour la torréfaction"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 tasse (245 g) de ricotta au lait entier, égouttée"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 grand œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1/2 tasse (45 g) de Parmigiano-Reggiano finement râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             3/4 tasse (95 g) de farine tout usage, plus un supplément pour façonner et fariner"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1/2 cuillère à café (3 g) de sel marin fin"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Une pincée de noix de muscade fraîchement râpée"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             6 cuillères à soupe (85 g) de beurre non salé, divisé"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             10 à 12 feuilles de sauge fraîche"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             1/3 tasse (30 g) de Parmigiano-Reggiano finement râpé"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 tasse (240 ml) d'eau de cuisson des gnudi réservée, selon les besoins"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             2 à 3 cuillères à soupe de crème entière (facultatif)"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir fraîchement moulu, pour le service"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Copeaux de Parmigiano-Reggiano, pour le service"
+            }
+        ],
+        "steps": [
+            "Façonnez les gnudi en les roulant comme des boulettes de viande.",
+            "Enrobez-les ensuite délicatement de farine.",
+            "Préparez la sauce en faisant fondre le beurre pour obtenir un beurre noisette et ajoutez les feuilles de sauge."
+        ],
+        "tags": [
+            "Accompagnements",
+            "C'est l'hiver",
+            "Italie",
+            "Végé"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8715",
+        "title": "Verrines aux trois chocolats",
+        "description": "De délicieuses verrines gourmandes composées de trois mousses au chocolat (noir, au lait et blanc) et surmontées d'une ganache au chocolat.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "desserts",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7725401203537890593\" data-video-id=\"7725401203537890593\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7725401203537890593\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥛\n             65 ml de lait (pour la mousse au chocolat noir)"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             75 g de chocolat noir"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 ml de crème liquide entière montée en chantilly ferme"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             55 ml de lait (pour la mousse au chocolat au lait)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 g de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 g de chocolat au lait"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 ml de crème liquide entière montée en chantilly ferme"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             55 ml de lait (pour la mousse au chocolat blanc)"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             2 g de gélatine"
+            },
+            {
+                "quantity": "",
+                "name": "🍫\n             125 g de chocolat blanc"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             200 ml de crème liquide entière montée en chantilly ferme"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             150 g de chocolat au lait (pour la ganache)"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             100 ml de crème liquide entière (pour la ganache)"
+            }
+        ],
+        "steps": [
+            "Faites chauffer le lait pour la mousse au chocolat noir et versez-le sur le chocolat noir.",
+            "Mélangez jusqu'à obtenir une préparation lisse, laissez refroidir, puis incorporez délicatement à la crème chantilly ferme.",
+            "Répartissez cette mousse dans les verrines et placez au frais pendant deux heures.",
+            "Faites ramollir la gélatine dans l'eau froide.",
+            "Faites chauffer le lait pour la mousse au chocolat au lait, ajoutez la gélatine essorée hors du feu, puis versez le tout sur le chocolat au lait.",
+            "Mélangez, laissez refroidir, incorporez à la crème chantilly ferme, puis répartissez dans les verrines et placez au frais pendant deux heures.",
+            "Répétez le même procédé pour la mousse au chocolat blanc avec le lait, la gélatine, le chocolat blanc et la crème chantilly.",
+            "Préparez la ganache en faisant fondre le chocolat au lait avec la crème liquide entière. Mélangez bien, laissez tiédir.",
+            "Versez la ganache sur le dessus des verrines avant de servir."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "Desserts",
+            "France",
+            "Noël"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8713",
+        "title": "Galette des rois pistache et framboise",
+        "description": "Une version originale et ultra gourmande de la galette des rois, associant une pâte feuilletée croustillante, une crème d'amande à la pistache et un cœur de framboise acidulé.",
+        "image": "/images/recipe-placeholder.svg",
+        "category": "patisserie",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7725424307484036385\" data-video-id=\"7725424307484036385\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7725424307484036385\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🧈\n             2 pâtes feuilletées pur beurre"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             1 jaune d'œuf"
+            },
+            {
+                "quantity": "",
+                "name": "🥛\n             1 cuillère à soupe de lait"
+            },
+            {
+                "quantity": "",
+                "name": "🧈\n             100 g de beurre pommade"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             100 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             100 g de poudre d'amande"
+            },
+            {
+                "quantity": "",
+                "name": "🥚\n             2 œufs"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             70 g de pâte de pistache"
+            },
+            {
+                "quantity": "",
+                "name": "🌾\n             15 g de farine"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 pincée de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🍇\n             200 g de framboises"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             40 g de sucre"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             1 cuillère à café de jus de citron"
+            }
+        ],
+        "steps": [
+            "Préparez l'insert framboise en faisant cuire les framboises (fraîches ou surgelées) avec le sucre et le jus de citron.",
+            "Mixez légèrement, réalisez un cercle d'environ 15 cm de diamètre et placez au congélateur pendant au moins 4 heures.",
+            "Préparez la crème à la pistache en fouettant le beurre pommade avec le sucre.",
+            "Ajoutez la poudre d'amande et la pâte de pistache, mélangez bien, puis incorporez les œufs un par un.",
+            "Terminez en ajoutant la farine et mélangez jusqu'à l'obtention d'une texture homogène.",
+            "Déposez un premier cercle de pâte feuilletée sur une plaque, en veillant à laisser au moins 2 cm de bord libre.",
+            "Étalez la crème à la pistache sur le disque de pâte en respectant les bords.",
+            "Déposez l'insert de framboise congelé par-dessus sans l'enfoncer, en appuyant légèrement.",
+            "Humidifiez un peu les bords de la pâte et refermez avec le second cercle de pâte feuilletée.",
+            "Soudez les bords en chiquant avec une fourchette (n'oubliez pas d'insérer la fève avant de fermer complètement).",
+            "Badigeonnez la surface avec le mélange de jaune d'œuf et de lait pour la dorure, puis décorez selon vos envies.",
+            "Enfournez à 180 °C pendant environ 35 à 40 minutes."
+        ],
+        "tags": [
+            "C'est l'hiver",
+            "France",
+            "pâtisserie",
+            "tarte",
+            "pates"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8711",
         "title": "Focaccia à l'huile pimentée, cheddar et oignons verts",
