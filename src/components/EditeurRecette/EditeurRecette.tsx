@@ -98,7 +98,7 @@ export default function EditeurRecette({ id, onFermer }: { id: string; onFermer:
     // Le nouvel ingrédient reçoit le curseur : on enchaîne sans retoucher l'écran.
     useEffect(() => {
         if (focusIngRef.current == null) return;
-        const el = document.querySelector<HTMLInputElement>(`[data-ing="${focusIngRef.current}"]`);
+        const el = document.querySelector<HTMLTextAreaElement>(`[data-ing="${focusIngRef.current}"]`);
         el?.focus();
         focusIngRef.current = null;
     }, [ingredients]);
@@ -221,7 +221,7 @@ export default function EditeurRecette({ id, onFermer }: { id: string; onFermer:
 
                     <h3 className={styles.section}>Ingrédients</h3>
                     {ingredients.map((ing, i) => (
-                        <div key={ing.cle} className={`${styles.ligne} ${changees.has(ing.cle) ? styles.flash : ''}`}>
+                        <div key={ing.cle} className={`${styles.ligne} ${styles.ligneEtape} ${changees.has(ing.cle) ? styles.flash : ''}`}>
                             <button className={styles.haut1} onClick={() => { setIngredients(monter(ingredients, i)); touche(); }} disabled={i === 0} aria-label="Monter">↑</button>
                             <input
                                 className={styles.qte}
@@ -230,13 +230,15 @@ export default function EditeurRecette({ id, onFermer }: { id: string; onFermer:
                                 onChange={(e) => { setIngredients(ingredients.map((x) => (x.cle === ing.cle ? { ...x, quantity: e.target.value } : x))); touche(); }}
                                 aria-label="Quantité"
                             />
-                            <input
+                            {/* Un nom d'ingrédient peut être long (« épices, mélange espagnol ») :
+                                un champ d'une ligne le coupait, on le laisse grandir. */}
+                            <Auto
                                 className={styles.nom}
                                 data-ing={ing.cle}
-                                value={ing.name}
+                                valeur={ing.name}
                                 placeholder="Ingrédient"
                                 enterKeyHint="next"
-                                onChange={(e) => { setIngredients(ingredients.map((x) => (x.cle === ing.cle ? { ...x, name: e.target.value } : x))); touche(); }}
+                                onChange={(v) => { setIngredients(ingredients.map((x) => (x.cle === ing.cle ? { ...x, name: v } : x))); touche(); }}
                                 onKeyDown={(e) => {
                                     if (e.key !== 'Enter') return;
                                     e.preventDefault();

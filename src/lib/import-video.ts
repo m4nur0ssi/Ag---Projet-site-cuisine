@@ -312,7 +312,7 @@ Règles :
 - Écris en français, sans emoji, sans hashtag, sans « dans cette vidéo » ni mention de TikTok ou YouTube.
 - La vidéo peut être dans une autre langue : TRADUIS tout en français, le titre compris ("Crunchy Gnocchi Salat" devient "Salade de gnocchis croustillants"). Garde tel quel le nom propre d'un plat quand il n'a pas d'équivalent (tiramisu, tacos, parmigiana).
 - Un titre court et appétissant (moins de 60 caractères), sans point final.
-- "quantity" ne contient QUE la quantité : un nombre et son unité ("2", "200 g", "1 c. à s."). Jamais le nom de l'ingrédient, jamais un adjectif. Exemple : {"quantity":"1 kg","name":"pomme de terre"}, jamais {"quantity":"1","name":"kg de pomme de terre"}. Si la vidéo ne la donne pas, laisse la chaîne vide — n'invente rien.
+- "quantity" ne contient QUE la quantité : un nombre et son unité ("2", "200 g", "1 c. à s."). Jamais le nom de l'ingrédient, jamais un adjectif. Exemple : {"quantity":"1 kg","name":"pomme de terre"}, jamais {"quantity":"1","name":"kg de pomme de terre"}. Si la vidéo ne la donne pas, laisse la chaîne vide — n'invente rien. Les quantités en mots restent dans "quantity" : "1 pincée", "un peu", "au goût", "1 filet", "1 gros", "quelques gouttes". Une quantité absente de la source reste vide, mais ne vide JAMAIS une quantité écrite.
 - "name" ne contient QUE l'ingrédient, au singulier quand c'est naturel ("filet de poulet", "moutarde à l'ancienne").
 - Les étapes sont des phrases d'action, à l'impératif, une par geste réel, dans l'ordre où on les fait. Entre 3 et 12.
 - Les ingrédients suivent l'ordre où ils servent dans la recette.
@@ -409,6 +409,9 @@ const CATEGORIES = ['aperitifs', 'entrees', 'plats', 'accompagnements', 'dessert
  */
 const UNITE_EN_TETE = /^((?:k?g|mg|c?l|ml|dl|cuill[eè]res?|c\. ?à ?(?:s|c|soupe|café)\.?|cs|cc|pinc[ée]es?|sachets?|pots?|verres?|tasses?|bottes?|brins?|gousses?|tranches?|boîtes?|noix|filets?)\s+(?:de\s+|d['’]))(.+)$/i;
 function rangerUnite(i: { quantity: string; name: string }): { quantity: string; name: string } {
+    // « sel au goût » : la mention va dans la quantité, le nom reste « sel ».
+    const gout = !i.quantity && i.name.match(/^(.+?)[\s,]+(au go[ûu]t|à volonté|selon (?:le )?go[ûu]t)$/i);
+    if (gout) return { quantity: gout[2].toLowerCase(), name: gout[1].trim() };
     const m = i.name.match(UNITE_EN_TETE);
     // « gousse d'ail » sans quantité, ou « 1 gousse d'ail » : c'est un nom, on n'y touche pas.
     if (!m || !/\d/.test(i.quantity) || /[a-zà-ü]/i.test(i.quantity) || /^(gousses?|noix|filets?|brins?|tranches?)/i.test(m[1])) return i;
@@ -488,7 +491,7 @@ Règles :
 - L'écriture peut être manuscrite et la photo de travers : lis avec soin, plusieurs photos peuvent être les pages d'une même recette, dans l'ordre.
 - Écris en français, sans emoji. Traduis si la recette est dans une autre langue.
 - Un titre court (moins de 60 caractères), sans point final. S'il n'y en a pas, donne au plat son nom le plus simple.
-- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient.
+- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient (avec ses précisions : « épices, mélange espagnol »). Les quantités en mots restent dans "quantity" : "1 pincée", "un peu", "au goût", "1 filet", "1 gros", "quelques gouttes". Une quantité absente de la source reste vide, mais ne vide JAMAIS une quantité écrite.
 - Les ingrédients dans l'ordre où ils servent. Les étapes à l'impératif, une par geste, dans l'ordre, entre 2 et 15. Si la feuille ne donne que des ingrédients et un geste vague, écris les étapes évidentes qui manquent, sobrement.
 - description : une phrase simple qui dit ce qu'est le plat.
 - category : exactement l'une de "aperitifs","entrees","plats","accompagnements","desserts","patisserie","glaces".
@@ -523,7 +526,7 @@ Règles :
 - Applique EXACTEMENT ce qui est demandé, et rien d'autre. Tout ce qui n'est pas visé reste mot pour mot.
 - Si la demande change une quantité, un ingrédient ou une étape, répercute-le partout où il apparaît (étapes comprises).
 - Si elle demande d'ajouter, de retirer ou de déplacer un ingrédient ou une étape, fais-le à la bonne place.
-- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient. Les étapes restent à l'impératif.
+- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient. Les étapes restent à l'impératif. Les quantités en mots restent dans "quantity" : "1 pincée", "un peu", "au goût", "1 filet", "1 gros", "quelques gouttes". Une quantité absente de la source reste vide, mais ne vide JAMAIS une quantité écrite.
 - N'invente aucune quantité que la personne ne donne pas.
 - N'ajoute un ingrédient ou une étape QUE si la demande le dit en toutes lettres. Déplacer une étape n'ajoute rien à la liste des ingrédients.
 - Même schéma JSON que l'entrée :

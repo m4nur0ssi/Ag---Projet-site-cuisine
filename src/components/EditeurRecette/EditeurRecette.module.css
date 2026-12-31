@@ -80,7 +80,7 @@
     flex: 1 1 auto;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 6px 16px 0;
+    padding: 10px 16px 0;
     scrollbar-width: none;
 }
 
@@ -219,7 +219,7 @@
     box-sizing: border-box;
 }
 
-.qte { flex: 0 0 31%; }
+.qte { flex: 0 0 27%; }
 .nom { flex: 1 1 auto; }
 
 .ligne textarea {
