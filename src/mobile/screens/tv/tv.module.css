@@ -5734,17 +5734,12 @@
 
 .pagePlanner .planRail { z-index: 2; }
 
-.pagePlanner .planHead {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 38px);
-}
-
 .pagePlanner .planKicker {
     color: rgba(255, 198, 128, 0.72);
     letter-spacing: 0.28em;
     text-indent: 0.28em;
 }
 
-.pagePlanner .planTitle,
 .pagePlanner .planDayTitle {
     transform: none;
     letter-spacing: -0.06em;

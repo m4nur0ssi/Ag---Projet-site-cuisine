@@ -1906,9 +1906,9 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                         </svg>
                     </button>
                 )}
-                <div>
-                    <div className={styles.planKicker}>Planificateur</div>
-                    <h1 className={styles.planTitle}>{mode === 'jourj' ? 'Menu spécial' : 'Ma semaine'}</h1>
+                {/* Même titre, même police, mêmes marges que « Ma liste de courses » et les autres pages. */}
+                <div className={styles.courseTitreBloc}>
+                    <h1 className={`${styles.planTitle} ${styles.courseTitreLong}`}>Planificateur</h1>
                 </div>
                 <div className={styles.planCount}>
                     {planned} {mode === 'jourj' ? 'plat' : 'repas'}<br />planifié{planned > 1 ? 's' : ''}
