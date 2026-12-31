@@ -33,7 +33,9 @@
 // v12 (2026-11-30) : purge des anciennes images de recettes (ex. 8283 : la
 // carte du planning affichait l'ancienne photo). Changer le nom purge les
 // caches précédents à l'activation.
-const CACHE = 'recettes-magiques-v11';
+// v13 (2026-12-31) : purge des images en cache (6874 : la photo régénérée n'apparaissait pas, le
+// téléphone gardait l'ancienne 7 jours en cache-first). À refaire quand des photos sont remplacées.
+const CACHE = 'recettes-magiques-v13';
 /** Attente maximale du réseau avant d'ouvrir la copie en cache. */
 const DELAI_RESEAU_MS = 900;
 /** Au-delà, une copie est trop vieille pour être servie en raccourci. */
