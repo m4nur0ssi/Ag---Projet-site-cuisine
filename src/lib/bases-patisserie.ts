@@ -183,8 +183,17 @@ export function estUneBase(recette: { id?: string | number | null; category?: st
     return IDS_BASES.has(String(recette.id));
 }
 
-export function estBoulangerie(recette: { id?: string | number | null }): boolean {
-    return IDS_BOULANGERIE.has(String(recette.id));
+/**
+ * Titre de pain, brioche ou pâte levée. Appliqué aux recettes rangées en
+ * Pâtisserie : une nouvelle focaccia classée là reçoit « Boulangerie » sans
+ * qu'on touche à la liste d'identifiants. « Pain d'épices » et « pain de
+ * Gênes » sont des pâtisseries : exclus.
+ */
+const TITRE_BOULANGERIE = /\b(brioches?|focaccias?|fougasses?|pitas?|pizzas?|naans?|bagels?|panettones?|baguettes?|croissants?|pains?(?! d['’]épices| de g[êe]nes))\b/i;
+
+export function estBoulangerie(recette: { id?: string | number | null; category?: string | null; title?: string | null }): boolean {
+    if (IDS_BOULANGERIE.has(String(recette.id))) return true;
+    return (recette.category || '').toLowerCase() === 'patisserie' && TITRE_BOULANGERIE.test(recette.title || '');
 }
 
 export function estUnEntremet(recette: { id?: string | number | null }): boolean {
