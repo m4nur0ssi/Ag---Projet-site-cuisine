@@ -367,8 +367,16 @@ export default function BottomNav() {
          * qu'on arrive tout en bas. Elle ne redevient la barre classique qu'une fois tout en haut.
          */
         const collee = pathname === '/tv-planner';
-        if (collee) setIsMiniMode(false);   // on arrive avec la barre classique
+        /*
+         * Planificateur : la barre se transforme (animation) dès l'arrivée et reste ainsi tant qu'on y
+         * est, quoi qu'on fasse (défilement, glissement entre jours). Ailleurs, accueil compris, elle
+         * repart de la barre d'origine.
+         */
+        let arrivee = 0;
+        setIsMiniMode(false);
+        if (collee) arrivee = window.setTimeout(() => setIsMiniMode(true), 380);
         const handleScroll = () => {
+            if (collee) return;
             const y = window.scrollY;
             const delta = y - derniereY;
             derniereY = y;
@@ -445,6 +453,7 @@ export default function BottomNav() {
 
         return () => {
             subscription.unsubscribe();
+            clearTimeout(arrivee);
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('recipeViewed', updateLastViewed);
             window.removeEventListener('storage', updateStats);
