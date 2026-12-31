@@ -1091,7 +1091,10 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
                                 onClick={() => { haptic(6); setDayIdx(i); }}
                             >
                                 {d}
-                                {Object.keys(plan[i === 7 ? 'JourJ' : d] || {}).length > 0 && <i className={styles.planDot} />}
+                                {Object.keys(plan[i === 7 ? 'JourJ' : d] || {}).length > 0 && (
+                                    /* Rouge tant qu'il reste un plat à cuisiner ; vert quand tous les plats du jour sont cochés « fait », comme le planificateur. */
+                                    <i className={`${styles.planDot} ${Object.values(plan[i === 7 ? 'JourJ' : d] || {}).every((sl: any) => sl?.fait) ? styles.planDotFait : ''}`} />
+                                )}
                             </button>
                         ))}
                     </div>

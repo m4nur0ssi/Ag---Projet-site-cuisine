@@ -7930,9 +7930,8 @@
 .pageCourses .planDays {
     /* Pleine largeur : les bords du dégradé sortent de l'écran, pas de cadre visible autour. */
     margin-inline: -18px;
-    /* Collée tout en haut, zone de l'encoche comprise : rien ne défile au-dessus des pastilles. */
-    top: 0;
-    padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+    /* Peu d'air entre les trois boutons du haut et les jours. */
+    padding-top: 2px;
     background: linear-gradient(180deg,
         rgba(58, 37, 25, 0.80) 0%,
         rgba(58, 37, 25, 0.74) 76%,
@@ -7945,6 +7944,10 @@
     mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
     border-bottom: 0;
 }
+.pageCourses .planModes { margin-bottom: 2px; }
+/* Même code couleur que le planificateur : rouge tant qu'un plat reste à cuisiner, vert quand tout est fait. */
+.pageCourses .planDot { background: #ff7254; opacity: 1; }
+.pageCourses .planDot.planDotFait { background: #30d158; }
 
 /* Liste de courses intégrée au bureau : transparente, le fond brun de la coquille passe derrière. */
 .page.embeddedFond { background: transparent; }
