@@ -407,12 +407,16 @@ export function matchesTag(
         // « Sans alcool », « vierge », « virgin », « mocktail » : le mot « alcool »
         // de « sans alcool » déclenchait le test et envoyait les mocktails chez
         // les cocktails. La négation prime sur tout le reste.
+        // Lue dans le TITRE et les TAGS seulement, comme à la synchronisation (sync-recipes.js) : une phrase de
+        // la description (« …parfait pour d'autres cocktails et mocktails ») rangeait le Spritz Apérol des Fêtes,
+        // pourtant tagué Cocktails et catégorie cocktails, dans « Rafraîchissements ».
         const noAlcohol = /\b(sans[ -]alcool|vierge|virgin|mocktails?|sans[ -]rhum|sans[ -]vodka)\b/
-            .test(normFull);
+            .test(norm(`${titleLower} ${recipeTags.join(' ')}`));
         // Un mojito reste un mojito même si la recette ne nomme pas le rhum :
         // les cocktails classiquement alcoolisés comptent comme tels.
         const boozyNames = /\b(mojitos?|margaritas?|daiquiris?|spritz(er)?|negronis?|caipirinhas?|cosmopolitans?|bloody mary|cuba libre|gin[- ]?tonic|tequila sunrise|sex on the beach|mai[- ]?tai|colada|sangrias?|bellini|americano|aperol|spritz)\b/;
-        const hasAlcohol = !noAlcohol && (alcohol.test(normFull) || boozyNames.test(norm(titleLower)));
+        // La catégorie « cocktails » du site (posée à la synchronisation d'après l'alcool) fait foi.
+        const hasAlcohol = !noAlcohol && (recipeCat === 'cocktails' || alcohol.test(normFull) || boozyNames.test(norm(titleLower)));
         const isCocktail =
             recipeTags.some((t) => /cocktail|mojito|mocktail/.test(norm(t))) ||
             cocktailWords.test(norm(titleLower)) ||
@@ -428,6 +432,7 @@ export function matchesTag(
             /\b(boissons?|jus|smoothies?|limonades?|cafes?|thes?|infusions?|sirops?|chocolat chaud)\b/.test(norm(titleLower));
         const isDrink =
             recipeCat === 'boissons' ||
+            recipeCat === 'cocktails' ||
             isCocktail ||
             isSoft ||
             (looseDrink && !['desserts', 'patisserie', 'glaces', 'plats', 'entrees', 'accompagnements', 'sauces', 'restaurant'].includes(recipeCat));
