@@ -22,6 +22,25 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videoHtml, muted = true }) 
         );
     }
 
+    // Recette à soi importée de YouTube : lecteur YouTube, au format de la
+    // vidéo (vertical pour un Short, 16/9 sinon).
+    const youtube = videoHtml?.match(/data-youtube-id="([\w-]{11})"/)?.[1];
+    if (youtube) {
+        const court = /data-youtube-short="1"/.test(videoHtml);
+        return (
+            <div className={styles.videoContainer} style={court ? undefined : { width: '100%' }}>
+                <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&playsinline=1&rel=0`}
+                    title="Vidéo YouTube"
+                    className={styles.iframe}
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    style={{ background: '#000', ...(court ? {} : { aspectRatio: '16 / 9' }) }}
+                />
+            </div>
+        );
+    }
+
     // Extract TikTok ID for stable iframe autoplay
     const videoIdMatch = videoHtml?.match(/data-video-id="(\d+)"/);
     const videoId = videoIdMatch ? videoIdMatch[1] : null;

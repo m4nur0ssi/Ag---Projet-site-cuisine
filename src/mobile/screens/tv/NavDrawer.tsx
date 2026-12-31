@@ -69,7 +69,7 @@ interface NavDrawerProps {
     onSearch: () => void;
     /** Ouvre la visite guidée de l'app mobile (et non celle du site desktop). */
     onTutorial: () => void;
-    /** Ouvre « J'ai vu une vidéo » : le lien collé devient une recette à soi. */
+    /** Ouvre « Mes recettes » : un lien ou une feuille devient une recette à soi. */
     onMesRecettes: () => void;
     /** Ouvre l'onboarding « Affine mes goûts » (optionnel). */
     onTaste?: () => void;
@@ -364,7 +364,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     onClick={() => { onClose(); onMesRecettes(); }}
                                 >
                                     <Ic d={ICONS.video} />
-                                    <span className={styles.navRowText}>J’ai vu une vidéo</span>
+                                    <span className={styles.navRowText}>Mes recettes</span>
                                 </button>
                             </div>
 

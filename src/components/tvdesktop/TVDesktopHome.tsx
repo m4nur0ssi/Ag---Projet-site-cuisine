@@ -1478,7 +1478,7 @@ export default function TVDesktopHome() {
                     <NavItem
                         icon="M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 17.5zM15 10l4.2-2.6a.6.6 0 0 1 .9.5v8.2a.6.6 0 0 1-.9.5L15 14z"
                         token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos}
-                    >J’ai vu une vidéo</NavItem>
+                    >Mes recettes</NavItem>
                     <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
                     <NavItem icon="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" onClick={() => { window.location.href = MAIL_RECETTE; }}>Ajouter une recette</NavItem>
                 </nav>

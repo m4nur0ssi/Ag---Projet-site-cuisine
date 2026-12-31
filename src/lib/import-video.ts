@@ -131,6 +131,106 @@ export function estLienTikTok(lien: string): boolean {
     }
 }
 
+// ── YouTube ────────────────────────────────────────────────────────────────
+
+/** L'identifiant à 11 caractères, quelle que soit la forme du lien collé. */
+export function idYouTube(lien: string): string | null {
+    try {
+        const u = new URL(normaliserLien(lien));
+        const h = u.hostname.replace(/^(www|m|music)\./, '');
+        if (h === 'youtu.be') return u.pathname.slice(1, 12) || null;
+        if (h !== 'youtube.com' && h !== 'youtube-nocookie.com') return null;
+        const v = u.searchParams.get('v');
+        if (v) return v.slice(0, 11);
+        return u.pathname.match(/\/(?:shorts|embed|live|v)\/([\w-]{11})/)?.[1] || null;
+    } catch {
+        return null;
+    }
+}
+
+export function estLienYouTube(lien: string): boolean {
+    return !!idYouTube(lien);
+}
+
+/** Le WebVTT de YouTube : balises de mots et lignes répétées en défilement. */
+function vttYouTube(vtt: string): string {
+    const lignes: string[] = [];
+    for (const brute of vtt.split(/\r?\n/)) {
+        const l = brute.replace(/<[^>]+>/g, '').trim();
+        if (!l || l === 'WEBVTT' || l.includes('-->') || /^(Kind|Language):/.test(l)) continue;
+        if (lignes[lignes.length - 1] !== l) lignes.push(l);
+    }
+    return lignes.join(' ');
+}
+
+/**
+ * Lit une vidéo YouTube : titre, auteur, description, et la voix quand YouTube
+ * la livre. La page web cache ses sous-titres derrière un jeton ; l'API de
+ * l'application mobile, elle, les donne (mesuré : client ANDROID puis IOS).
+ * Depuis un centre de données YouTube peut refuser : la description, où les
+ * auteurs de cuisine écrivent souvent la recette, prend alors le relais.
+ */
+export async function lireYouTube(lien: string): Promise<VideoLue> {
+    const id = idYouTube(lien);
+    if (!id) throw new Error("Ce lien ne mène pas à une vidéo YouTube que je sache lire.");
+    const court = /\/shorts\//.test(lien);
+    const clients = [
+        { client: { clientName: 'ANDROID', clientVersion: '20.10.38', androidSdkVersion: 30 }, ua: 'com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip' },
+        { client: { clientName: 'IOS', clientVersion: '20.10.4', deviceModel: 'iPhone16,2' }, ua: 'com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3 like Mac OS X)' },
+    ];
+    let titre = '';
+    let auteur = '';
+    let description = '';
+    let transcription: string | undefined;
+    for (const c of clients) {
+        try {
+            const r = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', 'User-Agent': c.ua },
+                body: JSON.stringify({ context: { client: { ...c.client, hl: 'fr', gl: 'FR' } }, videoId: id }),
+            });
+            if (!r.ok) continue;
+            const p = await r.json();
+            const d = p?.videoDetails || {};
+            titre ||= d.title || '';
+            auteur ||= d.author || '';
+            description ||= d.shortDescription || '';
+            const pistes: any[] = p?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+            const rang = (t: any) => (String(t.languageCode).startsWith('fr') ? 0 : 1) + (t.kind === 'asr' ? 0 : 0.5);
+            for (const t of pistes.slice().sort((a, b) => rang(a) - rang(b))) {
+                try {
+                    const u = String(t.baseUrl).replace(/&fmt=\w+/, '') + '&fmt=vtt';
+                    const texte = vttYouTube(await (await fetch(u, { headers: { 'User-Agent': NAVIGATEUR } })).text());
+                    if (texte.length > 40) { transcription = texte; break; }
+                } catch { /* piste suivante */ }
+            }
+            if (transcription) break;
+        } catch { /* client suivant */ }
+    }
+    if (!titre) {
+        // L'oEmbed répond toujours : au moins le titre et l'auteur.
+        const o = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`);
+        if (!o.ok) throw new Error("YouTube n'a pas voulu me montrer cette vidéo.");
+        const info = await o.json();
+        titre = info?.title || '';
+        auteur = info?.author_name || '';
+    }
+    return {
+        videoId: `yt-${id}`,
+        url: court ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`,
+        description: [titre, description].filter(Boolean).join('\n\n'),
+        auteur,
+        vignette: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        transcription,
+    };
+}
+
+/** Le lecteur de la fiche : même rôle que l'embed TikTok du catalogue. */
+export function embedYouTube(videoId: string, court: boolean): string {
+    const id = videoId.replace(/^yt-/, '');
+    return `<div class="youtube-embed" data-youtube-id="${id}" data-youtube-short="${court ? 1 : 0}"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+}
+
 /**
  * Lit la page de la vidéo. Deux chemins, du plus riche au plus maigre :
  * les données de réhydratation (légende + auteur exacts), puis l'oEmbed
@@ -209,12 +309,13 @@ const CONSIGNE = `Tu transformes une vidéo de cuisine en fiche recette pour un 
 On te donne la légende de la vidéo et, quand elle existe, la TRANSCRIPTION DE LA VOIX. La voix est la source la plus fiable : les quantités et les gestes s'y trouvent. La légende sert surtout au titre et à l'ambiance.
 
 Règles :
-- Écris en français, sans emoji, sans hashtag, sans « dans cette vidéo » ni mention de TikTok.
+- Écris en français, sans emoji, sans hashtag, sans « dans cette vidéo » ni mention de TikTok ou YouTube.
 - La vidéo peut être dans une autre langue : TRADUIS tout en français, le titre compris ("Crunchy Gnocchi Salat" devient "Salade de gnocchis croustillants"). Garde tel quel le nom propre d'un plat quand il n'a pas d'équivalent (tiramisu, tacos, parmigiana).
 - Un titre court et appétissant (moins de 60 caractères), sans point final.
-- "quantity" ne contient QUE la quantité : un nombre et son unité ("2", "200 g", "1 c. à s."). Jamais le nom de l'ingrédient, jamais un adjectif. Si la vidéo ne la donne pas, laisse la chaîne vide — n'invente rien.
+- "quantity" ne contient QUE la quantité : un nombre et son unité ("2", "200 g", "1 c. à s."). Jamais le nom de l'ingrédient, jamais un adjectif. Exemple : {"quantity":"1 kg","name":"pomme de terre"}, jamais {"quantity":"1","name":"kg de pomme de terre"}. Si la vidéo ne la donne pas, laisse la chaîne vide — n'invente rien.
 - "name" ne contient QUE l'ingrédient, au singulier quand c'est naturel ("filet de poulet", "moutarde à l'ancienne").
-- Les étapes sont des phrases d'action, à l'impératif, une par geste réel. Entre 3 et 12.
+- Les étapes sont des phrases d'action, à l'impératif, une par geste réel, dans l'ordre où on les fait. Entre 3 et 12.
+- Les ingrédients suivent l'ordre où ils servent dans la recette.
 - category : exactement l'une de "aperitifs","entrees","plats","accompagnements","desserts","patisserie","glaces".
 - difficulty : "facile", "moyen" ou "difficile". prepTime et cookTime en MINUTES, servings en nombre de personnes.
 - tags : 2 à 5 mots simples (pays, régime, moment), sans dièse.
@@ -242,6 +343,31 @@ async function viaGroq(message: string): Promise<string> {
         }),
     });
     if (!res.ok) throw new Error(`Groq ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+    return (await res.json())?.choices?.[0]?.message?.content || '';
+}
+
+/** OpenAI : texte seul, ou texte et photos (la feuille papier). */
+async function viaOpenai(consigne: string, message: string, photos: string[] = [], modele = 'gpt-4.1-mini'): Promise<string> {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+        body: JSON.stringify({
+            model: process.env.IMPORT_OPENAI_MODEL || modele,
+            temperature: 0.3,
+            max_tokens: 2500,
+            response_format: { type: 'json_object' },
+            messages: [
+                { role: 'system', content: consigne },
+                {
+                    role: 'user',
+                    content: photos.length
+                        ? [{ type: 'text', text: message }, ...photos.map((url) => ({ type: 'image_url', image_url: { url, detail: 'high' } }))]
+                        : message,
+                },
+            ],
+        }),
+    });
+    if (!res.ok) throw new Error(`OpenAI ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
     return (await res.json())?.choices?.[0]?.message?.content || '';
 }
 
@@ -276,6 +402,19 @@ function lireJson(brut: string): any {
 
 const CATEGORIES = ['aperitifs', 'entrees', 'plats', 'accompagnements', 'desserts', 'patisserie', 'glaces'];
 
+/**
+ * Le modèle laisse parfois l'unité dans le nom (« 1 » + « kg de pomme de
+ * terre ») : la liste de courses additionnerait alors des « 1 » sans unité.
+ * On la remonte dans la quantité.
+ */
+const UNITE_EN_TETE = /^((?:k?g|mg|c?l|ml|dl|cuill[eè]res?|c\. ?à ?(?:s|c|soupe|café)\.?|cs|cc|pinc[ée]es?|sachets?|pots?|verres?|tasses?|bottes?|brins?|gousses?|tranches?|boîtes?|noix|filets?)\s+(?:de\s+|d['’]))(.+)$/i;
+function rangerUnite(i: { quantity: string; name: string }): { quantity: string; name: string } {
+    const m = i.name.match(UNITE_EN_TETE);
+    // « gousse d'ail » sans quantité, ou « 1 gousse d'ail » : c'est un nom, on n'y touche pas.
+    if (!m || !/\d/.test(i.quantity) || /[a-zà-ü]/i.test(i.quantity) || /^(gousses?|noix|filets?|brins?|tranches?)/i.test(m[1])) return i;
+    return { quantity: `${i.quantity} ${m[1].replace(/\s+(de|d['’])\s*$/i, '').trim()}`, name: m[2].trim() };
+}
+
 /** Ce que le modèle rend n'est pas une recette tant qu'on ne l'a pas vérifié. */
 function nettoyer(brut: any): RecetteImportee | null {
     const r = brut?.recette;
@@ -286,6 +425,7 @@ function nettoyer(brut: any): RecetteImportee | null {
         ? r.ingredients
             .map((i: any) => ({ quantity: String(i?.quantity ?? '').trim(), name: String(i?.name ?? '').trim() }))
             .filter((i: { name: string }) => i.name)
+            .map(rangerUnite)
         : [];
     // Une fiche sans titre, sans gestes ou sans ingrédients n'est pas une recette :
     // mieux vaut le dire que de ranger une coquille vide dans la bibliothèque.
@@ -310,7 +450,7 @@ function nettoyer(brut: any): RecetteImportee | null {
 }
 
 /**
- * De la vidéo lue à la fiche. Groq d'abord (gratuit), Gemini en repli — un
+ * De la vidéo lue à la fiche. Groq d'abord (gratuit), OpenAI puis Gemini en repli — un
  * quota épuisé ne doit pas être le mot de la fin pour celui qui attend.
  */
 export async function structurerRecette(video: VideoLue): Promise<RecetteImportee | null> {
@@ -323,6 +463,7 @@ export async function structurerRecette(video: VideoLue): Promise<RecetteImporte
     const erreurs: string[] = [];
     for (const fournisseur of [
         { nom: 'Groq', actif: !!process.env.GROQ_API_KEY, appel: viaGroq },
+        { nom: 'OpenAI', actif: !!process.env.OPENAI_API_KEY, appel: (m: string) => viaOpenai(CONSIGNE, m) },
         { nom: 'Gemini', actif: !!process.env.GEMINI_API_KEY, appel: viaGemini },
     ]) {
         if (!fournisseur.actif) continue;
@@ -336,4 +477,40 @@ export async function structurerRecette(video: VideoLue): Promise<RecetteImporte
     }
     if (erreurs.length) console.error('[import-video]', erreurs.join(' | '));
     return null;
+}
+
+// ── La recette papier ──────────────────────────────────────────────────────
+
+const CONSIGNE_PAPIER = `Tu recopies une recette de cuisine photographiée (feuille manuscrite, fiche imprimée, page de livre ou de magazine) en fiche recette pour un site français.
+
+Règles :
+- Recopie FIDÈLEMENT ce qui est écrit : quantités, ingrédients, gestes. N'invente aucune quantité ; si elle est illisible ou absente, laisse "quantity" vide.
+- L'écriture peut être manuscrite et la photo de travers : lis avec soin, plusieurs photos peuvent être les pages d'une même recette, dans l'ordre.
+- Écris en français, sans emoji. Traduis si la recette est dans une autre langue.
+- Un titre court (moins de 60 caractères), sans point final. S'il n'y en a pas, donne au plat son nom le plus simple.
+- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient.
+- Les ingrédients dans l'ordre où ils servent. Les étapes à l'impératif, une par geste, dans l'ordre, entre 2 et 15. Si la feuille ne donne que des ingrédients et un geste vague, écris les étapes évidentes qui manquent, sobrement.
+- description : une phrase simple qui dit ce qu'est le plat.
+- category : exactement l'une de "aperitifs","entrees","plats","accompagnements","desserts","patisserie","glaces".
+- difficulty : "facile", "moyen" ou "difficile". prepTime et cookTime en MINUTES (estime-les si la feuille ne les donne pas), servings en nombre de personnes (4 si rien n'est dit).
+- tags : 2 à 5 mots simples, sans dièse.
+- Si les photos ne montrent PAS une recette lisible, réponds {"recette":null}.
+
+Schéma JSON exact :
+{"recette":{"title":string,"description":string,"category":string,"difficulty":string,"prepTime":number,"cookTime":number,"servings":number,"ingredients":[{"quantity":string,"name":string}],"steps":[string],"tags":[string]}}`;
+
+/**
+ * Des photos d'une feuille à la fiche. Seul OpenAI lit l'écriture à la main
+ * assez bien pour qu'on lui confie les quantités : pas de repli plus faible,
+ * mieux vaut dire « je n'ai pas su lire » que recopier de travers.
+ */
+export async function lirePapier(photos: string[]): Promise<RecetteImportee | null> {
+    if (!process.env.OPENAI_API_KEY) throw new Error('La lecture des photos n’est pas encore branchée sur ce serveur.');
+    const brut = await viaOpenai(
+        CONSIGNE_PAPIER,
+        photos.length > 1 ? `Voici ${photos.length} photos, dans l'ordre.` : 'Voici la photo.',
+        photos,
+        'gpt-4.1',
+    );
+    return nettoyer(lireJson(brut));
 }

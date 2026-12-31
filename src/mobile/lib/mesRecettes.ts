@@ -1,5 +1,6 @@
 /**
- * « Mes recettes » : celles qu'on s'est faites soi-même, depuis une vidéo.
+ * « Mes recettes » : celles qu'on s'est faites soi-même, depuis une vidéo
+ * (TikTok, YouTube) ou depuis une feuille de papier photographiée.
  * =======================================================================
  *
  * Elles ne vivent PAS dans le catalogue du site — celui-ci est compilé au
@@ -32,6 +33,10 @@ export interface MaRecette {
         sourceUrl?: string;
         image?: string;
         videoHtml?: string;
+        /** La photo générée a remplacé la vignette de la vidéo. */
+        imageIA?: boolean;
+        /** Recopiée d'une feuille : pas de vidéo. */
+        papier?: boolean;
     } | null;
 }
 
@@ -77,27 +82,60 @@ export interface Resultat {
  * c'est voulu — une route qui fait travailler un modèle ne doit pas être
  * ouverte à la cantonade.
  */
-export async function importerVideo(lien: string): Promise<Resultat> {
+async function envoyer(chemin: string, corps: unknown, defaut: string): Promise<{ ok: boolean; data: any; raison?: string }> {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) return { ok: false, raison: 'Connecte-toi pour garder tes recettes.' };
-
+    if (!session) return { ok: false, data: null, raison: 'Connecte-toi pour garder tes recettes.' };
     try {
-        const res = await fetch('/api/importer-recette', {
+        const res = await fetch(chemin, {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',
                 authorization: `Bearer ${session.access_token}`,
             },
-            body: JSON.stringify({ url: lien }),
+            body: JSON.stringify(corps),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) return { ok: false, raison: data?.error || data?.raison || "Je n'ai pas pu lire cette vidéo." };
-        if (data?.statut === 'echec') return { ok: false, raison: data?.raison };
-        noterVideos(lireVideosImportees() + 1);
-        return { ok: true, recette: data?.recette as MaRecette };
+        if (!res.ok) return { ok: false, data, raison: data?.error || data?.raison || defaut };
+        if (data?.statut === 'echec') return { ok: false, data, raison: data?.raison || defaut };
+        return { ok: true, data };
     } catch {
-        return { ok: false, raison: 'Le réseau a coupé avant la fin.' };
+        return { ok: false, data: null, raison: 'Le réseau a coupé avant la fin.' };
     }
+}
+
+export async function importerVideo(lien: string): Promise<Resultat> {
+    const r = await envoyer('/api/importer-recette', { url: lien }, "Je n'ai pas pu lire cette vidéo.");
+    if (!r.ok) return { ok: false, raison: r.raison };
+    noterVideos(lireVideosImportees() + 1);
+    return { ok: true, recette: r.data?.recette as MaRecette };
+}
+
+/** Les photos d'une feuille (déjà réduites en JPEG) deviennent une fiche. */
+export async function importerPapier(photos: string[]): Promise<Resultat> {
+    const r = await envoyer('/api/importer-recette', { photos }, "Je n'ai pas pu lire ces photos.");
+    if (!r.ok) return { ok: false, raison: r.raison };
+    return { ok: true, recette: r.data?.recette as MaRecette };
+}
+
+/** Fait la photo du plat ; rend son adresse, ou null si ça n'a pas marché. */
+export async function genererImage(id: string): Promise<string | null> {
+    const r = await envoyer('/api/image-recette', { id }, '');
+    return r.ok ? (r.data?.image as string) || null : null;
+}
+
+/**
+ * Une photo de l'appareil, réduite avant l'envoi : 1600 px suffisent à lire
+ * une écriture, et un cliché d'iPhone pèserait sinon plusieurs mégaoctets.
+ */
+export async function reduirePhoto(fichier: File, cote = 1600): Promise<string> {
+    const bitmap = await createImageBitmap(fichier);
+    const k = Math.min(1, cote / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * k);
+    canvas.height = Math.round(bitmap.height * k);
+    canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    return canvas.toDataURL('image/jpeg', 0.82);
 }
 
 export async function oublierRecette(id: string): Promise<void> {
@@ -131,7 +169,7 @@ export function versFiche(m: MaRecette): Record<string, unknown> | null {
         videoHtml: r.videoHtml || '',
         // De quoi créditer l'auteur de la vidéo dans la fiche.
         auteurVideo: r.auteur || '',
-        sourceUrl: r.sourceUrl || m.source_url,
+        sourceUrl: r.papier ? '' : (r.sourceUrl || m.source_url),
         perso: true,
     };
 }

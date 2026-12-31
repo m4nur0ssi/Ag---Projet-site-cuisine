@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { estLienTikTok, identifiantVideo, lireVideo, structurerRecette } from '@/lib/import-video';
+import {
+    embedYouTube, estLienTikTok, estLienYouTube, identifiantVideo, idYouTube,
+    lirePapier, lireVideo, lireYouTube, structurerRecette,
+} from '@/lib/import-video';
 
 /**
- * « J'ai vu une vidéo » : le lien collé devient une recette PRIVÉE.
- * ================================================================
+ * « Mes recettes » : un lien (TikTok, YouTube) ou des photos d'une feuille
+ * deviennent une recette PRIVÉE.
+ * ======================================================================
  *
  * Rien n'est publié : la fiche est rangée dans `user_recipes`, que seule la
  * personne connectée peut lire (RLS). C'est ce qui rend la chose simple —
@@ -50,16 +54,23 @@ export async function POST(request: Request) {
     if (erreurAuth || !user) return echec('Session expirée : reconnecte-toi.', 401);
 
     let lien = '';
+    let photos: string[] = [];
     try {
-        lien = String((await request.json())?.url || '').trim();
+        const corps = await request.json();
+        lien = String(corps?.url || '').trim();
+        photos = Array.isArray(corps?.photos)
+            ? corps.photos.filter((x: unknown) => typeof x === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(x)).slice(0, 4)
+            : [];
     } catch {
         return echec('Requête illisible.');
     }
-    if (!lien) return echec('Colle le lien de la vidéo.');
-    if (!estLienTikTok(lien)) return echec("Pour l'instant je ne sais lire que les vidéos TikTok.");
+    const papier = photos.length > 0;
+    if (!papier && !lien) return echec('Colle le lien de la vidéo.');
+    const youtube = !papier && estLienYouTube(lien);
+    if (!papier && !youtube && !estLienTikTok(lien)) return echec('Colle un lien TikTok ou YouTube.');
 
     // Déjà importée : on rend l'existante plutôt que de refaire tourner le modèle.
-    const idConnu = identifiantVideo(lien);
+    const idConnu = papier ? null : youtube ? `yt-${idYouTube(lien)}` : identifiantVideo(lien);
     if (idConnu) {
         const { data } = await supabase
             .from('user_recipes').select('*')
@@ -72,7 +83,7 @@ export async function POST(request: Request) {
         .from('user_recipes').select('id', { count: 'exact', head: true })
         .eq('user_id', user.id).gte('created_at', depuis);
     if ((count ?? 0) >= PAR_JOUR) {
-        return echec(`Doucement : ${PAR_JOUR} vidéos par jour, c'est déjà beaucoup de cuisine. Reviens demain.`, 429);
+        return echec(`Doucement : ${PAR_JOUR} recettes par jour, c'est déjà beaucoup de cuisine. Reviens demain.`, 429);
     }
 
     /*
@@ -81,7 +92,7 @@ export async function POST(request: Request) {
      * lorsque l'identifiant est connu — et PostgREST ne sait pas viser un
      * index pareil. Relire puis écrire fait le même travail, sans surprise.
      */
-    const enCours = { statut: 'en_cours', raison: null, source_url: lien, updated_at: new Date().toISOString() };
+    const enCours = { statut: 'en_cours', raison: null, source_url: papier ? 'papier' : lien, updated_at: new Date().toISOString() };
     const { data: precedente } = idConnu
         ? await supabase.from('user_recipes').select('id')
             .eq('user_id', user.id).eq('video_id', idConnu).maybeSingle()
@@ -105,7 +116,22 @@ export async function POST(request: Request) {
     };
 
     try {
-        const video = await lireVideo(lien);
+        if (papier) {
+            const recette = await lirePapier(photos);
+            if (!recette) return abandonner("Je n'ai pas réussi à lire une recette sur ces photos. Une photo plus nette, bien à plat ?", 422);
+            const { data: finie, error } = await supabase.from('user_recipes')
+                .update({
+                    statut: 'prete',
+                    raison: null,
+                    recipe: { ...recette, papier: true, importedAt: new Date().toISOString() },
+                    updated_at: new Date().toISOString(),
+                })
+                .eq('id', ligne.id).select().single();
+            if (error) return abandonner("La recette est écrite mais je n'ai pas pu la ranger.", 500);
+            return NextResponse.json({ statut: 'prete', recette: finie });
+        }
+
+        const video = youtube ? await lireYouTube(lien) : await lireVideo(lien);
         const recette = await structurerRecette(video);
         if (!recette) {
             return abandonner(
@@ -127,21 +153,23 @@ export async function POST(request: Request) {
                     // voir la vidéo depuis la fiche.
                     auteur: video.auteur,
                     sourceUrl: video.url,
+                    plateforme: youtube ? 'youtube' : 'tiktok',
                     /*
-                     * Surtout PAS l'adresse de la vignette telle qu'on vient de
-                     * la recevoir : elle est signée et expire en deux jours,
-                     * la fiche perdrait son image. On garde le chemin qui la
-                     * résout à la demande — la route existe déjà pour ça, et
-                     * l'image reste chez TikTok.
+                     * Image d'attente : la vignette de la vidéo, résolue à la
+                     * demande pour TikTok (l'adresse reçue est signée et expire en
+                     * deux jours). La photo générée la remplace dès qu'elle est prête.
                      */
-                    image: `/api/tiktok-thumb?v=${video.videoId}`,
+                    image: youtube ? video.vignette : `/api/tiktok-thumb?v=${video.videoId}`,
+                    // Modèle pour la photo générée : le plat tel que la vidéo le montre.
+                    vignetteSource: video.vignette || null,
                     /*
                      * L'onglet « Vidéo » de la fiche n'apparaît que si la
-                     * recette porte un embed : sans lui, on lisait la recette
-                     * d'une vidéo sans jamais pouvoir la regarder. Même forme
-                     * que les recettes du catalogue, à la lettre.
+                     * recette porte un embed. Même forme que les recettes du
+                     * catalogue pour TikTok ; un lecteur YouTube sinon.
                      */
-                    videoHtml: `<blockquote class="tiktok-embed" cite="https://www.tiktok.com/v/${video.videoId}" data-video-id="${video.videoId}" style="max-width: 605px;min-width: 325px;">\n<section>\n            <a target="_blank" title="@${video.auteur || 'tiktok'}" href="${video.url}">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src="https://www.tiktok.com/embed.js"></script>`,
+                    videoHtml: youtube
+                        ? embedYouTube(video.videoId, /\/shorts\//.test(video.url))
+                        : `<blockquote class="tiktok-embed" cite="https://www.tiktok.com/v/${video.videoId}" data-video-id="${video.videoId}" style="max-width: 605px;min-width: 325px;">\n<section>\n            <a target="_blank" title="@${video.auteur || 'tiktok'}" href="${video.url}">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src="https://www.tiktok.com/embed.js"></script>`,
                     importedAt: new Date().toISOString(),
                 },
                 updated_at: new Date().toISOString(),
@@ -151,6 +179,6 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ statut: 'prete', recette: finie });
     } catch (e: any) {
-        return abandonner(e?.message || "Je n'ai pas pu lire cette vidéo.");
+        return abandonner(e?.message || (papier ? "Je n'ai pas pu lire ces photos." : "Je n'ai pas pu lire cette vidéo."));
     }
 }
