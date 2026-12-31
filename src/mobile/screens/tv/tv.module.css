@@ -4105,6 +4105,8 @@
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     pointer-events: auto;
+    /* Le glissé horizontal est mené par Hero (roue à élan) ; le vertical reste à la page. */
+    touch-action: pan-y;
 }
 .heroTrack::-webkit-scrollbar { display: none; }
 

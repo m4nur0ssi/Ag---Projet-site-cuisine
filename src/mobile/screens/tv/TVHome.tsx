@@ -1321,6 +1321,8 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
     const settleTimer = useRef<ReturnType<typeof setTimeout>>();
     const didInit = useRef(false);
     const animFrame = useRef(0);
+    /** Vrai tant que la roue (doigt + élan) mène la bande : le reste du code ne touche à rien. */
+    const roue = useRef(false);
     /** Affiche active au tour précédent : sert à reconnaître le bouclage fin → début. */
     const slotPrecedent = useRef(-1);
 
@@ -1391,12 +1393,12 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
         // Un doigt posé arrête net un trajet programmé : il reprend la main.
         const surToucher = () => {
             cancelAnimationFrame(animFrame.current);
-            defilementAuto.current = false;
+            if (!roue.current) defilementAuto.current = false;
         };
 
         const onScroll = () => {
             // Nos propres écritures ne sont pas un geste.
-            if (defilementAuto.current) return;
+            if (defilementAuto.current || roue.current) return;
             userScrolling.current = true;
             cancelAnimationFrame(raf);
             raf = requestAnimationFrame(() => {
@@ -1427,10 +1429,154 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
             }, 170);
         };
 
+        /*
+         * LA ROUE. Au doigt, la bande tourne comme une roulette, sans fin :
+         *  - le doigt la mène pas à pas ;
+         *  - au relâcher, la vitesse du geste décide de la course : un coup sec la lance loin, elle
+         *    traverse toutes les recettes autant de fois qu'il le faut (la bande est cyclique : on
+         *    recale d'une copie à l'autre sans qu'on le voie) ;
+         *  - la course est calculée dès le relâcher POUR ATTERRIR PILE sur une affiche, puis
+         *    ralentit d'une seule courbe jusqu'à l'arrêt. Aucun retour en arrière, aucun recalage
+         *    après coup : l'arrêt est l'arrivée.
+         * Position « virtuelle » x (sans borne) : la position réelle en est déduite modulo une copie.
+         */
+        let roueRaf = 0;
+        let g: { x0: number; px: number; id: number; actif: boolean; pts: { t: number; x: number }[]; pos: number } | null = null;
+        let dernierIdx = 0;
+        let dernierTemps = 0;
+        let apresGeste = 0;
+        const geo = () => {
+            const a = el.children[n] as HTMLElement | undefined;
+            const b = el.children[n * 2] as HTMLElement | undefined;
+            if (!a || !b) return null;
+            const periode = b.offsetLeft - a.offsetLeft;
+            const c0 = a.offsetLeft + a.offsetWidth / 2 - el.clientWidth / 2;
+            return { periode, c0, pas: periode / n };
+        };
+        const poser = (x: number, G: { periode: number; c0: number }) => {
+            const m = (((x - G.c0) % G.periode) + G.periode) % G.periode;
+            el.scrollLeft = G.c0 + m;
+        };
+        const indexDe = (x: number, G: { c0: number; pas: number }) => {
+            const j = Math.round((x - G.c0) / G.pas);
+            return ((j % n) + n) % n;
+        };
+        const suivreIndex = (x: number, G: { c0: number; pas: number }, force = false) => {
+            const now = performance.now();
+            const i = indexDe(x, G);
+            if (i === dernierIdx) return;
+            if (!force && now - dernierTemps < 90) return;
+            dernierIdx = i; dernierTemps = now;
+            setIndex(i);
+        };
+        const finRoue = (x: number, G: { periode: number; c0: number; pas: number }) => {
+            const i = indexDe(x, G);
+            roue.current = true;
+            defilementAuto.current = true;
+            poser(x, G);
+            slotPrecedent.current = n + i;
+            userScrolling.current = false;
+            setIndex(i);
+            roue.current = false;
+            relacher();
+        };
+        const lancer = (x: number, vit: number, G: { periode: number; c0: number; pas: number }) => {
+            // vit : px/ms dans le sens du défilement. L'élan seul donnerait vit × τ de course.
+            const TAU = 420;
+            const brut = x + vit * TAU;
+            const j = Math.round((brut - G.c0) / G.pas);
+            let cible = G.c0 + j * G.pas;
+            // Un geste franc va toujours AU MOINS jusqu'à l'affiche suivante, dans son sens.
+            if (Math.abs(vit) > 0.25 && Math.sign(cible - x) !== Math.sign(vit)) cible = G.c0 + Math.round((x - G.c0) / G.pas + Math.sign(vit)) * G.pas;
+            const dist = cible - x;
+            if (Math.abs(dist) < 0.5) { finRoue(cible, G); return; }
+            // Quartique : la vitesse initiale vaut 4 × dist / durée ; on cale la durée sur celle du doigt.
+            const duree = Math.min(3200, Math.max(380, Math.abs(vit) > 0.05 ? (4 * Math.abs(dist)) / Math.abs(vit) : 380));
+            const t0 = performance.now();
+            roue.current = true;
+            userScrolling.current = true;
+            const pas = (now: number) => {
+                const k = Math.min(1, (now - t0) / duree);
+                const e = 1 - Math.pow(1 - k, 4);
+                const xx = x + dist * e;
+                defilementAuto.current = true;
+                poser(xx, G);
+                if (k < 1) { suivreIndex(xx, G); roueRaf = requestAnimationFrame(pas); }
+                else finRoue(cible, G);
+            };
+            roueRaf = requestAnimationFrame(pas);
+        };
+
+        const tactile = (e: PointerEvent) => e.pointerType !== 'mouse';
+        const surBas = (e: PointerEvent) => {
+            if (!tactile(e) || n < 2) return;
+            const G = geo();
+            if (!G) return;
+            // En pleine course : le doigt l'arrête là où elle est (la position virtuelle est relue).
+            const enCourse = roue.current;
+            cancelAnimationFrame(roueRaf);
+            if (!enCourse) cancelAnimationFrame(animFrame.current);
+            g = { x0: el.scrollLeft, px: e.clientX, id: e.pointerId, actif: false, pts: [{ t: e.timeStamp, x: e.clientX }], pos: el.scrollLeft };
+            if (enCourse) { g.actif = true; roue.current = true; userScrolling.current = true; try { el.setPointerCapture(e.pointerId); } catch { /* noop */ } }
+        };
+        const surBouge = (e: PointerEvent) => {
+            if (!g || e.pointerId !== g.id) return;
+            const G = geo();
+            if (!G) return;
+            const dx = e.clientX - g.px;
+            if (!g.actif) {
+                if (Math.abs(dx) < 7) return;
+                g.actif = true;
+                roue.current = true;
+                userScrolling.current = true;
+                clearTimeout(settleTimer.current);
+                try { el.setPointerCapture(e.pointerId); } catch { /* noop */ }
+                g.px = e.clientX; g.x0 = g.pos;      // le seuil franchi ne compte pas comme du chemin
+                dernierIdx = indexDe(g.pos, G);
+            }
+            g.pos = g.x0 - (e.clientX - g.px);
+            g.pts.push({ t: e.timeStamp, x: e.clientX });
+            while (g.pts.length > 2 && e.timeStamp - g.pts[0].t > 110) g.pts.shift();
+            defilementAuto.current = true;
+            poser(g.pos, G);
+            suivreIndex(g.pos, G);
+        };
+        const surHaut = (e: PointerEvent) => {
+            if (!g || e.pointerId !== g.id) return;
+            const s = g; g = null;
+            if (!s.actif) return;
+            const G = geo();
+            try { el.releasePointerCapture(e.pointerId); } catch { /* noop */ }
+            if (!G) { roue.current = false; return; }
+            const a = s.pts[0], b = s.pts[s.pts.length - 1];
+            const dt = b.t - a.t;
+            // Doigt immobile avant de lever : pas d'élan.
+            const reste = e.timeStamp - b.t;
+            const vit = dt > 8 && reste < 90 ? -(b.x - a.x) / dt : 0;
+            // Un clic fantôme suit parfois le relâcher : on l'écarte.
+            apresGeste = performance.now();
+            lancer(s.pos, vit, G);
+        };
+        const surClic = (e: MouseEvent) => {
+            if (performance.now() - apresGeste < 350) { e.stopPropagation(); e.preventDefault(); }
+        };
+        el.addEventListener('pointerdown', surBas, { passive: true });
+        el.addEventListener('pointermove', surBouge, { passive: true });
+        el.addEventListener('pointerup', surHaut, { passive: true });
+        el.addEventListener('pointercancel', surHaut, { passive: true });
+        el.addEventListener('click', surClic, true);
+
         el.addEventListener('scroll', onScroll, { passive: true });
         el.addEventListener('touchstart', surToucher, { passive: true });
         el.addEventListener('pointerdown', surToucher, { passive: true });
         return () => {
+            el.removeEventListener('pointerdown', surBas);
+            el.removeEventListener('pointermove', surBouge);
+            el.removeEventListener('pointerup', surHaut);
+            el.removeEventListener('pointercancel', surHaut);
+            el.removeEventListener('click', surClic, true);
+            cancelAnimationFrame(roueRaf);
+            roue.current = false;
             el.removeEventListener('scroll', onScroll);
             el.removeEventListener('touchstart', surToucher);
             el.removeEventListener('pointerdown', surToucher);
