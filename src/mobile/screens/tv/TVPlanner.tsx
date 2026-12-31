@@ -540,6 +540,44 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const telephone = window.matchMedia('(max-width: 700px)').matches;
         let raf = 0;
         /*
+         * Boucle dimanche → lundi, en défilement NATIF : une copie « image » de lundi est posée après
+         * dimanche. Le doigt la fait défiler comme n'importe quel jour ; dès qu'elle est posée, on
+         * revient d'un coup sur le vrai lundi (identique, donc sans à-coup). Elle est inerte (ni clic,
+         * ni identifiant) et refaite à chaque changement de lundi.
+         */
+        const ecouteCopie = telephone && !embedded;
+        let copie: HTMLElement | null = null;
+        let refait = 0;
+        const refaireCopie = () => {
+            const lundi = el.children[0] as HTMLElement | undefined;
+            if (!lundi || lundi === copie) return;
+            const c = lundi.cloneNode(true) as HTMLElement;
+            c.setAttribute('aria-hidden', 'true');
+            c.setAttribute('data-copie-lundi', '');
+            c.style.pointerEvents = 'none';
+            c.style.opacity = '';
+            c.style.transform = '';
+            c.querySelectorAll('[data-creneau],[id],[data-plan-jours],[data-plan-modes]').forEach((n) => {
+                n.removeAttribute('data-creneau'); n.removeAttribute('id'); n.removeAttribute('data-plan-jours'); n.removeAttribute('data-plan-modes');
+            });
+            c.querySelectorAll('button,a,input').forEach((n) => n.setAttribute('tabindex', '-1'));
+            if (copie && copie.parentNode === el) el.replaceChild(c, copie); else el.appendChild(c);
+            copie = c;
+        };
+        let veilleLundi: MutationObserver | null = null;
+        if (ecouteCopie) {
+            refaireCopie();
+            veilleLundi = new MutationObserver(() => {
+                cancelAnimationFrame(refait);
+                refait = requestAnimationFrame(() => {
+                    if (el.scrollLeft / largeurPage(el) > DAYS.length - 1.02) return;   // on est dessus : pas maintenant
+                    refaireCopie();
+                });
+            });
+            const lundi = el.children[0];
+            if (lundi) veilleLundi.observe(lundi, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+        }
+        /*
          * Téléphone : pendant le glissement d'un jour à l'autre, chaque jour s'efface et rétrécit un
          * peu en s'éloignant du centre (au lieu de montrer deux jours coupés côte à côte). Au repos,
          * on retire tout style pour ne pas laisser de couche de composition inutile.
@@ -572,6 +610,15 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             const L = largeurPage(el);
             const f = el.scrollLeft / L;
             if (doigtPose) return;
+            if (copie && Math.abs(f - (DAYS.length)) < 0.01) {
+                // Posé sur la copie de lundi : retour d'un coup sur le vrai lundi (même image).
+                el.style.scrollSnapType = 'none';
+                el.scrollLeft = 0;
+                requestAnimationFrame(() => { el.style.scrollSnapType = ''; });
+                jourPose = 6;   // dimanche → lundi compte comme un changement de jour
+                requestAnimationFrame(() => poseJour());
+                return;
+            }
             const ecart = Math.abs(f - Math.round(f));
             if (ecart > 0.004) {
                 // Arrêté entre deux jours (le défilement a été interrompu) : on recentre le jour le plus proche.
@@ -587,7 +634,8 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             if (Math.abs(window.scrollY - cible) > 2) window.scrollTo({ top: cible, behavior: 'smooth' });
         };
         const onScroll = () => {
-            const i = Math.min(DAYS.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
+            const brut = Math.min(el.children.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
+            const i = brut % DAYS.length;   // la copie de lundi (après dimanche) compte pour lundi
             setIndex((prev) => (prev === i ? prev : i));
             if (telephone && !raf) raf = requestAnimationFrame(animer);
             if (telephone) { clearTimeout(repos); repos = window.setTimeout(poseJour, 90); }
@@ -623,8 +671,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
             const maintenant = Math.round(el.scrollLeft / L);
             let vers = -1;
-            if (d.debut === dernier && maintenant === dernier && dx < 0) vers = 0;
-            else if (d.debut === 0 && maintenant === 0 && dx > 0) vers = dernier;
+            if (d.debut === 0 && maintenant === 0 && dx > 0) vers = dernier;
             if (vers < 0) return;
             const sens = vers === 0 ? 1 : -1;   // d'où le nouveau jour arrive
             el.style.scrollSnapType = 'none';
@@ -640,6 +687,9 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         el.addEventListener('touchend', touchFin, { passive: true });
         el.addEventListener('touchcancel', touchFin, { passive: true });
         return () => {
+            veilleLundi?.disconnect();
+            cancelAnimationFrame(refait);
+            if (copie && copie.parentNode === el) el.removeChild(copie);
             el.removeEventListener('touchstart', touchDebut);
             el.removeEventListener('touchmove', touchBouge);
             el.removeEventListener('touchend', touchFin);
