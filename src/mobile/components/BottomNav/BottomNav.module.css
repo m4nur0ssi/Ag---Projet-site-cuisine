@@ -549,3 +549,18 @@
     height: 54px;
     border-radius: 50%;
 }
+
+/* ── Tout à la même échelle : bulles accueil / loupe, tuile centrale et ses icônes (barre d'origine ET planificateur) ── */
+.isolatedSearchBtn,
+.miniLeft,
+.miniRight { width: 72px; height: 72px; border-radius: 36px; }
+.stitchDock,
+.planPilule { height: 72px; }
+.icon,
+.icon svg,
+.planBtn svg,
+.miniLeft svg,
+.miniRight svg,
+.isolatedSearchBtn svg { width: 28px; height: 28px; }
+.iconContainer { width: 44px; height: 44px; }
+.planBtnClair { width: 58px; height: 58px; }
