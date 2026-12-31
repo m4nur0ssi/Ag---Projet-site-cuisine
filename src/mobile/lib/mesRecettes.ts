@@ -138,6 +138,34 @@ export async function reduirePhoto(fichier: File, cote = 1600): Promise<string> 
     return canvas.toDataURL('image/jpeg', 0.82);
 }
 
+/** Une fiche à moi, relue depuis la base (la RLS ne rend que les miennes). */
+export async function lireMaRecette(id: string): Promise<MaRecette | null> {
+    const { data } = await supabase
+        .from('user_recipes')
+        .select('id, statut, raison, source_url, video_id, created_at, recipe')
+        .eq('id', id).maybeSingle();
+    return (data as MaRecette) || null;
+}
+
+/** Range la fiche corrigée. Directement, avec la session : la RLS fait le tri. */
+export async function enregistrerRecette(id: string, recipe: NonNullable<MaRecette['recipe']>): Promise<boolean> {
+    const { error } = await supabase
+        .from('user_recipes')
+        .update({ recipe, updated_at: new Date().toISOString() })
+        .eq('id', id);
+    return !error;
+}
+
+/** « 2 œufs au lieu de 3 » : le serveur rend la fiche corrigée, à relire avant de la ranger. */
+export async function corrigerParPhrase(
+    recipe: NonNullable<MaRecette['recipe']>,
+    consigne: string,
+): Promise<{ ok: boolean; recipe?: NonNullable<MaRecette['recipe']>; raison?: string }> {
+    const r = await envoyer('/api/corriger-recette', { recipe, consigne }, "Je n'ai pas pu appliquer ça.");
+    if (!r.ok) return { ok: false, raison: r.raison };
+    return { ok: true, recipe: r.data?.recipe };
+}
+
 export async function oublierRecette(id: string): Promise<void> {
     await supabase.from('user_recipes').delete().eq('id', id);
 }

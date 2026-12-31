@@ -5,6 +5,7 @@ import type { Recipe } from '@/mobile/types';
 import { FERMER_FICHE } from '@/lib/ficheEvents';
 import { grandePhoto } from '@/lib/recipe-photo';
 import { lireAmbiance } from '@/lib/couleur-image';
+import BoutonModifier from '@/components/EditeurRecette/BoutonModifier';
 
 /** Met en cache la grande photo et l'ambiance d'une recette avant qu'on l'ouvre. */
 function prechargerRecette(src?: string | null) {
@@ -79,17 +80,21 @@ export default function GlobalRecipeSheet() {
         setListe({ ...liste, index: i });
         setRecipe(completer(liste.recettes[i]));
     };
+    const fermer = () => { setRecipe(null); setListe(null); };
     return (
-        <RecipeSheet
-            recipe={recipe}
-            isOpen={true}
-            onClose={() => { setRecipe(null); setListe(null); }}
-            navigation={liste ? {
-                position: liste.index + 1,
-                total: liste.recettes.length,
-                precedent: liste.index > 0 ? () => aller(liste.index - 1) : undefined,
-                suivant: liste.index < liste.recettes.length - 1 ? () => aller(liste.index + 1) : undefined,
-            } : undefined}
-        />
+        <>
+            <RecipeSheet
+                recipe={recipe}
+                isOpen={true}
+                onClose={fermer}
+                navigation={liste ? {
+                    position: liste.index + 1,
+                    total: liste.recettes.length,
+                    precedent: liste.index > 0 ? () => aller(liste.index - 1) : undefined,
+                    suivant: liste.index < liste.recettes.length - 1 ? () => aller(liste.index + 1) : undefined,
+                } : undefined}
+            />
+            <BoutonModifier recipe={recipe} onTermine={fermer} />
+        </>
     );
 }

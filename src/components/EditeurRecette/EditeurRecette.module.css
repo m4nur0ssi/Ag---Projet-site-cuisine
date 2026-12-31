@@ -1,0 +1,303 @@
+/* Corriger une recette : même langage que « Mes recettes » (noir, or, vert). */
+.fond {
+    position: fixed;
+    inset: 0;
+    z-index: 30000;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background:
+        linear-gradient(145deg, rgba(255, 133, 76, 0.11), rgba(255, 133, 76, 0) 36%),
+        linear-gradient(220deg, rgba(184, 214, 109, 0.08), rgba(184, 214, 109, 0) 40%),
+        #050505;
+    --or: #ffd08e;
+    --vert: #b8d66d;
+    animation: entre 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entre {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+.haut {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 10px;
+}
+
+.titreEcran {
+    flex: 1 1 auto;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
+    background: linear-gradient(112deg, #fff6e7, var(--or) 55%, var(--vert));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rond {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 244, 228, 0.09);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.valider {
+    flex: 0 0 auto;
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d9f99d 0%, var(--vert) 55%, #7fb24a 100%);
+    color: #10210a;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(150, 210, 90, 0.25);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.valider:active { transform: scale(0.95); }
+.valider:disabled { opacity: 0.3; box-shadow: none; }
+
+.attente { padding: 40px; text-align: center; color: rgba(235, 235, 245, 0.5); }
+
+.corps {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 16px 0;
+    scrollbar-width: none;
+}
+
+.corps::-webkit-scrollbar { display: none; }
+
+/* « Dis ce qui ne va pas » */
+.phrase {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 6px 6px 6px 14px;
+    border-radius: 18px;
+    background: rgba(255, 244, 228, 0.075);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.28);
+}
+
+.phrase textarea {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 120px;
+    padding: 9px 0;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.phrase textarea::placeholder { color: rgba(255, 207, 145, 0.6); }
+
+.envoyer {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff6e7, #ffb66e);
+    color: #170f08;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.envoyer:disabled { opacity: 0.35; }
+
+.rondAttente {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid rgba(23, 15, 8, 0.25);
+    border-top-color: #170f08;
+    animation: tourne 0.8s linear infinite;
+}
+
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+.message {
+    margin: 10px 2px 0;
+    font-size: 14px;
+    color: var(--or);
+}
+
+.titreChamp {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 14px;
+    background: rgba(255, 244, 228, 0.075);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+.trois { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.petit { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.04em; color: rgba(255, 207, 145, 0.72); }
+
+.petit input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 244, 228, 0.075);
+    color: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.section {
+    margin: 22px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.72);
+}
+
+.ligne {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    transition: background-color 1.4s ease;
+    border-radius: 12px;
+}
+
+.ligneEtape { align-items: flex-start; }
+
+/* Les lignes que l'IA vient de réécrire s'allument puis s'éteignent. */
+.flash { animation: allume 1.5s ease-out; }
+
+@keyframes allume {
+    0% { background-color: rgba(184, 214, 109, 0.3); }
+    100% { background-color: transparent; }
+}
+
+.qte,
+.nom,
+.ligne textarea {
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 244, 228, 0.075);
+    color: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.qte { flex: 0 0 31%; }
+.nom { flex: 1 1 auto; }
+
+.ligne textarea {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 42px;
+    padding: 10px 12px;
+    line-height: 1.4;
+    resize: none;
+    font-family: inherit;
+}
+
+.num {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--or);
+}
+
+.colonne { display: flex; flex-direction: column; gap: 4px; }
+
+.haut1,
+.x {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(235, 235, 245, 0.75);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.haut1:disabled { opacity: 0.2; }
+
+.ajout {
+    width: 100%;
+    height: 42px;
+    margin-top: 2px;
+    border: 1px dashed rgba(255, 211, 149, 0.35);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--or);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fond, .flash { animation: none; }
+}
+
+/* Bouton « Modifier » posé sur la fiche : au-dessus d'elle (20000), sous la barre du bas (25000). */
+.modifier {
+    position: fixed;
+    left: 14px;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    z-index: 21000;
+    height: 40px;
+    padding: 0 16px 0 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(20, 14, 8, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
+    color: #ffd08e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modifier:active { transform: scale(0.95); }

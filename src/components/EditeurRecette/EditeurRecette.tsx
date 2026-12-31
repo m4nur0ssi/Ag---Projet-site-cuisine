@@ -1,0 +1,284 @@
+'use client';
+
+/**
+ * Corriger une recette à soi.
+ * ==========================
+ *
+ * Une recette lue sur une photo n'est jamais parfaite du premier coup : un « 3 »
+ * pris pour un « 8 », une étape sautée. L'écran est fait pour que la correction
+ * prenne dix secondes, au pouce :
+ *
+ *   • un champ « Dis ce qui ne va pas » : on tape (ou on dicte, avec le micro du
+ *     clavier) « 2 œufs au lieu de 3, ajoute 10 min de cuisson », l'IA applique,
+ *     et la fiche corrigée s'affiche pour qu'on la relise — rien n'est rangé
+ *     avant « Enregistrer » ;
+ *   • sinon, chaque ligne se corrige sur place : une quantité, un nom, une étape.
+ *     « ↑ » remonte une ligne d'un cran (descendre = remonter la suivante), « ✕ »
+ *     la retire, « + » en ajoute une. Entrée, dans un ingrédient, ouvre la
+ *     suivante.
+ *
+ * Les fiches sont à leur auteur seul (RLS) : c'est lui qui corrige, personne
+ * d'autre n'a la main dessus, administrateur compris.
+ */
+
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { haptic } from '@/mobile/screens/tv/TVHome';
+import {
+    corrigerParPhrase, enregistrerRecette, lireMaRecette, versFiche, type MaRecette,
+} from '@/mobile/lib/mesRecettes';
+import styles from './EditeurRecette.module.css';
+
+type Fiche = NonNullable<MaRecette['recipe']>;
+type Ligne = { quantity: string; name: string; cle: number };
+type Etape = { texte: string; cle: number };
+
+let compteur = 0;
+const cle = () => ++compteur;
+
+/** Zone de texte qui grandit avec son contenu : une étape se lit en entier. */
+function Auto({ valeur, onChange, ...reste }: { valeur: string; onChange: (v: string) => void } & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'onChange'>) {
+    const ref = useRef<HTMLTextAreaElement>(null);
+    useLayoutEffect(() => {
+        const t = ref.current;
+        if (!t) return;
+        t.style.height = '0px';
+        t.style.height = `${t.scrollHeight}px`;
+    }, [valeur]);
+    return <textarea ref={ref} rows={1} value={valeur} onChange={(e) => onChange(e.target.value)} {...reste} />;
+}
+
+export default function EditeurRecette({ id, onFermer }: { id: string; onFermer: () => void }) {
+    const [ligne, setLigne] = useState<MaRecette | null>(null);
+    const [titre, setTitre] = useState('');
+    const [portions, setPortions] = useState('4');
+    const [prep, setPrep] = useState('0');
+    const [cuisson, setCuisson] = useState('0');
+    const [ingredients, setIngredients] = useState<Ligne[]>([]);
+    const [etapes, setEtapes] = useState<Etape[]>([]);
+    const [phrase, setPhrase] = useState('');
+    const [enCours, setEnCours] = useState<'phrase' | 'enregistre' | null>(null);
+    const [message, setMessage] = useState('');
+    const [modifie, setModifie] = useState(false);
+    /** Lignes que la dernière correction a changées : elles s'allument un instant. */
+    const [changees, setChangees] = useState<Set<number>>(new Set());
+    const focusIngRef = useRef<number | null>(null);
+
+    /** `avant` : les lignes d'avant, pour repérer celles que la correction a touchées. */
+    const remplir = (r: Fiche, avant?: { ing: Set<string>; etapes: Set<string> }) => {
+        const nouvelles = new Set<number>();
+        setTitre(r.title || '');
+        setPortions(String(r.servings ?? 4));
+        setPrep(String(r.prepTime ?? 0));
+        setCuisson(String(r.cookTime ?? 0));
+        setIngredients((r.ingredients || []).map((i) => {
+            const c = cle();
+            if (avant && !avant.ing.has(`${i.quantity}|${i.name}`)) nouvelles.add(c);
+            return { ...i, cle: c };
+        }));
+        setEtapes((r.steps || []).map((texte) => {
+            const c = cle();
+            if (avant && !avant.etapes.has(texte)) nouvelles.add(c);
+            return { texte, cle: c };
+        }));
+        setChangees(nouvelles);
+        if (nouvelles.size) setTimeout(() => setChangees(new Set()), 1800);
+    };
+
+    useEffect(() => {
+        let vivant = true;
+        lireMaRecette(id).then((m) => {
+            if (!vivant) return;
+            if (!m?.recipe) { onFermer(); return; }
+            setLigne(m);
+            remplir(m.recipe);
+        });
+        return () => { vivant = false; };
+    }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    // Le nouvel ingrédient reçoit le curseur : on enchaîne sans retoucher l'écran.
+    useEffect(() => {
+        if (focusIngRef.current == null) return;
+        const el = document.querySelector<HTMLInputElement>(`[data-ing="${focusIngRef.current}"]`);
+        el?.focus();
+        focusIngRef.current = null;
+    }, [ingredients]);
+
+    const touche = () => { setModifie(true); setMessage(''); };
+
+    const nombre = (v: string, defaut: number) => {
+        const n = Math.round(Number(v));
+        return Number.isFinite(n) && n >= 0 ? n : defaut;
+    };
+
+    /** La fiche telle que l'écran la montre, par-dessus la fiche d'origine. */
+    const assembler = (): Fiche | null => {
+        if (!ligne?.recipe) return null;
+        return {
+            ...ligne.recipe,
+            title: titre.trim() || ligne.recipe.title,
+            servings: Math.max(1, nombre(portions, 4)),
+            prepTime: nombre(prep, 0),
+            cookTime: nombre(cuisson, 0),
+            ingredients: ingredients.map((i) => ({ quantity: i.quantity.trim(), name: i.name.trim() })).filter((i) => i.name),
+            steps: etapes.map((e) => e.texte.trim()).filter(Boolean),
+        };
+    };
+
+    const monter = <T,>(liste: T[], i: number): T[] => {
+        if (i <= 0) return liste;
+        const c = liste.slice();
+        [c[i - 1], c[i]] = [c[i], c[i - 1]];
+        return c;
+    };
+
+    const appliquer = async () => {
+        const consigne = phrase.trim();
+        const actuelle = assembler();
+        if (!consigne || !actuelle || enCours) return;
+        setEnCours('phrase');
+        setMessage('');
+        haptic(10);
+        const r = await corrigerParPhrase(actuelle, consigne);
+        setEnCours(null);
+        if (!r.ok || !r.recipe) { setMessage(r.raison || "Je n'ai pas pu appliquer ça."); return; }
+        remplir({ ...actuelle, ...r.recipe }, {
+            ing: new Set(actuelle.ingredients.map((i) => `${i.quantity}|${i.name}`)),
+            etapes: new Set(actuelle.steps),
+        });
+        setPhrase('');
+        setModifie(true);
+        setMessage('Corrigé : les lignes changées sont allumées. Relis, puis enregistre.');
+    };
+
+    const enregistrer = async () => {
+        const fiche = assembler();
+        if (!fiche || enCours) return;
+        if (!fiche.ingredients.length || !fiche.steps.length) {
+            setMessage('Il faut au moins un ingrédient et une étape.');
+            return;
+        }
+        setEnCours('enregistre');
+        haptic(10);
+        const ok = await enregistrerRecette(id, fiche);
+        setEnCours(null);
+        if (!ok) { setMessage("Je n'ai pas pu enregistrer. Es-tu toujours connecté ?"); return; }
+        // La fiche s'ouvre à nouveau, à jour : on voit tout de suite le résultat.
+        const m = { ...(ligne as MaRecette), recipe: fiche };
+        const detail = versFiche(m);
+        onFermer();
+        if (detail) setTimeout(() => window.dispatchEvent(new CustomEvent('openRecipeFromPlanner', { detail })), 60);
+        window.dispatchEvent(new Event('mes-recettes-maj'));
+    };
+
+    const fermer = () => {
+        if (modifie && !window.confirm('Abandonner les changements ?')) return;
+        onFermer();
+    };
+
+    return (
+        <div className={styles.fond} role="dialog" aria-label="Corriger la recette">
+            <header className={styles.haut}>
+                <button className={styles.rond} onClick={fermer} aria-label="Fermer">✕</button>
+                <h2 className={styles.titreEcran}>Corriger</h2>
+                <button className={styles.valider} onClick={enregistrer} disabled={!modifie || !!enCours}>
+                    {enCours === 'enregistre' ? '…' : 'Enregistrer'}
+                </button>
+            </header>
+
+            {!ligne ? <div className={styles.attente}>…</div> : (
+                <div className={styles.corps}>
+                    <div className={styles.phrase}>
+                        <Auto
+                            valeur={phrase}
+                            onChange={setPhrase}
+                            placeholder="Dis ce qui ne va pas…"
+                            enterKeyHint="send"
+                            autoCapitalize="sentences"
+                            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); appliquer(); } }}
+                            disabled={enCours === 'phrase'}
+                        />
+                        <button className={styles.envoyer} onClick={appliquer} disabled={!phrase.trim() || !!enCours} aria-label="Appliquer">
+                            {enCours === 'phrase' ? <span className={styles.rondAttente} /> : '→'}
+                        </button>
+                    </div>
+                    {message && <div className={styles.message}>{message}</div>}
+
+                    <input
+                        className={styles.titreChamp}
+                        value={titre}
+                        onChange={(e) => { setTitre(e.target.value); touche(); }}
+                        aria-label="Titre"
+                    />
+
+                    <div className={styles.trois}>
+                        {([['Personnes', portions, setPortions], ['Prépa (min)', prep, setPrep], ['Cuisson (min)', cuisson, setCuisson]] as const).map(([lib, v, set]) => (
+                            <label key={lib} className={styles.petit}>
+                                <span>{lib}</span>
+                                <input value={v} inputMode="numeric" pattern="[0-9]*" onChange={(e) => { set(e.target.value.replace(/\D/g, '')); touche(); }} />
+                            </label>
+                        ))}
+                    </div>
+
+                    <h3 className={styles.section}>Ingrédients</h3>
+                    {ingredients.map((ing, i) => (
+                        <div key={ing.cle} className={`${styles.ligne} ${changees.has(ing.cle) ? styles.flash : ''}`}>
+                            <button className={styles.haut1} onClick={() => { setIngredients(monter(ingredients, i)); touche(); }} disabled={i === 0} aria-label="Monter">↑</button>
+                            <input
+                                className={styles.qte}
+                                value={ing.quantity}
+                                placeholder="Qté"
+                                onChange={(e) => { setIngredients(ingredients.map((x) => (x.cle === ing.cle ? { ...x, quantity: e.target.value } : x))); touche(); }}
+                                aria-label="Quantité"
+                            />
+                            <input
+                                className={styles.nom}
+                                data-ing={ing.cle}
+                                value={ing.name}
+                                placeholder="Ingrédient"
+                                enterKeyHint="next"
+                                onChange={(e) => { setIngredients(ingredients.map((x) => (x.cle === ing.cle ? { ...x, name: e.target.value } : x))); touche(); }}
+                                onKeyDown={(e) => {
+                                    if (e.key !== 'Enter') return;
+                                    e.preventDefault();
+                                    const n = { quantity: '', name: '', cle: cle() };
+                                    focusIngRef.current = n.cle;
+                                    setIngredients([...ingredients.slice(0, i + 1), n, ...ingredients.slice(i + 1)]);
+                                    touche();
+                                }}
+                                aria-label="Ingrédient"
+                            />
+                            <button className={styles.x} onClick={() => { setIngredients(ingredients.filter((x) => x.cle !== ing.cle)); touche(); }} aria-label="Retirer">✕</button>
+                        </div>
+                    ))}
+                    <button
+                        className={styles.ajout}
+                        onClick={() => {
+                            const n = { quantity: '', name: '', cle: cle() };
+                            focusIngRef.current = n.cle;
+                            setIngredients([...ingredients, n]);
+                            touche();
+                        }}
+                    >+ Ingrédient</button>
+
+                    <h3 className={styles.section}>Étapes</h3>
+                    {etapes.map((e, i) => (
+                        <div key={e.cle} className={`${styles.ligne} ${styles.ligneEtape} ${changees.has(e.cle) ? styles.flash : ''}`}>
+                            <span className={styles.num}>{i + 1}</span>
+                            <Auto
+                                valeur={e.texte}
+                                onChange={(v) => { setEtapes(etapes.map((x) => (x.cle === e.cle ? { ...x, texte: v } : x))); touche(); }}
+                                aria-label={`Étape ${i + 1}`}
+                            />
+                            <div className={styles.colonne}>
+                                <button className={styles.haut1} onClick={() => { setEtapes(monter(etapes, i)); touche(); }} disabled={i === 0} aria-label="Monter">↑</button>
+                                <button className={styles.x} onClick={() => { setEtapes(etapes.filter((x) => x.cle !== e.cle)); touche(); }} aria-label="Retirer">✕</button>
+                            </div>
+                        </div>
+                    ))}
+                    <button className={styles.ajout} onClick={() => { setEtapes([...etapes, { texte: '', cle: cle() }]); touche(); }}>+ Étape</button>
+                    <div style={{ height: 'calc(60px + env(safe-area-inset-bottom, 0px))' }} />
+                </div>
+            )}
+        </div>
+    );
+}

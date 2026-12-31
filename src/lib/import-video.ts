@@ -514,3 +514,31 @@ export async function lirePapier(photos: string[]): Promise<RecetteImportee | nu
     );
     return nettoyer(lireJson(brut));
 }
+
+// ── Corriger une fiche ─────────────────────────────────────────────────────
+
+const CONSIGNE_CORRECTION = `Tu corriges une fiche recette selon la demande de la personne qui l'a recopiée.
+
+Règles :
+- Applique EXACTEMENT ce qui est demandé, et rien d'autre. Tout ce qui n'est pas visé reste mot pour mot.
+- Si la demande change une quantité, un ingrédient ou une étape, répercute-le partout où il apparaît (étapes comprises).
+- Si elle demande d'ajouter, de retirer ou de déplacer un ingrédient ou une étape, fais-le à la bonne place.
+- "quantity" ne contient QUE la quantité et son unité ; "name" QUE l'ingrédient. Les étapes restent à l'impératif.
+- N'invente aucune quantité que la personne ne donne pas.
+- N'ajoute un ingrédient ou une étape QUE si la demande le dit en toutes lettres. Déplacer une étape n'ajoute rien à la liste des ingrédients.
+- Même schéma JSON que l'entrée :
+{"recette":{"title":string,"description":string,"category":string,"difficulty":string,"prepTime":number,"cookTime":number,"servings":number,"ingredients":[{"quantity":string,"name":string}],"steps":[string],"tags":[string]}}`;
+
+export async function corrigerRecette(actuelle: RecetteImportee, demande: string): Promise<RecetteImportee | null> {
+    if (!process.env.OPENAI_API_KEY) throw new Error('La correction n’est pas branchée sur ce serveur.');
+    const brut = await viaOpenai(
+        CONSIGNE_CORRECTION,
+        JSON.stringify({ demande: demande.slice(0, 600), recette: actuelle }),
+    );
+    return nettoyer(lireJson(brut));
+}
+
+/** Ce que l'éditeur renvoie, ramené à une fiche valide (ou rien). */
+export function ficheValide(brut: any): RecetteImportee | null {
+    return nettoyer({ recette: brut });
+}

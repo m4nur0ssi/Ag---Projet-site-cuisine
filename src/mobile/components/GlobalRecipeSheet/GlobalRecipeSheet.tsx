@@ -14,6 +14,7 @@ import dynamic from 'next/dynamic';
  */
 import { homeRecipes as mockRecipes } from '@/mobile/data/home-recipes';
 import { FERMER_FICHE } from '@/lib/ficheEvents';
+import BoutonModifier from '@/components/EditeurRecette/BoutonModifier';
 
 const RecipeSheet = dynamic(() => import('@/mobile/components/RecipeSheet/RecipeSheet'), { ssr: false });
 
@@ -68,14 +69,18 @@ export default function GlobalRecipeSheet() {
     }, []);
 
     if (!recipe) return null;
+    const fermer = () => { setRecipe(null); setListe(null); };
     return (
-        <RecipeSheet
-            recipe={recipe}
-            isOpen={true}
-            onClose={() => { setRecipe(null); setListe(null); }}
-            allRecipes={liste?.recettes}
-            recipeIndex={liste?.index ?? 0}
-            fleches={!!liste}
-        />
+        <>
+            <RecipeSheet
+                recipe={recipe}
+                isOpen={true}
+                onClose={fermer}
+                allRecipes={liste?.recettes}
+                recipeIndex={liste?.index ?? 0}
+                fleches={!!liste}
+            />
+            <BoutonModifier recipe={recipe} onTermine={fermer} />
+        </>
     );
 }
