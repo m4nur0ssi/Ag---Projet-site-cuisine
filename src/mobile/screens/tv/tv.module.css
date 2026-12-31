@@ -7923,6 +7923,29 @@
     }
 }
 
+/* Liste de courses, « Par jour » : la barre des jours reprenait le fond noir translucide de base
+   (rgba(0,0,0,.72)), un bandeau noir sur la page brune. Même teinte que le fond de la page, en
+   dégradé qui s'efface vers le bas : pas de limite visible, et les cartes qui passent dessous
+   restent masquées sous les pastilles. */
+.pageCourses .planDays {
+    /* Pleine largeur : les bords du dégradé sortent de l'écran, pas de cadre visible autour. */
+    margin-inline: -18px;
+    /* Collée tout en haut, zone de l'encoche comprise : rien ne défile au-dessus des pastilles. */
+    top: 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+    background: linear-gradient(180deg,
+        rgba(58, 37, 25, 0.80) 0%,
+        rgba(58, 37, 25, 0.74) 76%,
+        rgba(58, 37, 25, 0.74) 100%);
+    /* Flou comme la barre du planificateur : le texte des cartes qui défilent dessous reste illisible
+       derrière les pastilles. Le bord bas s'efface par masque, sans trait. */
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+    border-bottom: 0;
+}
+
 /* Liste de courses intégrée au bureau : transparente, le fond brun de la coquille passe derrière. */
 .page.embeddedFond { background: transparent; }
 
