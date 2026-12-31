@@ -50,7 +50,7 @@ import SegmentGlissant from './SegmentGlissant';
 import Tip from '@/components/Tip/Tip';
 import { readCave, drinkWindow, type CaveWine } from '@/lib/cave';
 import { intentionVin, compacterCave, accordLocal } from '@/lib/accordCave';
-import { clavierRepris, useFermerClavierSurResultats } from '@/lib/clavier';
+import { clavierRepris, ouvrirClavier, useFermerClavierSurResultats } from '@/lib/clavier';
 import { useBackToClose } from './retour';
 
 const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -1320,8 +1320,10 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, fil
                             onSelect: (viaGlisse: boolean) => {
                                 haptic(8);
                                 setMode(m); setActiveGroup(null); setActiveFilters([]);
-                                // Pas de clavier qui surgit pendant qu'on glisse.
-                                if (!viaGlisse) setTimeout(() => inputRef.current?.focus(), 50);
+                                // Pas de clavier qui surgit pendant qu'on glisse. Au toucher, le clavier se lève
+                                // DANS le geste (iOS refuse un focus posé plus tard dans un setTimeout) ; le champ
+                                // du nouveau mode reprend ensuite le curseur.
+                                if (!viaGlisse) { ouvrirClavier(); focusSoon(); }
                             },
                         }))}
                     />

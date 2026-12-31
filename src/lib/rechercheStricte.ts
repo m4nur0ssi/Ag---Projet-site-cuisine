@@ -296,7 +296,12 @@ function noter(r: RecetteRecherche, d: DemandeLue): { score: number; exact: bool
             else return null;
             continue;
         }
-        const variantes = SYNONYMES[ing] || [ing];
+        // Féminin : « chinoise » doit aussi trouver « chinois » (« salade du traiteur chinois »).
+        const masc = /oise$/.test(ing) ? ing.slice(0, -1)                    // chinoise → chinois
+            : /(ien|on)ne$/.test(ing) ? ing.slice(0, -2)                    // italienne → italien
+            : /(ain|ein)e$/.test(ing) ? ing.slice(0, -1)                    // marocaine → marocain
+            : ing;
+        const variantes = [...(SYNONYMES[ing] || [ing]), ...(masc !== ing && masc.length >= 4 ? [masc] : [])];
         const meilleur = (re: RegExp, txt: string) => variantes.some((v) => (v === ing ? re : mot(v)).test(txt));
         const rx = mot(ing);
         if (variantes.some((v) => mot(v).test(m.titre))) score += 4;
