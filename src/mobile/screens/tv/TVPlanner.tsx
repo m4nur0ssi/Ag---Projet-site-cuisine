@@ -1715,15 +1715,24 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             const calage = modes.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute();   // scrollY d'arrivée
             const cibleBas = calage + barre.getBoundingClientRect().top - 8;                          // en coordonnées de page
             const nomExact = (e: HTMLElement, nom: string) => Array.from(e.classList).some((c) => c === nom || c.includes(`_${nom}__`));
-            const items = () => Array.from(grille.querySelectorAll<HTMLElement>('div, button'))
-                .filter((e) => (nomExact(e, 'planCardWrap') || nomExact(e, 'planSide') || nomExact(e, 'planAjoutLigne'))
-                    && !e.querySelector('[class*="planSideNone"]') && e.getBoundingClientRect().height > 20)
-                .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
-                .slice(0, 2);
+            /*
+             * UN SEUL repas posé (l'autre est une ligne « Ajouter le repas du… ») : tout le jour tient
+             * au-dessus de la barre — la carte en grand, la case d'accompagnement (« se suffit à
+             * lui-même » ou « Ajouter… » + pastilles) et la ligne d'ajout. Avant, on ne comptait que
+             * deux blocs et la case d'accompagnement tombait derrière la barre.
+             */
+            const unSeul = !!grille.querySelector('[class*="planAjoutLigne"]') && !!grille.querySelector('[class*="planCardWrap"]');
+            const items = () => {
+                const liste = Array.from(grille.querySelectorAll<HTMLElement>('div, button'))
+                    .filter((e) => (nomExact(e, 'planCardWrap') || nomExact(e, 'planSide') || nomExact(e, 'planAjoutLigne'))
+                        && (unSeul || !e.querySelector('[class*="planSideNone"]')) && e.getBoundingClientRect().height > 20)
+                    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+                return unSeul ? liste : liste.slice(0, 2);
+            };
             const mesurer = () => {
                 const deux = items();
                 if (deux.length < 2) return null;
-                const bas = deux[1].getBoundingClientRect().bottom + window.scrollY;
+                const bas = deux[deux.length - 1].getBoundingClientRect().bottom + window.scrollY;
                 const nb = deux.filter((e) => nomExact(e, 'planCardWrap') || !!e.querySelector('[class*="planSideCard"]')).length;
                 return { ecart: cibleBas - bas, nb };
             };
