@@ -281,10 +281,6 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                         animate={{ x: open ? 0 : `${(peek - 1) * 100}%` }}
                         exit={{ x: '-100%' }}
                         transition={dragging ? { duration: 0 } : spring}
-                        drag="x"
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={{ left: 0.6, right: 0 }}
-                        onDragEnd={(_, info) => { if (info.offset.x < -60 || info.velocity.x < -400) onClose(); }}
                     >
                         <div className={styles.navGrip} />
 

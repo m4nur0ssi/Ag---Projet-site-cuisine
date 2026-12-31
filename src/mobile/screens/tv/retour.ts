@@ -86,7 +86,12 @@ export function estRetourInterne(): boolean {
     return backEstDeNous;
 }
 
-export function useBackToClose(isOpen: boolean, close: () => void) {
+/**
+ * `garder` : le calque ne se ferme PAS au geste « retour » (balayage depuis le bord gauche).
+ * On repose aussitôt l'entrée d'historique que le geste vient de retirer : la page reste là,
+ * le calque aussi. Il ne se ferme alors que par ses propres commandes.
+ */
+export function useBackToClose(isOpen: boolean, close: () => void, garder = false) {
     const holds = useRef(false);
     const closeRef = useRef(close);
     closeRef.current = close;
@@ -109,6 +114,7 @@ export function useBackToClose(isOpen: boolean, close: () => void) {
         holds.current = true;
         const onPop = () => {
             if (backEstDeNous) { backEstDeNous = false; return; }
+            if (garder) { window.history.pushState({ tvOverlay: Date.now() }, ''); return; }
             holds.current = false;
             closeRef.current();
         };

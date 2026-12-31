@@ -7996,3 +7996,25 @@
         box-shadow: 0 -22px 70px rgba(160, 90, 52, 0.22);
     }
 }
+
+/* Menu latéral : fixe et fluide. Plus de verre flouté (le téléphone refaisait le flou à chaque
+   image du défilement) : fond sombre posé, voile simple. Le panneau ne se laisse plus glisser. */
+.navScrim {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.5);
+}
+.navPanel,
+.navPanel.navSansFlou {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background:
+        linear-gradient(145deg, rgba(255, 139, 76, 0.07), rgba(255, 139, 76, 0) 34%),
+        rgb(24, 21, 20);
+    overscroll-behavior: none;
+}
+.navScroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+}

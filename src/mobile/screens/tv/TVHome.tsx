@@ -2106,7 +2106,7 @@ export default function TVHome() {
     useBackToClose(!!sheet, () => setSheet(null));
     useBackToClose(!!menu, () => setMenu(null));
     useBackToClose(!!planFor, () => setPlanFor(null));
-    useBackToClose(navOpen, () => setNavOpen(false));
+    useBackToClose(navOpen, () => setNavOpen(false), true);
     useBackToClose(searchOpen, () => setSearchOpen(false));
     useBackToClose(tutoOpen, () => setTutoOpen(false));
     useBackToClose(mesRecettesOpen, () => setMesRecettesOpen(false));
