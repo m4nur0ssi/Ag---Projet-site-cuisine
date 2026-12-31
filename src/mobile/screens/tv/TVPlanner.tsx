@@ -1705,12 +1705,28 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
      */
     useEffect(() => {
         if (embedded || mode !== 'semaine' || !window.matchMedia('(max-width: 700px)').matches) return;
+        /*
+         * TOUS les jours sont réglés d'avance, pas seulement celui qu'on regarde : régler le jour à
+         * l'arrivée changeait la hauteur de sa carte pendant — et après — le glissement (mesure prise
+         * pendant que le jour s'estompe et rétrécit, puis refaite au repos), donc la photo bougeait,
+         * se recadrait, avant de se fixer. Là, le jour arrive déjà à sa taille définitive.
+         */
         const ajuster = () => {
             const pager = pagerRef.current;
-            const grille = pager?.children[index]?.querySelector<HTMLElement>('[class*="semaineGrid"]');
             const modes = document.querySelector<HTMLElement>('[data-plan-modes]');
             const barre = document.getElementById('bottom-nav')?.querySelector<HTMLElement>('[class*="multiPillContainer"]');
-            if (!grille || !modes || !barre) return;
+            if (!pager || !modes || !barre) return;
+            Array.from(pager.children).forEach((page) => {
+                const pg = page as HTMLElement;
+                const grille = pg.querySelector<HTMLElement>('[class*="semaineGrid"]');
+                if (!grille) return;
+                // Les jours voisins sont réduits pendant le glissement : on mesure à taille réelle.
+                const transform = pg.style.transform;
+                pg.style.transform = 'none';
+                try { ajusterUne(grille, modes, barre); } finally { pg.style.transform = transform; }
+            });
+        };
+        const ajusterUne = (grille: HTMLElement, modes: HTMLElement, barre: HTMLElement) => {
             const pose = (h: number) => grille.style.setProperty('--carte-h', `${Math.round(h)}px`);
             const calage = modes.getBoundingClientRect().top + window.scrollY - 8 - zoneHaute();   // scrollY d'arrivée
             const cibleBas = calage + barre.getBoundingClientRect().top - 8;                          // en coordonnées de page
@@ -1750,7 +1766,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const t = window.setTimeout(planifier, 700);   // polices et images arrivent un peu après
         window.addEventListener('resize', planifier);
         return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); clearTimeout(t); window.removeEventListener('resize', planifier); };
-    }, [index, mode, plan, embedded]);
+    }, [mode, plan, embedded]);
 
     /*
      * Téléphone : quand le doigt s'arrête dans l'en-tête (entre le haut de page et « Semaine / Menu
