@@ -1482,8 +1482,12 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
         };
         const lancer = (x: number, vit: number, G: { periode: number; c0: number; pas: number }) => {
             // vit : px/ms dans le sens du défilement. L'élan seul donnerait vit × τ de course.
-            const TAU = 420;
-            const brut = x + vit * TAU;
+            // Course proportionnelle à la vitesse, et PLUS que proportionnelle au-delà d'un geste
+            // normal : un doigt qui effleure fait avancer d'une ou deux affiches, un coup sec lance
+            // la roue pour plusieurs tours.
+            const TAU = 520;
+            const fort = Math.max(0, Math.abs(vit) - 0.8);
+            const brut = x + vit * TAU * (1 + 0.8 * fort + 0.25 * fort * fort);
             const j = Math.round((brut - G.c0) / G.pas);
             let cible = G.c0 + j * G.pas;
             // Un geste franc va toujours AU MOINS jusqu'à l'affiche suivante, dans son sens.
@@ -1491,7 +1495,7 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
             const dist = cible - x;
             if (Math.abs(dist) < 0.5) { finRoue(cible, G); return; }
             // Quartique : la vitesse initiale vaut 4 × dist / durée ; on cale la durée sur celle du doigt.
-            const duree = Math.min(3200, Math.max(380, Math.abs(vit) > 0.05 ? (4 * Math.abs(dist)) / Math.abs(vit) : 380));
+            const duree = Math.min(5500, Math.max(380, Math.abs(vit) > 0.05 ? (4 * Math.abs(dist)) / Math.abs(vit) : 380));
             const t0 = performance.now();
             roue.current = true;
             userScrolling.current = true;
