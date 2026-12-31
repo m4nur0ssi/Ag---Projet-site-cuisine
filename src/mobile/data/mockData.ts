@@ -2,10 +2,10 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 30/12/2026 18:13:50
+ * Dernière mise à jour: 31/12/2026 10:02:38
  * Total: 1015 recettes
  */
-export const exportSyncId = "1798654430029";
+export const exportSyncId = "1798711358470";
 export const mockRecipes: Recipe[] = [
     {
         "id": "8691",
@@ -201,10 +201,10 @@ export const mockRecipes: Recipe[] = [
             "Garnissez avec un peu de miel et des noix concassées sur le dessus avant de servir."
         ],
         "tags": [
-            "Orient",
             "Pas cher",
             "Plats",
-            "Végé"
+            "Végé",
+            "Orient"
         ],
         "isFeatured": false,
         "isFavorite": false,
