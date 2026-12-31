@@ -161,7 +161,7 @@
     box-sizing: border-box;
 }
 
-.trois { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trois { margin-top: 10px; display: grid; grid-template-columns: 0.7fr 1.3fr 1.3fr; gap: 8px; }
 
 .petit { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.04em; color: rgba(255, 207, 145, 0.72); }
 
@@ -301,3 +301,52 @@
 }
 
 .modifier:active { transform: scale(0.95); }
+
+/* En-têtes de colonnes : 32 px (↑) + 27 % (quantité) + le reste (nom) + 32 px (✕), écart de 6 px. */
+.entetes {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.72);
+}
+
+.enteteVide { flex: 0 0 32px; }
+.enteteQte { flex: 0 0 27%; padding-left: 12px; box-sizing: border-box; }
+.enteteNom { flex: 1 1 auto; padding-left: 12px; }
+
+/* Durée : deux petits champs, « h » et « min », dans la même case. */
+.duree { display: flex; gap: 6px; }
+
+.duree label {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: block;
+}
+
+.duree input {
+    width: 100%;
+    height: 42px;
+    padding: 0 30px 0 10px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 244, 228, 0.075);
+    color: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.duree i {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-style: normal;
+    font-size: 12px;
+    color: rgba(255, 207, 145, 0.72);
+    pointer-events: none;
+}

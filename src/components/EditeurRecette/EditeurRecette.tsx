@@ -47,6 +47,63 @@ function Auto({ valeur, onChange, ...reste }: { valeur: string; onChange: (v: st
     return <textarea ref={ref} rows={1} value={valeur} onChange={(e) => onChange(e.target.value)} {...reste} />;
 }
 
+/**
+ * Une durée en heures et minutes : « 1 h 30 » plutôt que « 90 ». L'état reste en
+ * minutes (c'est ce que la fiche range) ; les deux champs ne sont qu'une façon
+ * de l'écrire. 75 minutes tapées à droite deviennent 1 h 15 dès qu'on les quitte.
+ */
+function Duree({ libelle, valeur, onChange }: { libelle: string; valeur: string; onChange: (minutes: string) => void }) {
+    const total = Math.max(0, Math.round(Number(valeur)) || 0);
+    const [h, setH] = useState(String(Math.floor(total / 60) || ''));
+    const [m, setM] = useState(String(total % 60 || ''));
+    // La fiche peut changer sous nos pieds (correction par phrase) : on suit —
+    // mais pas pour ce que NOUS venons d'écrire, sinon « 90 » devient « 30 »
+    // pendant la frappe. La mise en forme se fait à la sortie du champ.
+    const dernier = useRef(total);
+    useEffect(() => {
+        if (total === dernier.current) return;
+        dernier.current = total;
+        setH(String(Math.floor(total / 60) || ''));
+        setM(String(total % 60 || ''));
+    }, [total]);
+    const envoyer = (hh: string, mm: string) => {
+        const t = (Number(hh) || 0) * 60 + (Number(mm) || 0);
+        dernier.current = t;
+        onChange(String(t));
+    };
+    return (
+        <div className={styles.petit}>
+            <span>{libelle}</span>
+            <div className={styles.duree}>
+                <label>
+                    <input
+                        value={h}
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="0"
+                        aria-label={`${libelle} : heures`}
+                        onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 2); setH(v); envoyer(v, m); }}
+                    />
+                    <i>h</i>
+                </label>
+                <label>
+                    <input
+                        value={m}
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="0"
+                        aria-label={`${libelle} : minutes`}
+                        onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 3); setM(v); envoyer(h, v); }}
+                        // 75 min deviennent 1 h 15 en quittant le champ.
+                        onBlur={() => { setH(String(Math.floor(total / 60) || '')); setM(String(total % 60 || '')); }}
+                    />
+                    <i>min</i>
+                </label>
+            </div>
+        </div>
+    );
+}
+
 export default function EditeurRecette({ id, onFermer }: { id: string; onFermer: () => void }) {
     const [ligne, setLigne] = useState<MaRecette | null>(null);
     const [titre, setTitre] = useState('');
@@ -211,15 +268,22 @@ export default function EditeurRecette({ id, onFermer }: { id: string; onFermer:
                     />
 
                     <div className={styles.trois}>
-                        {([['Personnes', portions, setPortions], ['Prépa (min)', prep, setPrep], ['Cuisson (min)', cuisson, setCuisson]] as const).map(([lib, v, set]) => (
-                            <label key={lib} className={styles.petit}>
-                                <span>{lib}</span>
-                                <input value={v} inputMode="numeric" pattern="[0-9]*" onChange={(e) => { set(e.target.value.replace(/\D/g, '')); touche(); }} />
-                            </label>
-                        ))}
+                        <label className={styles.petit}>
+                            <span>Personnes</span>
+                            <input value={portions} inputMode="numeric" pattern="[0-9]*" onChange={(e) => { setPortions(e.target.value.replace(/\D/g, '')); touche(); }} />
+                        </label>
+                        <Duree libelle="Préparation" valeur={prep} onChange={(v) => { setPrep(v); touche(); }} />
+                        <Duree libelle="Cuisson" valeur={cuisson} onChange={(v) => { setCuisson(v); touche(); }} />
                     </div>
 
                     <h3 className={styles.section}>Ingrédients</h3>
+                    {/* Les titres des colonnes : mêmes largeurs que les champs dessous. */}
+                    <div className={styles.entetes} aria-hidden="true">
+                        <span className={styles.enteteVide} />
+                        <span className={styles.enteteQte}>Quantité</span>
+                        <span className={styles.enteteNom}>Ingrédient</span>
+                        <span className={styles.enteteVide} />
+                    </div>
                     {ingredients.map((ing, i) => (
                         <div key={ing.cle} className={`${styles.ligne} ${styles.ligneEtape} ${changees.has(ing.cle) ? styles.flash : ''}`}>
                             <button className={styles.haut1} onClick={() => { setIngredients(monter(ingredients, i)); touche(); }} disabled={i === 0} aria-label="Monter">↑</button>

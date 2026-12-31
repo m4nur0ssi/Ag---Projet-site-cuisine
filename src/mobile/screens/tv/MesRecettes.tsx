@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { haptic } from './TVHome';
+import { formatMinutes } from './timing';
 import {
     genererImage, importerPapier, importerVideo, listerMesRecettes, oublierRecette, reduirePhoto, versFiche,
     type MaRecette,
@@ -233,7 +234,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                 <div className={styles.nom}>{m.recipe?.title}</div>
                                 <div className={styles.meta}>
                                     {m.recipe?.papier ? 'Papier · ' : m.recipe?.auteur ? `@${m.recipe.auteur} · ` : ''}
-                                    {(m.recipe?.prepTime || 0) + (m.recipe?.cookTime || 0)} min
+                                    {formatMinutes((m.recipe?.prepTime || 0) + (m.recipe?.cookTime || 0)) || '—'}
                                 </div>
                             </div>
                         </button>
