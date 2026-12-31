@@ -14,7 +14,7 @@
 const DUREE_MIN = 2500;
 const ATTENTE_PHOTOS_MAX = 2000;
 const FONDU = 600;
-const PAUSE_APRES_ANIM = 350;
+const PAUSE_APRES_ANIM = 150;
 // Filet : jamais plus de 9 s, quoi qu'il arrive (page cachée, script absent).
 const PLAFOND = 9000;
 
@@ -37,7 +37,7 @@ export function retirerEcranAttente(): void {
     const montee = performance.now();
     const attendre = () => {
         const maintenant = performance.now();
-        // L'animation du titre (script de layout.tsx) va jusqu'au bout, plus une courte pause pour la lire.
+        // L'animation du titre puis le cadre doré (script de layout.tsx) vont jusqu'au bout, plus une courte pause.
         // Si la page est encore cachée, elle n'a pas démarré : on attend qu'elle soit visible.
         const finAnim = (w as unknown as { __bootAnimFin?: number }).__bootAnimFin;
         const animFinie = maintenant >= PLAFOND || (!document.hidden && (finAnim === undefined || maintenant >= finAnim + PAUSE_APRES_ANIM));

@@ -227,10 +227,25 @@ if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches
                     et même total de recettes. Il reste au moins 2 s puis s'efface
                     en fondu quand l'accueil est monté (voir lib/boot-ready.ts). */}
                 <div id="app-boot" aria-hidden="true">
-                    <div className="ab-kicker">Les r<span className="ab-e">e</span>c<span className="ab-e">e</span>tt<span className="ab-e">e</span>s</div>
-                    <div className="ab-word"><span>Magiques</span></div>
-                    <div className="ab-count">{bootInfo.count} recettes</div>
-                    <div className="ab-rule" />
+                    <div className="ab-cadre">
+                        {/* Le cadre doré se trace depuis le haut, fait le tour et se referme, une fois les
+                            lettres posées (classe ab-go, posée par le script plus bas). Au repos il est invisible. */}
+                        <svg className="ab-cadre-trait" focusable="false">
+                            <defs>
+                                <linearGradient id="abOr" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stopColor="#fff6e7" />
+                                    <stop offset="0.4" stopColor="#ffd08e" />
+                                    <stop offset="0.7" stopColor="#ffb66e" />
+                                    <stop offset="1" stopColor="#ffd08e" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="1" y="1" rx="22" pathLength="1" />
+                        </svg>
+                        <div className="ab-kicker">Les r<span className="ab-e">e</span>c<span className="ab-e">e</span>tt<span className="ab-e">e</span>s</div>
+                        <div className="ab-word"><span>Magiques</span></div>
+                        <div className="ab-count">{bootInfo.count} recettes</div>
+                        <div className="ab-rule" />
+                    </div>
                 </div>
                 {/* Les trois « e » de « recettes » sautent chacun à la place du suivant (le dernier
                     revient au premier), une seule fois. Script en
@@ -241,15 +256,17 @@ if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches
                         __html: `(function(){try{
 var es=document.querySelectorAll('#app-boot .ab-e');
 if(es.length<2||!es[0].animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var D=950,n=es.length,DEPART=250;
+var D=950,n=es.length,DEPART=250,CADRE=1100;
 /* Date de FIN de l'animation, lue par lib/boot-ready.ts : l'écran d'attente ne part pas avant.
    En app installée le HTML arrive tard : l'écran était retiré (2,5 s après le début de la
    navigation) alors que l'animation commençait à peine. */
-window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70;
+window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70+CADRE;
 function tour(){
  var root=document.documentElement;
  if(root.classList.contains('app-ready')||root.classList.contains('app-boot-out'))return;
  var x=[];for(var i=0;i<n;i++)x.push(es[i].offsetLeft);
+ var lettres=D+(n-1)*70;
+ setTimeout(function(){var b=document.getElementById('app-boot');if(b)b.classList.add('ab-go');},lettres);
  for(var j=0;j<n;j++){
   var dx=x[(j+1)%n]-x[j],back=j===n-1,h=back?18:-16;
   es[j].animate([
@@ -262,7 +279,7 @@ function tour(){
 /* Lancement d'app installée : la page peut être encore cachée (écran de lancement système).
    On attend qu'elle soit visible pour que l'animation soit VUE, puis on recale la fin. */
 function go(){
- window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70;
+ window.__bootAnimFin=performance.now()+DEPART+D+(n-1)*70+CADRE;
  setTimeout(tour,DEPART);
 }
 if(document.hidden){
