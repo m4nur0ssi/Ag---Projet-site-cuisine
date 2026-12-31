@@ -2,11 +2,264 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 31/12/2026 10:02:38
+ * Dernière mise à jour: 31/12/2026 10:18:39
  * Total: 1015 recettes
  */
-export const exportSyncId = "1798711358470";
+export const exportSyncId = "1798712319255";
 export const mockRecipes: Recipe[] = [
+    {
+        "id": "8697",
+        "title": "Briks croustillantes à la viande hachée et pomme de terre",
+        "description": "De délicieuses briks croustillantes farcies de pommes de terre fondantes, de viande hachée épicée et de Vache qui rit, parfaites à tremper dans de la harissa.",
+        "image": "/recipes-ia/8697-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7577076090196266262\" data-video-id=\"7577076090196266262\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7577076090196266262\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🍎\n             4 pommes de terre"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             300 g de viande hachée"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             1 cuillère à café de poivre"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             2 cuillères à café de paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             5 portions de Vache qui rit"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Feuilles de brik"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile pour la cuisson"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Harissa et citron pour servir"
+            }
+        ],
+        "steps": [
+            "Épluchez les pommes de terre et découpez-les en morceaux. Faites-les cuire dans de l'eau bouillante pendant environ 20 minutes jusqu'à ce qu'elles soient bien fondantes.",
+            "Pendant ce temps, émincez l'oignon et faites-le suer dans un filet d'huile d'olive jusqu'à ce qu'il devienne transparent.",
+            "Ajoutez la viande hachée, puis assaisonnez avec le sel, le poivre et le paprika. Veillez à ne pas trop cuire la viande pour garder une farce moelleuse.",
+            "Écrasez les pommes de terre cuites en purée, ajoutez la viande hachée préparée ainsi que les portions de Vache qui rit, puis rectifiez l'assaisonnement en sel et poivre.",
+            "Découpez les feuilles de brik en deux et pliez-les en bandes dans la longueur. Déposez un peu de farce à l'extrémité et pliez en triangles (ou en forme de cigares).",
+            "Faites frire les briks dans un bain d'huile chaude jusqu'à ce qu'elles soient bien dorées des deux côtés.",
+            "Servez chaud avec un peu de jus de citron et de la harissa."
+        ],
+        "tags": [
+            "épicé",
+            "Orient",
+            "Pas cher",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8699",
+        "title": "Briks à la viande hachée et au Kiri",
+        "description": "Une recette croustillante et économique de samoussas garnis d'une farce savoureuse à la viande hachée et de fromage Kiri fondant.",
+        "image": "/recipes-ia/8699-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7211178018541161733\" data-video-id=\"7211178018541161733\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7211178018541161733\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥚\n             250 g de viande hachée de bœuf"
+            },
+            {
+                "quantity": "",
+                "name": "🧅\n             1 oignon"
+            },
+            {
+                "quantity": "",
+                "name": "🍅\n             1 c. à café de concentré de tomate"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1 c. à soupe de paprika"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Portions de fromage type Kiri"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             6 feuilles de brick"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🥣\n             Huile pour la cuisson"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             Sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre"
+            }
+        ],
+        "steps": [
+            "Émincez l'oignon et faites-le revenir dans une poêle avec un filet d'huile d'olive.",
+            "Ajoutez la viande hachée, le paprika, le concentré de tomate, du sel et du poivre, puis laissez cuire et revenir le tout pendant environ 5 minutes.",
+            "Coupez les feuilles de brick en deux.",
+            "Déposez un peu de farce à la viande et une portion de Kiri sur une bande de brick, puis pliez en triangle pour former les samoussas.",
+            "Faites dorer les samoussas dans une poêle avec un fond d'huile bien chaude jusqu'à ce qu'ils soient bien dorés et croustillants de chaque côté."
+        ],
+        "tags": [
+            "Orient",
+            "Pas cher",
+            "Plats"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8701",
+        "title": "Bricks au chèvre, miel et noix",
+        "description": "Des croustillantes bricks garnies de chèvre et de miel, cuites à l'air fryer et parsemées de noix concassées.",
+        "image": "/recipes-ia/8701-carte.webp",
+        "category": "plats",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7648573965182455073\" data-video-id=\"7648573965182455073\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7648573965182455073\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             Feuilles de brick"
+            },
+            {
+                "quantity": "",
+                "name": "🧀\n             Bûche de chèvre"
+            },
+            {
+                "quantity": "",
+                "name": "🍯\n             Miel"
+            },
+            {
+                "quantity": "",
+                "name": "🥜\n             Noix concassées"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            }
+        ],
+        "steps": [
+            "Découpez la bûche de chèvre en tranches.",
+            "Coupez les feuilles de brick en deux, puis pliez chaque morceau sur la longueur.",
+            "Déposez un morceau de chèvre et un filet de miel sur chaque bande.",
+            "Pliez les feuilles de brick en forme de triangle pour former les briques.",
+            "Badigeonnez les briques d'huile d'olive.",
+            "Faites cuire à l'air fryer à 190 °C pendant 10 minutes.",
+            "Garnissez avec un peu de miel et des noix concassées sur le dessus avant de servir."
+        ],
+        "tags": [
+            "Pas cher",
+            "Plats",
+            "Végé",
+            "Orient"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
+    {
+        "id": "8703",
+        "title": "Salade de laitue iceberg croustillante",
+        "description": "Une salade de laitue iceberg ultra-fraîche, simple et économique, inspirée de Baked by Melissa, assaisonnée d'un filet de citron, d'huile d'olive, d'ail frais et d'un soupçon de vinaigre.",
+        "image": "/recipes-ia/8703-carte.webp",
+        "category": "entrees",
+        "difficulty": "moyen",
+        "prepTime": 15,
+        "cookTime": 30,
+        "servings": 4,
+        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7515157045578861855\" data-video-id=\"7515157045578861855\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7515157045578861855\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
+        "ingredients": [
+            {
+                "quantity": "",
+                "name": "🥣\n             1 laitue iceberg"
+            },
+            {
+                "quantity": "",
+                "name": "🍋\n             Le jus d'un citron"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Huile d'olive"
+            },
+            {
+                "quantity": "",
+                "name": "🧂\n             1/2 cuillère à café de sel"
+            },
+            {
+                "quantity": "",
+                "name": "🌶️\n             Poivre noir"
+            },
+            {
+                "quantity": "",
+                "name": "🧄\n             1 gousse d'ail râpée"
+            },
+            {
+                "quantity": "",
+                "name": "🍾\n             Un filet de vinaigre blanc"
+            }
+        ],
+        "steps": [
+            "Commencez par émincer ou râper la laitue iceberg.",
+            "Ajoutez le jus d'un citron, un filet d'huile d'olive, le sel, le poivre noir et la gousse d'ail fraîchement râpée.",
+            "Ajoutez un filet de vinaigre blanc.",
+            "Mélangez le tout soigneusement pour vous assurer que l'ail frais est bien incorporé à la salade.",
+            "Servez tel quel ou agrémentez selon vos envies (zestes de citron, parmesan râpé ou poulet grillé)."
+        ],
+        "tags": [
+            "Accompagnements",
+            "Healthy",
+            "Pas cher",
+            "Salades",
+            "Végé",
+            "Voilà l'été"
+        ],
+        "isFeatured": false,
+        "isFavorite": false,
+        "address": ""
+    },
     {
         "id": "8691",
         "title": "Riz blanc cuit à la vapeur",
@@ -93,259 +346,6 @@ export const mockRecipes: Recipe[] = [
             "Pas cher",
             "Sans Gluten",
             "Sans lactose"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8703",
-        "title": "Salade de laitue iceberg croustillante",
-        "description": "Une salade de laitue iceberg ultra-fraîche, simple et économique, inspirée de Baked by Melissa, assaisonnée d'un filet de citron, d'huile d'olive, d'ail frais et d'un soupçon de vinaigre.",
-        "image": "/recipes-ia/8703-carte.webp",
-        "category": "entrees",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7515157045578861855\" data-video-id=\"7515157045578861855\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7515157045578861855\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             1 laitue iceberg"
-            },
-            {
-                "quantity": "",
-                "name": "🍋\n             Le jus d'un citron"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1/2 cuillère à café de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre noir"
-            },
-            {
-                "quantity": "",
-                "name": "🧄\n             1 gousse d'ail râpée"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Un filet de vinaigre blanc"
-            }
-        ],
-        "steps": [
-            "Commencez par émincer ou râper la laitue iceberg.",
-            "Ajoutez le jus d'un citron, un filet d'huile d'olive, le sel, le poivre noir et la gousse d'ail fraîchement râpée.",
-            "Ajoutez un filet de vinaigre blanc.",
-            "Mélangez le tout soigneusement pour vous assurer que l'ail frais est bien incorporé à la salade.",
-            "Servez tel quel ou agrémentez selon vos envies (zestes de citron, parmesan râpé ou poulet grillé)."
-        ],
-        "tags": [
-            "Accompagnements",
-            "Healthy",
-            "Pas cher",
-            "Salades",
-            "Végé",
-            "Voilà l'été"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8701",
-        "title": "Bricks au chèvre, miel et noix",
-        "description": "Des croustillantes bricks garnies de chèvre et de miel, cuites à l'air fryer et parsemées de noix concassées.",
-        "image": "/recipes-ia/8701-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7648573965182455073\" data-video-id=\"7648573965182455073\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7648573965182455073\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥣\n             Feuilles de brick"
-            },
-            {
-                "quantity": "",
-                "name": "🧀\n             Bûche de chèvre"
-            },
-            {
-                "quantity": "",
-                "name": "🍯\n             Miel"
-            },
-            {
-                "quantity": "",
-                "name": "🥜\n             Noix concassées"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            }
-        ],
-        "steps": [
-            "Découpez la bûche de chèvre en tranches.",
-            "Coupez les feuilles de brick en deux, puis pliez chaque morceau sur la longueur.",
-            "Déposez un morceau de chèvre et un filet de miel sur chaque bande.",
-            "Pliez les feuilles de brick en forme de triangle pour former les briques.",
-            "Badigeonnez les briques d'huile d'olive.",
-            "Faites cuire à l'air fryer à 190 °C pendant 10 minutes.",
-            "Garnissez avec un peu de miel et des noix concassées sur le dessus avant de servir."
-        ],
-        "tags": [
-            "Pas cher",
-            "Plats",
-            "Végé",
-            "Orient"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8699",
-        "title": "Briks à la viande hachée et au Kiri",
-        "description": "Une recette croustillante et économique de samoussas garnis d'une farce savoureuse à la viande hachée et de fromage Kiri fondant.",
-        "image": "/recipes-ia/8699-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7211178018541161733\" data-video-id=\"7211178018541161733\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7211178018541161733\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🥚\n             250 g de viande hachée de bœuf"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             1 oignon"
-            },
-            {
-                "quantity": "",
-                "name": "🍅\n             1 c. à café de concentré de tomate"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 c. à soupe de paprika"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Portions de fromage type Kiri"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             6 feuilles de brick"
-            },
-            {
-                "quantity": "",
-                "name": "🍾\n             Huile d'olive"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Huile pour la cuisson"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             Sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             Poivre"
-            }
-        ],
-        "steps": [
-            "Émincez l'oignon et faites-le revenir dans une poêle avec un filet d'huile d'olive.",
-            "Ajoutez la viande hachée, le paprika, le concentré de tomate, du sel et du poivre, puis laissez cuire et revenir le tout pendant environ 5 minutes.",
-            "Coupez les feuilles de brick en deux.",
-            "Déposez un peu de farce à la viande et une portion de Kiri sur une bande de brick, puis pliez en triangle pour former les samoussas.",
-            "Faites dorer les samoussas dans une poêle avec un fond d'huile bien chaude jusqu'à ce qu'ils soient bien dorés et croustillants de chaque côté."
-        ],
-        "tags": [
-            "Orient",
-            "Pas cher",
-            "Plats"
-        ],
-        "isFeatured": false,
-        "isFavorite": false,
-        "address": ""
-    },
-    {
-        "id": "8697",
-        "title": "Briks croustillantes à la viande hachée et pomme de terre",
-        "description": "De délicieuses briks croustillantes farcies de pommes de terre fondantes, de viande hachée épicée et de Vache qui rit, parfaites à tremper dans de la harissa.",
-        "image": "/recipes-ia/8697-carte.webp",
-        "category": "plats",
-        "difficulty": "moyen",
-        "prepTime": 15,
-        "cookTime": 30,
-        "servings": 4,
-        "videoHtml": "<blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/v/7577076090196266262\" data-video-id=\"7577076090196266262\" style=\"max-width: 605px;min-width: 325px;\">\n<section>\n            <a target=\"_blank\" title=\"@tiktok\" href=\"https://www.tiktok.com/v/7577076090196266262\">Regarder la vidéo sur TikTok</a><br />\n        </section>\n</blockquote><script async src=\"https://www.tiktok.com/embed.js\"></script>",
-        "ingredients": [
-            {
-                "quantity": "",
-                "name": "🍎\n             4 pommes de terre"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             300 g de viande hachée"
-            },
-            {
-                "quantity": "",
-                "name": "🧅\n             1 oignon"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             1 cuillère à café de sel"
-            },
-            {
-                "quantity": "",
-                "name": "🌶️\n             1 cuillère à café de poivre"
-            },
-            {
-                "quantity": "",
-                "name": "🧂\n             2 cuillères à café de paprika"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             5 portions de Vache qui rit"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Feuilles de brik"
-            },
-            {
-                "quantity": "",
-                "name": "🥣\n             Huile pour la cuisson"
-            },
-            {
-                "quantity": "",
-                "name": "🍋\n             Harissa et citron pour servir"
-            }
-        ],
-        "steps": [
-            "Épluchez les pommes de terre et découpez-les en morceaux. Faites-les cuire dans de l'eau bouillante pendant environ 20 minutes jusqu'à ce qu'elles soient bien fondantes.",
-            "Pendant ce temps, émincez l'oignon et faites-le suer dans un filet d'huile d'olive jusqu'à ce qu'il devienne transparent.",
-            "Ajoutez la viande hachée, puis assaisonnez avec le sel, le poivre et le paprika. Veillez à ne pas trop cuire la viande pour garder une farce moelleuse.",
-            "Écrasez les pommes de terre cuites en purée, ajoutez la viande hachée préparée ainsi que les portions de Vache qui rit, puis rectifiez l'assaisonnement en sel et poivre.",
-            "Découpez les feuilles de brik en deux et pliez-les en bandes dans la longueur. Déposez un peu de farce à l'extrémité et pliez en triangles (ou en forme de cigares).",
-            "Faites frire les briks dans un bain d'huile chaude jusqu'à ce qu'elles soient bien dorées des deux côtés.",
-            "Servez chaud avec un peu de jus de citron et de la harissa."
-        ],
-        "tags": [
-            "épicé",
-            "Orient",
-            "Pas cher",
-            "Plats"
         ],
         "isFeatured": false,
         "isFavorite": false,
