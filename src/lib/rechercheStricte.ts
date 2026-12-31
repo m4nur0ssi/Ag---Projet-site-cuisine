@@ -242,6 +242,15 @@ export function lireDemande(recettes: RecetteRecherche[], query: string): Demand
         if (CATEGORIES_MOTS[w] && !TYPES[w]) continue;
         if (TYPES[w]) { if (!types.includes(w)) types.push(w); continue; }
         if (SYNONYMES[w]) { if (!ingredients.includes(w)) ingredients.push(w); continue; }
+        // Mot tapé À MOITIÉ (« trait » → « traiteur ») : si aucun titre ni tag ne contient ce mot
+        // entier, on le complète avec le mot de titre/tag qui commence ainsi, le plus répandu d'abord.
+        // (Fait avant `presente` : « trait » existe aussi dans une liste d'ingrédients, « un trait de citron ».)
+        if (w.length >= 4 && !recettes.some((r) => { const m = meuleDe(r); return mot(w).test(m.titre) || mot(w).test(m.tags); })) {
+            voc ??= vocabulaireDe(recettes.map((r) => { const m = meuleDe(r); return `${m.titre} ${m.tags}`; }));
+            let suite: string | null = null, nb = 0;
+            for (const [mt, c] of voc) if (mt.length > w.length && mt.startsWith(w) && c > nb) { suite = mt; nb = c; }
+            if (suite) { if (!ingredients.includes(suite)) ingredients.push(suite); continue; }
+        }
         if (presente(w)) { if (!ingredients.includes(w)) ingredients.push(w); continue; }
         // Faute de frappe : « pomes » → « pomme ». Sans mot proche, le terme est inconnu.
         voc ??= vocabulaireDe(recettes.map((r) => { const m = meuleDe(r); return `${m.titre} ${m.tags}`; }));

@@ -838,17 +838,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     }, [plan, mode]);
 
     /** Ce que le choix en cours doit accepter. */
-    /** Choix d'un accompagnement : une fois qu'on TAPE, tout ce qui se cuisine est permis (une salade, un reste…). */
-    const pickerFilterRecherche = useMemo(
-        () => (picker?.side && !picker.saison ? posableEnSemaine : undefined),
-        [picker]
-    );
     const pickerFilter = useMemo(() => {
         if (!picker) return undefined;
         // Accompagnement « 100 % de saison » : la règle est imposée ici, en plus de
         // la catégorie accompagnement (le filtre de la loupe ne peut pas la lever).
         if (picker.side && picker.saison) return (r: Recipe) => isTVSide(r) && estRecetteDeSaison(r);
-        if (picker.side) return isTVSide;
+        // Accompagnement : la loupe s'ouvre sur la catégorie « Accompagnements » (puce allumée, voir
+        // `tagsInitiaux`) ; la retirer rend TOUTES les recettes — une salade, un reste de plat…
+        if (picker.side) return posableEnSemaine;
         if (picker.day === JOUR_J) return COURSES.find((c) => c.label === picker.meal)?.accepts;
         // Créneau de semaine : tout ce qui se cuisine. On y met ce qu'on veut —
         // c'est « Composer » qui reste discipliné, pas la main de l'utilisateur.
@@ -1833,8 +1830,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                     open
                     onClose={() => setPicker(null)}
                     filter={pickerFilter}
-                    filtreALaFrappe={pickerFilterRecherche}
-                    tagsInitiaux={picker.side && picker.saison ? [TAG_SAISON] : []}
+                    tagsInitiaux={picker.side ? (picker.saison ? [TAG_SAISON] : ['accompagnements']) : []}
                     hint="Retour au planificateur"
                     previewBeforeSelect
                     entete={{
@@ -2442,8 +2438,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 open={!!picker && !embedded}
                 onClose={() => setPicker(null)}
                 filter={pickerFilter}
-                filtreALaFrappe={pickerFilterRecherche}
-                tagsInitiaux={picker?.side && picker.saison ? [TAG_SAISON] : []}
+                tagsInitiaux={picker?.side ? (picker.saison ? [TAG_SAISON] : ['accompagnements']) : []}
                 panneau={grandEcran}
                 hint="Annuler"
                 previewBeforeSelect

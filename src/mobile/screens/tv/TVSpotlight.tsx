@@ -186,12 +186,6 @@ interface TVSpotlightProps {
      * complète une viande servie nue.
      */
     filter?: (recipe: Recipe) => boolean;
-    /**
-     * Filtre utilisé à la place de `filter` dès qu'on TAPE une recherche. La liste de départ reste
-     * ciblée (choix d'un accompagnement : les accompagnements), mais une recherche trouve ce qu'on
-     * veut (« salade », un reste de plat…).
-     */
-    filtreALaFrappe?: (recipe: Recipe) => boolean;
     /** Tags de filtre cochés à l'ouverture (ex. « 100 % de saison » depuis le planificateur). */
     tagsInitiaux?: string[];
     /** Intitulé affiché à la place de « Terminé » (ex. « Choisir un plat »). */
@@ -280,7 +274,7 @@ const ResultItem = memo(function ResultItem({ recipe, meta, note, onPick }: { re
     );
 });
 
-export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, filtreALaFrappe, tagsInitiaux, hint, initialMode, autoVoice, initialQuery, initialIngredients, embedded = false, panneau = false, previewBeforeSelect = false, retainOnSelect = false, suspended = false, fermable = false, entete }: TVSpotlightProps) {
+export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tagsInitiaux, hint, initialMode, autoVoice, initialQuery, initialIngredients, embedded = false, panneau = false, previewBeforeSelect = false, retainOnSelect = false, suspended = false, fermable = false, entete }: TVSpotlightProps) {
     const [query, setQuery] = useState('');
     const [mode, setMode] = useState<Mode>('recipe');
     // Recherche de recettes sur téléphone : repliée en une pastille « loupe » (avec « Partager »
@@ -418,7 +412,13 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, fil
     // Filtres imposés par l'appelant à l'ouverture : chaque ouverture repart de ceux-là.
     const cleInitiaux = tagsInitiaux ? tagsInitiaux.join('|') : null;
     useEffect(() => {
-        if (open && cleInitiaux !== null) setActiveFilters(cleInitiaux ? cleInitiaux.split('|') : []);
+        if (open && cleInitiaux !== null) {
+            const init = cleInitiaux ? cleInitiaux.split('|') : [];
+            setActiveFilters(init);
+            // Une catégorie imposée (« Accompagnements ») s'affiche ALLUMÉE dans la liste des catégories :
+            // on voit pourquoi la liste est triée, et un appui la retire pour tout rechercher.
+            if (init.some((t) => FILTER_GROUPS.categorie.some((c) => c.tag === t))) setActiveGroup('categorie');
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open, cleInitiaux]);
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -449,13 +449,12 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, fil
      * l'assistant ne peuvent proposer une recette écartée.
      */
     const pool = useMemo(() => {
-        const actif = filtreALaFrappe && query.trim() ? filtreALaFrappe : filter;
-        const base = actif ? mockRecipes.filter(actif) : mockRecipes;
+        const base = filter ? mockRecipes.filter(filter) : mockRecipes;
         // Le régime « sans… » s'applique partout, y compris au choix d'une recette
         // du planificateur (réaffiché à la demande de l'utilisateur).
         if (!exclusEffectifs.length) return base;
         return base.filter((r) => !recetteExclue(r as any, exclusEffectifs));
-    }, [filter, filtreALaFrappe, query, exclusEffectifs]);
+    }, [filter, exclusEffectifs]);
     const idsPool = useMemo(() => new Set(pool.map((r) => String(r.id))), [pool]);
     /*
      * Réponse de l'assistant TELLE QU'AFFICHÉE : elle suit le « Sans » en direct.
