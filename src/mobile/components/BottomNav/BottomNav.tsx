@@ -202,11 +202,13 @@ export default function BottomNav() {
             { id: 'favoris', label: 'Favoris', Icon: HeartIcon, path: '/favorites', badge: stats.favorites },
             { id: 'panier', label: 'Liste', Icon: BasketIcon, path: '/tv-courses', badge: stats.shopping },
         ] : []),
-        { id: 'decouvrir', label: 'Accueil', Icon: StorefrontIcon, path: '/' },
+        // Connecté : l'accueil est une bulle à part (à gauche de la barre), la loupe l'autre (à droite).
+        ...(isLoggedIn ? [] : [{ id: 'decouvrir', label: 'Accueil', Icon: StorefrontIcon, path: '/' }]),
         ...(isLoggedIn ? [{ id: 'planner', label: 'Menu', Icon: CalendarIcon, path: '/tv-planner' }] : []),
     ];
     // Dans la cave, la pilule montre les gestes de la cave, pas ceux du site.
     const items: any[] = inCave ? caveItems : navItems;
+    const accueilAPart = isLoggedIn && !inCave;
 
     // Toggle between Search and Timer every 3 seconds if timer is active
     useEffect(() => {
@@ -449,7 +451,7 @@ export default function BottomNav() {
         const idx = navItems.findIndex(item => 
             item.path === '/' ? pathname === '/' : item.path && pathname.startsWith(item.path)
         );
-        if (idx !== -1) setActiveIndex(idx);
+        setActiveIndex(idx);   // -1 : aucun onglet allumé (accueil = bulle à part)
 
         return () => {
             subscription.unsubscribe();
@@ -518,7 +520,7 @@ export default function BottomNav() {
         // Ferme toute fiche recette flottante ouverte (sinon elle reste par-dessus la page)
         window.dispatchEvent(new Event('magic-close-sheet'));
         setIsSheetOpen(false);
-        const item: any = items[index];
+        const item: any = index === -1 ? { path: '/' } : items[index];
         // Un bouton de la cave agit sur la page (scanner, étagère) au lieu de
         // naviguer : l'action prime quand elle existe.
         if (item?.action) { item.action(); return; }
@@ -565,7 +567,7 @@ export default function BottomNav() {
                                 exit={{ opacity: 0, y: 30 }}
                                 transition={{ type: "spring", damping: 25, stiffness: 350 }}
                             >
-                                <div className={styles.miniLeft} onClick={() => router.push('/')}>
+                                <div className={`${styles.miniLeft} ${inPlanner ? styles.accueilBulle : ''}`} onClick={() => router.push('/')}>
                                     <StorefrontIcon />
                                 </div>
 
@@ -665,7 +667,7 @@ export default function BottomNav() {
 
                                 <motion.div
                                     data-tour="search"
-                                    className={styles.miniRight}
+                                    className={`${styles.miniRight} ${inPlanner ? styles.miniRightRouge : ''}`}
                                     onClick={handleSearchOrTimerClick}
                                     onPointerDown={startSearchLp}
                                     onPointerUp={endSearchLp}
@@ -686,6 +688,19 @@ export default function BottomNav() {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: 20 }}
                             >
+                                {accueilAPart && (
+                                    <motion.div
+                                        className={`${styles.miniLeft} ${styles.accueilBulle} ${pathname === '/' ? styles.accueilBulleActive : ''}`}
+                                        whileTap={{ scale: 0.88 }}
+                                        role="button"
+                                        aria-label="Accueil"
+                                        aria-current={pathname === '/' ? 'page' : undefined}
+                                        data-tour="home"
+                                        onClick={() => { handleVibrate(8); handleItemClick(-1); }}
+                                    >
+                                        <StorefrontIcon />
+                                    </motion.div>
+                                )}
                                 <div 
                                     className={styles.stitchDock}
                                     ref={dockRef}
@@ -698,7 +713,11 @@ export default function BottomNav() {
                                         sous les icônes : seule l'icône de l'onglet actif
                                         s'allume. */}
                                     {items.map((item: any, index: number) => {
-                                        const isActive = activeIndex === index;
+                                        // Allumé d'après la page où l'on est (pas d'un état figé avant la connexion) ;
+                                        // pendant un glissement sur la barre, d'après le doigt.
+                                        const isActive = (isDragging || inCave || !item.path)
+                                            ? activeIndex === index
+                                            : (item.path === '/' ? pathname === '/' : pathname.startsWith(item.path));
 
                                         return (
                                             <div
