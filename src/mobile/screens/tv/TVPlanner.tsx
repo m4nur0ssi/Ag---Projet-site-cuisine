@@ -838,6 +838,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     }, [plan, mode]);
 
     /** Ce que le choix en cours doit accepter. */
+    /** Choix d'un accompagnement : une fois qu'on TAPE, tout ce qui se cuisine est permis (une salade, un reste…). */
+    const pickerFilterRecherche = useMemo(
+        () => (picker?.side && !picker.saison ? posableEnSemaine : undefined),
+        [picker]
+    );
     const pickerFilter = useMemo(() => {
         if (!picker) return undefined;
         // Accompagnement « 100 % de saison » : la règle est imposée ici, en plus de
@@ -1828,6 +1833,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                     open
                     onClose={() => setPicker(null)}
                     filter={pickerFilter}
+                    filtreALaFrappe={pickerFilterRecherche}
                     tagsInitiaux={picker.side && picker.saison ? [TAG_SAISON] : []}
                     hint="Retour au planificateur"
                     previewBeforeSelect
@@ -2436,6 +2442,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 open={!!picker && !embedded}
                 onClose={() => setPicker(null)}
                 filter={pickerFilter}
+                filtreALaFrappe={pickerFilterRecherche}
                 tagsInitiaux={picker?.side && picker.saison ? [TAG_SAISON] : []}
                 panneau={grandEcran}
                 hint="Annuler"
