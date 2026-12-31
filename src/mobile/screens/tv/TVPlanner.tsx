@@ -606,10 +606,25 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         let jourPose = Math.round(el.scrollLeft / largeurPage(el));
         let repos = 0;
         let doigtPose = false;
+        let vu = -1;
         const poseJour = () => {
             const L = largeurPage(el);
             const f = el.scrollLeft / L;
             if (doigtPose) return;
+            /*
+             * On n'agit qu'une fois le pager VRAIMENT immobile (même position à deux relevés de suite).
+             * Pendant l'élan, iOS laisse parfois passer plus de 90 ms entre deux événements de
+             * défilement : on prenait cet instant pour un arrêt et on tirait le pager vers un autre
+             * point en pleine course — d'où la carte qui flotte un peu à gauche ou à droite avant de
+             * se caler.
+             */
+            if (Math.abs(el.scrollLeft - vu) > 0.3) {
+                vu = el.scrollLeft;
+                clearTimeout(repos);
+                repos = window.setTimeout(poseJour, 110);
+                return;
+            }
+            vu = -1;
             if (copie && Math.abs(f - (DAYS.length)) < 0.01) {
                 // Posé sur la copie de lundi : retour d'un coup sur le vrai lundi (même image).
                 el.style.scrollSnapType = 'none';
@@ -621,8 +636,11 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             }
             const ecart = Math.abs(f - Math.round(f));
             if (ecart > 0.004) {
-                // Arrêté entre deux jours (le défilement a été interrompu) : on recentre le jour le plus proche.
-                el.scrollTo({ left: Math.round(f) * L, behavior: 'smooth' });
+                // Arrêté entre deux jours (le défilement a été interrompu) : le jour le plus proche se
+                // pose d'un coup, sans glissement visible. (Le défilement qu'on en tire relance poseJour.)
+                el.style.scrollSnapType = 'none';
+                el.scrollLeft = Math.round(f) * L;
+                requestAnimationFrame(() => { el.style.scrollSnapType = ''; });
                 return;
             }
             const j = Math.round(f);
