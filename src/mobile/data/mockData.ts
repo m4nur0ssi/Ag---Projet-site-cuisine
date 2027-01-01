@@ -41,11 +41,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧄\n             ⅔ tasse d'huile pimentée à l'ail (divisée)"
+                "name": "🧄\n             160 ml d'huile pimentée à l'ail (divisée)"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             3 tasses de cheddar fort en dés"
+                "name": "🧀\n             390 g de cheddar fort en dés"
             },
             {
                 "quantity": "",
@@ -286,7 +286,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse (245 g) de ricotta au lait entier, égouttée"
+                "name": "🥛\n             245 g de ricotta au lait entier, égouttée"
             },
             {
                 "quantity": "",
@@ -294,11 +294,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse (45 g) de Parmigiano-Reggiano finement râpé"
+                "name": "🥣\n             45 g de Parmigiano-Reggiano finement râpé"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             3/4 tasse (95 g) de farine tout usage, plus un supplément pour façonner et fariner"
+                "name": "🌾\n             95 g de farine tout usage, plus un supplément pour façonner et fariner"
             },
             {
                 "quantity": "",
@@ -318,11 +318,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/3 tasse (30 g) de Parmigiano-Reggiano finement râpé"
+                "name": "🥣\n             30 g de Parmigiano-Reggiano finement râpé"
             },
             {
                 "quantity": "",
-                "name": "🧂\n             1 tasse (240 ml) d'eau de cuisson des gnudi réservée, selon les besoins"
+                "name": "🧂\n             240 ml d'eau de cuisson des gnudi réservée, selon les besoins"
             },
             {
                 "quantity": "",
@@ -1322,7 +1322,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             3/4 de tasse de sucre (pour la compote)"
+                "name": "🍯\n             150 g de sucre (pour la compote)"
             },
             {
                 "quantity": "",
@@ -1334,11 +1334,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 tasse de farine à gâteau (tamisée puis mesurée)"
+                "name": "🌾\n             115 g de farine à gâteau (tamisée)"
             },
             {
                 "quantity": "",
-                "name": "🍫\n             1/4 de tasse de poudre de cacao"
+                "name": "🍫\n             25 g de poudre de cacao"
             },
             {
                 "quantity": "",
@@ -1354,7 +1354,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1/2 tasse de sucre"
+                "name": "🍯\n             100 g de sucre"
             },
             {
                 "quantity": "",
@@ -1374,7 +1374,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             3/4 de tasse de sucre glace"
+                "name": "🍯\n             90 g de sucre glace"
             },
             {
                 "quantity": "",
@@ -3972,7 +3972,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1 petite tasse de coulis de tomate"
+                "name": "🍅\n             150 ml de coulis de tomate"
             },
             {
                 "quantity": "",
@@ -5489,7 +5489,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1/2 tasse d'eau"
+                "name": "💧\n             120 ml d'eau"
             },
             {
                 "quantity": "",
@@ -6051,23 +6051,23 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ¾ tasse de sirop d'érable"
+                "name": "🥣\n             240 g de sirop d'érable"
             },
             {
                 "quantity": "",
-                "name": "🍾\n             ½ tasse d'huile neutre"
+                "name": "🍾\n             120 ml d'huile neutre"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             ½ tasse de café infusé, de lait de coco ou de lait"
+                "name": "🥛\n             120 ml de café infusé, de lait de coco ou de lait"
             },
             {
                 "quantity": "",
-                "name": "🍫\n             ¼ tasse (30 g) de cacao en poudre non sucré"
+                "name": "🍫\n             30 g de cacao en poudre non sucré"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 ½ tasse de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
+                "name": "🌾\n             180 g de farine avec levure incorporée (ou farine tout usage + 1 cuillère à café de levure chimique)"
             },
             {
                 "quantity": "",
@@ -6075,19 +6075,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 ½ tasse (355 ml) de crème entière à fouetter"
+                "name": "🥛\n             355 ml de crème entière à fouetter"
             },
             {
                 "quantity": "",
-                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+                "name": "🍫\n             198 g de chocolat mi-sucré"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             5 tasses de cornflakes nature"
+                "name": "🥣\n             150 g de cornflakes nature"
             },
             {
                 "quantity": "",
-                "name": "🍫\n             198 g (7 oz) de chocolat mi-sucré"
+                "name": "🍫\n             198 g de chocolat mi-sucré"
             },
             {
                 "quantity": "",
@@ -6657,19 +6657,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n             3/4 bol de vinaigre de riz"
+                "name": "🍚\n             225 ml de vinaigre de riz"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             3/4 du bol de sucre blanc"
+                "name": "🍯\n             180 g de sucre blanc"
             },
             {
                 "quantity": "",
-                "name": "🫘\n             1/2 bol de sauce poisson"
+                "name": "🫘\n             150 ml de sauce poisson"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 bol d'eau (25 cl)"
+                "name": "💧\n             250 ml d'eau"
             },
             {
                 "quantity": "",
@@ -6985,7 +6985,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥚\n             boeuf haché - 9 oz (250 g)"
+                "name": "🥚\n             boeuf haché - 250 g"
             },
             {
                 "quantity": "",
@@ -7005,11 +7005,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             maïs (en boîte ou surgelé, décongelé) - ½ tasse (80 g)"
+                "name": "🥣\n             maïs (en boîte ou surgelé, décongelé) - 80 g"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             mozzarella râpée - 7 oz (200 g)"
+                "name": "🧀\n             mozzarella râpée - 200 g"
             },
             {
                 "quantity": "",
@@ -7801,11 +7801,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1 tasse de miel"
+                "name": "🍯\n             340 g de miel"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             1/2 tasse de beurre"
+                "name": "🧈\n             115 g de beurre"
             },
             {
                 "quantity": "",
@@ -7813,7 +7813,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             2 tasses de jus d'ananas"
+                "name": "🥣\n             480 ml de jus d'ananas"
             },
             {
                 "quantity": "",
@@ -7821,7 +7821,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 tasse de cassonade"
+                "name": "🥣\n             50 g de cassonade"
             },
             {
                 "quantity": "",
@@ -8278,11 +8278,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 de tasse de fécule de maïs"
+                "name": "🥣\n             30 g de fécule de maïs"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/4 de tasse de fromage parmesan râpé"
+                "name": "🧀\n             25 g de fromage parmesan râpé"
             },
             {
                 "quantity": "",
@@ -11147,11 +11147,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1 grand verre de sucre (pour les oranges confites)"
+                "name": "🍯\n             200 g de sucre (pour les oranges confites)"
             },
             {
                 "quantity": "",
-                "name": "💧\n             2 grands verres d'eau"
+                "name": "💧\n             500 ml d'eau"
             },
             {
                 "quantity": "",
@@ -12420,11 +12420,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 tasse de farine tout usage (120g)"
+                "name": "🌾\n             120 g de farine tout usage"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             3/4 tasse de cassonade claire, tassée (160g)"
+                "name": "🥣\n             160 g de cassonade claire"
             },
             {
                 "quantity": "",
@@ -12440,11 +12440,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍎\n             4 pommes Granny Smith (environ 4 tasses/450g), pelées et coupées en tranches"
+                "name": "🍎\n             4 pommes Granny Smith (environ 450 g), pelées et coupées en tranches"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de cassonade claire, tassée (100g)"
+                "name": "🥣\n             100 g de cassonade claire"
             },
             {
                 "quantity": "",
@@ -12476,7 +12476,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             2 tasses de farine tout usage (240g)"
+                "name": "🌾\n             240 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -12492,11 +12492,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             3/4 tasse de sucre cristallisé (150g)"
+                "name": "🍯\n             150 g de sucre cristallisé"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 tasse de cassonade claire, tassée (53g)"
+                "name": "🥣\n             53 g de cassonade claire"
             },
             {
                 "quantity": "",
@@ -12508,7 +12508,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1/2 tasse de crème aigre, à température ambiante (115g)"
+                "name": "🥛\n             115 g de crème aigre, à température ambiante"
             },
             {
                 "quantity": "",
@@ -14976,23 +14976,23 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍯\n             1 tasse et demie de sucre (320g)"
+                "name": "🍯\n             320 g de sucre"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1/2 tasse + 1 cuillère à soupe de miel (200g + 20g)"
+                "name": "🍯\n             220 g de miel"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             2 tasses de fruits secs mélangés (amandes, noisettes, pistaches ou autres) (400g)"
+                "name": "🥜\n             400 g de fruits secs mélangés (amandes, noisettes, pistaches ou autres)"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1/2 tasse d'eau (120ml)"
+                "name": "💧\n             120 ml d'eau"
             },
             {
                 "quantity": "",
-                "name": "🥚\n             1/4 tasse de blancs d'œufs (environ 2 gros blancs, 70g)"
+                "name": "🥚\n             70 g de blancs d'œufs (environ 2 gros blancs)"
             },
             {
                 "quantity": "",
@@ -15119,7 +15119,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 petit verre d'espresso (pour l'imbibage)"
+                "name": "🥣\n             30 ml d'espresso (pour l'imbibage)"
             },
             {
                 "quantity": "",
@@ -15873,7 +15873,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse et demie de crème chaude"
+                "name": "🥛\n             360 ml de crème chaude"
             },
             {
                 "quantity": "",
@@ -15893,19 +15893,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de sauce pizza"
+                "name": "🥣\n             125 g de sauce pizza"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1 tasse de cheddar frais râpé"
+                "name": "🧀\n             100 g de cheddar frais râpé"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/2 tasse de mozzarella fraîche râpée"
+                "name": "🧀\n             50 g de mozzarella fraîche râpée"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 tasse de gouda frais râpé"
+                "name": "🥣\n             25 g de gouda frais râpé"
             },
             {
                 "quantity": "",
@@ -15921,11 +15921,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de sauce pizza"
+                "name": "🥣\n             125 g de sauce pizza"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1 tasse et demie de mozzarella fraîche râpée"
+                "name": "🧀\n             150 g de mozzarella fraîche râpée"
             },
             {
                 "quantity": "",
@@ -16525,7 +16525,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥛\n             375 ml (1½ tasses) de lait entier"
+                "name": "🥛\n             375 ml de lait entier"
             },
             {
                 "quantity": "",
@@ -16549,15 +16549,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             150 g (¾ tasse) de sucre semoule"
+                "name": "🍯\n             150 g de sucre semoule"
             },
             {
                 "quantity": "",
-                "name": "💧\n             200 ml (¾ tasse) d'eau"
+                "name": "💧\n             200 ml d'eau"
             },
             {
                 "quantity": "",
-                "name": "🍇\n             125 g (4½ oz) de framboises fraîches"
+                "name": "🍇\n             125 g de framboises fraîches"
             },
             {
                 "quantity": "",
@@ -16565,7 +16565,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             500 ml (2 tasses) de crème liquide entière, plus un supplément pour servir"
+                "name": "🥛\n             500 ml de crème liquide entière, plus un supplément pour servir"
             },
             {
                 "quantity": "",
@@ -17436,15 +17436,15 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥣\n             80g (1/2 tasse) d'amandes"
+                "name": "🥣\n             80 g d'amandes"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             70g (1/2 tasse) de noix de cajou"
+                "name": "🥜\n             70 g de noix de cajou"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             75g (1/2 tasse) de pistaches"
+                "name": "🥜\n             75 g de pistaches"
             },
             {
                 "quantity": "",
@@ -17518,7 +17518,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍫\n             1,5 tasse de pépites de chocolat"
+                "name": "🍫\n             255 g de pépites de chocolat"
             },
             {
                 "quantity": "",
@@ -17807,11 +17807,11 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n             200-225 g de farine tout usage (1 ⅔-1 ¾ tasses)"
+                "name": "🌾\n             200-225 g de farine tout usage"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             50 g de noisettes moulues, grillées (½ tasse)"
+                "name": "🥜\n             50 g de noisettes moulues, grillées"
             },
             {
                 "quantity": "",
@@ -17823,7 +17823,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             110 ml de lait tiède (½ tasse)"
+                "name": "🥛\n             110 ml de lait tiède"
             },
             {
                 "quantity": "",
@@ -17843,7 +17843,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             250 ml de lait (1 tasse)"
+                "name": "🥛\n             250 ml de lait"
             },
             {
                 "quantity": "",
@@ -17851,11 +17851,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             50 g de sucre (¼ tasse)"
+                "name": "🍯\n             50 g de sucre"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             30 g de fécule de maïs (¼ tasse)"
+                "name": "🥣\n             30 g de fécule de maïs"
             },
             {
                 "quantity": "",
@@ -17863,7 +17863,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥜\n             40 g de noisettes moulues, grillées (⅓ tasse)"
+                "name": "🥜\n             40 g de noisettes moulues, grillées"
             },
             {
                 "quantity": "",
@@ -19130,7 +19130,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥛\n             250 ml de lait tiède (1 tasse)"
+                "name": "🥛\n             250 ml de lait tiède"
             },
             {
                 "quantity": "",
@@ -19150,7 +19150,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             500 g de farine tout usage (4 tasses)"
+                "name": "🌾\n             500 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -19162,7 +19162,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥩\n             600 g de bœuf haché (1⅓ livre)"
+                "name": "🥩\n             600 g de bœuf haché"
             },
             {
                 "quantity": "",
@@ -20169,7 +20169,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             ¾ tasse de sucre en poudre (moitié cassonade, moitié sucre blanc)"
+                "name": "🍯\n             150 g de sucre en poudre (moitié cassonade, moitié sucre blanc)"
             },
             {
                 "quantity": "",
@@ -20177,7 +20177,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             2 tasses de farine tout usage tamisée"
+                "name": "🌾\n             240 g de farine tout usage tamisée"
             },
             {
                 "quantity": "",
@@ -20383,15 +20383,15 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍌\n             170g (1/2 tasse US) de banane mûre"
+                "name": "🍌\n             170 g de banane mûre"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             160g (1 1/4 tasses US) de farine avec levure incorporée"
+                "name": "🌾\n             160 g de farine avec levure incorporée"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             30g (1/4 tasse US) de beurre fondu ou de beurre végétal"
+                "name": "🧈\n             30 g de beurre fondu ou de beurre végétal"
             },
             {
                 "quantity": "",
@@ -20849,7 +20849,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             Lait de soja, 100 ml (environ ½ tasse)"
+                "name": "🥛\n             Lait de soja, 100 ml"
             },
             {
                 "quantity": "",
@@ -22653,7 +22653,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 verre de vin rouge"
+                "name": "🥣\n             150 ml de vin rouge"
             },
             {
                 "quantity": "",
@@ -22665,11 +22665,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 verre de lait entier"
+                "name": "🥛\n             200 ml de lait entier"
             },
             {
                 "quantity": "",
-                "name": "🥩\n             1 verre de bouillon de bœuf ou de légumes"
+                "name": "🥩\n             200 ml de bouillon de bœuf ou de légumes"
             },
             {
                 "quantity": "",
@@ -22787,7 +22787,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             Un petit verre d'eau"
+                "name": "💧\n             100 ml d'eau"
             }
         ],
         "steps": [
@@ -22826,11 +22826,11 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n             300 g de farine tout usage (2 ½ tasses)"
+                "name": "🌾\n             300 g de farine tout usage"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             50 g de sucre (¼ tasse)"
+                "name": "🍯\n             50 g de sucre"
             },
             {
                 "quantity": "",
@@ -22838,7 +22838,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             110 ml de lait tiède (½ tasse)"
+                "name": "🥛\n             110 ml de lait tiède"
             },
             {
                 "quantity": "",
@@ -22862,7 +22862,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             400 ml de crème liquide (1 ¾ tasses)"
+                "name": "🥛\n             400 ml de crème liquide"
             },
             {
                 "quantity": "",
@@ -22965,11 +22965,11 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥦\n             1 tasse de brocoli finement coupé en dés et bouilli"
+                "name": "🥦\n             90 g de brocoli finement coupé en dés et bouilli"
             },
             {
                 "quantity": "",
-                "name": "🥕\n             ½ tasse de carotte râpée"
+                "name": "🥕\n             55 g de carotte râpée"
             },
             {
                 "quantity": "",
@@ -22977,7 +22977,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n             ½ tasse de fromage râpé"
+                "name": "🧀\n             50 g de fromage râpé"
             },
             {
                 "quantity": "",
@@ -22985,7 +22985,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             ½ tasse de farine d'avoine"
+                "name": "🌾\n             45 g de farine d'avoine"
             }
         ],
         "steps": [
@@ -23253,11 +23253,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥦\n             2 tasses de fleurons de brocoli cuits à la vapeur ou bouillis"
+                "name": "🥦\n             180 g de fleurons de brocoli cuits à la vapeur ou bouillis"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/2 tasse de fromage râpé"
+                "name": "🧀\n             50 g de fromage râpé"
             }
         ],
         "steps": [
@@ -23689,11 +23689,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 tasse de farine"
+                "name": "🌾\n             120 g de farine"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 tasse d'eau"
+                "name": "💧\n             240 ml d'eau"
             },
             {
                 "quantity": "",
@@ -23894,7 +23894,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             90 g de sucre (7 cuillères à soupe / environ ⅓ tasse + 1 cuillère à soupe)"
+                "name": "🍯\n             90 g de sucre"
             },
             {
                 "quantity": "",
@@ -23906,11 +23906,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥜\n             100 g de noisettes moulues (1 tasse)"
+                "name": "🥜\n             100 g de noisettes moulues"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             70 g de farine tout usage (½ tasse + 1 cuillère à soupe)"
+                "name": "🌾\n             70 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -23926,7 +23926,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍫\n             60 g de pépites de chocolat ou de chocolat noir haché (⅓ tasse)"
+                "name": "🍫\n             60 g de pépites de chocolat ou de chocolat noir haché"
             },
             {
                 "quantity": "",
@@ -24181,7 +24181,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 tasse d'eau"
+                "name": "💧\n             240 ml d'eau"
             },
             {
                 "quantity": "",
@@ -24380,11 +24380,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             100g de flocons d'avoine (1 1/4 tasses US)"
+                "name": "🥣\n             100 g de flocons d'avoine"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             2 grandes cuillères à soupe de beurre de cacahuète crémeux (ou le beurre de noix de votre choix) (1/2 tasse US)"
+                "name": "🧈\n             125 g de beurre de cacahuète crémeux (ou le beurre de noix de votre choix)"
             },
             {
                 "quantity": "",
@@ -24433,11 +24433,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1 tasse de fromage râpé"
+                "name": "🧀\n             100 g de fromage râpé"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1/2 tasse de farine avec levure incorporée"
+                "name": "🌾\n             60 g de farine avec levure incorporée"
             }
         ],
         "steps": [
@@ -27670,7 +27670,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍗\n             1/2 tasse bouillon poulet"
+                "name": "🍗\n             120 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
@@ -27678,7 +27678,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥫\n             1/4 tasse sauce soja salé"
+                "name": "🥫\n             60 ml de sauce soja salée"
             }
         ],
         "steps": [
@@ -28311,7 +28311,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             Un verre de vin blanc"
+                "name": "💧\n             150 ml de vin blanc"
             },
             {
                 "quantity": "",
@@ -28959,7 +28959,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n 1 verre de riz"
+                "name": "🍚\n 180 g de riz"
             },
             {
                 "quantity": "",
@@ -29206,11 +29206,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n 300g de farine (1 bol)"
+                "name": "🌾\n 300 g de farine"
             },
             {
                 "quantity": "",
-                "name": "💧\n 1 bol d'eau"
+                "name": "💧\n 300 ml d'eau"
             },
             {
                 "quantity": "",
@@ -30404,11 +30404,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n 1 verre de riz"
+                "name": "🍚\n 180 g de riz"
             },
             {
                 "quantity": "",
-                "name": "🧄\n 2 verres d'eau (bouillon de volaille facultatif)"
+                "name": "🧄\n 400 ml d'eau (bouillon de volaille facultatif)"
             },
             {
                 "quantity": "",
@@ -31847,7 +31847,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧄\n Une grosse tasse d'eau bouillante avec un cube bouillon de volaille diluée"
+                "name": "🧄\n 300 ml d'eau bouillante avec un cube de bouillon de volaille dilué"
             },
             {
                 "quantity": "",
@@ -33498,11 +33498,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n             1 bol de riz"
+                "name": "🍚\n             250 g de riz"
             },
             {
                 "quantity": "",
-                "name": "💧\n             2 bols d'eau"
+                "name": "💧\n             600 ml d'eau"
             },
             {
                 "quantity": "",
@@ -33613,7 +33613,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥩\n             Bouillon de bœuf - 1/4 tasse (pour sauce)"
+                "name": "🥩\n             Bouillon de bœuf - 60 ml (pour la sauce)"
             },
             {
                 "quantity": "",
@@ -38801,7 +38801,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 grand bol d'eau froide avec 2 tasses de glaçons"
+                "name": "💧\n             1 grand bol d'eau froide avec 250 g de glaçons"
             },
             {
                 "quantity": "",
@@ -38874,11 +38874,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1/4 tasse de concentré de tomate"
+                "name": "🍅\n             65 g de concentré de tomate"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de vin rouge (facultatif)"
+                "name": "🥣\n             120 ml de vin rouge (facultatif)"
             },
             {
                 "quantity": "",
@@ -39557,11 +39557,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse (240 ml) de lait"
+                "name": "🥛\n             240 ml de lait"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             ½ tasse (65 g) de farine tout usage"
+                "name": "🌾\n             65 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -39589,7 +39589,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse (240 ml) de crème liquide entière froide"
+                "name": "🥛\n             240 ml de crème liquide entière froide"
             },
             {
                 "quantity": "",
@@ -40402,7 +40402,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1 tasse de tomates cerises (environ 200 g), coupées en deux"
+                "name": "🍅\n             200 g de tomates cerises, coupées en deux"
             },
             {
                 "quantity": "",
@@ -40418,11 +40418,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse d'olives Kalamata, tranchées"
+                "name": "🥣\n             70 g d'olives Kalamata, tranchées"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             1/4 tasse de pistaches, hachées"
+                "name": "🥜\n             30 g de pistaches, hachées"
             },
             {
                 "quantity": "",
@@ -40613,11 +40613,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             ½ verre de lait"
+                "name": "🥛\n             100 ml de lait"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ½ verre d'huile (pour la sauce)"
+                "name": "🥣\n             100 ml d'huile (pour la sauce)"
             },
             {
                 "quantity": "",
@@ -42269,7 +42269,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 1 verre de lait"
+                "name": "🥛\n 200 ml de lait"
             },
             {
                 "quantity": "",
@@ -43840,7 +43840,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍯 ½ tasse de sucre (pour le caramel)"
+                "name": "🍯 100 g de sucre (pour le caramel)"
             },
             {
                 "quantity": "",
@@ -44674,11 +44674,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍗\n             1½ tasses de bouillon de poulet"
+                "name": "🍗\n             360 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             ½ tasse de crème épaisse"
+                "name": "🥛\n             120 ml de crème épaisse"
             },
             {
                 "quantity": "",
@@ -45723,7 +45723,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n             Du riz à sushis (l'équivalent de 2 verres, cuit)"
+                "name": "🍚\n             Du riz à sushis (environ 300 g, cuit)"
             },
             {
                 "quantity": "",
@@ -46024,11 +46024,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             Farine - ≈ 30 g (1/4 tasse)"
+                "name": "🌾\n             Farine - ≈ 30 g"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             Lait - ≈ 300 ml (1 1/4 tasses), ou assez pour obtenir la consistance désirée"
+                "name": "🥛\n             Lait - ≈ 300 ml, ou assez pour obtenir la consistance désirée"
             },
             {
                 "quantity": "",
@@ -46133,7 +46133,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             80g (1/3 tasse) de beurre doux, fondu"
+                "name": "🧈\n             80 g de beurre doux, fondu"
             },
             {
                 "quantity": "",
@@ -46145,7 +46145,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             100g (1/2 tasse) de sucre en poudre"
+                "name": "🍯\n             100 g de sucre en poudre"
             },
             {
                 "quantity": "",
@@ -46177,7 +46177,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             200g (1 tasse) de sucre en poudre"
+                "name": "🍯\n             200 g de sucre en poudre"
             },
             {
                 "quantity": "",
@@ -46185,7 +46185,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             120ml (1/2 tasse) de crème liquide entière chaude"
+                "name": "🥛\n             120 ml de crème liquide entière chaude"
             },
             {
                 "quantity": "",
@@ -46236,7 +46236,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍯\n             150 g (¾ tasse) de sucre en poudre"
+                "name": "🍯\n             150 g de sucre en poudre"
             },
             {
                 "quantity": "",
@@ -46244,7 +46244,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             110 g (½ tasse) de beurre non salé"
+                "name": "🧈\n             110 g de beurre non salé"
             },
             {
                 "quantity": "",
@@ -46256,7 +46256,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             125 g (1 tasse) de farine tout usage"
+                "name": "🌾\n             125 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -46272,7 +46272,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             60 g (½ tasse) de sucre glace"
+                "name": "🍯\n             60 g de sucre glace"
             },
             {
                 "quantity": "",
@@ -46812,11 +46812,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 tasse de farine tout usage"
+                "name": "🌾\n             120 g de farine tout usage"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse de fécule de maïs"
+                "name": "🥣\n             130 g de fécule de maïs"
             },
             {
                 "quantity": "",
@@ -46898,7 +46898,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             ½ tasse de farine tout usage"
+                "name": "🌾\n             60 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -46922,7 +46922,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥖\n             1 tasse de chapelure panko"
+                "name": "🥖\n             60 g de chapelure panko"
             },
             {
                 "quantity": "",
@@ -46934,11 +46934,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥫\n             ½ tasse de mayonnaise"
+                "name": "🥫\n             115 g de mayonnaise"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             ¼ tasse de parmesan finement râpé"
+                "name": "🧀\n             25 g de parmesan finement râpé"
             },
             {
                 "quantity": "",
@@ -47999,7 +47999,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             ½ tasse d'eau"
+                "name": "💧\n             120 ml d'eau"
             }
         ],
         "steps": [
@@ -48204,7 +48204,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 verre de vin blanc"
+                "name": "💧\n             150 ml de vin blanc"
             },
             {
                 "quantity": "",
@@ -49896,7 +49896,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥗\n             2 tasses de roquette"
+                "name": "🥗\n             40 g de roquette"
             },
             {
                 "quantity": "",
@@ -49924,7 +49924,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/3 de tasse de feta"
+                "name": "🥣\n             50 g de feta"
             },
             {
                 "quantity": "",
@@ -50031,7 +50031,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍾\n             1/4 tasse d'huile d'olive (pour la marinade)"
+                "name": "🍾\n             60 ml d'huile d'olive (pour la marinade)"
             },
             {
                 "quantity": "",
@@ -50063,7 +50063,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍾\n             1/2 tasse d'huile d'olive (pour les patates)"
+                "name": "🍾\n             120 ml d'huile d'olive (pour les patates)"
             },
             {
                 "quantity": "",
@@ -50087,7 +50087,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse de yogourt grec"
+                "name": "🥣\n             250 g de yaourt grec"
             },
             {
                 "quantity": "",
@@ -50188,7 +50188,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             240 ml (1 tasse) de lait froid"
+                "name": "🥛\n             240 ml de lait froid"
             },
             {
                 "quantity": "",
@@ -50196,7 +50196,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             120 ml (½ tasse) de crème épaisse"
+                "name": "🥛\n             120 ml de crème épaisse"
             },
             {
                 "quantity": "",
@@ -51441,11 +51441,11 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥫\n             ¼ tasse de sauce soja légère"
+                "name": "🥫\n             60 ml de sauce soja légère"
             },
             {
                 "quantity": "",
-                "name": "🍾\n             ¼ tasse d'huile d'olive"
+                "name": "🍾\n             60 ml d'huile d'olive"
             },
             {
                 "quantity": "",
@@ -51509,11 +51509,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌿\n             ¼ tasse de coriandre fraîche, hachée"
+                "name": "🌿\n             5 g de coriandre fraîche, hachée"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ¼ tasse de cacahuètes grillées, concassées (facultatif)"
+                "name": "🥣\n             35 g de cacahuètes grillées, concassées (facultatif)"
             }
         ],
         "steps": [
@@ -51874,7 +51874,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n             1 tasse de riz (rincé et trempé)"
+                "name": "🍚\n             200 g de riz (rincé et trempé)"
             },
             {
                 "quantity": "",
@@ -55090,7 +55090,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍚\n             Riz à sushi (2 verres, environ 300g)"
+                "name": "🍚\n             Riz à sushi (environ 300 g)"
             },
             {
                 "quantity": "",
@@ -56336,11 +56336,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍾\n             environ 1/2 verre d'huile d'olive"
+                "name": "🍾\n             environ 100 ml d'huile d'olive"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1/2 verre d'eau"
+                "name": "💧\n             100 ml d'eau"
             },
             {
                 "quantity": "",
@@ -56866,15 +56866,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Granulated sugar - 200 g (1 cup)"
+                "name": "🥣\n             Granulated sugar - 200 g"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Fresh milk - 120 g (½ cup)"
+                "name": "🥣\n             Fresh milk - 120 g"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Neutral oil - 120 g (½ cup)"
+                "name": "🥣\n             Neutral oil - 120 g"
             },
             {
                 "quantity": "",
@@ -56882,11 +56882,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             All-purpose flour - 135 g (1 cup)"
+                "name": "🥣\n             All-purpose flour - 135 g"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Unsweetened cocoa powder - 35 g (⅓ cup)"
+                "name": "🥣\n             Unsweetened cocoa powder - 35 g"
             },
             {
                 "quantity": "",
@@ -56898,7 +56898,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Fresh cherries, pitted - 200 g (about 1½ cups)"
+                "name": "🥣\n             Fresh cherries, pitted - 200 g"
             },
             {
                 "quantity": "",
@@ -56906,7 +56906,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Cold Cream cheese - 200 g (about ¾ cup + 2 tbsp)"
+                "name": "🥣\n             Cold Cream cheese - 200 g"
             },
             {
                 "quantity": "",
@@ -56914,7 +56914,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Powdered sugar - 60 g (½ cup)"
+                "name": "🥣\n             Powdered sugar - 60 g"
             },
             {
                 "quantity": "",
@@ -56979,11 +56979,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 cup favorite bbq sauce"
+                "name": "🥣\n             135 g de sauce barbecue"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1 cup sharp cheddar cheese, shredded"
+                "name": "🧀\n             100 g de cheddar fort, râpé"
             },
             {
                 "quantity": "",
@@ -57296,7 +57296,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1 bol de sucre glace"
+                "name": "🍯\n             180 g de sucre glace"
             }
         ],
         "steps": [
@@ -57855,7 +57855,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             4 tasses de café fort refroidi"
+                "name": "🥣\n             960 ml de café fort refroidi"
             },
             {
                 "quantity": "",
@@ -58439,7 +58439,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             ⅓ tasse de beurre de cacahuète"
+                "name": "🧈\n             85 g de beurre de cacahuète"
             },
             {
                 "quantity": "",
@@ -59162,15 +59162,15 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍋\n             1 tasse de citrons coupés en dés"
+                "name": "🍋\n             180 g de citrons coupés en dés"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 verre d'eau"
+                "name": "💧\n             200 ml d'eau"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             3 oz de lait condensé"
+                "name": "🥛\n             85 g de lait condensé"
             },
             {
                 "quantity": "",
@@ -59401,7 +59401,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍾\n             ¼ tasse d'huile d'olive"
+                "name": "🍾\n             60 ml d'huile d'olive"
             },
             {
                 "quantity": "",
@@ -59433,7 +59433,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             ½ tasse de vin blanc"
+                "name": "💧\n             120 ml de vin blanc"
             },
             {
                 "quantity": "",
@@ -59441,15 +59441,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ¼ tasse de vin de Porto"
+                "name": "🥣\n             60 ml de vin de Porto"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ½ tasse de bière (Super Bock ou Sagres)"
+                "name": "🥣\n             120 ml de bière (Super Bock ou Sagres)"
             },
             {
                 "quantity": "",
-                "name": "🥩\n             ½ tasse de bouillon de bœuf ou de poulet"
+                "name": "🥩\n             120 ml de bouillon de bœuf ou de poulet"
             },
             {
                 "quantity": "",
@@ -59603,7 +59603,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse d'edamame"
+                "name": "🥣\n             150 g d'edamame"
             },
             {
                 "quantity": "",
@@ -59623,11 +59623,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 tasse de yaourt grec"
+                "name": "🥣\n             60 g de yaourt grec"
             },
             {
                 "quantity": "",
-                "name": "🥫\n             1/4 tasse de mayonnaise (légère)"
+                "name": "🥫\n             60 g de mayonnaise (légère)"
             },
             {
                 "quantity": "",
@@ -60001,7 +60001,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥖\n             1/2 tasse de chapelure"
+                "name": "🥖\n             55 g de chapelure"
             },
             {
                 "quantity": "",
@@ -60069,7 +60069,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             2,5 tasses d'eau"
+                "name": "💧\n             600 ml d'eau"
             },
             {
                 "quantity": "",
@@ -60729,7 +60729,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥚\n             1 pound (600 g) de boeuf haché"
+                "name": "🥚\n             600 g de boeuf haché"
             },
             {
                 "quantity": "",
@@ -60741,7 +60741,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1/4 tasse (50 ml) de cognac ou de vin blanc"
+                "name": "💧\n             50 ml de cognac ou de vin blanc"
             },
             {
                 "quantity": "",
@@ -60749,7 +60749,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1/3 tasse (80 ml) de jus de tomate"
+                "name": "🍅\n             80 ml de jus de tomate"
             },
             {
                 "quantity": "",
@@ -60805,15 +60805,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/2 tasse (120 g) de fromage râpé"
+                "name": "🧀\n             120 g de fromage râpé"
             },
             {
                 "quantity": "",
-                "name": "🥖\n             1/4 tasse (50 g) de chapelure"
+                "name": "🥖\n             50 g de chapelure"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/2 tasse (120g) de fromage râpé pour la couche et le dessus"
+                "name": "🧀\n             120 g de fromage râpé pour la couche et le dessus"
             }
         ],
         "steps": [
@@ -60934,19 +60934,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌿\n             2 tasses de persil frais finement haché"
+                "name": "🌿\n             60 g de persil frais finement haché"
             },
             {
                 "quantity": "",
-                "name": "🥜\n             1/3 tasse de noix de Grenoble toastées"
+                "name": "🥜\n             40 g de noix de Grenoble toastées"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             4 OZ de fromage feta émietté"
+                "name": "🥣\n             115 g de fromage feta émietté"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             3/4 tasse de yaourt grec épais"
+                "name": "🥣\n             190 g de yaourt grec épais"
             },
             {
                 "quantity": "",
@@ -61624,7 +61624,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍗\n             900g (2 lb) de blancs de poulet coupés en dés"
+                "name": "🍗\n             900 g de blancs de poulet coupés en dés"
             },
             {
                 "quantity": "",
@@ -61652,7 +61652,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/4 tasse de parmesan râpé (pour la marinade)"
+                "name": "🧀\n             25 g de parmesan râpé (pour la marinade)"
             },
             {
                 "quantity": "",
@@ -61672,11 +61672,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌿\n             1/2 tasse de persil haché (pour la sauce)"
+                "name": "🌿\n             30 g de persil haché (pour la sauce)"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/3 tasse de parmesan râpé (pour la sauce)"
+                "name": "🧀\n             35 g de parmesan râpé (pour la sauce)"
             },
             {
                 "quantity": "",
@@ -61719,15 +61719,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             ⅓ tasse de beurre fondu (75g)"
+                "name": "🧈\n             75 g de beurre fondu"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             ½ tasse de sucre granulé (100g)"
+                "name": "🍯\n             100 g de sucre granulé"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             ¼ tasse de sucre brun (50g)"
+                "name": "🍯\n             50 g de sucre brun"
             },
             {
                 "quantity": "",
@@ -61735,7 +61735,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             ½ tasse de lait ribot (120g)"
+                "name": "🥛\n             120 g de lait ribot"
             },
             {
                 "quantity": "",
@@ -61743,7 +61743,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1½ tasses de farine tout usage (180g)"
+                "name": "🌾\n             180 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -62001,7 +62001,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌿\n             1/4 tasse de persil frais finement haché ou 4 cubes de persil congelé"
+                "name": "🌿\n             15 g de persil frais finement haché ou 4 cubes de persil congelé"
             },
             {
                 "quantity": "",
@@ -62208,11 +62208,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             3 tasses de laitue iceberg hachée"
+                "name": "🥛\n             165 g de laitue iceberg hachée"
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1 tasse de tomates cerises coupées en deux"
+                "name": "🍅\n             150 g de tomates cerises coupées en deux"
             },
             {
                 "quantity": "",
@@ -62244,7 +62244,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de yogourt nature"
+                "name": "🥣\n             125 g de yaourt nature"
             },
             {
                 "quantity": "",
@@ -62300,7 +62300,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 tasse de cassonade"
+                "name": "🥣\n             100 g de cassonade"
             },
             {
                 "quantity": "",
@@ -62324,19 +62324,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse de flocons d'avoine rapides"
+                "name": "🥣\n             90 g de flocons d'avoine rapides"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse de cassonade"
+                "name": "🥣\n             200 g de cassonade"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             1 tasse de farine"
+                "name": "🌾\n             120 g de farine"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             1/2 tasse de beurre non salé - fondu"
+                "name": "🧈\n             115 g de beurre non salé, fondu"
             },
             {
                 "quantity": "",
@@ -63116,7 +63116,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥜\n             1/2 tasse de noisettes hachées et rôties"
+                "name": "🥜\n             70 g de noisettes hachées et rôties"
             },
             {
                 "quantity": "",
@@ -63158,7 +63158,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍝\n             1 livre (600g) de pâtes bucatini"
+                "name": "🍝\n             500 g de pâtes bucatini"
             },
             {
                 "quantity": "",
@@ -63166,7 +63166,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 livre (500g) de viande hachée"
+                "name": "🥣\n             500 g de viande hachée"
             },
             {
                 "quantity": "",
@@ -63182,11 +63182,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1/3 tasse (80ml) de jus de tomate"
+                "name": "🍅\n             80 ml de jus de tomate"
             },
             {
                 "quantity": "",
-                "name": "💧\n             1/3 tasse (80ml) de vin blanc"
+                "name": "💧\n             80 ml de vin blanc"
             },
             {
                 "quantity": "",
@@ -63202,7 +63202,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             50 oz (1,5 litre) de lait"
+                "name": "🥛\n             1,5 litre de lait"
             },
             {
                 "quantity": "",
@@ -63218,7 +63218,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1,5 tasse (300g) de fromage râpé (ex: Kefalotyri, Parmesan)"
+                "name": "🧀\n             300 g de fromage râpé (ex: Kefalotyri, Parmesan)"
             },
             {
                 "quantity": "",
@@ -63731,7 +63731,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍗\n             1 verre de bouillon de poulet"
+                "name": "🍗\n             200 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
@@ -63797,7 +63797,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍎\n             Pommes de terre (Yukon Gold ou Russet) - 700 g (1,5 lb)"
+                "name": "🍎\n             Pommes de terre (Yukon Gold ou Russet) - 700 g"
             },
             {
                 "quantity": "",
@@ -63950,11 +63950,11 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🥣\n             Crème : 2 tasses"
+                "name": "🥣\n             Crème : 480 ml"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Sucre : 1/3 tasse"
+                "name": "🥣\n             Sucre : 65 g"
             },
             {
                 "quantity": "",
@@ -63966,11 +63966,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Fraises : 1 tasse, hachées"
+                "name": "🥣\n             Fraises : 150 g, hachées"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             Eau : 1/2 tasse"
+                "name": "🥣\n             Eau : 120 ml"
             },
             {
                 "quantity": "",
@@ -64025,11 +64025,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             190g (environ ¾ tasse) lait"
+                "name": "🥛\n             190 g de lait"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             60g (environ ½ tasse) farine pour gâteau"
+                "name": "🌾\n             60 g de farine pour gâteau"
             },
             {
                 "quantity": "",
@@ -64041,7 +64041,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             180g (environ ¾ tasse) crème fouettée"
+                "name": "🥛\n             180 g de crème fouettée"
             },
             {
                 "quantity": "",
@@ -64508,7 +64508,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n             240 g (2 cups) farine tout usage, tamisée"
+                "name": "🌾\n             240 g de farine tout usage, tamisée"
             },
             {
                 "quantity": "",
@@ -64528,19 +64528,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             110 g (environ ½ tasse) de sucre granulé"
+                "name": "🍯\n             110 g de sucre granulé"
             },
             {
                 "quantity": "",
-                "name": "🍯\n             80 g (environ ½ tasse tassée) de sucre roux"
+                "name": "🍯\n             80 g de sucre roux"
             },
             {
                 "quantity": "",
-                "name": "🧈\n             ½ tasse (115 g) de beurre non salé, fondu ou à température ambiante"
+                "name": "🧈\n             115 g de beurre non salé, fondu ou à température ambiante"
             },
             {
                 "quantity": "",
-                "name": "🍾\n             ⅓ tasse (80 ml) d'huile végétale"
+                "name": "🍾\n             80 ml d'huile végétale"
             },
             {
                 "quantity": "",
@@ -64552,11 +64552,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n             ⅓ tasse (80 ml) de lait"
+                "name": "🥛\n             80 ml de lait"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ¼ tasse (60 g) de yaourt grec nature"
+                "name": "🥣\n             60 g de yaourt grec nature"
             },
             {
                 "quantity": "",
@@ -64572,7 +64572,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             6 oz (170 g) de Philadelphia cream cheese, ramolli"
+                "name": "🥣\n             170 g de Philadelphia cream cheese, ramolli"
             },
             {
                 "quantity": "",
@@ -64580,7 +64580,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1 tasse (120 g) de sucre glace, tamisé"
+                "name": "🍯\n             120 g de sucre glace, tamisé"
             },
             {
                 "quantity": "",
@@ -64677,7 +64677,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n             1 verre d'eau"
+                "name": "💧\n             200 ml d'eau"
             },
             {
                 "quantity": "",
@@ -64782,19 +64782,19 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍯\n             1 tasse de sucre"
+                "name": "🍯\n             200 g de sucre"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse de lait"
+                "name": "🥛\n             240 ml de lait"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 tasse d'huile"
+                "name": "🥣\n             240 ml d'huile"
             },
             {
                 "quantity": "",
-                "name": "🌾\n             2 1/2 tasses de farine (500ml)"
+                "name": "🌾\n             300 g de farine"
             },
             {
                 "quantity": "",
@@ -65391,7 +65391,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍗\n             1 tasse de bouillon de poulet"
+                "name": "🍗\n             240 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
@@ -65461,15 +65461,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 lb (environ 225g) de bacon"
+                "name": "🥣\n             225 g de bacon"
             },
             {
                 "quantity": "",
-                "name": "🧀\n             1/4 tasse de fromage cheddar"
+                "name": "🧀\n             25 g de fromage cheddar"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/4 tasse de fromage pepper jack"
+                "name": "🥣\n             25 g de fromage pepper jack"
             },
             {
                 "quantity": "",
@@ -65533,15 +65533,15 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍋\n             ⅓ tasse de jus de citron vert frais"
+                "name": "🍋\n             80 ml de jus de citron vert frais"
             },
             {
                 "quantity": "",
-                "name": "🍋\n             ⅓ tasse de jus de citron frais"
+                "name": "🍋\n             80 ml de jus de citron frais"
             },
             {
                 "quantity": "",
-                "name": "🥣\n             ⅓ tasse de jus d'orange frais"
+                "name": "🥣\n             80 ml de jus d'orange frais"
             },
             {
                 "quantity": "",
@@ -65573,11 +65573,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥫\n             1/2 tasse de sauce soja"
+                "name": "🥫\n             120 ml de sauce soja"
             },
             {
                 "quantity": "",
-                "name": "🍚\n             2 tasses de riz blanc à grain long"
+                "name": "🍚\n             400 g de riz blanc à grain long"
             },
             {
                 "quantity": "",
@@ -65589,11 +65589,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍗\n             2 tasses de bouillon de poulet"
+                "name": "🍗\n             480 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1 tasse de sauce tomate"
+                "name": "🍅\n             240 ml de sauce tomate"
             },
             {
                 "quantity": "",
@@ -67365,7 +67365,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n ½ tasse de pico de gallo (acheté ou fait maison)"
+                "name": "🥣\n 65 g de pico de gallo (acheté ou fait maison)"
             },
             {
                 "quantity": "",
@@ -67494,7 +67494,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n Une tasse de café"
+                "name": "🥣\n 150 ml de café"
             },
             {
                 "quantity": "",
@@ -67995,11 +67995,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌿\n ½ tasse de persil frais"
+                "name": "🌿\n 15 g de persil frais"
             },
             {
                 "quantity": "",
-                "name": "🌿\n ¼ tasse de coriandre fraîche"
+                "name": "🌿\n 5 g de coriandre fraîche"
             },
             {
                 "quantity": "",
@@ -68015,7 +68015,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍾\n ½ à ¾ tasse d'huile d'olive extra vierge"
+                "name": "🍾\n 120 à 180 ml d'huile d'olive extra vierge"
             },
             {
                 "quantity": "",
@@ -68574,11 +68574,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 3 tasses de crème épaisse"
+                "name": "🥛\n 720 ml de crème épaisse"
             },
             {
                 "quantity": "",
-                "name": "🍯\n 3/4 tasse de sucre granulé"
+                "name": "🍯\n 150 g de sucre granulé"
             },
             {
                 "quantity": "",
@@ -69833,7 +69833,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🍗\n 400 g (14 oz) de cuisses de poulet désossées"
+                "name": "🍗\n 400 g de cuisses de poulet désossées"
             },
             {
                 "quantity": "",
@@ -69881,7 +69881,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 1 boîte de lait de coco (400 ml / 13.5 oz)"
+                "name": "🥛\n 1 boîte de lait de coco (400 ml)"
             },
             {
                 "quantity": "",
@@ -70043,7 +70043,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n ½ tasse de farine"
+                "name": "🌾\n 60 g de farine"
             },
             {
                 "quantity": "",
@@ -70051,7 +70051,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n ⅓ tasse de vin blanc"
+                "name": "💧\n 80 ml de vin blanc"
             },
             {
                 "quantity": "",
@@ -70067,7 +70067,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n ⅓ tasse de crème liquide"
+                "name": "🥛\n 80 ml de crème liquide"
             },
             {
                 "quantity": "",
@@ -70270,7 +70270,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 1 tasse de crème épaisse"
+                "name": "🥛\n 240 ml de crème épaisse"
             },
             {
                 "quantity": "",
@@ -70278,7 +70278,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧀\n 1/2 tasse de fromage cheddar"
+                "name": "🧀\n 50 g de fromage cheddar"
             },
             {
                 "quantity": "",
@@ -70360,23 +70360,23 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n 1/4 tasse de farine"
+                "name": "🌾\n 30 g de farine"
             },
             {
                 "quantity": "",
-                "name": "🍗\n 4 tasses de bouillon de poulet"
+                "name": "🍗\n 960 ml de bouillon de poulet"
             },
             {
                 "quantity": "",
-                "name": "🥛\n 1/2 tasse de lait 2%"
+                "name": "🥛\n 120 ml de lait demi-écrémé"
             },
             {
                 "quantity": "",
-                "name": "🥛\n 1/2 tasse de crème légère (half & half)"
+                "name": "🥛\n 120 ml de crème légère"
             },
             {
                 "quantity": "",
-                "name": "🧀\n 2 tasses de fromage cheddar"
+                "name": "🧀\n 200 g de fromage cheddar"
             },
             {
                 "quantity": "",
@@ -72244,15 +72244,15 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n 3 verres de farine"
+                "name": "🌾\n 450 g de farine"
             },
             {
                 "quantity": "",
-                "name": "🥣\n ½ verre d'huile"
+                "name": "🥣\n 100 ml d'huile"
             },
             {
                 "quantity": "",
-                "name": "💧\n ½ verre d'eau"
+                "name": "💧\n 100 ml d'eau"
             },
             {
                 "quantity": "",
@@ -72515,7 +72515,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "💧\n 1 demi verre d'eau (pour la farce)"
+                "name": "💧\n 100 ml d'eau (pour la farce)"
             }
         ],
         "steps": [
@@ -72551,7 +72551,7 @@ export const mockRecipes: Recipe[] = [
         "ingredients": [
             {
                 "quantity": "",
-                "name": "🌾\n 250 g de farine tout usage (environ 2 tasses)"
+                "name": "🌾\n 250 g de farine tout usage"
             },
             {
                 "quantity": "",
@@ -72571,7 +72571,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 110 ml de lait tiède (½ tasse)"
+                "name": "🥛\n 110 ml de lait tiède"
             },
             {
                 "quantity": "",
@@ -72583,7 +72583,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥛\n 400 ml de crème épaisse froide (1⅔ tasses)"
+                "name": "🥛\n 400 ml de crème épaisse froide"
             },
             {
                 "quantity": "",
@@ -74056,11 +74056,11 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🌾\n             2 tasses de farine"
+                "name": "🌾\n             240 g de farine"
             },
             {
                 "quantity": "",
-                "name": "🥛\n             1 tasse et demie de lait"
+                "name": "🥛\n             360 ml de lait"
             },
             {
                 "quantity": "",
@@ -74726,7 +74726,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1 ⅔ tasses (400g) de yaourt grec égoutté"
+                "name": "🥣\n             400 g de yaourt grec égoutté"
             },
             {
                 "quantity": "",

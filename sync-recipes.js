@@ -42,6 +42,18 @@ let RESTAURANTS_INFO = {};
 try { RESTAURANTS_INFO = require('./src/data/restaurants-info.json'); } catch { RESTAURANTS_INFO = {}; }
 // Titres imposés par id : prennent le pas sur le titre WordPress à chaque synchro.
 // Sert quand l'article ne peut pas être renommé côté WP (identifiants indisponibles).
+// Ingrédients en tasses, oz, livres, bols ou verres, réécrits en grammes / ml
+// (clé : id de la recette, puis texte d'origine aux espaces resserrés).
+let INGREDIENTS_CONVERTIS = {};
+try { INGREDIENTS_CONVERTIS = require('./src/data/ingredients-convertis.json'); } catch { INGREDIENTS_CONVERTIS = {}; }
+const convertirIngredients = (id, liste) => {
+    const table = INGREDIENTS_CONVERTIS[String(id)];
+    if (!table) return liste;
+    return liste.map((i) => {
+        const nouveau = table[String(i.name || '').replace(/\s+/g, ' ').trim()];
+        return nouveau ? { ...i, name: nouveau } : i;
+    });
+};
 let TITRES_FORCES = {};
 try { TITRES_FORCES = require('./src/data/titres-forces.json'); } catch { TITRES_FORCES = {}; }
 const { enrichRestaurant: enrichOSM, villeDuTexte } = require('./place-lookup');
@@ -397,7 +409,7 @@ function extractRecipeData(post) {
         cookTime: parseInt(cookTimeMatch?.[1] || "30"),
         servings: parseInt(servingsMatch?.[1] || "4"),
         videoHtml: videoHtml,
-        ingredients: ingredients.length > 0 ? ingredients : [{ quantity: "", name: "Ingrédients détaillés dans la vidéo" }],
+        ingredients: ingredients.length > 0 ? convertirIngredients(post.id, ingredients) : [{ quantity: "", name: "Ingrédients détaillés dans la vidéo" }],
         steps: steps.length > 0 ? steps : ["Suivre les instructions détaillées dans la vidéo"],
         tags: (() => {
             const base = normalizeCountryTags(post._embedded?.['wp:term']?.[1]?.map(tag => tag.name) || [], TITRES_FORCES[String(post.id)] || decodeHtmlEntities(post.title.rendered));
