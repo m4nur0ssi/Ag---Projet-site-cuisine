@@ -824,6 +824,14 @@ html.app-ready #app-boot { display: none; }
     width: min(calc(100vw - 16px), 560px);
     padding: 34px 14px 30px;
 }
+/* Grand écran (souris) : le mot mesure ~575 px à 104 px de corps et dépassait du cadre de 560 px.
+   Cadre élargi, plus d'air autour. Ne touche ni les téléphones ni les tablettes (écran de lancement iOS). */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    #app-boot .ab-cadre {
+        width: 700px;
+        padding: 48px 28px 44px;
+    }
+}
 #app-boot .ab-cadre-trait {
     position: absolute;
     inset: 0;
