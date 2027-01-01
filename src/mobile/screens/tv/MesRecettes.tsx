@@ -289,7 +289,10 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                         </svg>
                     </button>
                 )}
-                <h1 className={styles.title}>Mes recettes</h1>
+                <div>
+                    {embedded && <div className={styles.pageKicker}>Ma bibliothèque</div>}
+                    <h1 className={styles.title}>Mes recettes</h1>
+                </div>
             </header>
 
             <div className={styles.onglets} role="tablist">

@@ -782,18 +782,14 @@ function Hero({ recipes, total, onMenu }: { recipes: Recipe[]; total: number; on
  * changement de section.
  */
 /**
- * Titre de page en deux temps, comme la signature de l'accueil : le début en
- * petites capitales espacées, le dernier mot en grand. « Les recettes »
- * / « MAGIQUES » ; « Les » / « DESSERTS » ; un mot seul prend « Les recettes ».
+ * Titre de page en deux lignes, comme l'extension Chrome : au-dessus la
+ * catégorie (petites capitales espacées), dessous la page elle-même en grand.
  */
-function TitreDeux({ titre }: { titre: string }) {
-    const mots = titre.trim().split(/\s+/).filter(Boolean);
-    const grand = mots.length > 1 ? mots[mots.length - 1] : (mots[0] || '');
-    const petit = mots.length > 1 ? mots.slice(0, -1).join(' ') : 'Les recettes';
+function TitreDeux({ kicker, titre }: { kicker: string; titre: string }) {
     return (
         <>
-            <span className={styles.collTitleKicker}>{petit}</span>
-            <span className={styles.collTitleWord}>{grand}</span>
+            <span className={styles.collTitleKicker}>{kicker}</span>
+            <span className={styles.collTitleWord}>{titre}</span>
         </>
     );
 }
@@ -1120,6 +1116,11 @@ export default function TVDesktopHome() {
         const quand = (r: Recipe) => stats.get(String(r.id))?.last || 0;
         return [...choisi].sort((a, b) => quand(b) - quand(a));
     }, [collection, triTop, stats, sousType]);
+    // Au-dessus du titre : d'où vient la liste (menu Bibliothèque, catégorie, tendance, pays…).
+    const kickerCollection = nav === 'recents' || nav === 'top100' || nav === 'restaurant' ? 'Bibliothèque'
+        : nav.startsWith('tag:') ? (COUNTRIES.some((c) => `tag:${c.tag}` === nav) ? 'Pays' : 'Tendances')
+        : CATS.some((c) => c.key === nav) ? 'Catégories'
+        : 'Sélection';
     const titreAffiche = sousType && collection ? TYPES_PATISSERIE[sousType].label : (collection?.title ?? '');
     /** La collection « Pâtisseries » (et elle seule) propose ses sous-types. */
     const sousTypes = useMemo(() => {
@@ -1583,11 +1584,7 @@ export default function TVDesktopHome() {
                 ) : filters.length > 0 ? (
                     <div className={styles.collection}>
                         <div className={styles.collHead}>
-                            <button className={styles.collBack} onClick={goHome}>
-                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                                Accueil
-                            </button>
-                            <h1 className={styles.collTitle}><TitreDeux titre="Filtres" /></h1>
+                            <h1 className={styles.collTitle}><TitreDeux kicker="Recherche" titre="Filtres" /></h1>
                             <span className={styles.collCount}>{filtered.length} recette{filtered.length > 1 ? 's' : ''}</span>
                         </div>
                         {/* Barre des filtres actifs : chaque puce se retire d'un clic. */}
@@ -1615,10 +1612,6 @@ export default function TVDesktopHome() {
                 ) : collection ? (
                     <div className={styles.collection}>
                         <div className={styles.collHead}>
-                            <button className={styles.collBack} onClick={goHome}>
-                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                                Accueil
-                            </button>
                             <AnimatePresence mode="wait" initial={false}>
                                 <motion.h1
                                     key={titreAffiche}
@@ -1628,7 +1621,7 @@ export default function TVDesktopHome() {
                                     exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
                                     transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
                                 >
-                                    <TitreDeux titre={titreAffiche} />
+                                    <TitreDeux kicker={kickerCollection} titre={titreAffiche} />
                                 </motion.h1>
                             </AnimatePresence>
                             <span className={styles.collCount}>{collListe.length} recette{collListe.length > 1 ? 's' : ''}</span>

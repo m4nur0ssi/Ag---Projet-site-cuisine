@@ -187,3 +187,6 @@
     color: rgba(255, 207, 145, 0.72);
 }
 .page:not(.emb) .count .countMot { display: inline; }
+
+/* Grand écran : sur-titre à 10 px du titre, comme les autres pages. */
+.emb .kickerMob { margin-bottom: 9px; }

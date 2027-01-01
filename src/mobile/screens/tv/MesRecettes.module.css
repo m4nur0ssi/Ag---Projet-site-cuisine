@@ -509,3 +509,13 @@
 
 /* « De Manu » : une seule police, un seul poids, une seule couleur, sur la même ligne de base. */
 .expediteur { display: inline; vertical-align: baseline; font: inherit; font-size: 14px; font-weight: 800; color: #fff; letter-spacing: 0; }
+
+/* Sur-titre de page (grand écran) : la catégorie, au-dessus du titre — même
+   gabarit que « Mes bouteilles » sur Ma cave et « Courses » sur l'extension. */
+.pageKicker {
+    font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.68); margin-bottom: 10px;
+}
+
+/* Grand écran : même haut de page et même retrait que l'extension Chrome. */
+.embedded .head { margin-top: -24px; margin-left: -12px; }

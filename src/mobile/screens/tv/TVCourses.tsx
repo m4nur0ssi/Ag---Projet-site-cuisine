@@ -786,6 +786,7 @@ export default function TVCourses({ embedded = false }: { embedded?: boolean }) 
                     </button>
                 )}
                 <div className={styles.courseTitreBloc}>
+                    {embedded && <div className={styles.pageKicker}>Courses</div>}
                     <div className={styles.courseTitreLigne}>
                         <h1 className={`${styles.planTitle} ${styles.courseTitreLong}`}>Ma liste de courses</h1>
                         {surOrdinateur && activeItems.length > 0 && (

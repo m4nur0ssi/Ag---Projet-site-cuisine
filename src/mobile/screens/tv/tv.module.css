@@ -5030,7 +5030,7 @@
 .embedded .planHead {
     padding-left: calc(4px + var(--tvd-inset, 0px));
     padding-right: 4px;
-    margin-top: calc(-1 * var(--tvd-lift, 0px));   /* menu replié : au niveau du bouton */
+    margin-top: calc(-26px - var(--tvd-lift, 0px));   /* menu replié : au niveau du bouton ; -26 px : même haut de page que l'extension */
 }
 
 .embedded .planTitle {
@@ -8065,4 +8065,11 @@
     background: rgba(255, 244, 228, 0.075);
     box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.16);
     color: #ffd08e;
+}
+
+/* Sur-titre de page (grand écran) : la catégorie, au-dessus du titre — même
+   gabarit que « Mes bouteilles » sur Ma cave et « Courses » sur l'extension. */
+.pageKicker {
+    font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase;
+    color: rgba(255, 207, 145, 0.68); margin-bottom: 10px;
 }

@@ -1940,6 +1940,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                 )}
                 {/* Même titre, même police, mêmes marges que « Ma liste de courses » et les autres pages. */}
                 <div className={styles.courseTitreBloc}>
+                    {embedded && <div className={styles.pageKicker}>Menus</div>}
                     <h1 className={`${styles.planTitle} ${styles.courseTitreLong}`}>Planificateur</h1>
                 </div>
                 <div className={styles.planCount}>

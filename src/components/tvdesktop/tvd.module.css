@@ -764,7 +764,7 @@
 
 /* ── COLLECTION (vue « tout afficher » / catégorie) ─────────────────────── */
 
-.collection { padding: 34px 52px 60px; }
+.collection { padding: 28px 52px 60px 8px; } /* x = celui des autres pages (extension Chrome…) */
 
 .collHead {
     display: flex; align-items: center; gap: 16px; margin-bottom: 26px;
@@ -1385,10 +1385,10 @@
 .shellBrun .content { background: transparent; }
 
 
-/* ── Titre de page en deux temps (même signature que « Les recettes / Magiques »
-   de l'accueil) : début en petites capitales espacées, dernier mot en grand. ── */
+/* ── Titre de page en deux lignes (modèle : extension Chrome) : la catégorie en
+   petites capitales, la page en grand dessous. ── */
 h1.collTitle {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
     transform: none; text-transform: none;
     background: none;
     -webkit-background-clip: border-box; background-clip: border-box;
@@ -1397,13 +1397,13 @@ h1.collTitle {
 }
 .collTitleKicker {
     font-family: 'Outfit', sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.42em;
-    text-transform: uppercase; color: rgba(255, 207, 145, 0.72);
-    -webkit-text-fill-color: rgba(255, 207, 145, 0.72);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.26em;
+    text-transform: uppercase; color: rgba(255, 207, 145, 0.68);
+    -webkit-text-fill-color: rgba(255, 207, 145, 0.68);
 }
 .collTitleWord {
     font-family: 'Outfit', sans-serif;
-    font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -0.025em;
+    font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
     text-transform: uppercase; transform: skewX(-7deg); transform-origin: left center;
     background: linear-gradient(112deg, var(--gold-1) 0%, var(--gold-2) 44%, var(--gold-3) 70%, var(--gold-4) 100%);
     -webkit-background-clip: text; background-clip: text;

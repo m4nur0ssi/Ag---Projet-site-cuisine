@@ -1745,3 +1745,7 @@ img.menuBouteille {
     box-shadow: inset 0 0 0 1px rgba(255, 211, 149, .25);
 }
 @media (prefers-reduced-motion: reduce) { .bulle { animation: none; } }
+
+/* Grand écran : même haut de page que l'extension Chrome, sur-titre à 10 px du titre. */
+.emb .head { margin-top: calc(-12px - 0.45 * var(--tvd-lift, 0px)); }
+.emb .kicker { margin-bottom: 8px; }
