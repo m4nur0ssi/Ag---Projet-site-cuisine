@@ -33,6 +33,7 @@ const mockRecipes = homeRecipes.map((r) => {
     return d ? { ...r, steps: d.steps, ingredients: d.ingredients } : r;
 });
 import { decodeHtml } from '@/mobile/lib/utils';
+import { usePersoPourRecherche } from '@/mobile/lib/recherchePerso';
 import { smartLocalSearch } from '@/lib/recipeSmartSearch';
 import { buildFinderCatalog } from '@/lib/recipe-search-payload';
 import { lireContrainteNote, appliquerContrainteNote } from '@/lib/contrainte-note';
@@ -448,13 +449,15 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
      * mode n'a besoin d'y penser : ni la recherche, ni les filtres, ni
      * l'assistant ne peuvent proposer une recette écartée.
      */
+    // Mes recettes et les reçues : trouvables ici, sans ouvrir leur page (sauf pour un créneau du planificateur).
+    const perso = usePersoPourRecherche(open && !filter);
     const pool = useMemo(() => {
-        const base = filter ? mockRecipes.filter(filter) : mockRecipes;
+        const base = filter ? mockRecipes.filter(filter) : (perso.length ? [...(perso as unknown as typeof mockRecipes), ...mockRecipes] : mockRecipes);
         // Le régime « sans… » s'applique partout, y compris au choix d'une recette
         // du planificateur (réaffiché à la demande de l'utilisateur).
         if (!exclusEffectifs.length) return base;
         return base.filter((r) => !recetteExclue(r as any, exclusEffectifs));
-    }, [filter, exclusEffectifs]);
+    }, [filter, exclusEffectifs, perso]);
     const idsPool = useMemo(() => new Set(pool.map((r) => String(r.id))), [pool]);
     /*
      * Réponse de l'assistant TELLE QU'AFFICHÉE : elle suit le « Sans » en direct.
@@ -833,7 +836,7 @@ export default function TVSpotlight({ open, onClose, onRecipeSelect, filter, tag
                       ingredientCorrespond(typeof i === 'string' ? i : String(i?.name || ''), q))));
         }
         if (activeFilters.length === 0 && query.trim().length === 0) {
-            const sorted = [...pool2].sort((a, b) => parseInt(b.id) - parseInt(a.id));
+            const sorted = [...pool2].sort((a, b) => (parseInt(b.id) || 0) - (parseInt(a.id) || 0));
             // Créneau du planificateur (filter imposé) → on montre TOUT le type
             // demandé (toutes les entrées, tous les plats…), pas seulement 10.
             return sorted;
