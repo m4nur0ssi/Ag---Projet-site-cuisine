@@ -37,6 +37,9 @@ export interface MaRecette {
         imageIA?: boolean;
         /** Recopiée d'une feuille : pas de vidéo. */
         papier?: boolean;
+        /** Reçue d'un ami : son pseudo, et son avatar (emoji ou adresse de photo). */
+        recuDe?: string;
+        recuAvatar?: string;
     } | null;
 }
 

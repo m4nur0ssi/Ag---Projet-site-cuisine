@@ -442,3 +442,67 @@
 .nouvelle { color: #ff8a80; font-weight: 800; }
 .videRecues { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: rgba(235, 235, 245, 0.5); }
 .prevenir { display: block; margin-top: 10px; height: 34px; padding: 0 14px; border: none; border-radius: 999px; background: linear-gradient(135deg, #d9f99d, #b8d66d); color: #10210a; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+.expediteur { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; color: #fff; }
+.expediteur b { font-weight: 800; }
+
+/* ── Saisie : une pilule (lien + flèche) et un bouton rond pour la recette papier ── */
+.champ { gap: 10px; }
+.pilule {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 7px 0 16px;
+    border-radius: 999px;
+    background-color: rgba(255, 244, 228, 0.075);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.16);
+    transition: box-shadow 0.2s ease;
+}
+.pilule:focus-within { box-shadow: inset 0 0 0 1.5px rgba(255, 211, 149, 0.5), 0 0 0 4px rgba(255, 190, 110, 0.08); }
+.piluleIcone { flex: 0 0 auto; color: var(--gold-2); opacity: 0.85; }
+.pilule .saisie {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+}
+.pilule .go {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(255, 160, 82, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.pilule .go:active { transform: scale(0.92); }
+.pilule .go:disabled { opacity: 0.35; box-shadow: none; }
+.goAttente {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2.4px solid rgba(23, 15, 8, 0.25); border-top-color: #170f08;
+    animation: goTourne 0.8s linear infinite;
+}
+@keyframes goTourne { to { transform: rotate(360deg); } }
+.champ .papierBouton {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.champ .papierBouton:hover { box-shadow: inset 0 0 0 1.5px rgba(255, 211, 149, 0.6); }
+.papier { justify-content: space-between; }
+.papierCompte { font-size: 13px; font-weight: 600; color: rgba(235, 235, 245, 0.6); }

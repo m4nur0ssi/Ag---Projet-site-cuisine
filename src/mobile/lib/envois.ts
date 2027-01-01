@@ -16,6 +16,7 @@ import type { MaRecette } from '@/mobile/lib/mesRecettes';
 export type Recue = {
     id: string;
     de_nom: string;
+    de_avatar?: string | null;
     lue: boolean;
     created_at: string;
     recipe: NonNullable<MaRecette['recipe']>;
@@ -80,7 +81,7 @@ export async function prevenirSoiMeme(): Promise<void> {
 export async function recettesRecues(): Promise<Recue[]> {
     const { data, error } = await supabase
         .from('recettes_envoyees')
-        .select('id, de_nom, lue, created_at, recipe')
+        .select('id, de_nom, de_avatar, lue, created_at, recipe')
         .order('created_at', { ascending: false })
         .limit(60);
     if (error) return [];
@@ -106,7 +107,7 @@ export async function accepterRecue(r: Recue): Promise<boolean> {
         user_id: session.user.id,
         statut: 'prete',
         source_url: r.recipe.sourceUrl || 'envoi',
-        recipe: { ...r.recipe, recuDe: r.de_nom, importedAt: new Date().toISOString() },
+        recipe: { ...r.recipe, recuDe: r.de_nom, recuAvatar: r.de_avatar || undefined, importedAt: new Date().toISOString() },
     });
     if (error) return false;
     await supabase.from('recettes_envoyees').delete().eq('id', r.id);

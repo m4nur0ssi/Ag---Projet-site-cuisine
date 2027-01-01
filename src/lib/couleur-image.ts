@@ -211,7 +211,8 @@ export function lireAmbiance(src: string): Promise<AmbianceImage | null> {
     if (!src) return Promise.resolve(null);
     if (memoire.has(src)) return Promise.resolve(memoire.get(src)!);
 
-    return new Promise((resoudre) => {
+    /** Lit la photo `url` ; rend `undefined` si le canevas est verrouillé ou l'image introuvable. */
+    const lire = (url: string) => new Promise<AmbianceImage | null | undefined>((resoudre) => {
         const img = new Image();
         img.decoding = 'async';
         // Sans effet en même origine, indispensable si les photos déménagent
@@ -223,20 +224,33 @@ export function lireAmbiance(src: string): Promise<AmbianceImage | null> {
                 c.width = TAILLE_LECTURE;
                 c.height = TAILLE_LECTURE;
                 const ctx = c.getContext('2d', { willReadFrequently: true });
-                if (!ctx) { memoire.set(src, null); return resoudre(null); }
+                if (!ctx) return resoudre(null);
                 ctx.drawImage(img, 0, 0, TAILLE_LECTURE, TAILLE_LECTURE);
                 const { data } = ctx.getImageData(0, 0, TAILLE_LECTURE, TAILLE_LECTURE);
-                const a = ambianceDepuisPixels(data, 4);
-                memoire.set(src, a);
-                resoudre(a);
+                resoudre(ambianceDepuisPixels(data, 4));
             } catch {
-                // Canevas verrouillé (image d'un autre domaine sans en-tête) :
-                // l'appelant gardera sa couleur de repli.
-                memoire.set(src, null);
-                resoudre(null);
+                // Canevas verrouillé (image d'un autre domaine sans en-tête CORS).
+                resoudre(undefined);
             }
         };
-        img.onerror = () => { memoire.set(src, null); resoudre(null); };
-        img.src = src;
+        img.onerror = () => resoudre(undefined);
+        img.src = url;
     });
+
+    return (async () => {
+        let a = await lire(src);
+        // Une vignette d'un autre domaine qui ne donne pas ses pixels (YouTube, par exemple) :
+        // on la relit par notre propre serveur, qui la sert avec les bons en-têtes. Sans ça, une
+        // recette à soi s'ouvrait avec la couleur de sa catégorie au lieu de celle de sa photo.
+        if (a === undefined && /^https?:\/\//i.test(src)) {
+            try {
+                if (new URL(src).origin !== window.location.origin) {
+                    a = await lire(`/api/image-proxy?url=${encodeURIComponent(src)}&w=96`);
+                }
+            } catch { /* adresse invalide */ }
+        }
+        const fin = a ?? null;
+        memoire.set(src, fin);
+        return fin;
+    })();
 }

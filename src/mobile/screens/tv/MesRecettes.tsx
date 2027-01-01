@@ -13,6 +13,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Avatar from '@/components/Profil/Avatar';
 import { haptic } from './TVHome';
 import { formatMinutes } from './timing';
 import {
@@ -35,6 +36,17 @@ const REPONSES_ENVOI: Record<string, string> = {
 };
 
 const ATTENTE_PAPIER = ['On lit ta feuille…', 'On recopie les ingrédients…', 'On remet les étapes dans l’ordre…', 'On dresse l’assiette…'];
+
+/** « Préparation 15 min · Cuisson 20 min · Total 35 min » : chaque durée nommée, celles qui n'existent pas sont omises. */
+function dureesDetail(r?: { prepTime?: number; cookTime?: number } | null): string {
+    const prep = r?.prepTime || 0;
+    const cuisson = r?.cookTime || 0;
+    const morceaux: string[] = [];
+    if (prep) morceaux.push(`Préparation ${formatMinutes(prep)}`);
+    if (cuisson) morceaux.push(`Cuisson ${formatMinutes(cuisson)}`);
+    if (prep && cuisson) morceaux.push(`Total ${formatMinutes(prep + cuisson)}`);
+    return morceaux.join(' · ') || '—';
+}
 
 export default function MesRecettes({ onClose, embedded = false }: { onClose?: () => void; embedded?: boolean }) {
     const [lien, setLien] = useState('');
@@ -304,7 +316,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                         <div className={styles.nom}>{r.recipe.title}</div>
                                         <div className={styles.meta}>
                                             {nouvelles.includes(r.id) && <span className={styles.nouvelle}>Nouvelle · </span>}
-                                            Reçu de la part de {r.de_nom} · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
+                                            Reçu de la part de <span className={styles.expediteur}><Avatar valeur={r.de_avatar} initiale={r.de_nom} taille={18} /> <b>{r.de_nom}</b></span> · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
                                         </div>
                                     </div>
                                 </button>
@@ -317,22 +329,43 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
             ) : (<>
 
             <div className={styles.champ}>
-                <input
-                    ref={saisieRef}
-                    className={styles.saisie}
-                    value={lien}
-                    onChange={(e) => setLien(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); lancer(); } }}
-                    placeholder="Lien TikTok ou YouTube"
-                    type="url"
-                    inputMode="url"
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    enterKeyHint="go"
-                />
-                <button className={styles.go} onClick={lancer} disabled={!lien.trim() || !!enCours}>
-                    {enCours === 'video' ? '…' : 'Ajouter'}
+                {/* Une seule pilule : le lien se colle, la flèche dorée l'ajoute. */}
+                <div className={styles.pilule}>
+                    <svg className={styles.piluleIcone} viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <input
+                        ref={saisieRef}
+                        className={styles.saisie}
+                        value={lien}
+                        onChange={(e) => setLien(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); lancer(); } }}
+                        placeholder="Lien TikTok ou YouTube"
+                        type="url"
+                        inputMode="url"
+                        autoCapitalize="off"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        enterKeyHint="go"
+                    />
+                    <button className={styles.go} onClick={lancer} disabled={!lien.trim() || !!enCours} aria-label="Ajouter la recette" title="Ajouter la recette">
+                        {enCours === 'video'
+                            ? <span className={styles.goAttente} />
+                            : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                    </button>
+                </div>
+                {/* Recette papier : un simple bouton rond, l'appareil photo ou la photothèque. */}
+                <button
+                    className={styles.papierBouton}
+                    onClick={() => fichierRef.current?.click()}
+                    disabled={!!enCours || photos.length >= 4}
+                    aria-label={photos.length ? 'Ajouter une page' : 'Recette papier : photographier une feuille'}
+                    title={photos.length ? 'Ajouter une page' : 'Recette papier'}
+                >
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                        <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-1.8A1.5 1.5 0 0 1 10.6 3.6h2.8a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                        <circle cx="12" cy="12.4" r="3.4" stroke="currentColor" strokeWidth="1.7" />
+                    </svg>
                 </button>
             </div>
 
@@ -346,27 +379,17 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                 hidden
                 onChange={choisirPhotos}
             />
-            <div className={styles.papier}>
-                <button
-                    className={styles.papierBouton}
-                    onClick={() => fichierRef.current?.click()}
-                    disabled={!!enCours || photos.length >= 4}
-                >
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-                        <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-1.8A1.5 1.5 0 0 1 10.6 3.6h2.8a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                        <circle cx="12" cy="12.4" r="3.4" stroke="currentColor" strokeWidth="1.7" />
-                    </svg>
-                    {photos.length ? 'Ajouter une page' : 'Recette papier'}
-                </button>
-                {photos.length > 0 && (
+            {photos.length > 0 && (
+                <div className={styles.papier}>
+                    <span className={styles.papierCompte}>{photos.length} page{photos.length > 1 ? 's' : ''} de recette papier</span>
                     <button className={styles.valider} onClick={validerPapier} disabled={!!enCours} aria-label="Valider">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
                             <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                         Valider
                     </button>
-                )}
-            </div>
+                </div>
+            )}
             {photos.length > 0 && (
                 <div className={styles.pages}>
                     {photos.map((p, i) => (
@@ -405,10 +428,17 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                             </div>
                             <div className={styles.infos}>
                                 <div className={styles.nom}>{m.recipe?.title}</div>
-                                <div className={styles.meta}>
-                                    {m.recipe?.papier ? 'Papier · ' : m.recipe?.auteur ? `@${m.recipe.auteur} · ` : ''}
-                                    {formatMinutes((m.recipe?.prepTime || 0) + (m.recipe?.cookTime || 0)) || '—'}
-                                </div>
+                                {/* Reçue d'un ami : son pseudo et son avatar remplacent le @ de la vidéo. */}
+                                {m.recipe?.recuDe ? (
+                                    <div className={styles.meta}>
+                                        Reçu de la part de <span className={styles.expediteur}><Avatar valeur={m.recipe.recuAvatar} initiale={m.recipe.recuDe} taille={18} /> <b>{m.recipe.recuDe}</b></span>
+                                    </div>
+                                ) : (
+                                    <div className={styles.meta}>
+                                        {m.recipe?.papier ? 'Papier' : m.recipe?.auteur ? `@${m.recipe.auteur}` : ''}
+                                    </div>
+                                )}
+                                <div className={styles.meta}>{dureesDetail(m.recipe)}</div>
                             </div>
                         </button>
                         <button className={`${styles.envoyer} ${envoiPour === m.id ? styles.envoyerOn : ''}`} onClick={() => ouvrirEnvoi(m)} aria-label="Envoyer à quelqu'un" aria-expanded={envoiPour === m.id}>

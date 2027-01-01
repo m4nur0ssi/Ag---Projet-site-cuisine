@@ -11,6 +11,9 @@ import sharp from 'sharp';
 export const runtime = 'nodejs';
 
 // Domaines autorisés (pour éviter que ce proxy soit utilisé pour autre chose)
+// Vignettes de vidéos (ambiance colorée des recettes à soi) : seuls ces domaines, par suffixe.
+const ALLOWED_SUFFIXES = ['.ytimg.com', '.tiktokcdn.com', '.tiktokcdn-eu.com', '.tiktokcdn-us.com', '.supabase.co'];
+
 const ALLOWED_HOSTS = [
     '109.221.250.122',
     '192.168.1.200',
@@ -35,7 +38,8 @@ export async function GET(request: NextRequest) {
     // Vérification que le domaine est autorisé
     try {
         const urlObj = new URL(imageUrl);
-        const isAllowed = ALLOWED_HOSTS.some(host => urlObj.hostname === host);
+        const isAllowed = ALLOWED_HOSTS.some(host => urlObj.hostname === host)
+            || (urlObj.protocol === 'https:' && ALLOWED_SUFFIXES.some(sfx => urlObj.hostname.endsWith(sfx)));
         if (!isAllowed) {
             return new NextResponse('Host not allowed', { status: 403 });
         }
@@ -45,7 +49,7 @@ export async function GET(request: NextRequest) {
 
     try {
         // Forcer HTTP pour éviter les erreurs SSL côté serveur Vercel → NAS
-        const fetchUrl = imageUrl.replace(/^https:\/\//i, 'http://');
+        const fetchUrl = ALLOWED_HOSTS.includes(new URL(imageUrl).hostname) ? imageUrl.replace(/^https:\/\//i, 'http://') : imageUrl;
 
         // Plafond de temps : sans lui, un NAS injoignable laisse la fonction
         // pendue jusqu'au timeout de la plateforme. En local (NAS hors réseau)
