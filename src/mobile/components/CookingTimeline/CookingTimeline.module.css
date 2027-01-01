@@ -126,9 +126,17 @@
 .stepLien { cursor: pointer; }
 .stepLien:active { background: rgba(255, 255, 255, 0.1); }
 .stepChevron { margin-left: auto; align-self: center; font-size: 22px; line-height: 1; color: rgba(235, 235, 245, 0.4); }
-.stepFait { opacity: 0.45; }
-.stepFait .stepD { text-decoration: line-through; }
-.stepCoche { margin-left: auto; align-self: center; color: #30D158; font-weight: 900; }
+/* « OK, c'est fait » : un trait traverse le texte de gauche à droite, vite, puis
+   l'étape s'éteint avant de monter et de disparaître. */
+.barreTexte { position: relative; display: inline; }
+.barree { opacity: 0.55; transition: opacity 0.3s ease 0.2s; }
+.barree .barreTexte {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0% 2px;
+    animation: barrer 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes barrer { to { background-size: 100% 2px; } }
+@media (prefers-reduced-motion: reduce) { .barree .barreTexte { animation-duration: 0.01s; } }
+.btnPlein:disabled, .btnTeinte:disabled { opacity: 0.6; pointer-events: none; }
 
 /* Cartes teintées or, comme les cartes de « Mes recettes » (le thème clair garde
    ses propres règles, plus spécifiques). */

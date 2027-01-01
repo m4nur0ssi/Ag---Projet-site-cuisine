@@ -5,7 +5,8 @@
  * chose active à la fois ; le passif (four/frigo) tourne en fond. Utilisé par le
  * planificateur (Jour J : menu complet ; Semaine : un repas).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { buildCookingTimeline, fmtClock, type TimelineInput } from '@/lib/cooking-timeline';
 import {
     useDemarrage, demarrer, arreter, ecrireDemarrage, etapesDeroule, minutesMaintenant, horloge, consigneEtape,
@@ -104,6 +105,23 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
     const prevue = prochaine && demarre ? prochaine.t + demarre.decalage : 0;
     const arrive = !!prochaine && now >= prevue;
 
+    // « OK, c'est fait » : l'étape se barre d'abord (gauche → droite, vite), PUIS on
+    // l'enregistre — elle monte alors et disparaît, la suivante prend sa place.
+    const [barree, setBarree] = useState<string | null>(null);
+    const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
+    useEffect(() => () => { if (minuteur.current) clearTimeout(minuteur.current); }, []);
+    const cocher = () => {
+        if (!demarre || !prochaine || barree) return;
+        setBarree(prochaine.id);
+        const retard = Math.max(0, now - prevue);
+        const etat = demarre; const etape = prochaine;
+        minuteur.current = setTimeout(() => {
+            ecrireDemarrage({ ...etat, decalage: retard >= 1 ? etat.decalage + retard : etat.decalage, faits: [...etat.faits, etape.id] });
+            setBarree(null);
+            if (etape.kind === 'serve') window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: 'Bon appétit ! 🍽️' }));
+        }, 460);
+    };
+
     if (!items.length) {
         return <p className={styles.empty}>Ajoute au moins un plat au menu pour voir le déroulé.</p>;
     }
@@ -137,19 +155,25 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                             {arrive ? 'C’est l’heure' : `Prochaine étape · dans ${Math.max(0, Math.ceil(prevue - now))} min`}
                         </span>
                     </div>
-                    <div className={styles.suiviTexte}>{consigneEtape(prochaine)}</div>
+                    {/* La consigne change avec l'étape : l'ancienne part vers le haut, la nouvelle monte d'en bas. */}
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={prochaine.id}
+                            className={`${styles.suiviTexte} ${barree === prochaine.id ? styles.barree : ''}`}
+                            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}
+                            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+                        >
+                            <span className={styles.barreTexte}>{consigneEtape(prochaine)}</span>
+                        </motion.div>
+                    </AnimatePresence>
                     <div className={styles.suiviInfos}>
                         Service {horloge(demarre.serve + decalage)} · {etapes.filter((e) => !demarre.faits.includes(e.id)).length} étape{etapes.filter((e) => !demarre.faits.includes(e.id)).length > 1 ? 's' : ''} restantes
                     </div>
                     <div className={styles.suiviActions}>
-                        <button className={styles.btnPlein} onClick={() => {
-                            // Le retard réel (OK donné après l'heure prévue) décale tout ce qui reste.
-                            const retard = Math.max(0, now - prevue);
-                            ecrireDemarrage({ ...demarre, decalage: retard >= 1 ? demarre.decalage + retard : demarre.decalage, faits: [...demarre.faits, prochaine.id] });
-                            if (prochaine.kind === 'serve') window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: 'Bon appétit ! 🍽️' }));
-                        }}>OK, c’est fait</button>
+                        <button className={styles.btnPlein} onClick={cocher} disabled={!!barree}>OK, c’est fait</button>
                         {[5, 10].map((m) => (
                             <button key={m} className={styles.btnTeinte}
+                                disabled={!!barree}
                                 onClick={() => ecrireDemarrage({ ...demarre, decalage: Math.max(demarre.decalage, now + m - prochaine.t) })}>
                                 Dans {m} min
                             </button>
@@ -239,16 +263,24 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
             </div>
 
             <ol className={styles.steps}>
+                <AnimatePresence initial={false}>
                 {events.map((e, i) => {
                     const id = e.kind === 'serve' ? 'serve' : `${e.x!.key}:${e.kind}`;
                     const fait = !!demarre?.faits.includes(id);
                     // Étape non faite : l'heure suit le retard accumulé.
                     const t = demarre && !fait ? e.t + decalage : e.t;
                     const ouvre = !!(onOpenRecipe && e.x);
+                    // Déroulé lancé : une étape faite a quitté la liste (elle s'est barrée, puis elle est montée).
+                    if (fait) return null;
                     return (
-                        <li
-                            key={i}
-                            className={`${styles.step} ${fait ? styles.stepFait : ''} ${ouvre ? styles.stepLien : ''}`}
+                        <motion.li
+                            key={id}
+                            layout="position"
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0, height: 'auto' }}
+                            exit={{ opacity: 0, y: -18, height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0 }}
+                            transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                            className={`${styles.step} ${barree === id ? styles.barree : ''} ${ouvre ? styles.stepLien : ''}`}
                             {...(ouvre ? {
                                 role: 'button' as const,
                                 tabIndex: 0,
@@ -267,15 +299,18 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                                 {e.kind === 'pass' && e.x && <IcoPassif label={e.x.passiveLabel || 'Cuisson'} />}
                                 {e.kind === 'serve' && <IcoService />}
                             </span>
-                            <span className={styles.stepD}>
+                            <span className={`${styles.stepD}`}>
+                              <span className={styles.barreTexte}>
                                 {e.kind === 'act' && e.x && <>Prépare <b>{e.x.label.toLowerCase()}</b> — <span className={`${styles.stepPlat} ${classeService(e.x.label)}`}>{e.x.title}</span></>}
                                 {e.kind === 'pass' && e.x && <>Lance <b>{(e.x.passiveLabel || 'la cuisson').toLowerCase()}</b> de <span className={`${styles.stepPlat} ${classeService(e.x.label)}`}>{e.x.title}</span> — {e.x.passive} min sans toi</>}
                                 {e.kind === 'serve' && <b>Service — tout est prêt</b>}
+                              </span>
                             </span>
-                            {fait ? <span className={styles.stepCoche} aria-hidden>✓</span> : ouvre ? <span className={styles.stepChevron} aria-hidden>›</span> : null}
-                        </li>
+                            {ouvre ? <span className={styles.stepChevron} aria-hidden>›</span> : null}
+                        </motion.li>
                     );
                 })}
+                </AnimatePresence>
             </ol>
         </div>
     );
