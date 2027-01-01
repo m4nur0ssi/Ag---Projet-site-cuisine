@@ -116,6 +116,21 @@ export function drinkRange(wine: CaveWine): DrinkRange | null {
         phrase: `C'est le moment. ${fenetre} Elle ne sera pas meilleure plus tard.` };
 }
 
+/**
+ * Le verdict affiché PENDANT le scan : jeune, prêt, à son apogée, ou tard.
+ *
+ * Même règle que la fiche (`drinkRange`) — on ne la réécrit pas. Il ne vaut que
+ * pour les vins tranquilles : rouge, blanc, rosé. Ni champagne, prosecco, crémant
+ * ou cava (leur fenêtre n'est pas celle d'un vin de garde), ni cidre, ni liqueur.
+ * Sans millésime lisible il n'y a rien à dire : on rend `null`.
+ */
+export function verdictPourScan(v: { name?: string; color?: string; year?: string }): DrinkRange | null {
+    const c = v.color;
+    if (c !== 'rouge' && c !== 'blanc' && c !== 'rose') return null;
+    if (/champagne|cr[ée]mant|prosecco|\bcava\b|mousseux|p[ée]tillant|spumante|franciacorta|lambrusco|cidre|poir[ée]|pommeau/i.test(v.name || '')) return null;
+    return drinkRange({ color: c, year: v.year || '' } as CaveWine);
+}
+
 /** Phrase d'œnologue (sans dates) selon couleur + millésime. */
 export function drinkWindow(wine: CaveWine): { status: DrinkStatus; label: string } | null {
     const r = drinkRange(wine);

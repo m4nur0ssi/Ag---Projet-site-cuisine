@@ -17,7 +17,7 @@ import { mockRecipes } from '@/mobile/data/mockData';
 import { decodeHtml } from '@/mobile/lib/utils';
 import {
     readCave, addWine, removeWine, seedCaveIfEmpty, recipesForWine, wineProfile, isDrinkRecipe,
-    openBottle, setQty, drinkWindow, drinkRange, updateWine, findKnownWine,
+    openBottle, setQty, drinkWindow, drinkRange, verdictPourScan, updateWine, findKnownWine,
     moveToTasted, moveToCave, shelfOf, wineMatches, CavePleine,
     CAVE_EVENT, type CaveWine, type WineColor, type WineShelf, type DrinkStatus,
 } from '@/lib/cave';
@@ -697,11 +697,15 @@ function WineSearch({ wines, onPick, onClose }: { wines: CaveWine[]; onPick: (id
  * pleine résolution et on enchaîne sur la lecture d'étiquette. Le déclencheur
  * manuel reste là pour les cas où la lumière ne veut rien savoir.
  */
-function LabelScanner({ onShot, onClose, busy, message }: {
+function LabelScanner({ onShot, onClose, busy, message, figee = false, bulle = null }: {
     onShot: (shot: { ocr: string; wide: string }) => void;
     onClose: () => void;
     busy: boolean;
     message: string;
+    /** Un verdict est affiché : la caméra reste allumée mais ne déclenche plus. */
+    figee?: boolean;
+    /** La bulle posée sur l'image en direct. */
+    bulle?: React.ReactNode;
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -712,6 +716,10 @@ function LabelScanner({ onShot, onClose, busy, message }: {
     const [err, setErr] = useState('');
     const [hint, setHint] = useState('Cadre l’étiquette');
     const [aim, setAim] = useState(0);        // 0 → 1 : à quel point on y est
+    // La caméra ne redémarre plus à chaque lecture (elle devait rester allumée pour
+    // la bulle) : la boucle lit donc l'état courant par ces références.
+    const busyRef = useRef(busy); busyRef.current = busy;
+    const figeeRef = useRef(figee); figeeRef.current = figee;
 
     const frameRef = useRef<HTMLDivElement>(null);
 
@@ -770,8 +778,9 @@ function LabelScanner({ onShot, onClose, busy, message }: {
         return cv.toDataURL('image/jpeg', 0.9);
     };
 
+    const shootRef = useRef<() => void>(() => {});
     const shoot = () => {
-        if (fired.current || busy) return;
+        if (fired.current || busyRef.current || figeeRef.current) return;
         const ocr = grab(1);            // serré : pour lire l'étiquette
         if (!ocr) return;
         const wide = grab(1.9) || ocr;  // large : pour garder la bouteille
@@ -779,9 +788,10 @@ function LabelScanner({ onShot, onClose, busy, message }: {
         navigator.vibrate?.(14);
         onShot({ ocr, wide });
     };
+    shootRef.current = shoot;
 
     // Une lecture ratée relance la surveillance : on ne fige pas le viseur.
-    useEffect(() => { if (!busy) { fired.current = false; steady.current = 0; } }, [busy]);
+    useEffect(() => { if (!busy && !figee) { fired.current = false; steady.current = 0; } }, [busy, figee]);
 
     useEffect(() => {
         let raf = 0;
@@ -809,7 +819,7 @@ function LabelScanner({ onShot, onClose, busy, message }: {
             if (stop) return;
             raf = requestAnimationFrame(loop);
             const v = videoRef.current;
-            if (!v || !v.videoWidth || busy || fired.current) return;
+            if (!v || !v.videoWidth || busyRef.current || figeeRef.current || fired.current) return;
 
             if (!canvasRef.current) canvasRef.current = document.createElement('canvas');
             const cv = canvasRef.current;
@@ -847,7 +857,7 @@ function LabelScanner({ onShot, onClose, busy, message }: {
             setHint(!ok && move >= 4 ? 'Ne bouge plus…'
                 : !ok ? 'Approche l’étiquette, cherche la lumière'
                 : 'C’est net, on y est');
-            if (steady.current >= 700) shoot();
+            if (steady.current >= 700) shootRef.current();
         };
 
         start();
@@ -857,7 +867,7 @@ function LabelScanner({ onShot, onClose, busy, message }: {
             streamRef.current?.getTracks().forEach((t) => t.stop());
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [busy]);
+    }, []);
 
     return (
         <div className={styles.scanBack}>
@@ -878,16 +888,18 @@ function LabelScanner({ onShot, onClose, busy, message }: {
                 </button>
             </div>
 
+            {bulle}
+
             <div className={styles.scanBottom}>
                 <div className={styles.scanHintBig}>
-                    {err || (busy ? (message || 'Lecture de l’étiquette…') : hint)}
+                    {err || (busy ? (message || 'Lecture de l’étiquette…') : figee ? 'Touche la bulle pour la fiche complète' : hint)}
                 </div>
-                {!err && !busy && (
+                {!err && !busy && !figee && (
                     <p className={styles.scanSub}>Mets l’étiquette dans le cadre — la photo part toute seule, et la bouteille entière est gardée.</p>
                 )}
                 {/* Sans caméra, le déclencheur n'a rien à déclencher : on renvoie
                     directement vers la pellicule. */}
-                {!busy && !err && (
+                {!busy && !err && !figee && (
                     <button className={styles.scanShutter} onClick={shoot} aria-label="Prendre la photo">
                         <span />
                     </button>
@@ -2082,6 +2094,8 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
      */
     const [scenePrete, setScenePrete] = useState('');
     const [scanMsg, setScanMsg] = useState('');
+    // Le verdict de maturité est posé sur la caméra encore allumée (vins tranquilles, étagère « cave »).
+    const [bulle, setBulle] = useState(false);
     // Viseur en direct : c'est la voie normale du scan. La pellicule reste en
     // secours (ordinateur sans caméra, autorisation refusée).
     const [viewfinder, setViewfinder] = useState(straightToCamera);
@@ -2190,8 +2204,16 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
                  */
                 clearTimeout(step2);
                 setBusy(false); setScanMsg('');
-                setViewfinder(false);
                 setCandidat({ vin: w, source: String(data?.source || ''), scan: gardee, etiquette });
+                /*
+                 * Vin tranquille scanné en direct : la caméra RESTE allumée et une
+                 * bulle donne le verdict (jeune, prêt, apogée, tard) pendant qu'on
+                 * tient encore la bouteille. Le reste — champagne, cidre, pas de
+                 * millésime, scan depuis la pellicule, étagère « goûtées » — garde
+                 * la fiche proposée d'avant.
+                 */
+                if (shelf === 'cave' && viewfinder && verdictPourScan(w)) setBulle(true);
+                else setViewfinder(false);
                 return;
             }
             // Étiquette non reconnue : on REND LA MAIN au lieu de laisser le
@@ -2366,7 +2388,17 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
                     <LabelScanner
                         busy={busy}
                         message={scanMsg}
-                        onClose={() => setViewfinder(false)}
+                        figee={bulle}
+                        bulle={bulle && candidat ? (
+                            <BulleMaturite
+                                vin={candidat.vin}
+                                occupe={busy}
+                                onAjouter={ajouterCandidat}
+                                onFiche={() => { setBulle(false); setViewfinder(false); }}
+                                onFermer={() => { setBulle(false); setCandidat(null); setScanMsg(''); }}
+                            />
+                        ) : null}
+                        onClose={() => { setViewfinder(false); if (bulle) { setBulle(false); setCandidat(null); } }}
                         onShot={({ ocr, wide }) => { setPhoto(wide); scanAndAdd(ocr, wide); }}
                     />
                 )}
@@ -2377,7 +2409,7 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
                   * Elle prend toute la feuille : c'est le moment où l'on décide,
                   * le formulaire n'a rien à dire ici.
                   */}
-                {candidat && (
+                {candidat && !bulle && (
                     <VinPropose
                         vin={candidat.vin}
                         scan={candidat.scan}
@@ -2449,6 +2481,44 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
                     <button className={styles.saveBtn} onClick={save} disabled={!form.name.trim()}>{shelf === 'tasted' ? 'Ajouter à « Goûté & approuvé »' : 'Ajouter à ma cave'}</button>
                 </div>
             </div>
+        </div>
+    );
+}
+
+/**
+ * La bulle du scan : le verdict de maturité, posé sur l'image en direct.
+ * =====================================================================
+ *
+ * On tient encore la bouteille devant la caméra : la bulle dit tout de suite si
+ * elle est trop jeune, prête, à son apogée ou à boire sans tarder (règle unique :
+ * `drinkRange`, celle de la fiche). À côté, un « + » l'ajoute à la cave avec tout
+ * ce que ça implique ; toucher la bulle ouvre la fiche complète ; la croix rend
+ * la caméra pour une autre bouteille.
+ */
+function BulleMaturite({ vin, occupe, onAjouter, onFiche, onFermer }: {
+    vin: VinLu;
+    occupe: boolean;
+    onAjouter: () => void;
+    onFiche: () => void;
+    onFermer: () => void;
+}) {
+    const v = verdictPourScan(vin);
+    if (!v) return null;
+    return (
+        <div className={styles.bulle} role="status" aria-live="polite" data-etat={v.status}>
+            <button className={styles.bulleCorps} onClick={onFiche} aria-label="Ouvrir la fiche du vin">
+                <span className={styles.bulleNom}>{stripYear(vin.name)}{vin.year ? ` · ${vin.year}` : ''}</span>
+                <span className={styles.bulleEtat}><i className={styles.bulleDot} />{v.label}</span>
+                <span className={styles.bulleFenetre}>À boire de {v.from} à {v.to}</span>
+            </button>
+            <button className={styles.bulleAjout} onClick={onAjouter} disabled={occupe} aria-label="Ajouter à ma cave">
+                {occupe
+                    ? <span className={styles.scanSpin} />
+                    : <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>}
+            </button>
+            <button className={styles.bulleX} onClick={onFermer} aria-label="Fermer" disabled={occupe}>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
         </div>
     );
 }

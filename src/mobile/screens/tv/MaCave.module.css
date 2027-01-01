@@ -1678,3 +1678,69 @@ img.menuBouteille {
 
 /* Encastré au bureau : transparent, le fond brun commun de la coquille passe derrière (la règle `.page` ci-dessus, plus bas dans le fichier, rendait le fond noir). */
 .page.emb { background: none; }
+
+
+/* ── La bulle du scan : maturité du vin, sur l'image en direct ────────────
+   Verre sombre flouté, filet doré, point de couleur pour l'état — les mêmes
+   teintes que les pastilles de la cave. Le « + » doré à droite ajoute la
+   bouteille. */
+.bulle {
+    position: absolute;
+    left: 50%; top: calc(env(safe-area-inset-top, 0px) + 74px);
+    transform: translateX(-50%);
+    width: min(92vw, 400px);
+    display: flex; align-items: stretch; gap: 10px;
+    padding: 10px 10px 10px 16px;
+    border-radius: 26px;
+    background:
+        linear-gradient(145deg, rgba(255, 133, 76, 0.20), rgba(255, 133, 76, 0) 45%),
+        rgba(18, 14, 10, 0.72);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    backdrop-filter: blur(26px) saturate(170%);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.22), 0 18px 50px rgba(0, 0, 0, 0.55);
+    color: #fff6e7;
+    animation: bulleArrive .5s cubic-bezier(.32, .72, 0, 1) both;
+    z-index: 3;
+}
+@keyframes bulleArrive {
+    from { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(.94); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+.bulleCorps {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    padding: 2px 0; border: none; background: none; color: inherit; text-align: left; cursor: pointer;
+    font-family: inherit;
+}
+.bulleNom {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: rgba(255, 207, 145, 0.78);
+}
+.bulleEtat {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 900; line-height: 1.15;
+}
+.bulleDot { width: 11px; height: 11px; border-radius: 999px; flex: 0 0 auto; background: var(--etat, #ffd166); box-shadow: 0 0 14px var(--etat, #ffd166); }
+.bulle[data-etat='jeune'] { --etat: rgba(150, 180, 255, .95); }
+.bulle[data-etat='pret'] { --etat: #4cd964; }
+.bulle[data-etat='apogee'] { --etat: #ffd166; }
+.bulle[data-etat='tard'] { --etat: #ff9f4a; }
+.bulleFenetre { font-size: 12.5px; color: rgba(255, 233, 205, 0.7); }
+.bulleAjout {
+    flex: 0 0 auto; align-self: center;
+    width: 52px; height: 52px; border: none; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08;
+    box-shadow: 0 10px 26px rgba(255, 160, 82, .3), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.bulleAjout:active { transform: scale(.92); }
+.bulleAjout:disabled { opacity: .7; }
+.bulleAjout .scanSpin { width: 22px; height: 22px; border-width: 3px; border-color: rgba(23, 15, 8, .25); border-top-color: #170f08; }
+.bulleX {
+    position: absolute; top: -8px; right: -6px;
+    width: 26px; height: 26px; border: none; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(18, 14, 10, .9); color: #ffd08e;
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, .25);
+}
+@media (prefers-reduced-motion: reduce) { .bulle { animation: none; } }
