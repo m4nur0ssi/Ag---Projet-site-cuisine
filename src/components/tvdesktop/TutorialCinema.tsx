@@ -576,6 +576,30 @@ export default function TutorialCinema({ onClose, mobile = false }: { onClose: (
     const [pause, setPause] = useState(false);
     const [survol, setSurvol] = useState(false);
     const glisse = useRef<{ x: number; y: number } | null>(null);
+    // Fermeture en tirant vers le bas depuis le haut de l'écran (téléphone).
+    const tire = useRef<{ y: number; x: number } | null>(null);
+    const [decalage, setDecalage] = useState(0);
+    const [tireActif, setTireActif] = useState(false);
+    const racineDebut = (e: ReactTouchEvent) => {
+        if (!mobile) return;
+        const t = e.touches[0];
+        if (t.clientY < 150) { tire.current = { y: t.clientY, x: t.clientX }; setTireActif(true); }
+    };
+    const racineBouge = (e: ReactTouchEvent) => {
+        const s0 = tire.current;
+        if (!s0) return;
+        const t = e.touches[0];
+        const dy = t.clientY - s0.y;
+        if (Math.abs(t.clientX - s0.x) > Math.abs(dy) * 1.2 && dy < 24) { tire.current = null; setTireActif(false); setDecalage(0); return; }
+        setDecalage(Math.max(0, dy));
+    };
+    const racineFin = () => {
+        if (!tire.current) return;
+        const ferme = decalage > 110;
+        tire.current = null;
+        setTireActif(false);
+        if (ferme) onClose(); else setDecalage(0);
+    };
 
     const step = STEPS[i];
     const aller = useCallback((n: number) => { setI(Math.max(0, Math.min(STEPS.length - 1, n))); setBoucle(0); setPause(false); }, [STEPS.length]);
@@ -610,18 +634,30 @@ export default function TutorialCinema({ onClose, mobile = false }: { onClose: (
     const arrete = pause || survol;
 
     return (
-        <div className={styles.root} data-paused={arrete} data-mobile={mobile ? 'true' : undefined} style={v({ '--accent': step.accent, '--duree': `${DUREE}s` })}>
+        <div
+            className={styles.root}
+            data-paused={arrete}
+            data-mobile={mobile ? 'true' : undefined}
+            style={v({ '--accent': step.accent, '--duree': `${DUREE}s`, ...(mobile && decalage ? { transform: `translateY(${decalage}px)`, borderRadius: '26px', opacity: 1 - Math.min(0.5, decalage / 500), transition: tireActif ? 'none' : undefined } : {}) })}
+            onTouchStart={racineDebut}
+            onTouchMove={racineBouge}
+            onTouchEnd={racineFin}
+            onTouchCancel={racineFin}
+        >
             <div className={styles.aurore} style={{ background: step.tint }} />
             <div className={styles.aurore2} style={v({ background: step.accent })} />
             <div className={styles.grain} />
             <div className={styles.vignette} />
 
+            <div className={styles.haut}>
             <div className={styles.segments}>
                 {STEPS.map((s, n) => (
                     <button key={s.title + n} className={styles.seg} onClick={() => aller(n)} aria-label={`Étape ${n + 1} : ${s.title}`}>
                         <i className={n < i ? styles.segPleine : n === i ? styles.segCourante : ''} onAnimationEnd={n === i ? suivant : undefined} key={n === i ? `${i}-${boucle}` : n} />
                     </button>
                 ))}
+            </div>
+            {mobile && <button type="button" className={styles.fermer} onClick={onClose} aria-label="Fermer la visite guidée">✕</button>}
             </div>
 
             <div className={styles.corps}>

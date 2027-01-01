@@ -8,7 +8,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: calc(100vh - 56px);
+    height: calc(100vh - 56px); height: calc(100dvh - 56px); min-height: 0;
     margin: 0 0 0 0;
     border-radius: 26px;
     /* Teinte du fond brun commun aux pages du menu (voir `shellBrun`), pas un noir plein. */
@@ -88,7 +88,7 @@
 /* ── L'écran ─────────────────────────────────────────────────────────────── */
 .cine { position: relative; perspective: 1600px; }
 .cadre {
-    position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: 100%;
+    position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: min(100%, calc((100dvh - 215px) * 1.6)); margin: 0 auto;
     border-radius: 18px; overflow: hidden; background: #0c0d14;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 90px rgba(0, 0, 0, 0.7), 0 0 120px color-mix(in srgb, var(--accent) 22%, transparent);
     animation: cadreIn 0.8s var(--ease-out) both;
@@ -111,7 +111,7 @@
 .commandes button:disabled { opacity: 0.3; cursor: default; }
 .commandes .cmdNext { background: #fff; color: #0b0b10; border-color: #fff; padding: 0 22px; }
 
-@media (max-width: 1100px) { .corps { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 1100px) { .corps { grid-template-columns: 1fr; gap: 24px; } .cadre { width: min(100%, calc((100dvh - 445px) * 1.6)); } }
 
 /* ═══ Briques de scène ═══════════════════════════════════════════════════ */
 
@@ -486,25 +486,41 @@
 /* Cadre téléphone : un écran portrait (390 × 540), pas une fenêtre de bureau. */
 .cadreTel {
     aspect-ratio: 390 / 540; height: auto; margin: 0 auto;
-    width: min(100%, calc(min(52dvh, 560px) * 390 / 540));
     border-radius: 26px;
 }
 
 /* ── Version téléphone : plein écran, colonne, sans barre latérale ───────── */
 .root[data-mobile='true'] {
-    position: fixed; inset: 0; z-index: 9500; min-height: 100vh; min-height: 100dvh;
-    border-radius: 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); overflow-y: auto;
+    position: fixed; inset: 0; z-index: 9500; min-height: 0; height: 100vh; height: 100dvh;
+    border-radius: 0; overflow: hidden; touch-action: none; overscroll-behavior: none;
+    padding: calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
     /* Plein écran par-dessus l'accueil : opaque (la teinte translucide du bureau laissait transparaître la page). */
     background: #120c08;
+    transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.28s ease;
 }
-.root[data-mobile='true'] .segments { margin-bottom: 18px; }
-.root[data-mobile='true'] .corps { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
-.root[data-mobile='true'] .cine { order: -1; }
+/* Tout tient dans l'écran, sans défilement : barre d'étapes + croix, scène (prend la place restante), texte, commandes. */
+.haut { display: contents; }
+.root[data-mobile='true'] .haut { display: flex; align-items: center; gap: 10px; flex: none; margin-bottom: 10px; }
+.root[data-mobile='true'] .segments { flex: 1; margin-bottom: 0; gap: 2px; }
+.fermer {
+    flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; font-size: 16px; font-weight: 700; color: #fff;
+    background: rgba(255, 255, 255, 0.14); -webkit-tap-highlight-color: transparent;
+}
+.fermer:active { transform: scale(0.92); }
+.root[data-mobile='true'] .corps { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; }
+.root[data-mobile='true'] .cine { order: -1; flex: 1; min-height: 0; position: relative; perspective: none; }
+.root[data-mobile='true'] .cineBas { display: none; }
+.root[data-mobile='true'] .cine { display: flex; justify-content: center; }
+.root[data-mobile='true'] .cadreTel { height: 100%; width: auto; max-width: 100%; margin: 0; flex: none; }
 .root[data-mobile='true'] .side { display: none; }
-.root[data-mobile='true'] .titre { font-size: 30px; }
-.root[data-mobile='true'] .paragraphe { font-size: 15.5px; }
-.root[data-mobile='true'] .commandes { position: static; justify-content: center; margin-top: 18px; }
-.root[data-mobile='true'] .commandes button { min-width: 52px; height: 48px; }
+.root[data-mobile='true'] .texte { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.root[data-mobile='true'] .titre { font-size: 22px; line-height: 1.12; margin: 0; }
+.root[data-mobile='true'] .paragraphe { font-size: 13.5px; line-height: 1.38; margin: 0; }
+.root[data-mobile='true'] .sousTitre { font-size: 12px; padding: 7px 10px; margin: 0; }
+.root[data-mobile='true'] .rec { font-size: 10.5px; }
+.root[data-mobile='true'] .commandes { position: static; flex: none; justify-content: center; margin-top: 10px; }
+.root[data-mobile='true'] .commandes button { min-width: 48px; height: 42px; }
 .root[data-mobile='true'] .commandes .cmdNext { padding: 0 26px; }
 
 @media (prefers-reduced-motion: reduce) {
