@@ -71687,7 +71687,7 @@ export const mockRecipes: Recipe[] = [
         "title": "Sticks de pommes de terre",
         "description": "Des bâtonnets de pommes de terre croustillants et savoureux, préparés en tranches fines, pressés, puis frits et assaisonnés à l'ail et au parmesan, servis avec un pesto maison frais.",
         "image": "/recipes-ia/5356-carte.webp",
-        "category": "aperitifs",
+        "category": "accompagnements",
         "difficulty": "moyen",
         "prepTime": 15,
         "cookTime": 30,

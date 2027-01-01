@@ -102,6 +102,7 @@ const TAGS_A_RETIRER = {
 // Pâtisserie = gâteaux, entremets, tartes, biscuits, bases ; Desserts = crèmes, mousses,
 // riz au lait, glaces, confiseries ; les salés n'ont rien à faire dans l'un ni l'autre.
 const CATEGORIES_FORCEES = {
+    5356: 'accompagnements', // Sticks de pommes de terre : un accompagnement, pas un apéro
     8649: 'patisserie',
     8651: 'patisserie',
     8653: 'patisserie',
