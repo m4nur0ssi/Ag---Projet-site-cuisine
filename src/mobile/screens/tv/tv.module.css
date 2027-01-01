@@ -8041,3 +8041,28 @@
     -webkit-overflow-scrolling: touch;
     transform: translateZ(0);
 }
+
+/* ── Déroulé de la soirée : mêmes couleurs que le reste du site ─────────
+   Fond noir chaud, halo orange en haut à gauche et lueur verte en haut à
+   droite (comme « Mes recettes »), filet doré autour, titre doré. Avant : un
+   noir presque pur qui détonnait avec les pages. */
+.timelineSheet {
+    background:
+        linear-gradient(145deg, rgba(255, 133, 76, 0.20), rgba(255, 133, 76, 0) 42%),
+        linear-gradient(220deg, rgba(184, 214, 109, 0.13), rgba(184, 214, 109, 0) 46%),
+        #0d0a07;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 211, 149, 0.16);
+}
+.timelineSheet .composeTitle {
+    background: linear-gradient(100deg, #fff6e7 0%, #ffd08e 50%, #b8d66d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.timelineSheet .composeHint { color: rgba(255, 207, 145, 0.72); }
+.timelineSheet .timelineClose {
+    background: rgba(255, 244, 228, 0.075);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.16);
+    color: #ffd08e;
+}

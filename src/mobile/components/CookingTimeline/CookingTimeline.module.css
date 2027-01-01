@@ -113,3 +113,19 @@
 .stepFait { opacity: 0.45; }
 .stepFait .stepD { text-decoration: line-through; }
 .stepCoche { margin-left: auto; align-self: center; color: #30D158; font-weight: 900; }
+
+/* Cartes teintées or, comme les cartes de « Mes recettes » (le thème clair garde
+   ses propres règles, plus spécifiques). */
+.controls, .chart, .step {
+    background: rgba(255, 244, 228, 0.075);
+    box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.13);
+}
+.stepIco {
+    background: rgba(255, 211, 149, 0.10);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 211, 149, 0.22);
+}
+.axis, .track { border-left-color: rgba(255, 211, 149, 0.2); }
+.serveLbl, .tick { color: rgba(255, 207, 145, 0.6); }
+.legend, .gain { color: rgba(255, 233, 205, 0.72); }
+.startPill { background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08; }
+.range { accent-color: #ffb66e; }
