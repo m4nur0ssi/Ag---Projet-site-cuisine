@@ -112,6 +112,15 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
         return p;
     };
 
+    // Recettes restées sans photo (génération ratée, import plus ancien) : on la
+    // refait une fois par visite, sans rien demander.
+    const photosTentees = useRef<Set<string>>(new Set());
+    useEffect(() => {
+        const sans = mesRecettes.filter((m) => m.statut === 'prete' && m.recipe?.title && !m.recipe?.imageIA && !photosTentees.current.has(m.id)).slice(0, 3);
+        for (const m of sans) { photosTentees.current.add(m.id); photographier(m); }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [mesRecettes]);
+
     const lancer = async () => {
         const url = lien.trim();
         if (!url || enCours) return;

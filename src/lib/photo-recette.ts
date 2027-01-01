@@ -60,21 +60,18 @@ export async function decrireVignette(source: string): Promise<string> {
     }
 }
 
-export function consignePhoto(r: any, id: string, plat: string): string {
-    const ingredients = (r.ingredients || []).map((i: any) => i?.name).filter(Boolean).slice(0, 8).join(', ');
+export function consignePhoto(r: any, id: string): string {
     const boisson = /cocktail|smoothie|boisson|limonade|jus |milkshake|latte/i.test(`${r.title} ${(r.tags || []).join(' ')}`);
     return [
         'Usage: main portrait 3:4 photo of a recipe card on a cooking website.',
+        `The dish is the French recipe titled "${r.title}": show the dish this title describes, as it is usually served.`,
         boisson
-            ? `Straight-on beverage photography: a filled glass of ${r.title}, garnish on the rim, natural colours.`
-            : `Realistic editorial food photograph taken from above or near-overhead: ${r.title}${plat ? ` — ${plat}` : ''}.`,
-        boisson ? '' : 'The dish is already served, one portion taken, a spoon or fork resting nearby.',
-        ingredients ? `The dish is made of: ${ingredients}.` : '',
+            ? 'Straight-on beverage photography: a filled glass, garnish on the rim, natural colours.'
+            : 'Realistic editorial food photograph taken from above or near-overhead. The dish is already served, one portion taken, a spoon or fork resting nearby.',
         boisson ? '' : `Around it: ${tirage(DECORS, id, 97)}.`,
-        `Surface: ${tirage(TABLES, id, 7)}. Tableware: ${plat ? 'the servingware described above' : tirage(VAISSELLES, id, 13)}.`,
+        `Surface: ${tirage(TABLES, id, 7)}. Tableware: ${tirage(VAISSELLES, id, 13)}.`,
         'Strong tonal separation between the food and the surface beneath it. Soft natural daylight.',
         'STRICTLY NO text, NO letters, NO words, NO labels, NO logos, NO packaging, NO hands, NO people, NO watermark.',
         'NO books, NO phones, NO candles, NO flowers in vases.',
     ].filter(Boolean).join(' ');
 }
-

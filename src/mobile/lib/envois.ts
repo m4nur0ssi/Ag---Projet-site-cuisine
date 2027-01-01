@@ -107,7 +107,8 @@ export async function accepterRecue(r: Recue): Promise<boolean> {
         user_id: session.user.id,
         statut: 'prete',
         source_url: r.recipe.sourceUrl || 'envoi',
-        recipe: { ...r.recipe, recuDe: r.de_nom, recuAvatar: r.de_avatar || undefined, importedAt: new Date().toISOString() },
+        // Le @ de la vidéo disparaît : c'est l'expéditeur qu'on affiche.
+        recipe: { ...r.recipe, auteur: undefined, recuDe: r.de_nom, recuAvatar: r.de_avatar || undefined, importedAt: new Date().toISOString() },
     });
     if (error) return false;
     await supabase.from('recettes_envoyees').delete().eq('id', r.id);

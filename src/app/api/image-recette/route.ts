@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import sharp from 'sharp';
-import { consignePhoto, decrireVignette } from '@/lib/photo-recette';
+import { consignePhoto } from '@/lib/photo-recette';
 
 /**
  * La photo d'une recette à soi, faite comme celles du catalogue.
@@ -9,9 +9,7 @@ import { consignePhoto, decrireVignette } from '@/lib/photo-recette';
  *
  * Mêmes principes que `scripts/generate-recipe-images.js` (voir AGENTS.md) :
  * photo réaliste vue du dessus, table et cuisine autour, vaisselle variée, pas
- * de mains, pas de texte. Quand la recette vient d'une vidéo, sa vignette sert
- * de modèle : un modèle de vision décrit le plat qu'elle montre, et c'est ce
- * plat-là qu'on photographie — pas une image générique du titre.
+ * de mains, pas de texte. Image générique, faite à partir du titre seul.
  *
  * L'image est rangée dans le bucket public `cooking-photos`, dans le dossier
  * `<id de la personne>/` — comme les photos du carnet et de la cave — et
@@ -49,14 +47,15 @@ export async function POST(request: Request) {
     if (!ligne || !r?.title) return echec('Recette introuvable.', 404);
     if (r.imageIA) return NextResponse.json({ image: r.image });
 
-    const plat = r.vignetteSource ? await decrireVignette(r.vignetteSource) : '';
+    // Image générique tirée du seul titre : rapide, et ne dépend pas d'une vignette
+    // TikTok souvent inaccessible.
 
     const rep = await fetch('https://api.openai.com/v1/images/generations', {
         method: 'POST',
         headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
             model: process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2',
-            prompt: consignePhoto(r, id, plat),
+            prompt: consignePhoto(r, id),
             size: '1024x1536',
             quality: process.env.OPENAI_IMAGE_QUALITY_PERSO || 'medium',
             n: 1,
@@ -75,14 +74,23 @@ export async function POST(request: Request) {
         .webp({ quality: 82 })
         .toBuffer();
 
+    // Nom unique : pas d'upsert (il exigerait aussi une règle de lecture sur le bucket).
     const chemin = `${user.id}/mes-recettes/${id}-${Date.now().toString(36)}.webp`;
     const { error: erreurEnvoi } = await supabase.storage.from('cooking-photos')
-        .upload(chemin, webp, { contentType: 'image/webp', upsert: true });
-    if (erreurEnvoi) {
+        .upload(chemin, webp, { contentType: 'image/webp', upsert: false });
+    let image: string;
+    if (!erreurEnvoi) {
+        image = supabase.storage.from('cooking-photos').getPublicUrl(chemin).data.publicUrl;
+    } else {
+        // Le bucket refuse : la photo part quand même, rangée dans la recette elle-même
+        // (plus petite), pour qu'elle s'affiche et voyage avec l'envoi.
         console.error('[image-recette] stockage', erreurEnvoi.message);
-        return echec("La photo est prête mais je n'ai pas pu la ranger.", 500);
+        const petite = await sharp(Buffer.from(b64, 'base64'))
+            .resize(600, 793, { fit: 'cover', position: 'centre' })
+            .webp({ quality: 72 })
+            .toBuffer();
+        image = `data:image/webp;base64,${petite.toString('base64')}`;
     }
-    const image = supabase.storage.from('cooking-photos').getPublicUrl(chemin).data.publicUrl;
 
     const { error: erreurMaj } = await supabase.from('user_recipes')
         .update({ recipe: { ...r, image, imageIA: true }, updated_at: new Date().toISOString() })
