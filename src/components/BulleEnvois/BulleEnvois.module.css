@@ -1,0 +1,27 @@
+/* Bulle de compteur : rouge franc, lisible sur le noir des menus. */
+.bulle {
+    flex: 0 0 auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: #ff453a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+    animation: bulleArrivee 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes bulleArrivee {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bulle { animation: none; }
+}

@@ -55,6 +55,7 @@ const Check = () => (
 import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS, avecSousTypes } from './filters';
 import { ecrireStock } from '@/lib/stockage';
 import { RESSORT_STANDARD } from '@/lib/mouvement';
+import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
 export { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS };
 
 interface NavDrawerProps {
@@ -365,6 +366,7 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 >
                                     <Ic d={ICONS.video} />
                                     <span className={styles.navRowText}>Mes recettes</span>
+                                    <BulleEnvois />
                                 </button>
                             </div>
 

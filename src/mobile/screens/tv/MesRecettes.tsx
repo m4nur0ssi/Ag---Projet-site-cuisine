@@ -19,9 +19,21 @@ import {
     genererImage, importerPapier, importerVideo, listerMesRecettes, oublierRecette, reduirePhoto, versFiche,
     type MaRecette,
 } from '@/mobile/lib/mesRecettes';
+import {
+    accepterRecue, adressesRecentes, envoyerRecette, marquerLues, recettesRecues, refuserRecue, type Recue,
+} from '@/mobile/lib/envois';
+import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
 import styles from './MesRecettes.module.css';
 
 const ATTENTE_VIDEO = ['On ouvre la vidéo…', 'On écoute ce qui se dit…', 'On note les ingrédients…', 'On met la recette au propre…'];
+const REPONSES_ENVOI: Record<string, string> = {
+    inconnu: "Cette adresse n'a pas de compte sur Les Recettes Magiques. La personne doit d'abord s'y connecter une fois avec Google.",
+    toi: "C'est ta propre adresse.",
+    deja: 'Cette recette attend déjà cette personne.',
+    introuvable: 'Je ne retrouve plus cette recette.',
+    limite: "Tu as atteint les 20 envois de la journée. Reviens demain.",
+};
+
 const ATTENTE_PAPIER = ['On lit ta feuille…', 'On recopie les ingrédients…', 'On remet les étapes dans l’ordre…', 'On dresse l’assiette…'];
 
 export default function MesRecettes({ onClose, embedded = false }: { onClose?: () => void; embedded?: boolean }) {
@@ -29,10 +41,22 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
     const [enCours, setEnCours] = useState<null | 'video' | 'papier'>(null);
     const [etape, setEtape] = useState(0);
     const [erreur, setErreur] = useState('');
+    /** Confirmation douce (envoi réussi, recette ajoutée). */
+    const [envoye, setEnvoye] = useState('');
     const [mesRecettes, setMesRecettes] = useState<MaRecette[]>([]);
     const [photos, setPhotos] = useState<string[]>([]);
     /** Fiches dont la photo est en train d'être faite. */
     const [enPhoto, setEnPhoto] = useState<string[]>([]);
+    const [onglet, setOnglet] = useState<'recettes' | 'recues'>('recettes');
+    /** Recette dont le panneau « Envoyer à… » est ouvert. */
+    const [envoiPour, setEnvoiPour] = useState<string | null>(null);
+    const [adresse, setAdresse] = useState('');
+    const [envoiEnCours, setEnvoiEnCours] = useState(false);
+    const [retourEnvoi, setRetourEnvoi] = useState('');
+    const [recues, setRecues] = useState<Recue[]>([]);
+    /** Reçues qui étaient nouvelles à l'ouverture : on les marque « Nouvelle » même après lecture. */
+    const [nouvelles, setNouvelles] = useState<string[]>([]);
+    const [recuesChargees, setRecuesChargees] = useState(false);
     const saisieRef = useRef<HTMLInputElement>(null);
     const fichierRef = useRef<HTMLInputElement>(null);
 
@@ -119,6 +143,74 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
         ouvrirFiche(recette);
     };
 
+    // Ouvrir « Reçues » : on lit la boîte, puis la bulle repart à zéro.
+    useEffect(() => {
+        if (onglet !== 'recues') return;
+        let vivant = true;
+        (async () => {
+            const liste = await recettesRecues();
+            if (!vivant) return;
+            setRecues(liste);
+            setNouvelles(liste.filter((r) => !r.lue).map((r) => r.id));
+            setRecuesChargees(true);
+            if (liste.some((r) => !r.lue)) marquerLues();
+        })();
+        return () => { vivant = false; };
+    }, [onglet]);
+
+    const ouvrirEnvoi = (m: MaRecette) => {
+        haptic(8);
+        setRetourEnvoi('');
+        setAdresse('');
+        setEnvoiPour((cur) => (cur === m.id ? null : m.id));
+    };
+
+    const envoyer = async (m: MaRecette, a = adresse) => {
+        const cible = a.trim();
+        if (!cible || envoiEnCours) return;
+        setEnvoiEnCours(true);
+        setRetourEnvoi('');
+        try {
+            const r = await envoyerRecette(cible, m.id);
+            if (r === 'envoyee') {
+                haptic(10);
+                setRetourEnvoi('');
+                setEnvoiPour(null);
+                setErreur('');
+                setEnvoye(`Envoyée à ${cible.toLowerCase()}.`);
+            } else {
+                setRetourEnvoi(REPONSES_ENVOI[r] || "Je n'ai pas pu envoyer cette recette.");
+            }
+        } catch {
+            setRetourEnvoi("Je n'ai pas pu envoyer cette recette. Vérifie ta connexion.");
+        }
+        setEnvoiEnCours(false);
+    };
+
+    const ouvrirRecue = (r: Recue) => {
+        const fiche = versFiche({ id: r.id, statut: 'prete', source_url: r.recipe.sourceUrl || '', created_at: r.created_at, recipe: r.recipe });
+        if (!fiche) return;
+        haptic(8);
+        window.dispatchEvent(new CustomEvent('openRecipeFromPlanner', { detail: { ...fiche, perso: false, recuDe: r.de_nom } }));
+    };
+
+    const ajouterRecue = async (r: Recue) => {
+        haptic(10);
+        if (await accepterRecue(r)) {
+            setRecues((l) => l.filter((x) => x.id !== r.id));
+            setEnvoye(`« ${r.recipe.title} » est dans Mes recettes.`);
+            recharger();
+        } else {
+            setErreur("Je n'ai pas pu l'ajouter à tes recettes.");
+        }
+    };
+
+    const refuserRecueUI = async (r: Recue) => {
+        haptic(8);
+        setRecues((l) => l.filter((x) => x.id !== r.id));
+        await refuserRecue(r.id);
+    };
+
     const oublier = async (e: React.MouseEvent, m: MaRecette) => {
         e.stopPropagation();
         haptic(8);
@@ -143,6 +235,45 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                 )}
                 <h1 className={styles.title}>Mes recettes</h1>
             </header>
+
+            <div className={styles.onglets} role="tablist">
+                <button role="tab" aria-selected={onglet === 'recettes'} className={`${styles.onglet} ${onglet === 'recettes' ? styles.ongletActif : ''}`} onClick={() => setOnglet('recettes')}>Mes recettes</button>
+                <button role="tab" aria-selected={onglet === 'recues'} className={`${styles.onglet} ${onglet === 'recues' ? styles.ongletActif : ''}`} onClick={() => setOnglet('recues')}>
+                    Reçues <BulleEnvois className={styles.bulleOnglet} />
+                </button>
+            </div>
+
+            {envoye && <div className={styles.envoye} role="status">{envoye}</div>}
+
+            {onglet === 'recues' ? (
+                <div className={styles.liste}>
+                    {recuesChargees && recues.length === 0 && (
+                        <p className={styles.videRecues}>Rien de reçu pour l’instant. Quand quelqu’un t’envoie une recette, elle arrive ici.</p>
+                    )}
+                    {recues.map((r) => (
+                        <div key={r.id} className={styles.bloc}>
+                            <div className={styles.carte}>
+                                <button className={styles.principal} onClick={() => ouvrirRecue(r)}>
+                                    <div className={styles.cadreVignette}>
+                                        {r.recipe.image
+                                            ? <img className={styles.vignette} src={r.recipe.image} alt="" loading="lazy" />
+                                            : <div className={styles.vignette} />}
+                                    </div>
+                                    <div className={styles.infos}>
+                                        <div className={styles.nom}>{r.recipe.title}</div>
+                                        <div className={styles.meta}>
+                                            {nouvelles.includes(r.id) && <span className={styles.nouvelle}>Nouvelle · </span>}
+                                            De {r.de_nom} · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
+                                        </div>
+                                    </div>
+                                </button>
+                                <button className={styles.ajouter} onClick={() => ajouterRecue(r)}>Ajouter</button>
+                                <button className={styles.oubli} onClick={() => refuserRecueUI(r)} aria-label="Refuser">✕</button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            ) : (<>
 
             <div className={styles.champ}>
                 <input
@@ -223,7 +354,8 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
 
             <div className={styles.liste}>
                 {pretes.map((m) => (
-                    <div key={m.id} className={styles.carte}>
+                    <div key={m.id} className={styles.bloc}>
+                    <div className={styles.carte}>
                         <button className={styles.principal} onClick={() => ouvrirFiche(m)}>
                             <div className={`${styles.cadreVignette} ${enPhoto.includes(m.id) ? styles.enPhoto : ''}`}>
                                 {m.recipe?.image
@@ -238,10 +370,46 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                 </div>
                             </div>
                         </button>
+                        <button className={`${styles.envoyer} ${envoiPour === m.id ? styles.envoyerOn : ''}`} onClick={() => ouvrirEnvoi(m)} aria-label="Envoyer à quelqu'un" aria-expanded={envoiPour === m.id}>
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z" /></svg>
+                        </button>
                         <button className={styles.oubli} onClick={(e) => oublier(e, m)} aria-label="Retirer">✕</button>
+                    </div>
+                    {envoiPour === m.id && (
+                        <div className={styles.envoi}>
+                            <div className={styles.envoiTitre}>Envoyer à quelqu’un qui a un compte</div>
+                            <div className={styles.envoiLigne}>
+                                <input
+                                    className={styles.envoiChamp}
+                                    type="email"
+                                    inputMode="email"
+                                    autoCapitalize="off"
+                                    autoCorrect="off"
+                                    spellCheck={false}
+                                    autoFocus
+                                    value={adresse}
+                                    onChange={(e) => { setAdresse(e.target.value); setRetourEnvoi(''); }}
+                                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); envoyer(m); } }}
+                                    placeholder="Son adresse Gmail"
+                                />
+                                <button className={styles.envoiGo} onClick={() => envoyer(m)} disabled={!adresse.trim() || envoiEnCours}>
+                                    {envoiEnCours ? '…' : 'Envoyer'}
+                                </button>
+                            </div>
+                            {adressesRecentes().length > 0 && (
+                                <div className={styles.recents}>
+                                    {adressesRecentes().map((a) => (
+                                        <button key={a} className={styles.recent} onClick={() => envoyer(m, a)} disabled={envoiEnCours}>{a}</button>
+                                    ))}
+                                </div>
+                            )}
+                            {retourEnvoi && <div className={styles.envoiRetour}>{retourEnvoi}</div>}
+                        </div>
+                    )}
                     </div>
                 ))}
             </div>
+            </>)}
         </div>
     );
 }

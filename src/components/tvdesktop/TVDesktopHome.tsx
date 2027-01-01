@@ -71,6 +71,7 @@ const ExtensionGuide = dynamic(() => import('@/mobile/screens/tv/ExtensionGuide'
 import { MAIL_RECETTE } from '@/lib/mail-recette';
 import { ecrireStock } from '@/lib/stockage';
 import { titreTop, libelleTop, NB_MIEUX_NOTEES, NOTE_MIN_MIEUX_NOTEES } from '@/lib/classement';
+import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
 // Partage d'un thème : même bouton que sur l'accueil actuel, même lien /?tag=…
 const ShareButton = dynamic(() => import('@/components/ShareButton/ShareButton'), { ssr: false });
 // Planificateur / Liste de courses : rendus DANS le contenu (la sidebar reste à gauche),
@@ -1355,14 +1356,14 @@ export default function TVDesktopHome() {
     // exemple (elle cherche `[data-tour="planner"]` et `[data-tour="shopping"]`).
     // `token` rend l'entrée déplaçable vers la bibliothèque, exactement comme
     // une catégorie : on se compose ainsi sa propre barre de raccourcis.
-    const NavItem = ({ icon, children, active, tour, token, onClick }: { icon: string; children: React.ReactNode; active?: boolean; tour?: string; token?: string; onClick: () => void }) => (
+    const NavItem = ({ icon, children, active, tour, token, onClick, badge }: { icon: string; children: React.ReactNode; active?: boolean; tour?: string; token?: string; onClick: () => void; badge?: React.ReactNode }) => (
         <button
             className={`${styles.navRow} ${active ? styles.navRowOn : ''} ${token ? styles.navDraggable : ''}`}
             data-tour={tour}
             onClick={onClick}
             {...(token ? dragProps(token, String(children)) : {})}
         >
-            <Ic d={icon} /><span>{children}</span>
+            <Ic d={icon} /><span>{children}</span>{badge}
         </button>
     );
 
@@ -1477,7 +1478,7 @@ export default function TVDesktopHome() {
                     />
                     <NavItem
                         icon="M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 17.5zM15 10l4.2-2.6a.6.6 0 0 1 .9.5v8.2a.6.6 0 0 1-.9.5L15 14z"
-                        token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos}
+                        token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos} badge={<BulleEnvois />}
                     >Mes recettes</NavItem>
                     <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
                     <NavItem icon="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" onClick={() => { window.location.href = MAIL_RECETTE; }}>Ajouter une recette</NavItem>
