@@ -2530,7 +2530,8 @@ function IconePastille({ nom }: { nom: 'copier' | 'coller' | 'changer' | 'surpri
         case 'changer':
             return <svg {...props}><path d="M17 4l3 3-3 3M20 7H8a4 4 0 0 0-4 4M7 20l-3-3 3-3M4 17h12a4 4 0 0 0 4-4" /></svg>;
         case 'surprise':
-            return <svg {...props}><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="8.8" cy="8.8" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="15.2" cy="15.2" r="1" fill="currentColor" stroke="none" /></svg>;
+            // Même icône que « Composer » dans la barre du menu : « au hasard » se dessine pareil partout.
+            return <svg {...props}><path d="M16 3h5v5" /><path d="M4 20L21 3" /><path d="M21 16v5h-5" /><path d="M15 15l6 6" /><path d="M4 4l5 5" /></svg>;
         case 'retirer':
             return <svg {...props}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>;
     }
