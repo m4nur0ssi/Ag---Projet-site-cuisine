@@ -441,3 +441,4 @@
 .ajouter { flex: 0 0 auto; height: 34px; padding: 0 13px; border: none; border-radius: 999px; background: linear-gradient(135deg, #d9f99d, #b8d66d); color: #10210a; font-size: 13px; font-weight: 800; cursor: pointer; }
 .nouvelle { color: #ff8a80; font-weight: 800; }
 .videRecues { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: rgba(235, 235, 245, 0.5); }
+.prevenir { display: block; margin-top: 10px; height: 34px; padding: 0 14px; border: none; border-radius: 999px; background: linear-gradient(135deg, #d9f99d, #b8d66d); color: #10210a; font-size: 13px; font-weight: 800; cursor: pointer; }

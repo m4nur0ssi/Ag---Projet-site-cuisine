@@ -20,14 +20,14 @@ import {
     type MaRecette,
 } from '@/mobile/lib/mesRecettes';
 import {
-    accepterRecue, adressesRecentes, envoyerRecette, marquerLues, recettesRecues, refuserRecue, type Recue,
+    accepterRecue, adressesRecentes, envoyerInvitation, envoyerRecette, marquerLues, prevenirSoiMeme, recettesRecues, refuserRecue, type Recue,
 } from '@/mobile/lib/envois';
 import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
 import styles from './MesRecettes.module.css';
 
 const ATTENTE_VIDEO = ['On ouvre la vidéo…', 'On écoute ce qui se dit…', 'On note les ingrédients…', 'On met la recette au propre…'];
 const REPONSES_ENVOI: Record<string, string> = {
-    inconnu: "Cette adresse n'a pas de compte sur Les Recettes Magiques. La personne doit d'abord s'y connecter une fois avec Google.",
+    adresse: "Cette adresse n'a pas l'air valide.",
     toi: "C'est ta propre adresse.",
     deja: 'Cette recette attend déjà cette personne.',
     introuvable: 'Je ne retrouve plus cette recette.',
@@ -43,6 +43,8 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
     const [erreur, setErreur] = useState('');
     /** Confirmation douce (envoi réussi, recette ajoutée). */
     const [envoye, setEnvoye] = useState('');
+    /** Personne sans compte dont l'e-mail n'a pas pu partir : on propose de la prévenir soi-même. */
+    const [aPrevenir, setAPrevenir] = useState(false);
     const [mesRecettes, setMesRecettes] = useState<MaRecette[]>([]);
     const [photos, setPhotos] = useState<string[]>([]);
     /** Fiches dont la photo est en train d'être faite. */
@@ -172,17 +174,32 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
         setRetourEnvoi('');
         try {
             const r = await envoyerRecette(cible, m.id);
-            if (r === 'envoyee') {
+            if (r === 'envoyee' || r === 'invitee') {
                 haptic(10);
                 setRetourEnvoi('');
                 setEnvoiPour(null);
                 setErreur('');
-                setEnvoye(`Envoyée à ${cible.toLowerCase()}.`);
+                setAPrevenir(false);
+                if (r === 'envoyee') {
+                    setEnvoye(`Envoyée à ${cible.toLowerCase()}. Elle la verra dans « Reçues », avec une pastille.`);
+                } else {
+                    // Pas de compte : la recette l'attend, et un e-mail l'invite à se connecter.
+                    setEnvoye(`${cible.toLowerCase()} n'a pas encore de compte. La recette l'attend…`);
+                    const parti = await envoyerInvitation(cible);
+                    if (parti) {
+                        setEnvoye(`${cible.toLowerCase()} n'a pas encore de compte : je lui ai écrit pour expliquer le site. La recette l'attend dans « Reçues ».`);
+                    } else {
+                        setEnvoye(`${cible.toLowerCase()} n'a pas encore de compte. La recette l'attend, mais l'e-mail n'a pas pu partir : préviens la personne toi-même.`);
+                        setAPrevenir(true);
+                    }
+                }
             } else {
                 setRetourEnvoi(REPONSES_ENVOI[r] || "Je n'ai pas pu envoyer cette recette.");
             }
-        } catch {
-            setRetourEnvoi("Je n'ai pas pu envoyer cette recette. Vérifie ta connexion.");
+        } catch (e) {
+            setRetourEnvoi(e instanceof Error && e.message === 'service'
+                ? "L'envoi de recettes n'est pas encore activé sur le site. Réessaie un peu plus tard."
+                : "Je n'ai pas pu envoyer cette recette. Vérifie ta connexion.");
         }
         setEnvoiEnCours(false);
     };
@@ -243,7 +260,12 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                 </button>
             </div>
 
-            {envoye && <div className={styles.envoye} role="status">{envoye}</div>}
+            {envoye && (
+                <div className={styles.envoye} role="status">
+                    {envoye}
+                    {aPrevenir && <button className={styles.prevenir} onClick={() => prevenirSoiMeme()}>Lui envoyer le lien</button>}
+                </div>
+            )}
 
             {onglet === 'recues' ? (
                 <div className={styles.liste}>

@@ -33,13 +33,48 @@ function retenirAdresse(a: string) {
     } catch { /* noop */ }
 }
 
-/** 'envoyee' | 'inconnu' | 'toi' | 'deja' | 'introuvable' | 'limite' */
+/**
+ * 'envoyee' (la personne a un compte) | 'invitee' (pas de compte : la recette
+ * l'attend) | 'adresse' | 'toi' | 'deja' | 'introuvable' | 'limite'.
+ * Lève 'service' si la base n'a pas encore les fonctions d'envoi.
+ */
 export async function envoyerRecette(adresse: string, id: string): Promise<string> {
     const propre = adresse.trim().toLowerCase();
-    const { data, error } = await supabase.rpc('envoyer_recette', { adresse: propre, recette: id });
-    if (error) throw new Error(error.message);
-    if (data === 'envoyee' || data === 'deja') retenirAdresse(propre);
+    const { data, error } = await supabase.rpc('envoyer_recette', { courriel: propre, recette: id });
+    if (error) {
+        const manque = error.code === 'PGRST202' || /could not find the function|does not exist/i.test(error.message);
+        throw new Error(manque ? 'service' : error.message);
+    }
+    if (data === 'envoyee' || data === 'invitee' || data === 'deja') retenirAdresse(propre);
     return data as string;
+}
+
+/** Prévient par e-mail une personne sans compte. Rend false si le courrier n'a pas pu partir. */
+export async function envoyerInvitation(adresse: string): Promise<boolean> {
+    try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return false;
+        const r = await fetch('/api/inviter-recette', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+            body: JSON.stringify({ adresse: adresse.trim().toLowerCase() }),
+        });
+        if (!r.ok) return false;
+        return !!(await r.json()).mail;
+    } catch {
+        return false;
+    }
+}
+
+/** De quoi prévenir la personne soi-même (message, WhatsApp…) quand le courrier ne part pas tout seul. */
+export async function prevenirSoiMeme(): Promise<void> {
+    const url = `${window.location.origin}/?recue=1`;
+    const texte = "Je t'ai envoyé une recette sur Les Recettes Magiques. Connecte-toi avec Google pour la retrouver dans Mes recettes › Reçues :";
+    if (navigator.share) {
+        try { await navigator.share({ title: 'Une recette pour toi', text: texte, url }); } catch { /* annulé */ }
+    } else {
+        try { await navigator.clipboard.writeText(`${texte} ${url}`); } catch { /* noop */ }
+    }
 }
 
 export async function recettesRecues(): Promise<Recue[]> {
