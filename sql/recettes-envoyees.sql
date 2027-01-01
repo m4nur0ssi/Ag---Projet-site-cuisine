@@ -21,6 +21,8 @@ create table if not exists public.recettes_envoyees (
 -- Si une première version de la table existe déjà, on la met à niveau.
 alter table public.recettes_envoyees add column if not exists adresse text not null default '';
 alter table public.recettes_envoyees add column if not exists mail_envoye boolean not null default false;
+-- Avatar de l'expéditeur : un emoji, ou l'adresse de sa photo (voir sql/profils.sql).
+alter table public.recettes_envoyees add column if not exists de_avatar text;
 alter table public.recettes_envoyees alter column destinataire drop not null;
 create index if not exists recettes_envoyees_dest on public.recettes_envoyees (destinataire, lue);
 create index if not exists recettes_envoyees_attente on public.recettes_envoyees (adresse) where destinataire is null;
@@ -43,7 +45,7 @@ create policy "reception suppression" on public.recettes_envoyees
 drop function if exists public.envoyer_recette(text, uuid);
 create function public.envoyer_recette(courriel text, recette uuid) returns text
 language plpgsql security definer set search_path = public as $$
-declare cible uuid; fiche jsonb; nom text; mail text := lower(trim(coalesce(courriel, '')));
+declare cible uuid; fiche jsonb; nom text; pseudo_ text; avatar_ text; mail text := lower(trim(coalesce(courriel, '')));
 begin
   if auth.uid() is null then raise exception 'connexion requise'; end if;
   if position('@' in mail) < 2 or char_length(mail) > 200 then return 'adresse'; end if;
@@ -68,7 +70,14 @@ begin
     return 'deja';
   end if;
 
-  select coalesce(nullif(u.raw_user_meta_data->>'full_name', ''),
+  -- Le nom affiché : le PSEUDO du profil, sinon le nom Google, sinon le début de l'adresse.
+  -- (On ne montre jamais l'adresse complète.)
+  begin
+    select pr.pseudo, coalesce(pr.avatar_url, pr.emoji) into pseudo_, avatar_ from profils pr where pr.user_id = auth.uid();
+  exception when undefined_table then pseudo_ := null; avatar_ := null;
+  end;
+  select coalesce(pseudo_,
+                  nullif(u.raw_user_meta_data->>'full_name', ''),
                   nullif(u.raw_user_meta_data->>'name', ''),
                   split_part(u.email, '@', 1))
     into nom from auth.users u where u.id = auth.uid();
@@ -76,8 +85,8 @@ begin
   -- Les attentes de plus d'un mois sont jetées.
   delete from recettes_envoyees where destinataire is null and created_at < now() - interval '30 days';
 
-  insert into recettes_envoyees (expediteur, destinataire, adresse, de_nom, recipe)
-    values (auth.uid(), cible, mail, left(coalesce(nom, 'Un ami'), 60), fiche);
+  insert into recettes_envoyees (expediteur, destinataire, adresse, de_nom, de_avatar, recipe)
+    values (auth.uid(), cible, mail, left(coalesce(nom, 'Un ami'), 60), avatar_, fiche);
   return case when cible is null then 'invitee' else 'envoyee' end;
 end $$;
 

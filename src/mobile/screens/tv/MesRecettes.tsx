@@ -285,7 +285,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                         <div className={styles.nom}>{r.recipe.title}</div>
                                         <div className={styles.meta}>
                                             {nouvelles.includes(r.id) && <span className={styles.nouvelle}>Nouvelle · </span>}
-                                            De {r.de_nom} · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
+                                            Reçu de la part de {r.de_nom} · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
                                         </div>
                                     </div>
                                 </button>

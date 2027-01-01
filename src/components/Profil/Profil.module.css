@@ -1,0 +1,52 @@
+.avatar {
+    display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 800; line-height: 1; vertical-align: middle;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.voile {
+    position: fixed; inset: 0; z-index: 100100; display: grid; place-items: center; padding: 16px;
+    background: rgba(8, 5, 3, 0.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    animation: voileIn 0.2s ease-out;
+}
+@keyframes voileIn { from { opacity: 0; } to { opacity: 1; } }
+.carte {
+    position: relative; width: 100%; max-width: 400px; max-height: 92dvh; overflow-y: auto;
+    padding: 22px 20px 18px; border-radius: 24px; color: #fff;
+    background: rgba(30, 20, 14, 0.98); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: carteIn 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes carteIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+.fermer {
+    position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.8); font-size: 13px;
+}
+.kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 200, 140, 0.8); }
+.titre { margin: 4px 0 8px; padding-right: 34px; font-size: 22px; font-weight: 800; line-height: 1.15; }
+.texte { margin: 0 0 16px; font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.66); }
+.apercu { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.champ {
+    flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 14px; font-size: 16px; font-weight: 700; color: #fff;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); outline: none;
+}
+.champ:focus { border-color: rgba(255, 200, 140, 0.7); }
+.emojis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 14px; }
+.emoji {
+    aspect-ratio: 1; border: 0; border-radius: 12px; cursor: pointer; font-size: 20px; line-height: 1;
+    background: rgba(255, 255, 255, 0.06);
+}
+.emojiOn { background: rgba(255, 190, 120, 0.3); box-shadow: 0 0 0 2px rgba(255, 200, 140, 0.9) inset; }
+.photos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.principal, .secondaire {
+    border: 0; border-radius: 13px; padding: 11px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.principal { flex: 1; background: #fff; color: #111; }
+.secondaire { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.principal:disabled, .secondaire:disabled { opacity: 0.5; }
+.lien { border: 0; background: none; padding: 6px 2px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.55); text-decoration: underline; cursor: pointer; }
+.message { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: #ffc48a; }
+.actions { display: flex; gap: 10px; margin-top: 16px; }
+.actions .secondaire { flex: 0 0 auto; }
+
+/* Ligne « Mon profil » des menus (téléphone et bureau) : l'avatar à la place de l'icône. */
+.ligneAvatar { display: inline-flex; }

@@ -62,7 +62,9 @@ import SiteFooter from '@/components/SiteFooter/SiteFooter';
 const TVAuthGate = dynamic(() => import('./TVAuthGate'), { ssr: false });
 const TVSpotlight = dynamic(() => import('@/mobile/screens/tv/TVSpotlight'), { ssr: false });
 const MesRecettes = dynamic(() => import('@/mobile/screens/tv/MesRecettes'), { ssr: false });
+const ProfilHote = dynamic(() => import('@/components/Profil/ProfilHote'), { ssr: false });
 import { listerMesRecettes, versFiche } from '@/mobile/lib/mesRecettes';
+import { ouvrirProfil } from '@/components/Profil/ProfilHote';
 const AuthButton = dynamic(() => import('@/components/AuthButton/AuthButton'), { ssr: false });
 // Visite guidée du site (version desktop) : composant autonome, habillé en ligne de menu.
 const TutorialCinema = dynamic(() => import('./TutorialCinema'), { ssr: false });
@@ -1430,6 +1432,7 @@ export default function TVDesktopHome() {
             <div className={styles.topAuth}>
                 <AuthButton />
             </div>
+            <ProfilHote />
 
             {/* ── Barre latérale ── */}
             <aside className={styles.sidebar}>
@@ -1479,6 +1482,7 @@ export default function TVDesktopHome() {
                         icon="M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 17.5zM15 10l4.2-2.6a.6.6 0 0 1 .9.5v8.2a.6.6 0 0 1-.9.5L15 14z"
                         token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos} badge={<BulleEnvois />}
                     >Mes recettes</NavItem>
+                    <NavItem icon="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" token="s:profil" active={false} onClick={() => ouvrirProfil()}>Mon profil</NavItem>
                     <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
                 </nav>
 

@@ -54,6 +54,7 @@ const Check = () => (
 import { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS, avecSousTypes } from './filters';
 import { ecrireStock } from '@/lib/stockage';
 import { RESSORT_STANDARD } from '@/lib/mouvement';
+import { ouvrirProfil } from '@/components/Profil/ProfilHote';
 import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
 export { CATEGORY_OPTIONS, TREND_OPTIONS, COUNTRY_OPTIONS };
 
@@ -366,6 +367,13 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     <Ic d={ICONS.video} />
                                     <span className={styles.navRowText}>Mes recettes</span>
                                     <BulleEnvois />
+                                </button>
+                                <button
+                                    className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
+                                    onClick={() => { onClose(); if (authed) ouvrirProfil(); else lockedHint(); }}
+                                >
+                                    <Ic d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
+                                    <span className={styles.navRowText}>Mon profil</span>
                                 </button>
                             </div>
 
