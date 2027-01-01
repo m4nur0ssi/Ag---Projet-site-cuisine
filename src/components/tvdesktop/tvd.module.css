@@ -1383,3 +1383,31 @@
 }
 .shellBrun .sidebar { background: rgba(43, 28, 20, 0.55); }
 .shellBrun .content { background: transparent; }
+
+
+/* ── Titre de page en deux temps (même signature que « Les recettes / Magiques »
+   de l'accueil) : début en petites capitales espacées, dernier mot en grand. ── */
+h1.collTitle {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    transform: none; text-transform: none;
+    background: none;
+    -webkit-background-clip: border-box; background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+}
+.collTitleKicker {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.42em;
+    text-transform: uppercase; color: rgba(255, 207, 145, 0.72);
+    -webkit-text-fill-color: rgba(255, 207, 145, 0.72);
+}
+.collTitleWord {
+    font-family: 'Outfit', sans-serif;
+    font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -0.025em;
+    text-transform: uppercase; transform: skewX(-7deg); transform-origin: left center;
+    background: linear-gradient(112deg, var(--gold-1) 0%, var(--gold-2) 44%, var(--gold-3) 70%, var(--gold-4) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: var(--gold-2);
+    text-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+    padding-right: 0.12em;
+}

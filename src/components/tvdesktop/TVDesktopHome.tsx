@@ -781,6 +781,23 @@ function Hero({ recipes, total, onMenu }: { recipes: Recipe[]; total: number; on
  * Discret au repos (la barre s'efface), net au survol et le temps d'un
  * changement de section.
  */
+/**
+ * Titre de page en deux temps, comme la signature de l'accueil : le début en
+ * petites capitales espacées, le dernier mot en grand. « Les recettes »
+ * / « MAGIQUES » ; « Les » / « DESSERTS » ; un mot seul prend « Les recettes ».
+ */
+function TitreDeux({ titre }: { titre: string }) {
+    const mots = titre.trim().split(/\s+/).filter(Boolean);
+    const grand = mots.length > 1 ? mots[mots.length - 1] : (mots[0] || '');
+    const petit = mots.length > 1 ? mots.slice(0, -1).join(' ') : 'Les recettes';
+    return (
+        <>
+            <span className={styles.collTitleKicker}>{petit}</span>
+            <span className={styles.collTitleWord}>{grand}</span>
+        </>
+    );
+}
+
 function SectionRail({ titres, index, ctl, ouvrir }: { titres: string[]; index: number; ctl: SnapController | null; ouvrir?: (i: number) => boolean }) {
     const piste = useRef<HTMLDivElement>(null);
     const glisse = useRef(false);
@@ -1570,7 +1587,7 @@ export default function TVDesktopHome() {
                                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                                 Accueil
                             </button>
-                            <h1 className={styles.collTitle}>Filtres</h1>
+                            <h1 className={styles.collTitle}><TitreDeux titre="Filtres" /></h1>
                             <span className={styles.collCount}>{filtered.length} recette{filtered.length > 1 ? 's' : ''}</span>
                         </div>
                         {/* Barre des filtres actifs : chaque puce se retire d'un clic. */}
@@ -1611,7 +1628,7 @@ export default function TVDesktopHome() {
                                     exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
                                     transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
                                 >
-                                    {titreAffiche}
+                                    <TitreDeux titre={titreAffiche} />
                                 </motion.h1>
                             </AnimatePresence>
                             <span className={styles.collCount}>{collListe.length} recette{collListe.length > 1 ? 's' : ''}</span>
