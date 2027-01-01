@@ -11,9 +11,9 @@ import InstallerApp from '@/components/InstallerApp/InstallerApp';
  *
  * Une bannière « installez-nous » au premier écran est le réflexe de tout le
  * monde, et le plus mauvais : elle coûte une interruption à CHAQUE visiteur
- * pour convertir une poignée. Celle-ci se mérite — elle n'apparaît qu'à
- * quelqu'un qui revient (troisième visite), une seule fois, et se refuse
- * définitivement.
+ * pour convertir une poignée. Celle-ci est voulue dès la première visite
+ * (décision du propriétaire), mais elle attend que le bas de l'écran soit
+ * libre, ne s'affiche qu'une fois, et se refuse définitivement.
  *
  * Les deux systèmes n'offrent pas la même chose :
  *
@@ -25,7 +25,7 @@ import InstallerApp from '@/components/InstallerApp/InstallerApp';
  */
 const CLE_REFUS = 'magic-install-refus-v1';
 const CLE_VISITES = 'magic-visites-v1';
-const VISITES_AVANT_INVITATION = 3;
+const VISITES_AVANT_INVITATION = 1;
 
 type Invite = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -79,7 +79,7 @@ export default function InstallInvite() {
          * Le bandeau cookies et la bulle d'astuce occupent déjà le bas de
          * l'écran ; trois cartes empilées, c'est un couloir de notifications et
          * plus personne ne lit rien. On attend donc que la place soit libre, et
-         * on renonce au bout de trente secondes — l'invitation reviendra à la
+         * on renonce au bout de 90 secondes — l'invitation reviendra à la
          * prochaine visite, elle n'a rien d'urgent.
          */
         let essais = 0;
@@ -89,7 +89,7 @@ export default function InstallInvite() {
                 // iOS n'émettra jamais `beforeinstallprompt` : on montre le geste.
                 // Android : l'invite du système a pu arriver pendant qu'un menu était ouvert.
                 if (surIOS() || surAndroid() || captee) setVisible(true);
-            } else if (++essais > 30) window.clearInterval(guetter);
+            } else if (++essais > 90) window.clearInterval(guetter);
         }, 1000);
 
         return () => { window.removeEventListener('beforeinstallprompt', capter); clearInterval(guetter); };
