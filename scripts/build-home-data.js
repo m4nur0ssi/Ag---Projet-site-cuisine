@@ -205,7 +205,7 @@ const litteral = (donnees) => 'JSON.parse(' + JSON.stringify(JSON.stringify(donn
  * ne livrerait pas ses données.
  */
 fs.writeFileSync(path.join(RACINE, 'src/lib/boot-info.json'),
-    JSON.stringify({ count: recettes.length }, null, 2) + '\n');
+    JSON.stringify({ count: recettes.filter((r) => r.category !== 'restaurant').length }, null, 2) + '\n');
 
 const octets = (o) => JSON.stringify(o).length;
 const avant = octets(recettes);

@@ -1843,7 +1843,7 @@ function Hero({ recipes, onOpen, onMenu }: { recipes: Recipe[]; onOpen: OpenShee
                 <div className={styles.brandKicker}>Les recettes</div>
                 <div className={styles.brandRow}>
                     <span className={styles.brandWord}>Magiques</span>
-                    <span className={styles.brandCount}>{mockRecipes.length} recettes</span>
+                    <span className={styles.brandCount}>{mockRecipes.filter((r) => r.category !== 'restaurant').length} recettes</span>
                 </div>
                 <div className={styles.brandRule} />
             </motion.div>

@@ -1667,7 +1667,7 @@ export default function TVDesktopHome() {
                     </div>
                 ) : (
                     <>
-                        <Hero recipes={heroRecipes} total={mockRecipes.length} onMenu={onMenu} />
+                        <Hero recipes={heroRecipes} total={mockRecipes.filter((r) => r.category !== 'restaurant').length} onMenu={onMenu} />
                         <div className={styles.rows}>
                             <Row title={titreTop(top.length)} recipes={top.slice(0, NB_MIEUX_NOTEES)} shape="poster" ranked onSeeAll={() => openCollection(titreTop(top.length), top, { classement: true })} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />
                             {resume.length > 0 && <Row title="Reprendre la cuisine" recipes={resume} shape="wide" onSeeAll={openCollection} onMenu={onMenu} isLater={isLater} onToggleLater={handleToggleLater} />}

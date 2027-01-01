@@ -100,7 +100,8 @@ export default function SplashScreen() {
     }, []);
 
     const recipeCountText = useMemo(() => {
-        return `${mockRecipes.length} recettes`;
+        // Les adresses de restaurants ne sont pas des recettes de cuisine.
+        return `${mockRecipes.filter((r) => r.category !== 'restaurant').length} recettes`;
     }, []);
 
     if (!shouldRender) return null;
