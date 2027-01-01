@@ -1021,7 +1021,9 @@
     /* Centré dans le panneau : sans marges automatiques, la cave restait collée
        à gauche et laissait un grand vide à droite quand le menu est replié. */
     width: 100%;
-    margin-left: auto;
+    /* Collée à gauche, comme toutes les autres pages : centrée, elle décalait son titre
+       de plusieurs centaines de pixels sur un grand écran. */
+    margin-left: 0;
     margin-right: auto;
     padding-bottom: 72px;
 }

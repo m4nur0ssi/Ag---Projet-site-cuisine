@@ -519,3 +519,4 @@
 
 /* Grand écran : même haut de page et même retrait que l'extension Chrome. */
 .embedded .head { margin-top: -24px; margin-left: -12px; }
+.embedded .title { font-size: 40px; line-height: 1; }
