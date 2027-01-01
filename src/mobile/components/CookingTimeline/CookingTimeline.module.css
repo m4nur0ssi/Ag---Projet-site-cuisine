@@ -102,9 +102,25 @@
 .gain { font-size: 13.5px; margin-top: 4px; }
 
 /* ── Démarrer le déroulé ── */
-.demarrerBtn { height: 38px; padding: 0 18px; border: none; border-radius: 999px; background: #fff; color: #111;
-    font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
-.demarrerBtn:active { transform: scale(0.95); }
+.btnPlein, .btnTeinte { height: 44px; padding: 0 16px; border: none; border-radius: 999px; font-weight: 800; font-size: 15px;
+    cursor: pointer; font-family: inherit; line-height: 1.1; }
+/* Même or que la pastille « Départ » : un seul langage pour tous les boutons du déroulé. */
+.btnPlein { background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08; }
+.btnTeinte { background: rgba(255, 244, 228, 0.09); box-shadow: inset 0 0 0 1px rgba(255, 211, 149, 0.16); color: #fff6e7; }
+.btnPlein:active, .btnTeinte:active { transform: scale(0.95); }
+
+/* Déroulé lancé : la prochaine étape remplace le réglage de l'heure. */
+.suivi { flex-direction: column; align-items: stretch; gap: 0; }
+.suiviTete { display: flex; align-items: center; gap: 12px; }
+.suiviStatut { flex: 1; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 207, 145, 0.78); }
+.suiviTexte { margin: 10px 0 6px; font-size: 17px; font-weight: 700; line-height: 1.35; color: #fff6e7; }
+.suiviInfos { font-size: 12.5px; color: rgba(255, 207, 145, 0.6); margin-bottom: 14px; }
+.suiviActions { display: flex; gap: 8px; }
+.suiviActions .btnPlein { flex: 1.6; }
+.suiviActions .btnTeinte { flex: 1; padding: 0 8px; }
+.suiviArreter { margin-top: 8px; width: 100%; height: 40px; font-size: 14px; color: rgba(255, 233, 205, 0.75); }
+.suiviArrive { box-shadow: inset 0 0 0 1.5px #ffb66e, 0 0 32px rgba(255, 160, 82, 0.22); animation: souffleSuivi 1.6s ease-in-out infinite; }
+@keyframes souffleSuivi { 50% { box-shadow: inset 0 0 0 1.5px #fff6e7, 0 0 40px rgba(255, 194, 75, 0.32); } }
 .demarrerAide { flex: 1 0 100%; margin: 0; font-size: 12.5px; line-height: 1.45; color: rgba(235, 235, 245, 0.55); }
 .range:disabled { opacity: 0.4; }
 .stepLien { cursor: pointer; }
@@ -127,5 +143,5 @@
 .axis, .track { border-left-color: rgba(255, 211, 149, 0.2); }
 .serveLbl, .tick { color: rgba(255, 207, 145, 0.6); }
 .legend, .gain { color: rgba(255, 233, 205, 0.72); }
-.startPill { background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08; }
+.startPill { background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08; font-weight: 800; }
 .range { accent-color: #ffb66e; }

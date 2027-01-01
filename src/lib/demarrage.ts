@@ -123,3 +123,9 @@ export async function notifier(titre: string, corps: string): Promise<void> {
         else new Notification(titre, { body: corps, tag: 'jourj-etape' });
     } catch { /* jamais bloquant */ }
 }
+
+/** La phrase d'une étape, telle qu'on la lit dans le déroulé et dans la notification. */
+export const consigneEtape = (e: { kind: string; label: string; title: string; passive: number; passiveLabel: string }) =>
+    e.kind === 'act' ? `Prépare ${e.label.toLowerCase()} — ${e.title}`
+    : e.kind === 'pass' ? `Lance ${(e.passiveLabel || 'la cuisson').toLowerCase()} de ${e.title} — ${e.passive} min sans toi`
+    : 'Service — tout est prêt';

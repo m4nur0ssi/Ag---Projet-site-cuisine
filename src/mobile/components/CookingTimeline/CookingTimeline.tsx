@@ -5,9 +5,11 @@
  * chose active à la fois ; le passif (four/frigo) tourne en fond. Utilisé par le
  * planificateur (Jour J : menu complet ; Semaine : un repas).
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { buildCookingTimeline, fmtClock, type TimelineInput } from '@/lib/cooking-timeline';
-import { useDemarrage, demarrer, arreter } from '@/lib/demarrage';
+import {
+    useDemarrage, demarrer, arreter, ecrireDemarrage, etapesDeroule, minutesMaintenant, horloge, consigneEtape,
+} from '@/lib/demarrage';
 import styles from './CookingTimeline.module.css';
 
 const COLORS = ['#30D158', '#FF6B4A', '#BF5AF2', '#0A84FF', '#FFC24B', '#FF3B6B'];
@@ -87,6 +89,21 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
     const decalage = demarre?.decalage || 0;
     const res = useMemo(() => buildCookingTimeline(items, serve), [items, serve]);
 
+    // Déroulé lancé : l'horloge bat pour savoir si la prochaine étape est arrivée.
+    const [now, setNow] = useState(() => minutesMaintenant());
+    useEffect(() => {
+        if (!demarre) return;
+        const tick = () => setNow(minutesMaintenant());
+        tick();
+        const id = setInterval(tick, 10_000);
+        document.addEventListener('visibilitychange', tick);
+        return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
+    }, [!!demarre]); // eslint-disable-line react-hooks/exhaustive-deps
+    const etapes = useMemo(() => (demarre ? etapesDeroule(items, demarre.serve) : []), [items, demarre?.serve]); // eslint-disable-line react-hooks/exhaustive-deps
+    const prochaine = demarre ? etapes.find((e) => !demarre.faits.includes(e.id)) : undefined;
+    const prevue = prochaine && demarre ? prochaine.t + demarre.decalage : 0;
+    const arrive = !!prochaine && now >= prevue;
+
     if (!items.length) {
         return <p className={styles.empty}>Ajoute au moins un plat au menu pour voir le déroulé.</p>;
     }
@@ -111,6 +128,38 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
 
     return (
         <div className={styles.wrap}>
+            {demarre && prochaine ? (
+                /* Déroulé lancé : la prochaine étape prend la place du réglage de l'heure. */
+                <div className={`${styles.controls} ${styles.suivi} ${arrive ? styles.suiviArrive : ''}`} role="status" aria-live="polite">
+                    <div className={styles.suiviTete}>
+                        <span className={styles.serveVal}>{horloge(prevue)}</span>
+                        <span className={styles.suiviStatut}>
+                            {arrive ? 'C’est l’heure' : `Prochaine étape · dans ${Math.max(0, Math.ceil(prevue - now))} min`}
+                        </span>
+                    </div>
+                    <div className={styles.suiviTexte}>{consigneEtape(prochaine)}</div>
+                    <div className={styles.suiviInfos}>
+                        Service {horloge(demarre.serve + decalage)} · {etapes.filter((e) => !demarre.faits.includes(e.id)).length} étape{etapes.filter((e) => !demarre.faits.includes(e.id)).length > 1 ? 's' : ''} restantes
+                    </div>
+                    <div className={styles.suiviActions}>
+                        <button className={styles.btnPlein} onClick={() => {
+                            // Le retard réel (OK donné après l'heure prévue) décale tout ce qui reste.
+                            const retard = Math.max(0, now - prevue);
+                            ecrireDemarrage({ ...demarre, decalage: retard >= 1 ? demarre.decalage + retard : demarre.decalage, faits: [...demarre.faits, prochaine.id] });
+                            if (prochaine.kind === 'serve') window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: 'Bon appétit ! 🍽️' }));
+                        }}>OK, c’est fait</button>
+                        {[5, 10].map((m) => (
+                            <button key={m} className={styles.btnTeinte}
+                                onClick={() => ecrireDemarrage({ ...demarre, decalage: Math.max(demarre.decalage, now + m - prochaine.t) })}>
+                                Dans {m} min
+                            </button>
+                        ))}
+                    </div>
+                    <button className={`${styles.btnTeinte} ${styles.suiviArreter}`} onClick={arreter}>
+                        Arrêter{decalage >= 1 ? ` · +${Math.round(decalage)} min` : ''}
+                    </button>
+                </div>
+            ) : (
             <div className={styles.controls}>
                 <div className={styles.serveBlock}>
                     <span className={styles.serveLbl}>Service</span>
@@ -120,29 +169,21 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                     className={styles.range}
                     type="range" min={11 * 60} max={23 * 60} step={5}
                     value={serve} onChange={(e) => setServe(+e.target.value)}
-                    disabled={!!demarre}
                     aria-label="Heure de service"
                 />
                 <div className={styles.startPill}>
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M12 3c1.4 2.8.6 4.6-.9 6.1C9.4 10.8 8.5 12 8.5 14a3.5 3.5 0 0 0 7 0c0-1.2-.5-2.1-1-2.9 1.6.4 2.3 2 2.3 3.5A4.8 4.8 0 0 1 12 19.5 4.8 4.8 0 0 1 7 14.6c0-2.9 2-4.4 3.4-6.1C11.5 7 12 5.6 12 3z" fill="currentColor" /></svg>
                     Départ {fmtClock(start)}
                 </div>
-                {demarre ? (
-                    <button className={styles.demarrerBtn} onClick={arreter}>
-                        Arrêter{decalage >= 1 ? ` · +${Math.round(decalage)} min` : ''}
-                    </button>
-                ) : (
-                    <button className={styles.demarrerBtn} onClick={() => demarrer(items, serve)}>
-                        Démarrer
-                    </button>
-                )}
-                {!demarre && (
-                    <p className={styles.demarrerAide}>
-                        Démarre : à chaque étape, une notification te dit quoi faire. Tu réponds « OK » ou « dans 10 min »
-                        si tu as du retard — tous les horaires se mettent à jour.
-                    </p>
-                )}
+                <button className={styles.btnPlein} onClick={() => demarrer(items, serve)}>
+                    Démarrer
+                </button>
+                <p className={styles.demarrerAide}>
+                    Démarre : à chaque étape, une notification te dit quoi faire. Tu réponds « OK » ou « dans 10 min »
+                    si tu as du retard — tous les horaires se mettent à jour.
+                </p>
             </div>
+            )}
 
             <div className={styles.legend}>
                 <span><i className={styles.swActive} /> Toi, actif</span>

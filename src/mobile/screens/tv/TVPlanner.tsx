@@ -2439,7 +2439,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             <AnimatePresence>
                 {showTimeline && !embedded && (
                     <motion.div
-                        className={`${styles.menuBackdrop} ${styles.timelineBackdrop}`}
+                        className={styles.menuBackdrop}
                         onClick={() => setShowTimeline(false)}
                         style={ficheDuDeroule && detail ? { visibility: 'hidden' } : undefined}
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -2487,7 +2487,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             )}
 
             {/* Déroulé démarré : la prochaine étape, l'heure qui sonne, OK / dans 10 min. */}
-            {timelineItems.length > 0 && <DemarrageBandeau items={timelineItems} masque={!!detail && ficheDuDeroule} />}
+            {timelineItems.length > 0 && <DemarrageBandeau items={timelineItems} />}
             {/* ── La recette qu'on tient ─────────────────────────────────────
                 Tant qu'elle n'est pas posée, elle reste visible : c'est ce qui
                 explique pourquoi les créneaux disent « Coller », et c'est la
