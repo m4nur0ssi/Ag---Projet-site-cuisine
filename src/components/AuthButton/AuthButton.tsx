@@ -2,12 +2,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useProfil, nomAffiche } from '@/mobile/lib/profil';
 import styles from './AuthButton.module.css';
 import SupprimerCompte from '@/components/SupprimerCompte/SupprimerCompte';
 import LiensLegauxMini from '@/components/LiensLegauxMini/LiensLegauxMini';
 
 export default function AuthButton() {
     const { user, loading, signInWithGoogle, signInWithApple, signOut } = useAuth();
+    const { profil } = useProfil();
     const [open, setOpen] = useState(false);
     const [pos, setPos] = useState({ top: 0, right: 0 });
     const btnRef = useRef<HTMLButtonElement>(null);
@@ -89,7 +91,7 @@ export default function AuthButton() {
             >
                 {user ? (
                     <span className={styles.avatarName}>
-                        {user.user_metadata?.given_name ?? user.user_metadata?.full_name?.split(' ')[0] ?? user.email?.split('@')[0]}
+                        {nomAffiche(user, profil)}
                     </span>
                 ) : '👤'}
             </button>
