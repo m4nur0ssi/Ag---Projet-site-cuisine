@@ -46,12 +46,18 @@ try { RESTAURANTS_INFO = require('./src/data/restaurants-info.json'); } catch { 
 // (clé : id de la recette, puis texte d'origine aux espaces resserrés).
 let INGREDIENTS_CONVERTIS = {};
 try { INGREDIENTS_CONVERTIS = require('./src/data/ingredients-convertis.json'); } catch { INGREDIENTS_CONVERTIS = {}; }
+const { convertirLigne } = require('./scripts/convertir-ingredients');
 const convertirIngredients = (id, liste) => {
-    const table = INGREDIENTS_CONVERTIS[String(id)];
-    if (!table) return liste;
+    // 1. Les recettes déjà converties à la main : table exacte.
+    // 2. Toutes les autres : règles automatiques (tasses → g / ml, onces retirées).
+    const table = INGREDIENTS_CONVERTIS[String(id)] || {};
     return liste.map((i) => {
-        const nouveau = table[String(i.name || '').replace(/\s+/g, ' ').trim()];
-        return nouveau ? { ...i, name: nouveau } : i;
+        const brut = String(i.name || '');
+        const exact = table[brut.replace(/\s+/g, ' ').trim()];
+        if (exact) return { ...i, name: exact };
+        const r = convertirLigne(brut);
+        if (r.doute) console.log(`   ⚖️ mesure à relire (recette ${id}) : ${brut.slice(0, 80)}`);
+        return r.change ? { ...i, name: r.texte } : i;
     });
 };
 let TITRES_FORCES = {};
