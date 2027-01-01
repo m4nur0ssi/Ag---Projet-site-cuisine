@@ -129,10 +129,10 @@
 /* « OK, c'est fait » : un trait traverse le texte de gauche à droite, vite, puis
    l'étape s'éteint avant de monter et de disparaître. */
 .barreTexte { position: relative; display: inline; }
-.barree { opacity: 0.55; transition: opacity 0.3s ease 0.2s; }
+.barree .stepD, .barree.suiviTexte { opacity: 0.55; transition: opacity 0.6s ease 0.3s; }
 .barree .barreTexte {
     background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0% 2px;
-    animation: barrer 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: barrer 0.84s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 @keyframes barrer { to { background-size: 100% 2px; } }
 @media (prefers-reduced-motion: reduce) { .barree .barreTexte { animation-duration: 0.01s; } }
@@ -153,3 +153,8 @@
 .legend, .gain { color: rgba(255, 233, 205, 0.72); }
 .startPill { background: linear-gradient(135deg, #fff6e7 0%, #ffb66e 100%); color: #170f08; font-weight: 800; }
 .range { accent-color: #ffb66e; }
+
+/* L'espace entre étapes passe par la marge de chaque étape (et non par `gap`) : en se
+   repliant, une étape rend aussi sa marge, sinon la liste fait un saut à la fin. */
+.steps { gap: 0; }
+.step { margin-bottom: 10px; }

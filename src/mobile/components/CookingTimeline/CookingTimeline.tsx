@@ -119,7 +119,7 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
             ecrireDemarrage({ ...etat, decalage: retard >= 1 ? etat.decalage + retard : etat.decalage, faits: [...etat.faits, etape.id] });
             setBarree(null);
             if (etape.kind === 'serve') window.dispatchEvent(new CustomEvent('magic-toast-notify', { detail: 'Bon appétit ! 🍽️' }));
-        }, 460);
+        }, 1050);
     };
 
     if (!items.length) {
@@ -161,7 +161,7 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                             key={prochaine.id}
                             className={`${styles.suiviTexte} ${barree === prochaine.id ? styles.barree : ''}`}
                             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}
-                            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+                            transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
                         >
                             <span className={styles.barreTexte}>{consigneEtape(prochaine)}</span>
                         </motion.div>
@@ -275,11 +275,14 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                     return (
                         <motion.li
                             key={id}
-                            layout="position"
+                            /* Pas de `layout` : les étapes du dessous remontent d'elles-mêmes
+                               pendant que celle-ci se replie. Les deux ensemble se
+                               contrariaient — c'était le tremblement. */
                             initial={{ opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0, height: 'auto' }}
-                            exit={{ opacity: 0, y: -18, height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0 }}
-                            transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                            animate={{ opacity: 1, y: 0, height: 'auto', marginBottom: 10 }}
+                            exit={{ opacity: 0, y: -18, height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0 }}
+                            transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
+                            style={{ overflow: 'hidden' }}
                             className={`${styles.step} ${barree === id ? styles.barree : ''} ${ouvre ? styles.stepLien : ''}`}
                             {...(ouvre ? {
                                 role: 'button' as const,
