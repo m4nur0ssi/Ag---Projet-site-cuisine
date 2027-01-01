@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '@/hooks/useAuth';
-import { useProfil, nomAffiche } from '@/mobile/lib/profil';
+import { useProfil, nomAffiche, estPhoto } from '@/mobile/lib/profil';
 import styles from './AuthButton.module.css';
 import SupprimerCompte from '@/components/SupprimerCompte/SupprimerCompte';
 import LiensLegauxMini from '@/components/LiensLegauxMini/LiensLegauxMini';
@@ -10,6 +10,9 @@ import LiensLegauxMini from '@/components/LiensLegauxMini/LiensLegauxMini';
 export default function AuthButton() {
     const { user, loading, signInWithGoogle, signInWithApple, signOut } = useAuth();
     const { profil } = useProfil();
+    // L'avatar choisi dans « Mon profil » (photo ou emoji) prend la place de la photo Google.
+    const photoAffichee: string | null = estPhoto(profil.avatar_url) ? profil.avatar_url : (profil.emoji ? null : (user?.user_metadata?.avatar_url || null));
+    const emojiAffiche = !estPhoto(profil.avatar_url) ? profil.emoji : null;
     const [open, setOpen] = useState(false);
     const [pos, setPos] = useState({ top: 0, right: 0 });
     const btnRef = useRef<HTMLButtonElement>(null);
@@ -90,9 +93,30 @@ export default function AuthButton() {
                 title={user ? (user.user_metadata?.full_name ?? user.email ?? '') : 'Se connecter'}
             >
                 {user ? (
-                    <span className={styles.avatarName}>
-                        {nomAffiche(user, profil)}
-                    </span>
+                    <>
+                        {photoAffichee
+                            ? <img
+                                src={photoAffichee}
+                                alt=""
+                                className={styles.avatarImg}
+                                referrerPolicy="no-referrer"
+                                onError={e => {
+                                    (e.target as HTMLImageElement).style.display = 'none';
+                                    (e.target as HTMLImageElement).nextElementSibling?.removeAttribute('style');
+                                }}
+                              />
+                            : null
+                        }
+                        <span
+                            className={styles.avatarInitial}
+                            style={photoAffichee ? { display: 'none' } : undefined}
+                        >
+                            {emojiAffiche || (profil.pseudo ?? user.user_metadata?.full_name ?? user.email ?? '?')[0].toUpperCase()}
+                        </span>
+                        <span className={styles.avatarName}>
+                            {nomAffiche(user, profil)}
+                        </span>
+                    </>
                 ) : '👤'}
             </button>
             {dropdown}
