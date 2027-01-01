@@ -171,13 +171,6 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                     </div>
                     <div className={styles.suiviActions}>
                         <button className={styles.btnPlein} onClick={cocher} disabled={!!barree}>OK, c’est fait</button>
-                        {[5, 10].map((m) => (
-                            <button key={m} className={styles.btnTeinte}
-                                disabled={!!barree}
-                                onClick={() => ecrireDemarrage({ ...demarre, decalage: Math.max(demarre.decalage, now + m - prochaine.t) })}>
-                                Dans {m} min
-                            </button>
-                        ))}
                     </div>
                     <button className={`${styles.btnTeinte} ${styles.suiviArreter}`} onClick={arreter}>
                         Arrêter{decalage >= 1 ? ` · +${Math.round(decalage)} min` : ''}
@@ -203,8 +196,8 @@ export default function CookingTimeline({ items, defaultServe = 20 * 60, onOpenR
                     Démarrer
                 </button>
                 <p className={styles.demarrerAide}>
-                    Démarre : à chaque étape, une notification te dit quoi faire. Tu réponds « OK » ou « dans 10 min »
-                    si tu as du retard — tous les horaires se mettent à jour.
+                    Démarre : à chaque étape, une notification te dit quoi faire. Tu réponds « OK » quand c’est fait — si tu
+                    as du retard, tous les horaires se mettent à jour.
                 </p>
             </div>
             )}
