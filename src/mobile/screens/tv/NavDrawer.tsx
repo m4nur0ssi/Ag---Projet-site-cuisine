@@ -13,7 +13,6 @@ import dynamic from 'next/dynamic';
 import { supabase } from '@/mobile/lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
 import { THEMES } from './themes';
-import { MAIL_RECETTE } from '@/lib/mail-recette';
 import styles from './tv.module.css';
 
 // Compte : déplacé du héros vers ici, à droite du titre.
@@ -417,12 +416,6 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
 
                             <div className={styles.navLabel}>Aide</div>
                             <div className={styles.navGroup}>
-                                {/* Une recette manque ? On l'envoie par courrier, tout
-                                    est déjà écrit — il ne reste qu'à coller le lien. */}
-                                <a className={styles.navRow} href={MAIL_RECETTE}>
-                                    <Ic d={ICONS.mail} />
-                                    <span className={styles.navRowText}>Ajouter une recette</span>
-                                </a>
                                 {/* Visite guidée DE L'APP MOBILE : celle du site desktop
                                     (components/Tutorial) décrivait des écrans qui
                                     n'existent plus ici. */}

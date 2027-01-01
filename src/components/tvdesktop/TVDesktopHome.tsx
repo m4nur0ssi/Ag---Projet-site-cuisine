@@ -68,7 +68,6 @@ const AuthButton = dynamic(() => import('@/components/AuthButton/AuthButton'), {
 const TutorialCinema = dynamic(() => import('./TutorialCinema'), { ssr: false });
 const InstallerApp = dynamic(() => import('@/components/InstallerApp/InstallerApp'), { ssr: false });
 const ExtensionGuide = dynamic(() => import('@/mobile/screens/tv/ExtensionGuide'), { ssr: false });
-import { MAIL_RECETTE } from '@/lib/mail-recette';
 import { ecrireStock } from '@/lib/stockage';
 import { titreTop, libelleTop, NB_MIEUX_NOTEES, NOTE_MIN_MIEUX_NOTEES } from '@/lib/classement';
 import BulleEnvois from '@/components/BulleEnvois/BulleEnvois';
@@ -1481,7 +1480,6 @@ export default function TVDesktopHome() {
                         token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos} badge={<BulleEnvois />}
                     >Mes recettes</NavItem>
                     <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
-                    <NavItem icon="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM3.4 7.4 12 13l8.6-5.6" onClick={() => { window.location.href = MAIL_RECETTE; }}>Ajouter une recette</NavItem>
                 </nav>
 
                 {/* Bibliothèque : zone de dépôt. On y glisse une catégorie / tendance /
