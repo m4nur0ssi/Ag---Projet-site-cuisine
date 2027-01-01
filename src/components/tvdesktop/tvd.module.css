@@ -261,9 +261,12 @@
     scrollbar-width: thin;
     /* Sous le héros : la teinte de la photo à l'affiche au lieu du noir plat (comme le volet du
        téléphone). Une lueur en haut, un fond profond mais coloré en dessous. */
-    background:
-        radial-gradient(120% 520px at 50% 0, color-mix(in srgb, var(--tvd-amb, #000) 30%, transparent), transparent 100%),
-        color-mix(in srgb, var(--tvd-amb, #000) 17%, #070605);
+    /* UNE seule teinte, de la fin du héros jusqu'au pied de page : le voile du héros
+       (.heroBackdropVeil) se fond exactement dans cette couleur, donc plus de couture
+       horizontale entre le haut et les rangées. Elle suit la recette à l'affiche. */
+    --tvd-fond: color-mix(in srgb, var(--tvd-amb, #000) 20%, #070605);
+    background: var(--tvd-fond);
+    transition: background-color 0.9s ease;
 }
 .content::-webkit-scrollbar { width: 10px; }
 .content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
@@ -317,7 +320,14 @@
         radial-gradient(150% 130% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 58%, rgba(0,0,0,0.5) 100%),
         /* Fondu vers le fond de page, mais bas et progressif : il commence sous
            les affiches, pas au milieu du cadre. */
-        linear-gradient(0deg, var(--bg) 0%, rgba(6,6,9,0.55) 10%, rgba(0,0,0,0) 34%);
+        linear-gradient(0deg, var(--tvd-fond, var(--bg)) 0%, color-mix(in srgb, var(--tvd-fond, var(--bg)) 55%, transparent) 10%, rgba(0,0,0,0) 34%);
+}
+
+/* Fondu final vers la teinte de la page, POSÉ PAR-DESSUS le halo (qui, étant après le voile,
+   le recouvrait et laissait une ligne nette en bas du héros). */
+.heroBackdrop::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; z-index: 2; pointer-events: none;
+    background: linear-gradient(0deg, var(--tvd-fond, var(--bg)) 0%, color-mix(in srgb, var(--tvd-fond, var(--bg)) 60%, transparent) 30%, transparent 100%);
 }
 
 /* Halo : la photo à nouveau, énorme et noyée de flou, derrière la galerie —
