@@ -882,11 +882,12 @@ function LabelScanner({ onShot, onClose, busy, message, figee = false, bulle = n
                 <div className={styles.scanAim} style={{ transform: `scaleX(${aim})` }} />
             </div>
 
-            <div className={styles.scanTop}>
+            {/* Bulle affichée : sa propre croix suffit. */}
+            {!bulle && <div className={styles.scanTop}>
                 <button className={styles.scanClose} onClick={onClose} aria-label="Fermer">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
-            </div>
+            </div>}
 
             {bulle}
 
