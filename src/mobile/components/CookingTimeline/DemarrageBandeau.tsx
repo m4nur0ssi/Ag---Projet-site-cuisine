@@ -20,11 +20,12 @@ const consigne = (e: { kind: string; label: string; title: string; passive: numb
     : e.kind === 'pass' ? `Lance ${(e.passiveLabel || 'la cuisson').toLowerCase()} de ${e.title} — ${e.passive} min sans toi`
     : 'Service — tout est prêt';
 
-export default function DemarrageBandeau({ items }: { items: TimelineInput[] }) {
+export default function DemarrageBandeau({ items, masque = false }: { items: TimelineInput[]; masque?: boolean }) {
     const etat = useDemarrage();
     const [now, setNow] = useState(() => minutesMaintenant());
     const [monte, setMonte] = useState(false);
     const dejaAnnonce = useRef<string | null>(null);
+    const boite = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => { setMonte(true); }, []);
 
@@ -67,9 +68,22 @@ export default function DemarrageBandeau({ items }: { items: TimelineInput[] }) 
     // Plus d'étape : tout est fait, on range.
     useEffect(() => { if (etat && etapes.length && !prochaine) arreter(); }, [etat, etapes.length, prochaine]);
 
-    if (!monte || !etat) return null;
+    const visible = monte && !!etat && !!prochaine && !masque;
 
-    if (!prochaine) return null;
+    // Le bandeau est posé en haut : il dit à la feuille du déroulé de commencer
+    // dessous (variable lue par `.timelineBackdrop`), pour ne rien lui cacher.
+    useEffect(() => {
+        const racine = document.documentElement;
+        const el = boite.current;
+        if (!visible || !el) { racine.style.removeProperty('--bandeau-bas'); return; }
+        const mesurer = () => racine.style.setProperty('--bandeau-bas', `${Math.ceil(el.getBoundingClientRect().bottom + 10)}px`);
+        mesurer();
+        const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mesurer) : null;
+        ro?.observe(el);
+        return () => { ro?.disconnect(); racine.style.removeProperty('--bandeau-bas'); };
+    }, [visible, prochaine?.id, arrive]);
+
+    if (!visible || !etat || !prochaine) return null;
 
     const ok = () => {
         // Le retard réel (OK donné après l'heure prévue) décale tout ce qui reste.
@@ -90,7 +104,7 @@ export default function DemarrageBandeau({ items }: { items: TimelineInput[] }) 
     const restantes = etapes.filter((e) => !etat.faits.includes(e.id)).length;
 
     return createPortal(
-        <div className={`${styles.bandeau} ${arrive ? styles.arrive : ''}`} role="status" aria-live="polite">
+        <div ref={boite} className={`${styles.bandeau} ${arrive ? styles.arrive : ''}`} role="status" aria-live="polite">
             <div className={styles.tete}>
                 <span className={styles.heure}>{horloge(prevue)}</span>
                 <span className={styles.statut}>
