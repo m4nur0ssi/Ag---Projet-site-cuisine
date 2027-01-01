@@ -105,3 +105,10 @@
     pointer-events: none;
     transition: opacity var(--dur-rapide) var(--ease-out);
 }
+
+/* Le choix de téléphone : deux boutons de même poids, puis un refus discret. */
+.choix { display: flex; gap: 10px; }
+.plusTard {
+    display: block; margin: 10px auto 0; padding: 6px 12px; border: 0; background: none; cursor: pointer;
+    font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.5);
+}

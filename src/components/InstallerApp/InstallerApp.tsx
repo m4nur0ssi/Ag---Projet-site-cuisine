@@ -174,6 +174,36 @@ const MenuNavigateur = ({ enHaut = true }: { enHaut?: boolean }) => (
     </Scene>
 );
 
+/** Android — la barre de Chrome : le bouton ⋮ est en haut à droite. */
+const ChromeBarre = () => (
+    <Scene label="Barre d’adresse de Chrome sur Android, bouton ⋮ à droite">
+        <rect x="14" y="8" width="172" height="24" rx="12" fill="#1c1c1f" stroke="rgba(255,255,255,0.16)" />
+        <text x="30" y="23.5" fontSize="8" fill="rgba(255,255,255,0.6)">lesrecettesmagiques.fr</text>
+        <path d="M172 15h.01M172 20h.01M172 25h.01" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+        <Cible x={172} y={20} r={9} />
+        <rect x="14" y="42" width="172" height="46" rx="10" fill="rgba(255,255,255,0.05)" />
+    </Scene>
+);
+
+/** Android — la fenêtre de confirmation « Installer ». */
+const DialogueInstaller = () => (
+    <Scene label="Fenêtre de confirmation, bouton Installer">
+        <rect x="24" y="8" width="152" height="80" rx="16" fill="#1c1c1f" stroke="rgba(255,255,255,0.14)" />
+        <rect x="36" y="20" width="22" height="22" rx="6" fill="url(#iconeA)" />
+        <defs>
+            <linearGradient id="iconeA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#FF6B4A" /><stop offset="1" stopColor="#FF2D55" />
+            </linearGradient>
+        </defs>
+        <rect x="66" y="22" width="70" height="8" rx="4" fill="rgba(255,255,255,0.7)" />
+        <rect x="66" y="35" width="48" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
+        <rect x="36" y="56" width="50" height="20" rx="10" fill="rgba(255,255,255,0.12)" />
+        <rect x="110" y="56" width="54" height="20" rx="10" fill="#fff" />
+        <text x="137" y="69.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#111">Installer</text>
+        <Cadre x={108} y={54} w={58} h={24} r={12} />
+    </Scene>
+);
+
 /** Chromium de bureau : l'icône d'installation dans la barre d'adresse. */
 const BarreBureau = () => (
     <Scene label="Barre d’adresse d’un navigateur de bureau">
@@ -215,18 +245,35 @@ export default function InstallerApp({
     classeDeclencheur,
     contenuDeclencheur,
     avantOuverture,
+    plateforme,
+    ouvertExterne,
+    onFermeExterne,
+    inviteExterne,
+    sansDeclencheur,
 }: {
     classeDeclencheur?: string;
     contenuDeclencheur?: React.ReactNode;
     avantOuverture?: () => void;
+    /** Impose la marche à suivre (l'utilisateur a dit « iPhone » ou « Android »). */
+    plateforme?: 'ios' | 'android';
+    /** Panneau piloté de l'extérieur : ouvert / fermé par le parent. */
+    ouvertExterne?: boolean;
+    onFermeExterne?: () => void;
+    /** Invite système déjà captée par le parent (l'événement ne part qu'une fois). */
+    inviteExterne?: Event | null;
+    sansDeclencheur?: boolean;
 } = {}) {
     // Rendu client uniquement : le serveur ne sait ni quel appareil, ni si l'app
     // est déjà installée. Décider trop tôt ferait clignoter l'invite.
     const [pret, setPret] = useState(false);
     const [installe, setInstalle] = useState(false);
-    const [ou, setOu] = useState<Plateforme>('bureau-chromium');
-    const [invite, setInvite] = useState<InviteInstallation | null>(null);
-    const [ouvert, setOuvert] = useState(false);
+    const [ouDetecte, setOu] = useState<Plateforme>('bureau-chromium');
+    const ou: Plateforme = plateforme || ouDetecte;
+    const [inviteLocale, setInvite] = useState<InviteInstallation | null>(null);
+    const invite = inviteLocale || (inviteExterne as InviteInstallation | null | undefined) || null;
+    const [ouvertLocal, setOuvertLocal] = useState(false);
+    const ouvert = ouvertExterne ?? ouvertLocal;
+    const setOuvert = (o: boolean) => { setOuvertLocal(o); if (!o) onFermeExterne?.(); };
 
     useEffect(() => {
         const ua = navigator.userAgent || '';
@@ -262,7 +309,7 @@ export default function InstallerApp({
 
     if (!pret || installe) return null;
 
-    const auto = ou === 'android' || ou === 'bureau-chromium';
+    const auto = (ou === 'android' || ou === 'bureau-chromium') && !!invite;
 
     const installerAuto = async () => {
         if (!invite) return;
@@ -292,9 +339,9 @@ export default function InstallerApp({
             { scene: <ApercuIcone />, texte: <>Renomme si tu veux, puis <b>Ajouter</b>, en haut à droite. L’icône se pose sur ton écran d’accueil.</> },
         ],
         android: [
-            { scene: <MenuNavigateur />, texte: <>Ouvre le menu <b>⋮</b> de Chrome, en haut à droite.</> },
-            { texte: <>Choisis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</> },
-            { texte: <>Confirme avec <b>Installer</b>.</> },
+            { scene: <ChromeBarre />, texte: <>Dans <b>Chrome</b>, touche le menu <b>⋮</b> (trois points), en haut à droite.</> },
+            { scene: <MenuNavigateur />, texte: <>Choisis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</> },
+            { scene: <DialogueInstaller />, texte: <>Confirme avec <b>Installer</b>. L’icône se pose sur ton écran d’accueil.</> },
         ],
         'bureau-chromium': [
             { scene: <BarreBureau />, texte: <>À droite de la barre d’adresse, clique l’icône <b>Installer</b> (un écran avec une flèche).</> },
@@ -312,7 +359,7 @@ export default function InstallerApp({
 
     return (
         <>
-            <button
+            {!sansDeclencheur && <button
                 type="button"
                 className={classeDeclencheur || styles.lien}
                 onClick={(e) => {
@@ -320,12 +367,12 @@ export default function InstallerApp({
                     avantOuverture?.();
                     // Quand le navigateur sait le faire lui-même, le tutoriel est
                     // une politesse inutile : on ouvre directement sa fenêtre.
-                    if (auto && invite) { installerAuto(); return; }
+                    if (auto) { installerAuto(); return; }
                     setOuvert(true);
                 }}
             >
                 {contenuDeclencheur || 'Installer l’application'}
-            </button>
+            </button>}
 
             {ouvert && (
                 <div className={styles.voile} onClick={() => setOuvert(false)} role="presentation">
@@ -358,8 +405,15 @@ export default function InstallerApp({
                             </p>
                         )}
 
+                        {ou === 'android' && (
+                            <p className={styles.note}>
+                                Tu n’utilises pas Chrome ? Dans <b>Samsung Internet</b> : menu <b>☰</b> → <b>Ajouter la page à</b> → <b>Écran d’accueil</b>.
+                                Dans <b>Firefox</b> : menu <b>⋮</b> → <b>Installer</b>.
+                            </p>
+                        )}
+
                         <div className={styles.actions}>
-                            {auto && invite && (
+                            {auto && (
                                 <button type="button" className={styles.principal} onClick={installerAuto}>
                                     Installer maintenant
                                 </button>

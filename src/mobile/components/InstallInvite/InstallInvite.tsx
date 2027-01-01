@@ -39,9 +39,11 @@ const surIOS = () =>
     // iPadOS se fait passer pour un Mac, mais il a un écran tactile.
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+const surAndroid = () => /android/i.test(navigator.userAgent);
+
 export default function InstallInvite() {
     const [visible, setVisible] = useState(false);
-    const [ios, setIos] = useState(false);
+    const [choix, setChoix] = useState<'ios' | 'android' | null>(null);
     const [invite, setInvite] = useState<Invite | null>(null);
 
     useEffect(() => {
@@ -54,8 +56,6 @@ export default function InstallInvite() {
             localStorage.setItem(CLE_VISITES, String(visites));
         } catch { return; /* stockage refusé : on n'insiste pas */ }
         if (refuse || visites < VISITES_AVANT_INVITATION) return;
-
-        setIos(surIOS());
 
         /** Le bas de l'écran est-il libre de toute autre sollicitation ? */
         const placeLibre = () => !document.querySelector(
@@ -88,7 +88,7 @@ export default function InstallInvite() {
                 window.clearInterval(guetter);
                 // iOS n'émettra jamais `beforeinstallprompt` : on montre le geste.
                 // Android : l'invite du système a pu arriver pendant qu'un menu était ouvert.
-                if (surIOS() || captee) setVisible(true);
+                if (surIOS() || surAndroid() || captee) setVisible(true);
             } else if (++essais > 30) window.clearInterval(guetter);
         }, 1000);
 
@@ -109,56 +109,35 @@ export default function InstallInvite() {
         setVisible(false);
     };
 
-    const installer = async () => {
-        if (!invite) return;
-        await invite.prompt();
-        const { outcome } = await invite.userChoice;
-        // Accepté ou non, on ne repropose pas : le choix a été fait en conscience.
-        try { ecrireStock(CLE_REFUS, 'oui'); } catch { /* noop */ }
-        setVisible(false);
-        if (outcome === 'accepted') setInvite(null);
-    };
-
     if (!visible) return null;
 
+    const choisir = (os: 'ios' | 'android') => { noterVu(); setChoix(os); };
+
     return (
-        <div className={styles.carte} role="dialog" aria-label="Installer l'application">
+        <>
+        {!choix && <div className={styles.carte} role="dialog" aria-label="Installer l'application">
             <button className={styles.fermer} onClick={refuser} aria-label="Non merci">✕</button>
 
             <p className={styles.sur}>SUR TON ÉCRAN D{'\u2019'}ACCUEIL</p>
             <p className={styles.titre}>Les Recettes Magiques, en plein écran</p>
+            <p className={styles.texte}>
+                {'Une icône sur ton téléphone, plus de barre d\u2019adresse, et ta liste de courses sous la main. Tu as quel téléphone\u00a0?'}
+            </p>
+            <div className={styles.choix}>
+                <button className={styles.principal} onClick={() => choisir('ios')}>iPhone</button>
+                <button className={styles.principal} onClick={() => choisir('android')}>Android</button>
+            </div>
+            <button className={styles.plusTard} onClick={refuser}>Non merci</button>
 
-            {ios ? (
-                <>
-                    {/*
-                     * iOS 26 a rangé le partage derrière le « ⋯ » de la barre du
-                     * bas : décrire le geste en une phrase envoyait chercher un
-                     * bouton disparu. On renvoie donc au pas-à-pas dessiné, seul
-                     * endroit où les cinq écrans sont montrés.
-                     */}
-                    <p className={styles.texte}>
-                        {'Cinq gestes dans Safari et l\u2019app se pose sur ton écran d\u2019accueil : plus de barre d\u2019adresse, ouverture en plein écran.'}
-                    </p>
-                    <div className={styles.actions}>
-                        <button className={styles.secondaire} onClick={refuser}>Non merci</button>
-                        <InstallerApp
-                            classeDeclencheur={styles.principal}
-                            contenuDeclencheur="Montre-moi"
-                            avantOuverture={noterVu}
-                        />
-                    </div>
-                </>
-            ) : (
-                <>
-                    <p className={styles.texte}>
-                        {'Une icône sur ton téléphone, l\u2019ouverture en plein écran, et ta liste de courses disponible même sans réseau.'}
-                    </p>
-                    <div className={styles.actions}>
-                        <button className={styles.secondaire} onClick={refuser}>Plus tard</button>
-                        <button className={styles.principal} onClick={installer}>Installer</button>
-                    </div>
-                </>
-            )}
-        </div>
+        </div>}
+            {/* Le pas-à-pas de la plateforme choisie : hors de la carte, pour passer au-dessus de la barre du bas. */}
+            <InstallerApp
+                sansDeclencheur
+                plateforme={choix || undefined}
+                ouvertExterne={!!choix}
+                onFermeExterne={() => { setChoix(null); setVisible(false); }}
+                inviteExterne={invite}
+            />
+        </>
     );
 }

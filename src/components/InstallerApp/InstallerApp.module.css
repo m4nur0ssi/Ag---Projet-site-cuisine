@@ -24,7 +24,7 @@
 .voile {
     position: fixed;
     inset: 0;
-    z-index: 10050;          /* l'écran d'ouverture est à 10000 */
+    z-index: 100050;         /* au-dessus de la barre du bas et de l'écran d'ouverture (10000) */
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -39,8 +39,8 @@
 .panneau {
     width: 100%;
     max-width: 460px;
-    max-height: 82vh;
-    max-height: 82dvh;
+    max-height: 92vh;
+    max-height: 92dvh;
     overflow-y: auto;
     padding: 24px 22px 20px;
     border-radius: 28px;
@@ -95,12 +95,12 @@
 }
 
 .etape {
-    padding: 13px 15px;
+    padding: 9px 12px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 14.5px;
-    line-height: 1.45;
+    font-size: 13.5px;
+    line-height: 1.4;
     color: rgba(235, 235, 245, 0.84);
 }
 
@@ -118,8 +118,8 @@
 .scene {
     display: block;
     width: 100%;
-    margin: 10px 0 0 34px;
-    max-width: 260px;
+    margin: 6px 0 0 34px;
+    max-width: 124px;
     height: auto;
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.35);
@@ -189,3 +189,5 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: #ffffff;
 }
+
+@media (max-height: 860px) { .chapeau { display: none; } }
