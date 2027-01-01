@@ -463,20 +463,26 @@ export default function MaCave({ embedded = false }: { embedded?: boolean }) {
                     </button>
                 )}
                 {/* Même en-tête que les autres écrans : sur-titre discret, titre doré. */}
-                <div>
-                    <div className={styles.kicker}>Mes bouteilles</div>
-                    <h1 className={styles.title}>Ma cave</h1>
+                {/* Même gabarit que l'extension Chrome : ligne du haut = la catégorie
+                    et son filet doré, dessous le titre et, à droite, l'action. */}
+                <div className={styles.headBloc}>
+                    <div className={styles.kickerRow}>
+                        <div className={styles.kicker}>Mes bouteilles</div>
+                    </div>
+                    <div className={styles.titreLigne}>
+                        <h1 className={styles.title}>Ma cave</h1>
+                        {/* Sur un ordinateur, l'action principale se tient dans l'en-tête :
+                            la tuile en bout de grille reste, mais elle descend avec les
+                            bouteilles et n'est plus sous les yeux passé la première rangée.
+                            Au doigt, la barre du bas joue déjà ce rôle. */}
+                        {embedded && wines.length > 0 && (
+                            <button className={styles.addTop} onClick={() => setAdding('cave')}>
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                                Ajouter un vin
+                            </button>
+                        )}
+                    </div>
                 </div>
-                {/* Sur un ordinateur, l'action principale se tient dans l'en-tête :
-                    la tuile en bout de grille reste, mais elle descend avec les
-                    bouteilles et n'est plus sous les yeux passé la première rangée.
-                    Au doigt, la barre du bas joue déjà ce rôle. */}
-                {embedded && wines.length > 0 && (
-                    <button className={styles.addTop} onClick={() => setAdding('cave')}>
-                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
-                        Ajouter un vin
-                    </button>
-                )}
             </header>
 
             {/*

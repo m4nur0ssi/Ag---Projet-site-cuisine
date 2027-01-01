@@ -1747,5 +1747,19 @@ img.menuBouteille {
 @media (prefers-reduced-motion: reduce) { .bulle { animation: none; } }
 
 /* Grand écran : même haut de page que l'extension Chrome, sur-titre à 10 px du titre. */
-.emb .head { margin-top: calc(-12px - 0.45 * var(--tvd-lift, 0px)); }
+.emb .head { margin-top: calc(2px - 0.45 * var(--tvd-lift, 0px)); padding-left: var(--tvd-inset, 0px); }
 .emb .kicker { margin-bottom: 8px; }
+
+/* En-tête à deux lignes, comme l'extension Chrome : catégorie + filet doré, puis le titre. */
+.headBloc { flex: 1 1 auto; min-width: 0; }
+.titreLigne { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.titreLigne .addTop { margin-left: auto; }
+.emb .head { align-items: flex-start; }
+.emb .kickerRow { display: flex; align-items: center; }
+.emb .kickerRow::after {
+    content: ''; flex: 1 1 auto; min-width: 38px; height: 1px; margin-left: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 205, 136, 0.52), rgba(255, 205, 136, 0.08), transparent);
+}
+.emb .kicker { margin-bottom: 0; }
+.emb .title { margin-top: 14px; }
