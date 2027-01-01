@@ -506,3 +506,6 @@
 .champ .papierBouton:hover { box-shadow: inset 0 0 0 1.5px rgba(255, 211, 149, 0.6); }
 .papier { justify-content: space-between; }
 .papierCompte { font-size: 13px; font-weight: 600; color: rgba(235, 235, 245, 0.6); }
+
+/* « De Manu » : une seule police, un seul poids, une seule couleur, sur la même ligne de base. */
+.expediteur { display: inline; vertical-align: baseline; font: inherit; font-size: 14px; font-weight: 800; color: #fff; letter-spacing: 0; }

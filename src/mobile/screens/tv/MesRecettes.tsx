@@ -315,7 +315,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                         <div className={styles.nom}>{r.recipe.title}</div>
                                         <div className={styles.meta}>
                                             {nouvelles.includes(r.id) && <span className={styles.nouvelle}>Nouvelle · </span>}
-                                            De <span className={styles.expediteur}><b>{r.de_nom}</b></span>
+                                            <span className={styles.expediteur}>De {r.de_nom}</span>
                                         </div>
                                     </div>
                                 </button>
@@ -429,7 +429,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                 <div className={styles.nom}>{m.recipe?.title}</div>
                                 {/* Reçue d'un ami : son pseudo et son avatar remplacent le @ de la vidéo. */}
                                 {m.recipe?.recuDe ? (
-                                    <div className={styles.meta}>De <span className={styles.expediteur}><b>{m.recipe.recuDe}</b></span></div>
+                                    <div className={styles.meta}><span className={styles.expediteur}>De {m.recipe.recuDe}</span></div>
                                 ) : (
                                     <>
                                         {(m.recipe?.papier || m.recipe?.auteur) && (
