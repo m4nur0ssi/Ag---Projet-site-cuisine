@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { composerMail } from '@/lib/mail-invitation';
+import { CONTACT_EMAIL } from '@/lib/legal';
 
 /**
  * Prévenir par e-mail quelqu'un qui n'a pas encore de compte.
@@ -12,7 +13,9 @@ import { composerMail } from '@/lib/mail-invitation';
  * mail pas encore parti), et une seule fois. Les envois sont en outre plafonnés à
  * 20 par jour par personne, côté base.
  *
- * Sans boîte d'envoi configurée (GMAIL_USER / GMAIL_APP_PASSWORD), la route
+ * Toujours envoyé depuis l'adresse de contact du site. Seul secret requis : son
+ * mot de passe d'application, dans GMAIL_APP_PASSWORD (Vercel, jamais dans le code).
+ * Sans ce mot de passe, la route
  * répond `mail: false` : la recette attend quand même, et l'écran propose de
  * prévenir la personne par un message.
  */
@@ -45,9 +48,9 @@ export async function POST(request: Request) {
     const ligne = Array.isArray(attente) ? attente[0] : null;
     if (error || !ligne) return echec('Aucun envoi en attente pour cette adresse.', 403);
 
-    const boite = process.env.GMAIL_USER;
+    const boite = CONTACT_EMAIL;
     const motDePasse = process.env.GMAIL_APP_PASSWORD;
-    if (!boite || !motDePasse) return NextResponse.json({ mail: false });
+    if (!motDePasse) return NextResponse.json({ mail: false });
 
     const { sujet, texte, html } = composerMail(ligne.de_nom, ligne.titre);
     try {
