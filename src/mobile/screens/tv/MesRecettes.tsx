@@ -16,7 +16,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { haptic } from './TVHome';
 import { formatMinutes } from './timing';
 import {
-    genererImage, importerPapier, importerVideo, listerMesRecettes, oublierRecette, reduirePhoto, versFiche,
+    genererImage, importerPapier, importerVideo, lireMaRecette, listerMesRecettes, oublierRecette, reduirePhoto, versFiche,
     type MaRecette,
 } from '@/mobile/lib/mesRecettes';
 import {
@@ -84,13 +84,21 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
     };
 
     /** La photo du plat, faite après coup : la fiche n'attend pas pour exister. */
-    const photographier = async (m: MaRecette) => {
-        if (m.recipe?.imageIA) return null;
+    const photosEnCours = useRef<Map<string, Promise<string | null>>>(new Map());
+    const photographier = (m: MaRecette): Promise<string | null> => {
+        if (m.recipe?.imageIA) return Promise.resolve(null);
+        // Une seule génération par recette à la fois : l'envoi et l'import s'appuient sur la même.
+        const deja = photosEnCours.current.get(m.id);
+        if (deja) return deja;
         setEnPhoto((l) => [...l, m.id]);
-        const image = await genererImage(m.id);
-        setEnPhoto((l) => l.filter((x) => x !== m.id));
-        if (image) setMesRecettes((liste) => liste.map((x) => (x.id === m.id && x.recipe ? { ...x, recipe: { ...x.recipe, image, imageIA: true } } : x)));
-        return image;
+        const p = genererImage(m.id).then((image) => {
+            setEnPhoto((l) => l.filter((x) => x !== m.id));
+            photosEnCours.current.delete(m.id);
+            if (image) setMesRecettes((liste) => liste.map((x) => (x.id === m.id && x.recipe ? { ...x, recipe: { ...x.recipe, image, imageIA: true } } : x)));
+            return image;
+        });
+        photosEnCours.current.set(m.id, p);
+        return p;
     };
 
     const lancer = async () => {
@@ -173,6 +181,17 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
         setEnvoiEnCours(true);
         setRetourEnvoi('');
         try {
+            // La personne doit recevoir la recette AVEC la photo du plat (faite par OpenAI), pas avec
+            // la vignette de la vidéo : si elle n'est pas encore prête, on l'attend avant d'envoyer.
+            let sansPhoto = false;
+            if (!m.recipe?.imageIA) {
+                setRetourEnvoi('Je prépare la photo du plat avant d’envoyer…');
+                const image = await photographier(m);
+                setRetourEnvoi('');
+                // Relue dans la liste si la génération avait déjà été lancée ailleurs.
+                const relue = image || (await lireMaRecette(m.id))?.recipe?.imageIA;
+                sansPhoto = !relue;
+            }
             const r = await envoyerRecette(cible, m.id);
             if (r === 'envoyee' || r === 'invitee') {
                 haptic(10);
@@ -181,7 +200,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                 setErreur('');
                 setAPrevenir(false);
                 if (r === 'envoyee') {
-                    setEnvoye(`Envoyée à ${cible.toLowerCase()}. Elle la verra dans « Reçues », avec une pastille.`);
+                    setEnvoye(`Envoyée à ${cible.toLowerCase()}. Elle la verra dans « Reçues », avec une pastille.${sansPhoto ? ' La photo du plat n’a pas pu être préparée : elle est partie avec l’image d’origine.' : ''}`);
                 } else {
                     // Pas de compte : la recette l'attend, et un e-mail l'invite à se connecter.
                     setEnvoye(`${cible.toLowerCase()} n'a pas encore de compte. La recette l'attend…`);
