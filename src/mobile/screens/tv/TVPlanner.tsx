@@ -1440,6 +1440,8 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             let next = poserRecette(plan, venue.jour, venue.repas, (remplace as Recipe) || null);
             next = poserRecette(next, day, meal, enMain);
             save(next);
+        } else if (sideableSlot(day) && remplace && isTVSide(enMain)) {
+            setSide(day, meal, enMain);        // un accompagnement copié se pose en accompagnement du plat
         } else if (sideableSlot(day)) {
             changerPlat(day, meal, enMain);   // le plat est remplacé, sa garniture reste
         } else {
@@ -1574,6 +1576,9 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                                         </button>
                                         {/* Mêmes pastilles, au même endroit que sur la carte du plat. */}
                                         <div className={styles.planCardPills}>
+                                            <button className={styles.planPill} aria-label="Copier" title="Copier" onClick={() => { haptic(8); prendreEnMain(slot.side as Recipe, undefined, true); }}>
+                                                <IconePastille nom="copier" />
+                                            </button>
                                             <button className={styles.planPill} aria-label="Changer" title="Changer" onClick={() => { haptic(8); ouvrirClavier(); setPicker({ day, meal, side: true }); }}>
                                                 <IconePastille nom="changer" />
                                             </button>
