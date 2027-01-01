@@ -2396,7 +2396,7 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
                                 occupe={busy}
                                 onAjouter={ajouterCandidat}
                                 onFiche={() => { setBulle(false); setViewfinder(false); }}
-                                onFermer={() => { setBulle(false); setCandidat(null); setScanMsg(''); }}
+                                onFermer={() => { setBulle(false); setCandidat(null); setScanMsg(''); setViewfinder(false); onClose(); }}
                             />
                         ) : null}
                         onClose={() => { setViewfinder(false); if (bulle) { setBulle(false); setCandidat(null); } }}
@@ -2493,8 +2493,8 @@ function AddWine({ onClose, shelf: initialShelf = 'cave', straightToCamera = fal
  * On tient encore la bouteille devant la caméra : la bulle dit tout de suite si
  * elle est trop jeune, prête, à son apogée ou à boire sans tarder (règle unique :
  * `drinkRange`, celle de la fiche). À côté, un « + » l'ajoute à la cave avec tout
- * ce que ça implique ; toucher la bulle ouvre la fiche complète ; la croix rend
- * la caméra pour une autre bouteille.
+ * ce que ça implique ; toucher la bulle ouvre la fiche complète ; la croix ferme
+ * le scan et ramène dans la cave.
  */
 function BulleMaturite({ vin, occupe, onAjouter, onFiche, onFermer }: {
     vin: VinLu;
