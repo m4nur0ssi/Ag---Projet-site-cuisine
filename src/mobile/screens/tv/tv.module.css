@@ -7339,9 +7339,11 @@
         width: auto; flex: 0 0 auto; min-width: 104px; height: 40px; min-height: 40px;
         padding: 0 20px; font-size: 14px; font-weight: 600;
     }
-    .spSearchControls .spSans .spResultCount { margin: 0; gap: 8px; align-items: baseline; }
-    .spSearchControls .spSans .spResultCount strong { font-size: clamp(36px, 11.5vw, 46px); }
-    .spSearchControls .spSans .spResultCount span { font-size: 20px; font-weight: 600; }
+    /* Le chiffre, le mot « recette » et le bouton « + Sans… » sont centrés sur le MÊME axe
+       horizontal (le mot était posé sur la ligne de base du gros chiffre, donc plus bas que le bouton). */
+    .spSearchControls .spSans .spResultCount { margin: 0; gap: 8px; align-items: center; }
+    .spSearchControls .spSans .spResultCount strong { font-size: clamp(36px, 11.5vw, 46px); line-height: 1; }
+    .spSearchControls .spSans .spResultCount span { font-size: 20px; font-weight: 600; line-height: 1; }
 }
 
 
