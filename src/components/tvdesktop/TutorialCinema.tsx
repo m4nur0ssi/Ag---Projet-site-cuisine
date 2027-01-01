@@ -14,25 +14,37 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent as ReactTouchEvent } from 'react';
-import { mockRecipes } from '@/data/mockData';
+import { homeRecipes as mockRecipes } from '@/mobile/data/home-recipes';
+import { SCENES_TEL, type Ctx, type Photo } from './TutorialTel';
 import { etapesTuto, marquerAstuceVue, TUTO_CARTES, type Art } from '@/lib/tutoriel';
 import styles from './TutorialCinema.module.css';
 
 const DUREE = 9; // secondes par étape
 
-/* ── Données : de vraies photos du site ───────────────────────────────────── */
+/* ── Données : de vraies recettes du site ─────────────────────────────────── */
 
-type Photo = { id: string; title: string; image: string };
 const IDS = [...TUTO_CARTES.top, ...TUTO_CARTES.nouveautes];
 
-function usePhotos(): Photo[] {
+type Brute = (typeof mockRecipes)[number];
+const enPhoto = (r: Brute): Photo => ({
+    id: String(r.id), title: r.title, image: r.image || '',
+    category: String(r.category || '').toLowerCase(), minutes: (r.prepTime || 0) + (r.cookTime || 0),
+});
+
+/** Les photos des scènes + de quoi piocher une vraie recette par catégorie (une « entrée » montre une entrée). */
+function useCtx(): Ctx {
     return useMemo(() => {
-        const out: Photo[] = [];
+        const photos: Photo[] = [];
         for (const id of IDS) {
             const r = mockRecipes.find((x) => String(x.id) === String(id));
-            if (r && r.image) out.push({ id: String(id), title: r.title, image: r.image });
+            if (r && r.image) photos.push(enPhoto(r));
         }
-        return out;
+        const cat: Ctx['cat'] = (categorie, re) => {
+            const liste = mockRecipes.filter((r) => r.image && String(r.category || '').toLowerCase() === categorie);
+            const r = (re && liste.find((x) => re.test(x.title))) || liste[0];
+            return r ? enPhoto(r) : undefined;
+        };
+        return { photos, cat };
     }, []);
 }
 
@@ -76,20 +88,21 @@ function Fenetre({ children, side, titre = 'Les Recettes Magiques' }: { children
     );
 }
 
-const MENU = ['Planificateur', 'Liste de courses', 'Favoris', 'Palmarès', 'Ma cave', 'Tutoriel'];
+const MENU = ['Accueil', 'Planificateur', 'Liste de courses', 'Extension Chrome', 'Favoris', 'Palmarès', 'Ma cave', 'Tutoriel', 'Installer l’application', 'Mes recettes', 'Affine mes goûts'];
 
-/** Barre latérale de la maquette ; `hl` = index surligné, avec son retard. */
-function Side({ hl, at = 0.8, all = false, shrink = false }: { hl?: number; at?: number; all?: boolean; shrink?: boolean }) {
+/** Barre latérale de la maquette, comme celle du site : Rechercher, puis le menu. `hl` = ligne surlignée (par son nom), avec son retard. */
+function Side({ hl, at = 0.8, all = false, shrink = false, bulle = false }: { hl?: string; at?: number; all?: boolean; shrink?: boolean; bulle?: boolean }) {
     return (
         <div className={`${styles.side} ${shrink ? styles.sideShrink : ''}`} style={d(0)}>
             <b className={styles.sideLogo} />
+            <div className={styles.sideSearch}><i />Rechercher</div>
             {MENU.map((m, k) => (
-                <div key={m} className={`${styles.sideItem} ${all ? styles.sideAll : ''} ${hl === k ? styles.sideHl : ''}`} style={d(at + (all ? k * 0.45 : 0))}>
-                    <i /><span>{m}</span>
+                <div key={m} className={`${styles.sideItem} ${all ? styles.sideAll : ''} ${hl === m ? styles.sideHl : ''}`} style={d(at + (all ? k * 0.4 : 0))}>
+                    <i /><span>{m}</span>{bulle && m === 'Mes recettes' && <b className={`${styles.sideBulle} ${styles.pop}`} style={d(0.6)}>1</b>}
                 </div>
             ))}
             <div className={styles.sideSep} />
-            {['Catégories', 'Tendances', 'Pays'].map((m, k) => (
+            {['Catégories', 'Tendances', 'Pays'].map((m) => (
                 <div key={m} className={styles.sideItem}><i className={styles.sideDot} /><span>{m}</span><em>⌄</em></div>
             ))}
         </div>
@@ -109,8 +122,6 @@ function Grille({ photos, n = 8, start = 0, cols = 4 }: { photos: Photo[]; n?: n
 }
 
 /* ── Les scènes ───────────────────────────────────────────────────────────── */
-
-type Ctx = { photos: Photo[] };
 
 const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     sidebar: ({ photos }) => (
@@ -244,7 +255,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     winepick: ({ photos }) => (
-        <Fenetre side={<Side hl={4} at={9} />}>
+        <Fenetre side={<Side hl="Ma cave" at={9} />}>
             <div className={styles.winFiche}>
                 <Img p={photos[2]} cls={styles.winImg} />
                 <div className={styles.winTitre}>{photos[2]?.title}</div>
@@ -332,14 +343,14 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     planner: ({ photos }) => (
-        <Fenetre side={<Side hl={0} at={0.3} />}>
+        <Fenetre side={<Side hl="Planificateur" at={0.3} />}>
             <Planning photos={photos} remplis={[[0, 0], [1, 1], [2, 0], [3, 1]]} at={2.2} pas={0.8} />
             <Curseur a={[30, 38]} b={[45, 7]} delay={0.5} clic={2} />
         </Fenetre>
     ),
 
     side: ({ photos }) => (
-        <Fenetre side={<Side hl={0} at={0.3} />}>
+        <Fenetre side={<Side hl="Planificateur" at={0.3} />}>
             <div className={styles.jour}>
                 <div className={styles.jourEnt}>Mardi</div>
                 <div className={`${styles.repas} ${styles.in}`} style={d(0.6)}><small>Midi</small><Img p={photos[4]} /><span>Couscous royal</span><i className={`${styles.badgeOk} ${styles.pop}`} style={d(2.2)}>complet</i></div>
@@ -350,7 +361,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     compose: ({ photos }) => (
-        <Fenetre side={<Side hl={0} at={0.3} />}>
+        <Fenetre side={<Side hl="Planificateur" at={0.3} />}>
             <Planning photos={photos} tous at={3} pas={0.22} />
             <div className={`${styles.compTop} ${styles.in}`} style={d(0.4)}>
                 <span className={styles.btnBlanc}>✦ Composer</span>
@@ -361,8 +372,8 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     jourj: ({ photos }) => (
-        <Fenetre side={<Side hl={0} at={0.3} />}>
-            <div className={styles.bascule}><span className={styles.bOn}>Semaine</span><span>Jour J</span><i style={d(1.6)} /></div>
+        <Fenetre side={<Side hl="Planificateur" at={0.3} />}>
+            <div className={styles.bascule}><span className={styles.bOn}>Semaine</span><span>Menu spécial</span><i style={d(1.6)} /></div>
             <div className={styles.jourJ}>
                 {['Apéritif', 'Entrée', 'Plat', 'Accompagnement', 'Dessert', 'Pâtisserie'].map((c, k) => (
                     <div key={c} className={`${styles.cat} ${styles.pop}`} style={d(2.4 + k * 0.45)}><Img p={photos[k + 1]} /><span>{c}</span></div>
@@ -373,7 +384,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     fill: ({ photos }) => (
-        <Fenetre side={<Side hl={1} at={3.4} />}>
+        <Fenetre side={<Side hl="Liste de courses" at={3.4} />}>
             <div className={styles.fillGauche}>
                 <Planning photos={photos} remplis={[[0, 0], [1, 1], [2, 0], [3, 1], [4, 0], [5, 1]]} at={0.2} pas={0.12} compact />
                 <span className={`${styles.btnBlanc} ${styles.btnFill}`} style={d(1.6)}>Remplir ma liste de courses</span>
@@ -390,9 +401,9 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     views: () => (
-        <Fenetre side={<Side hl={1} at={0.3} />}>
+        <Fenetre side={<Side hl="Liste de courses" at={0.3} />}>
             <div className={styles.segment}>
-                <span className={styles.sOn}>La semaine</span><span>Jour par jour</span><span>En +</span>
+                <span className={styles.sOn}>Tout acheter</span><span>Par jour</span><span>En +</span>
                 <i className={styles.segGlisse} style={d(3)} />
             </div>
             <div className={styles.listes}>
@@ -415,7 +426,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     cave: () => (
-        <Fenetre side={<Side hl={4} at={0.3} />}>
+        <Fenetre side={<Side hl="Ma cave" at={0.3} />}>
             <div className={styles.etageres}>
                 {['La cave', 'Goûté & approuvé'].map((t, e) => (
                     <div key={t} className={styles.etagere}><div className={styles.etagereT}>{t}</div>
@@ -431,7 +442,7 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
     ),
 
     trophy: () => (
-        <Fenetre side={<Side hl={3} at={0.3} />}>
+        <Fenetre side={<Side hl="Palmarès" at={0.3} />}>
             <div className={styles.trophees}>
                 {['Première flamme', 'Apprenti', 'Chef de maison', 'Collectionneur', 'Tour du monde', 'Organisé'].map((t, k) => (
                     <div key={t} className={`${styles.trophee} ${styles.pop}`} style={d(0.6 + k * 0.9)}><span>{['🔥', '🍳', '👨‍🍳', '❤️', '🌍', '📅'][k]}</span><em>{t}</em></div>
@@ -453,84 +464,64 @@ const SCENES: Partial<Record<Art, (c: Ctx) => ReactNode>> = {
         </Fenetre>
     ),
 
-    /* ── Scènes propres au téléphone (appui long, #hashtags, chronos, plan, bar du bas, cocktails) ── */
+    /* ── Ma cuisine : Mes recettes, envoi, reçues ───────────────────────── */
 
-    press: (c) => SCENES.clic?.(c) ?? null,
-
-    tags: ({ photos }) => (
-        <Fenetre>
-            <div className={`${styles.chips} ${styles.in}`} style={d(0.2)}>
-                {['#ITALIE', '#PÂTES', '#EXPRESS'].map((t, k) => (
-                    <span key={t} className={`${styles.chip} ${k === 0 ? styles.chipOn : ''}`}>{t}</span>
-                ))}
+    mesrecettes: ({ photos }) => (
+        <Fenetre side={<Side hl="Mes recettes" at={0.3} />}>
+            <div className={styles.mrPanel}>
+                <div className={styles.mrTitre}>Mes recettes</div>
+                <div className={styles.mrOnglets}><span className={styles.mrOn}>Mes recettes</span><span>Reçues</span></div>
+                <div className={styles.mrLien}>
+                    <span className={styles.mrChamp}><em className={styles.tape} style={v({ '--d': '0.8s', '--t': '1.4s', '--n': 24, '--w': '21cqw' })}>tiktok.com/@chef/video/…</em></span>
+                    <span className={`${styles.mrAjouter} ${styles.mrAjouterOn}`} style={d(2.6)}>Ajouter</span>
+                </div>
+                <div className={styles.mrPapier}>📷 Recette papier</div>
+                <div className={`${styles.mrEtat} ${styles.in}`} style={d(3)}>On note les ingrédients…</div>
+                <div className={styles.mrListe}>
+                    <div className={`${styles.mrCarte} ${styles.in}`} style={d(4.8)}><Img p={photos[0]} cls={styles.mrVign} /><span><b>{photos[0]?.title}</b><small>@chef · 35 min</small></span><i className={styles.mrEnv}>➤</i></div>
+                    <div className={`${styles.mrCarte} ${styles.in}`} style={d(6.2)}><Img p={photos[3]} cls={styles.mrVign} /><span><b>{photos[3]?.title}</b><small>Papier · 50 min</small></span><i className={styles.mrEnv}>➤</i></div>
+                </div>
             </div>
-            <div className={styles.tagsBox}>
-                <Grille photos={photos} n={8} start={0} />
-                <div className={styles.fondu} style={d(2.8)}><Grille photos={photos} n={8} start={3} /></div>
-            </div>
-            <Curseur a={[30, 40]} b={[14, 14]} delay={0.6} clic={2.2} />
+            <Curseur a={[50, 40]} b={[79, 16.8]} delay={1.6} clic={2.6} />
         </Fenetre>
     ),
 
-    timers: ({ photos }) => (
-        <Fenetre>
-            <div className={styles.rows}>
-                {[['3:12', 0.2], ['14:05', 0.6]].map(([t, dl], k) => (
-                    <div key={String(t)} className={`${styles.timerRow} ${styles.in}`} style={d(Number(dl))}>
-                        <div className={styles.timerThumb}><Img p={photos[k + 1]} /></div>
-                        <span>{photos[k + 1]?.title}</span>
-                        <b>{t}</b>
-                    </div>
-                ))}
-            </div>
-            <div className={`${styles.etiquette} ${styles.in}`} style={d(4.4)}>la loupe affiche le chrono qui finit en premier</div>
-            <Curseur a={[30, 40]} b={[84, 16]} delay={1} clic={3.2} />
-        </Fenetre>
-    ),
-
-    demarrer: () => (
-        <Fenetre>
-            <div className={styles.planLignes}>
-                {['19:05', '19:20', '19:40', '20:00'].map((t, k) => (
-                    <div key={t} className={`${styles.lignePlan} ${styles.in}`} style={d(0.2 + k * 0.15)}>
-                        <b>{t}</b><span>{['Apéritif', 'Entrée', 'Plat', 'Dessert'][k]}</span>
-                    </div>
-                ))}
-            </div>
-            <div className={`${styles.alerte} ${styles.pop}`} style={d(2.4)}>
-                <b>19:05 · C’EST L’HEURE</b>
-                <div><span className={styles.okA}>OK, c’est fait</span><span>Dans 10 min</span></div>
-            </div>
-            <Curseur a={[30, 40]} b={[70, 62]} delay={3.6} clic={4.4} />
-        </Fenetre>
-    ),
-
-    cocktail: ({ photos }) => (
-        <Fenetre>
-            <div className={styles.rows}>
-                {['Cocktails', 'Cocktails sans alcool'].map((t, r) => (
-                    <div key={t} className={`${styles.rangee} ${styles.in}`} style={d(0.1 + r * 0.3)}>
-                        <div className={styles.rangeeT}>{t} <span>›</span></div>
-                        <div className={styles.rangeeCartes}>
-                            {Array.from({ length: 5 }).map((_, k) => (
-                                <div key={k} className={styles.carteH}><Img p={photos[(k + r * 3) % photos.length]} /></div>
-                            ))}
+    envoi: ({ photos }) => (
+        <Fenetre side={<Side hl="Mes recettes" at={0.3} />}>
+            <div className={styles.mrPanel}>
+                <div className={styles.mrTitre}>Mes recettes</div>
+                <div className={styles.mrOnglets}><span className={styles.mrOn}>Mes recettes</span><span>Reçues</span></div>
+                <div className={styles.mrListe} style={{ marginTop: '2cqw' }}>
+                    <div className={styles.mrCarte}><Img p={photos[0]} cls={styles.mrVign} /><span><b>{photos[0]?.title}</b><small>@chef · 35 min</small></span><i className={`${styles.mrEnv} ${styles.mrEnvOn}`} style={d(1.2)}>➤</i></div>
+                    <div className={`${styles.envoiPan} ${styles.in}`} style={d(1.6)}>
+                        <b>Envoyer à quelqu’un</b>
+                        <div className={styles.mrLien}>
+                            <span className={styles.mrChamp}><em className={styles.tape} style={v({ '--d': '2.4s', '--t': '1.6s', '--n': 17, '--w': '17cqw' })}>camille@gmail.com</em></span>
+                            <span className={`${styles.mrAjouter} ${styles.mrAjouterOn}`} style={d(4.4)}>Envoyer</span>
                         </div>
+                        <div className={styles.recentsB}><span>paul@gmail.com</span><span>mamie@gmail.com</span></div>
+                        <div className={`${styles.envoiOk} ${styles.in}`} style={d(5.2)}>Envoyée à camille@gmail.com ✓</div>
+                        <div className={`${styles.envoiMail} ${styles.in}`} style={d(6.8)}>Pas encore de compte : un e-mail d’invitation part avec le lien de connexion.</div>
                     </div>
-                ))}
+                    <div className={styles.mrCarte}><Img p={photos[3]} cls={styles.mrVign} /><span><b>{photos[3]?.title}</b><small>Papier · 50 min</small></span><i className={styles.mrEnv}>➤</i></div>
+                </div>
             </div>
-            <Curseur a={[40, 60]} b={[22, 40]} delay={0.6} clic={2} />
+            <Curseur a={[50, 40]} b={[82, 27.6]} delay={0.3} clic={1.1} />
+            <i className={styles.ring} style={v({ left: '79cqw', top: '41cqw', '--d': '4.3s' })} />
         </Fenetre>
     ),
 
-    dock: ({ photos }) => (
-        <Fenetre>
-            <Grille photos={photos} n={8} start={3} />
-            <div className={`${styles.barreBas} ${styles.in}`} style={d(0.3)}>
-                <span>♡ Favoris</span><span>☰ Liste</span><span>⌂ Accueil</span>
-                <span className={styles.flPulse} style={d(2.8)}>≡ Menu</span>
+    recues: ({ photos }) => (
+        <Fenetre side={<Side hl="Mes recettes" at={2.4} bulle />}>
+            <div className={styles.mrPanel}>
+                <div className={styles.mrTitre}>Mes recettes</div>
+                <div className={styles.mrOnglets}><span>Mes recettes</span><span className={`${styles.mrOn} ${styles.mrOnGlisse}`} style={d(2.4)}>Reçues</span></div>
+                <div className={styles.mrListe} style={{ marginTop: '2cqw' }}>
+                    <div className={`${styles.mrCarte} ${styles.in}`} style={d(3)}><Img p={photos[2]} cls={styles.mrVign} /><span><b>{photos[2]?.title}</b><small><em className={styles.nouvelleB}>Nouvelle · </em>De Camille · 40 min</small></span><i className={`${styles.ajouterB} ${styles.ajouterBOn}`} style={d(5.6)}>Ajouter</i><i className={styles.mrEnv}>✕</i></div>
+                </div>
             </div>
-            <Curseur a={[40, 60]} b={[82, 52]} delay={0.6} clic={2.8} />
+            <Curseur a={[50, 40]} b={[24, 37]} c={[42, 7.6]} delay={1} clic={2} />
+            <i className={styles.ring} style={v({ left: '73cqw', top: '22.2cqw', '--d': '5.5s' })} />
         </Fenetre>
     ),
 
@@ -578,7 +569,8 @@ function Planning({ photos, remplis, tous, at, pas, compact }: { photos: Photo[]
  */
 export default function TutorialCinema({ onClose, mobile = false }: { onClose: () => void; mobile?: boolean }) {
     const STEPS = useMemo(() => etapesTuto(!mobile), [mobile]);
-    const photos = usePhotos();
+    const ctx = useCtx();
+    const photos = ctx.photos;
     const [i, setI] = useState(0);
     const [boucle, setBoucle] = useState(0); // incrémenté pour rejouer
     const [pause, setPause] = useState(false);
@@ -614,7 +606,7 @@ export default function TutorialCinema({ onClose, mobile = false }: { onClose: (
     }, [i, aller, onClose]);
 
     if (!step) return null;
-    const scene = SCENES[step.art];
+    const scene = (mobile ? SCENES_TEL : SCENES)[step.art];
     const arrete = pause || survol;
 
     return (
@@ -641,8 +633,8 @@ export default function TutorialCinema({ onClose, mobile = false }: { onClose: (
                 </div>
 
                 <div className={styles.cine} onMouseEnter={() => setSurvol(true)} onMouseLeave={() => setSurvol(false)} onTouchStart={toucherDebut} onTouchEnd={toucherFin}>
-                    <div className={styles.cadre} key={`${i}-${boucle}`}>
-                        {scene ? scene({ photos }) : <div className={styles.vide}>{step.title}</div>}
+                    <div className={`${styles.cadre} ${mobile ? styles.cadreTel : ''}`} key={`${i}-${boucle}`}>
+                        {scene ? scene(ctx) : <div className={styles.vide}>{step.title}</div>}
                     </div>
                     <div className={styles.cineBas}>
                         <span>{arrete ? '❚❚ pause' : '● lecture'}</span>

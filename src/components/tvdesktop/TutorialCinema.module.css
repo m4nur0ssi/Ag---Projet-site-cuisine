@@ -483,10 +483,19 @@
 .barreBas { position: absolute; left: 10%; right: 10%; bottom: 4%; display: flex; justify-content: space-around; align-items: center; padding: 1.2cqw; border-radius: 99cqw; background: rgba(40, 41, 56, 0.92); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 1cqw 3cqw #000; font-size: 1.4cqw; z-index: 6; }
 .barreBas span { padding: 0.6cqw 1cqw; border-radius: 99cqw; white-space: nowrap; }
 
+/* Cadre téléphone : un écran portrait (390 × 540), pas une fenêtre de bureau. */
+.cadreTel {
+    aspect-ratio: 390 / 540; height: auto; margin: 0 auto;
+    width: min(100%, calc(min(52dvh, 560px) * 390 / 540));
+    border-radius: 26px;
+}
+
 /* ── Version téléphone : plein écran, colonne, sans barre latérale ───────── */
 .root[data-mobile='true'] {
     position: fixed; inset: 0; z-index: 9500; min-height: 100vh; min-height: 100dvh;
     border-radius: 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); overflow-y: auto;
+    /* Plein écran par-dessus l'accueil : opaque (la teinte translucide du bureau laissait transparaître la page). */
+    background: #120c08;
 }
 .root[data-mobile='true'] .segments { margin-bottom: 18px; }
 .root[data-mobile='true'] .corps { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
@@ -501,3 +510,45 @@
 @media (prefers-reduced-motion: reduce) {
     .grain, .aurore, .aurore2 { animation: none; }
 }
+
+/* ── Barre latérale : recherche et pastille des recettes reçues ──────────── */
+.sideSearch { display: flex; align-items: center; gap: 0.9cqw; margin-bottom: 0.6cqw; padding: 0.8cqw 1cqw; border-radius: 0.9cqw; font-size: 1.25cqw; color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.08); }
+.sideSearch i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; border: 0.2cqw solid rgba(255, 255, 255, 0.7); }
+.sideBulle { margin-left: auto; min-width: 1.9cqw; height: 1.9cqw; padding: 0 0.5cqw; border-radius: 1cqw; display: grid; place-items: center; font-size: 1.1cqw; font-weight: 800; background: #ff3b30; color: #fff; }
+.side .sideItem b.sideBulle { display: grid; }
+
+/* ── Mes recettes : le panneau du bureau ─────────────────────────────────── */
+.mrPanel { position: relative; width: 52cqw; margin: 0 auto; display: flex; flex-direction: column; gap: 1.4cqw; }
+.mrTitre { font-size: 2.6cqw; font-weight: 900; font-style: italic; background: linear-gradient(90deg, #fff0d6, #ffb56b 60%, #c4d874); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mrOnglets { display: flex; gap: 0.4cqw; padding: 0.5cqw; border-radius: 3cqw; font-size: 1.3cqw; font-weight: 800; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); }
+.mrOnglets span { flex: 1; text-align: center; padding: 0.9cqw 0; border-radius: 2.6cqw; color: rgba(255, 255, 255, 0.65); }
+.mrOn { color: #1a0f08 !important; background: linear-gradient(180deg, #ffe0b8, #ffb45e); }
+.mrOnGlisse { animation: in 0.4s ease var(--d) both; }
+.mrLien { display: flex; gap: 0.8cqw; }
+.mrChamp { flex: 1; height: 3.8cqw; padding: 0 1.4cqw; border-radius: 1.2cqw; display: flex; align-items: center; font-size: 1.25cqw; overflow: hidden; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+.mrChamp em { font-style: normal; color: #fff; }
+.mrAjouter { flex: none; padding: 0 1.8cqw; height: 3.8cqw; display: grid; place-items: center; border-radius: 1.2cqw; font-size: 1.25cqw; font-weight: 800; background: rgba(255, 220, 170, 0.22); color: rgba(255, 255, 255, 0.7); }
+.mrAjouterOn { animation: ajOnB 0.3s ease var(--d) both; }
+@keyframes ajOnB { to { color: #1a0f08; background: linear-gradient(180deg, #ffe0b8, #ffb45e); } }
+.mrPapier { height: 3.8cqw; display: flex; align-items: center; justify-content: center; border-radius: 1.2cqw; font-size: 1.3cqw; font-weight: 800; color: #ffd9a6; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.16); }
+.mrEtat { font-size: 1.2cqw; color: #ffd9a6; animation: in 0.5s ease var(--d) both, etatSort 0.3s ease 4.4s both; }
+@keyframes etatSort { to { opacity: 0; } }
+.mrListe { display: flex; flex-direction: column; gap: 0.9cqw; }
+.mrCarte { display: flex; align-items: center; gap: 1.2cqw; padding: 0.8cqw; border-radius: 1.4cqw; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+.mrCarte span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.mrCarte b { font-size: 1.3cqw; line-height: 1.15; }
+.mrCarte small { font-size: 1.05cqw; opacity: 0.65; }
+.mrVign { flex: none; width: 4.6cqw !important; height: 4.6cqw !important; border-radius: 1cqw; }
+.mrEnv { flex: none; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 1.2cqw; background: rgba(255, 255, 255, 0.1); }
+.mrEnvOn { animation: envOnB 0.4s ease var(--d) both; }
+@keyframes envOnB { to { color: #06202b; background: #64d2ff; } }
+.envoiPan { position: relative; padding: 1.2cqw; border-radius: 1.4cqw; display: flex; flex-direction: column; gap: 0.9cqw; min-height: 17cqw; background: rgba(100, 210, 255, 0.10); border: 1px solid rgba(100, 210, 255, 0.35); }
+.envoiPan > b { font-size: 1.3cqw; }
+.recentsB { display: flex; gap: 0.6cqw; }
+.recentsB span { padding: 0.5cqw 1cqw; border-radius: 1.2cqw; font-size: 1.05cqw; background: rgba(255, 255, 255, 0.1); }
+.envoiOk { font-size: 1.2cqw; font-weight: 700; color: #6ee7a0; animation: in 0.5s ease var(--d) both, etatSort 0.3s ease 6.4s both; }
+.envoiMail { font-size: 1.2cqw; color: #ffd9a6; animation: in 0.5s ease var(--d) both; }
+.nouvelleB { font-style: normal; font-weight: 800; color: #ff5a48; }
+.ajouterB { flex: none; padding: 0.9cqw 1.6cqw; border-radius: 2cqw; font-style: normal; font-size: 1.2cqw; font-weight: 800; color: #1a0f08; background: linear-gradient(180deg, #ffe0b8, #ffb45e); }
+.ajouterBOn { animation: pulseB 0.5s ease var(--d) both; }
+@keyframes pulseB { 40% { transform: scale(0.88); filter: brightness(1.4); } }
