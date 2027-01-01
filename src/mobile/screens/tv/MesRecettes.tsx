@@ -13,7 +13,6 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Avatar from '@/components/Profil/Avatar';
 import { haptic } from './TVHome';
 import { formatMinutes } from './timing';
 import {
@@ -316,7 +315,7 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                         <div className={styles.nom}>{r.recipe.title}</div>
                                         <div className={styles.meta}>
                                             {nouvelles.includes(r.id) && <span className={styles.nouvelle}>Nouvelle · </span>}
-                                            Reçu de la part de <span className={styles.expediteur}><Avatar valeur={r.de_avatar} initiale={r.de_nom} taille={18} /> <b>{r.de_nom}</b></span> · {formatMinutes((r.recipe.prepTime || 0) + (r.recipe.cookTime || 0)) || '—'}
+                                            De <span className={styles.expediteur}><b>{r.de_nom}</b></span>
                                         </div>
                                     </div>
                                 </button>
@@ -430,15 +429,15 @@ export default function MesRecettes({ onClose, embedded = false }: { onClose?: (
                                 <div className={styles.nom}>{m.recipe?.title}</div>
                                 {/* Reçue d'un ami : son pseudo et son avatar remplacent le @ de la vidéo. */}
                                 {m.recipe?.recuDe ? (
-                                    <div className={styles.meta}>
-                                        Reçu de la part de <span className={styles.expediteur}><Avatar valeur={m.recipe.recuAvatar} initiale={m.recipe.recuDe} taille={18} /> <b>{m.recipe.recuDe}</b></span>
-                                    </div>
+                                    <div className={styles.meta}>De <span className={styles.expediteur}><b>{m.recipe.recuDe}</b></span></div>
                                 ) : (
-                                    <div className={styles.meta}>
-                                        {m.recipe?.papier ? 'Papier' : m.recipe?.auteur ? `@${m.recipe.auteur}` : ''}
-                                    </div>
+                                    <>
+                                        {(m.recipe?.papier || m.recipe?.auteur) && (
+                                            <div className={styles.meta}>{m.recipe?.papier ? 'Papier' : `@${m.recipe?.auteur}`}</div>
+                                        )}
+                                        <div className={styles.meta}>{dureesDetail(m.recipe)}</div>
+                                    </>
                                 )}
-                                <div className={styles.meta}>{dureesDetail(m.recipe)}</div>
                             </div>
                         </button>
                         <button className={`${styles.envoyer} ${envoiPour === m.id ? styles.envoyerOn : ''}`} onClick={() => ouvrirEnvoi(m)} aria-label="Envoyer à quelqu'un" aria-expanded={envoiPour === m.id}>
