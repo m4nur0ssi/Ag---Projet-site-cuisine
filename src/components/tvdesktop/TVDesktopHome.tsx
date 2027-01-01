@@ -1458,12 +1458,12 @@ export default function TVDesktopHome() {
 
                 <nav className={styles.navGroup}>
                     <NavItem icon={ICONS.home} active={nav === 'accueil' && panel === 'none'} onClick={goHome}>Accueil</NavItem>
+                    <NavItem icon="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" token="s:profil" active={false} onClick={() => ouvrirProfil()}>Mon profil</NavItem>
                     <NavItem icon={ICONS.planner} tour="planner" token="s:planner" active={panel === 'planner'} onClick={SHORTCUTS.planner}>Planificateur</NavItem>
                     <NavItem icon={ICONS.cart} tour="shopping" token="s:courses" active={panel === 'courses'} onClick={SHORTCUTS.courses}>Liste de courses</NavItem>
                     {/* L'assistant magasin : à quoi il sert, comment l'installer. */}
                     <NavItem icon="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9.5 8h5M9.5 12h5M9.5 16h3" active={panel === 'extension'} onClick={() => { setPanel('extension'); setNav('accueil'); }}>Extension Chrome</NavItem>
                     <NavItem icon={ICONS.heart} tour="favorites" token="s:favoris" active={panel === 'favoris'} onClick={SHORTCUTS.favoris}>Favoris</NavItem>
-                    <NavItem icon="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3" token="s:trophies" active={panel === 'trophies'} onClick={SHORTCUTS.trophies}>Palmarès</NavItem>
                     <NavItem icon="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0z" token="s:cave" active={panel === 'cave'} onClick={SHORTCUTS.cave}>Ma cave</NavItem>
                     {/* Visite guidée : le bouton porte son propre libellé, on ne
                         fournit que l'icône et la ligne de menu. */}
@@ -1482,8 +1482,6 @@ export default function TVDesktopHome() {
                         icon="M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 17.5zM15 10l4.2-2.6a.6.6 0 0 1 .9.5v8.2a.6.6 0 0 1-.9.5L15 14z"
                         token="s:mesvideos" active={panel === 'mesvideos'} onClick={SHORTCUTS.mesvideos} badge={<BulleEnvois />}
                     >Mes recettes</NavItem>
-                    <NavItem icon="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" token="s:profil" active={false} onClick={() => ouvrirProfil()}>Mon profil</NavItem>
-                    <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
                 </nav>
 
                 {/* Bibliothèque : zone de dépôt. On y glisse une catégorie / tendance /
@@ -1522,6 +1520,13 @@ export default function TVDesktopHome() {
                 <NavGroup title="Catégories" items={avecSousTypes(CATS.filter((c) => c.key !== 'restaurant').map((c) => ({ token: `c:${c.key}`, label: c.label })))} />
                 <NavGroup title="Tendances" items={TRENDS.map((t) => ({ token: `t:${t.tag}`, label: t.title }))} />
                 <NavGroup title="Pays" items={COUNTRIES.map((c) => ({ token: `p:${c.tag}`, label: c.label }))} />
+
+                {/* Dernier bloc : ce qui sert moins souvent, mais qu'on veut sous la main. */}
+                <div className={styles.navLabel}>Petits plus</div>
+                <nav className={styles.navGroup}>
+                    <NavItem icon="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3" token="s:trophies" active={panel === 'trophies'} onClick={SHORTCUTS.trophies}>Palmarès</NavItem>
+                    <NavItem icon="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" token="s:gouts" active={panel === 'gouts'} onClick={SHORTCUTS.gouts}>Affine mes goûts</NavItem>
+                </nav>
 
             </aside>
 

@@ -301,6 +301,13 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 <button className={styles.navRow} onClick={onClose}>
                                     <Ic d={ICONS.home} /><span className={styles.navRowText}>Accueil</span>
                                 </button>
+                                <button
+                                    className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
+                                    onClick={() => { onClose(); if (authed) ouvrirProfil(); else lockedHint(); }}
+                                >
+                                    <Ic d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
+                                    <span className={styles.navRowText}>Mon profil</span>
+                                </button>
                                 {/* Planificateur : deux entrées, comme sur le site. */}
                                 <button
                                     className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
@@ -334,29 +341,11 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 </button>
                                 <button
                                     className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
-                                    onClick={() => goAuthed('/tv-profil')}
-                                >
-                                    <Ic d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3" />
-                                    <span className={styles.navRowText}>Palmarès</span>
-                                </button>
-                                <button
-                                    className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
                                     onClick={() => goAuthed('/ma-cave')}
                                 >
                                     <Ic d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0z" />
                                     <span className={styles.navRowText}>Ma cave</span>
                                 </button>
-                                {/* « Affine mes goûts » à la place de « Rechercher » :
-                                    la loupe de la barre du bas ouvre déjà la recherche. */}
-                                {onTaste && (
-                                    <button
-                                        className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
-                                        onClick={() => { if (!authed) return lockedHint(); onClose(); onTaste(); }}
-                                    >
-                                        <Ic d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" />
-                                        <span className={styles.navRowText}>Affine mes goûts</span>
-                                    </button>
-                                )}
                                 {/* Une vidéo vue ailleurs devient une recette à soi.
                                     Réservé aux connectés : la fiche se range dans le
                                     compte, et le serveur fait travailler un modèle. */}
@@ -367,13 +356,6 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                     <Ic d={ICONS.video} />
                                     <span className={styles.navRowText}>Mes recettes</span>
                                     <BulleEnvois />
-                                </button>
-                                <button
-                                    className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
-                                    onClick={() => { onClose(); if (authed) ouvrirProfil(); else lockedHint(); }}
-                                >
-                                    <Ic d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
-                                    <span className={styles.navRowText}>Mon profil</span>
                                 </button>
                             </div>
 
@@ -422,8 +404,26 @@ export default function NavDrawer({ open, onClose, selected, onToggle, onClear, 
                                 <Group title="Pays" options={COUNTRY_OPTIONS} />
                             </div>
 
-                            <div className={styles.navLabel}>Aide</div>
+                            <div className={styles.navLabel}>Petits plus</div>
                             <div className={styles.navGroup}>
+                                <button
+                                    className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
+                                    onClick={() => goAuthed('/tv-profil')}
+                                >
+                                    <Ic d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3" />
+                                    <span className={styles.navRowText}>Palmarès</span>
+                                </button>
+                                {/* « Affine mes goûts » à la place de « Rechercher » :
+                                    la loupe de la barre du bas ouvre déjà la recherche. */}
+                                {onTaste && (
+                                    <button
+                                        className={`${styles.navRow} ${authed ? '' : styles.navRowLocked}`}
+                                        onClick={() => { if (!authed) return lockedHint(); onClose(); onTaste(); }}
+                                    >
+                                        <Ic d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" />
+                                        <span className={styles.navRowText}>Affine mes goûts</span>
+                                    </button>
+                                )}
                                 {/* Visite guidée DE L'APP MOBILE : celle du site desktop
                                     (components/Tutorial) décrivait des écrans qui
                                     n'existent plus ici. */}
