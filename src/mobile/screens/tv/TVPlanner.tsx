@@ -166,7 +166,13 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         window.addEventListener(EN_MAIN_EVENT, suivre);
         return () => window.removeEventListener(EN_MAIN_EVENT, suivre);
     }, []);
-    const pagerRef = useRef<HTMLDivElement>(null);
+    const pagerRef = useRef<HTMLDivElement | null>(null);
+    // Le carrousel peut être démonté puis remonté (choix d'une recette) : l'écoute du défilement
+    // doit suivre l'élément courant, pas celui du premier rendu.
+    const cibleJour = useRef<number | null>(null);
+    const delaiCible = useRef(0);
+    const [pagerEl, setPagerEl] = useState<HTMLDivElement | null>(null);
+    const poserPager = useCallback((el: HTMLDivElement | null) => { pagerRef.current = el; setPagerEl(el); }, []);
 
     /*
      * Les deux pastilles du bureau (actions à gauche, recettes à droite) doivent
@@ -535,7 +541,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
 
     // ── Jour courant : lu sur le défilement natif du pager ────────────────
     useEffect(() => {
-        const el = pagerRef.current;
+        const el = pagerEl;
         if (!el || mode !== 'semaine') return;
         const telephone = window.matchMedia('(max-width: 700px)').matches;
         let raf = 0;
@@ -654,6 +660,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         const onScroll = () => {
             const brut = Math.min(el.children.length - 1, Math.max(0, Math.round(el.scrollLeft / largeurPage(el))));
             const i = brut % DAYS.length;   // la copie de lundi (après dimanche) compte pour lundi
+            // Clic sur un jour : il s'allume tout de suite et reste allumé pendant le glissement
+            // (sinon les jours traversés s'allument l'un après l'autre avant d'arriver).
+            if (cibleJour.current !== null) {
+                if (i !== cibleJour.current) return;
+                cibleJour.current = null;
+            }
             setIndex((prev) => (prev === i ? prev : i));
             if (telephone && !raf) raf = requestAnimationFrame(animer);
             if (telephone) { clearTimeout(repos); repos = window.setTimeout(poseJour, 90); }
@@ -717,10 +729,14 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
             clearTimeout(repos);
             Array.from(el.children).forEach((c) => { (c as HTMLElement).style.opacity = ''; (c as HTMLElement).style.transform = ''; });
         };
-    }, [mode]);
+    }, [mode, pagerEl]);
 
     const goToDay = (i: number) => {
         const el = pagerRef.current;
+        cibleJour.current = i;
+        setIndex(i);
+        window.clearTimeout(delaiCible.current);
+        delaiCible.current = window.setTimeout(() => { cibleJour.current = null; }, 1800);
         if (el) el.scrollTo({ left: i * largeurPage(el), behavior: 'smooth' });
     };
 
@@ -2193,7 +2209,7 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                         ))}
                     </div>
 
-                    <div className={styles.planPager} ref={pagerRef}>
+                    <div className={styles.planPager} ref={poserPager}>
                         {DAYS.map((day) => (
                             <section className={styles.planSlide} key={day}>
                                 <div className={styles.planDayHead}>
