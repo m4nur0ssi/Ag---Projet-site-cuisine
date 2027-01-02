@@ -1507,7 +1507,8 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                         )}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 20px 4px' }}>
-                        <div style={{ display: 'flex', gap: 10, flex: 1, overflow: 'hidden' }}>
+                        {/* 4 px de marge : la bordure complète des cartes reste visible (rien n'est rogné). */}
+                        <div style={{ display: 'flex', gap: 10, flex: 1, minWidth: 0, overflow: 'hidden', padding: 4 }}>
                             {similarRecipes.slice(simPage * 5, simPage * 5 + 5).map(r => (
                                 <button
                                     key={r.id}
@@ -1516,13 +1517,17 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                                         setSimPage(0);
                                     }}
                                     style={{
-                                        flexShrink: 0, width: 130, background: 'rgba(255,255,255,0.06)',
-                                        border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14,
+                                        position: 'relative', flex: '1 1 0', minWidth: 0, maxWidth: 200, aspectRatio: '3 / 4',
+                                        background: 'rgba(255,255,255,0.06)',
+                                        border: '1px solid rgba(255,255,255,0.14)', borderRadius: 16,
                                         overflow: 'hidden', cursor: 'pointer', padding: 0, textAlign: 'left', display: 'block'
                                     }}
                                 >
-                                    <img src={r.image} alt={r.title} style={{ width: '100%', height: 85, objectFit: 'cover', display: 'block' }} />
-                                    <div style={{ padding: '6px 10px', fontSize: '0.72rem', color: 'white', fontWeight: 600, lineHeight: 1.3,
+                                    {/* La photo remplit TOUTE la carte ; le titre se pose dessus. */}
+                                    <img src={r.image} alt={r.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                                    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '28px 10px 9px',
+                                        background: 'linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0))',
+                                        fontSize: '0.78rem', color: 'white', fontWeight: 700, lineHeight: 1.25,
                                         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                                         {r.title}
                                     </div>
@@ -1534,7 +1539,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             <button
                                 onClick={() => setSimPage(p => p + 1)}
                                 style={{
-                                    flexShrink: 0, width: 40, height: 100, background: 'rgba(255,255,255,0.1)',
+                                    flexShrink: 0, width: 40, alignSelf: 'stretch', background: 'rgba(255,255,255,0.1)',
                                     border: '1px solid rgba(255,255,255,0.15)', borderRadius: 14,
                                     cursor: 'pointer', color: 'white', fontSize: '1.4rem', display: 'flex',
                                     alignItems: 'center', justifyContent: 'center'
@@ -1546,7 +1551,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             <button
                                 onClick={() => setSimPage(p => p - 1)}
                                 style={{
-                                    flexShrink: 0, width: 40, height: 100, background: 'rgba(255,255,255,0.1)',
+                                    flexShrink: 0, width: 40, alignSelf: 'stretch', background: 'rgba(255,255,255,0.1)',
                                     border: '1px solid rgba(255,255,255,0.15)', borderRadius: 14,
                                     cursor: 'pointer', color: 'white', fontSize: '1.4rem', display: 'flex',
                                     alignItems: 'center', justifyContent: 'center', order: -1

@@ -131,6 +131,20 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
     const [index, setIndex] = useState(todayIndex);
     // `side` : le choix vise l'accompagnement du plat de ce créneau.
     // `saison` : accompagnement limité aux légumes de saison (règle des deux tiers).
+    // Favoris (cache local des identifiants, tenu à jour par le bouton cœur) : un cœur s'affiche sur
+    // les cartes des recettes favorites.
+    const [favoris, setFavoris] = useState<Set<string>>(new Set());
+    useEffect(() => {
+        const lire = () => {
+            try { setFavoris(new Set((JSON.parse(localStorage.getItem('favorites') || '[]') as unknown[]).map(String))); }
+            catch { setFavoris(new Set()); }
+        };
+        lire();
+        window.addEventListener('storage', lire);
+        window.addEventListener('magic-favorite-change', lire);
+        return () => { window.removeEventListener('storage', lire); window.removeEventListener('magic-favorite-change', lire); };
+    }, []);
+
     const [picker, setPicker] = useState<{ day: string; meal: string; side?: boolean; saison?: boolean } | null>(null);
     /*
      * Sur grand écran, ajouter une recette n'ouvre pas la loupe mobile (une
@@ -1543,7 +1557,12 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
                             >
                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                             </span>
-                            <div className={styles.planCardText}>
+                            {favoris.has(String(slot.id)) && (
+                                <span className={styles.planFavori} aria-label="Dans tes favoris" role="img">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.2 1 4 2.2h4C14.8 6 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21Z" /></svg>
+                                </span>
+                            )}
+                            <div className={styles.planCardText} style={favoris.has(String(slot.id)) ? { right: 46 } : undefined}>
                                 <div className={styles.planCardTitle}>{label(slot)}</div>
                                 <div className={styles.planCardMeta}>
                                     {formatMinutes(totalMinutes(slot))} · Voir la recette ›
