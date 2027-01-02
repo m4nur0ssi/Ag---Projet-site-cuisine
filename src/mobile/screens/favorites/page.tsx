@@ -160,7 +160,12 @@ export default function FavoritesPage({ embedded = false }: { embedded?: boolean
                 </div>
                 {!loading && favoriteRecipes.length > 0 && (
                     <span className={styles.count}>
-                        {favoriteRecipes.length}<span className={styles.countMot}> recette{favoriteRecipes.length > 1 ? 's' : ''}</span>
+                        {/* Le nombre dans un cœur rouge, suivi de « recettes » comme dans les autres catégories. */}
+                        <span className={styles.coeurNb}>
+                            <svg viewBox="0 0 24 22" width="34" height="31" aria-hidden><path d="M12 21.2S1.4 14.9 1.4 7.6C1.4 4.1 4 1.6 7.2 1.6c2 0 3.8 1 4.8 2.7 1-1.7 2.8-2.7 4.8-2.7 3.2 0 5.8 2.5 5.8 6 0 7.3-10.6 13.6-10.6 13.6Z" fill="url(#coeurFavoris)" /><defs><linearGradient id="coeurFavoris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff4d6d" /><stop offset="1" stopColor="#e11d48" /></linearGradient></defs></svg>
+                            <b>{favoriteRecipes.length}</b>
+                        </span>
+                        <span className={styles.countMot}>recette{favoriteRecipes.length > 1 ? 's' : ''}</span>
                     </span>
                 )}
             </header>

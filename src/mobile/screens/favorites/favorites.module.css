@@ -27,11 +27,15 @@
 .title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; transform: skewX(-6deg); transform-origin: left bottom; margin: 0; }
 .sub { margin: 7px 0 0; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 500; color: rgba(235,235,245,.55); }
 .count {
-    margin-left: auto; min-width: 30px; height: 30px; padding: 0 10px;
-    display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 999px; background: linear-gradient(120deg,#FF2E63,#FF6B4A);
-    font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 15px;
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px;
+    color: rgba(255, 207, 145, 0.72);
 }
+/* Le nombre posé dans un cœur rouge. */
+.coeurNb { position: relative; display: inline-grid; place-items: center; line-height: 0; filter: drop-shadow(0 4px 10px rgba(225, 29, 72, 0.4)); }
+.coeurNb svg { display: block; }
+.coeurNb b { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 13px; line-height: 1; color: #fff; }
 
 .main { min-height: 40vh; }
 
@@ -112,7 +116,7 @@
 /* Encastré dans le shell desktop : le shell fournit déjà fond et gouttières,
    et la grille peut respirer beaucoup plus large qu'un écran de téléphone. */
 .emb { min-height: 0; background: none; padding: 4px 4px 40px; }
-.emb .head { padding-right: 150px; padding-left: var(--tvd-inset, 0px); } /* laisse la pastille de compte du shell ; menu replié : à droite du bouton */
+.emb .head { padding-right: 48px; padding-left: var(--tvd-inset, 0px); } /* laisse la pastille de compte du shell ; menu replié : à droite du bouton */
 .emb .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
 .emb .main { padding: 0; }
 
@@ -147,7 +151,7 @@
 /* ── Téléphone : le même en-tête que les catégories (« Tout afficher ») ──────
    Flèche ‹ de 34 px, titre doré 24 px, filet doré, puis « N recettes » à droite,
    mêmes espacements. Le shell desktop (.emb) garde son en-tête. */
-.countMot { display: none; }
+.countMot { display: inline; }
 .page:not(.emb) { padding-top: 0; }
 .page:not(.emb) .head {
     position: relative;
@@ -179,14 +183,27 @@
 .page:not(.emb) .count {
     order: 3;
     margin-left: 12px;
-    min-width: 0; height: auto; padding: 0;
-    background: none; border-radius: 0;
+    gap: 8px;
     font-family: 'Outfit', sans-serif;
     font-size: 12.5px; font-weight: 700;
     letter-spacing: 0.06em; text-transform: uppercase;
     color: rgba(255, 207, 145, 0.72);
 }
-.page:not(.emb) .count .countMot { display: inline; }
+.page:not(.emb) .coeurNb svg { width: 28px; height: 26px; }
+.page:not(.emb) .coeurNb b { font-size: 11px; }
+
+/* Grand écran : comme les autres catégories — le filet doré, puis le nombre (dans son cœur) et « recettes » à droite. */
+.emb .head::after {
+    content: '';
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 38px;
+    height: 1px;
+    margin-left: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 205, 136, 0.52), rgba(255, 205, 136, 0.08), transparent);
+}
+.emb .count { order: 3; margin-left: 14px; }
 
 /* Grand écran : sur-titre à 10 px du titre, comme les autres pages. */
 .emb .kickerMob { margin-bottom: 9px; }
