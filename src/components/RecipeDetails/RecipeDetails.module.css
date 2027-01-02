@@ -1986,15 +1986,20 @@
     text-align: left;
     color: var(--color-text-primary);
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: clamp(1.25rem, 2.2vw, 1.9rem);
     /* Une définition plus haut dans ce fichier plafonne .focusTitle à 70 % : avec
        `space-between`, le titre se retrouvait poussé au milieu du bandeau. */
     max-width: none;
     /* « Quitter » est en position: fixed au-dessus du bandeau : sans cette
        réserve, un titre long disparaît dessous. */
-    padding-right: 150px;
+    padding-right: 0;
 }
+.focusLien { cursor: pointer; }
+.focusTitle.focusLien:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Miniature de la recette, à gauche du titre. */
 .focusThumb {
@@ -2833,7 +2838,8 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
     display: flex;
     flex-direction: column;
     flex: 1;
-    justify-content: flex-start;
+    /* Centré dans la place libre, quel que soit le nombre d'ingrédients. */
+    justify-content: center;
 }
 .focusIngItem {
     display: flex;
@@ -2859,7 +2865,7 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
 }
 
 /* ── Bouton « Voir la vidéo » (bas de la tuile) et lecteur plein écran ── */
-.focusIngNone { flex: 1; }
+.focusIngNone { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; }
 .focusIngVideo {
     margin-top: 16px;
     display: inline-flex;
@@ -2917,9 +2923,9 @@ a.restoCoordRow:hover { background: rgba(255, 255, 255, 0.08); }
    même hauteur (60 px), même verre, même écart. Plus de positions au pixel
    qui laissaient des trous inégaux selon la largeur de chaque bouton. */
 .focusOutils {
-    position: fixed;
-    top: 30px;
-    right: 30px;
+    position: static; /* dans le bandeau : le titre s'arrête avant les boutons, jamais dessous */
+    flex: 0 0 auto;
+    margin-left: 16px;
     z-index: 10000;
     display: flex;
     align-items: center;

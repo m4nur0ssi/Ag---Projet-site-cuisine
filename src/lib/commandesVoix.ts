@@ -7,12 +7,14 @@
  */
 export type CommandeVoix =
     | 'suivant' | 'precedent' | 'repete' | 'ingredients'
-    | 'minuteur' | 'stop-minuteur' | 'quitter';
+    | 'minuteur' | 'stop-minuteur' | 'quitter' | 'question';
 
 const normaliser = (t: string) =>
     ` ${t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()} `;
 
 const TESTS: [CommandeVoix, RegExp][] = [
+    // « question » d'abord : « j'ai une question sur les ingrédients » doit ouvrir la question.
+    ['question', / (question|questions|poser une question|demander a l assistant) /],
     ['stop-minuteur', / (arrete|stop|annule|coupe|eteins|supprime) .*minuteur | minuteur .*(arrete|stop|annule|coupe) /],
     ['minuteur', / (lance|demarre|mets|met|active|programme|declenche) .*(minuteur|chrono) | minuteur | chrono /],
     ['ingredients', / ingredients? | de quoi (j ai|on a|il faut) besoin | qu est ce qu il (me )?faut | il me faut quoi /],
@@ -38,4 +40,5 @@ export const LIBELLE_COMMANDE: Record<CommandeVoix, string> = {
     minuteur: 'Minuteur',
     'stop-minuteur': 'Minuteur arrêté',
     quitter: 'Je quitte',
+    question: 'Je t\'écoute',
 };

@@ -47,6 +47,7 @@
     text-align: left;
 }
 
+.panneauGrand { top: 116px; right: 30px; width: min(420px, calc(100vw - 60px)); }
 .entete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .titrePanneau { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dynamic-accent, #ffb347); }
 .fermer { width: 28px; height: 28px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }

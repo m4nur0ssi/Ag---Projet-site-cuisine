@@ -14,6 +14,10 @@ interface QuestionCuisineProps {
     ingredients: string[];
     /** Bouton plus grand (mode préparation). */
     grand?: boolean;
+    /** Passe à un nouveau nombre : ouvre la question et lance la dictée (« question » dit à voix haute). */
+    declencheur?: number;
+    /** Le micro est pris (dictée en cours) ou rendu : le mode vocal de la préparation se met en pause. */
+    onMicro?: (actif: boolean) => void;
 }
 
 /**
@@ -21,7 +25,7 @@ interface QuestionCuisineProps {
  * crème ? », « je n'ai que 3 œufs »). On écrit, on envoie avec « Demander », la
  * réponse s'affiche et peut être écoutée. Aucun micro.
  */
-export default function QuestionCuisine({ titre, etape = '', ingredients, grand = false }: QuestionCuisineProps) {
+export default function QuestionCuisine({ titre, etape = '', ingredients, grand = false, declencheur = 0, onMicro }: QuestionCuisineProps) {
     const [ouvert, setOuvert] = useState(false);
     const [texte, setTexte] = useState('');
     const [charge, setCharge] = useState(false);
@@ -33,29 +37,66 @@ export default function QuestionCuisine({ titre, etape = '', ingredients, grand 
     const reco = useRef<any>(null);
     const dictee = typeof window !== 'undefined' ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : null;
 
-    const arreterDictee = () => { try { reco.current?.stop(); } catch { /* noop */ } reco.current = null; setEcoute(false); };
-    useEffect(() => () => arreterDictee(), []); // eslint-disable-line react-hooks/exhaustive-deps
+    const silence = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const signaler = (b: boolean) => { try { onMicro?.(b); } catch { /* noop */ } };
+    const arreterDictee = () => {
+        if (silence.current) { clearTimeout(silence.current); silence.current = null; }
+        try { reco.current?.stop(); } catch { /* noop */ }
+        reco.current = null; setEcoute(false);
+    };
+    useEffect(() => () => { arreterDictee(); signaler(false); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const dicter = () => {
-        if (ecoute) { arreterDictee(); return; }
+    /**
+     * Dictée. En mode « auto » (question dite à voix haute) : le texte s'affiche au fil de la
+     * parole ; après 2 secondes de silence, la question part et la réponse est lue.
+     */
+    const demarrerDictee = (auto: boolean, debut = '') => {
         if (!dictee) return;
         debloquerVoix();
-        const avant = texte.trim();
+        const avant = debut.trim();
         const r = new dictee();
         r.lang = 'fr-FR';
         r.interimResults = true;
         r.continuous = true;
+        let dernier = avant;
         r.onresult = (e: any) => {
             let dit = '';
             for (let i = 0; i < e.results.length; i++) dit += e.results[i][0].transcript;
-            setTexte(`${avant ? avant + ' ' : ''}${dit.trim()}`);
+            dernier = `${avant ? avant + ' ' : ''}${dit.trim()}`;
+            setTexte(dernier);
+            if (auto) {
+                if (silence.current) clearTimeout(silence.current);
+                silence.current = setTimeout(() => {
+                    silence.current = null;
+                    const q = dernier.trim();
+                    arreterDictee();
+                    if (q) void envoyerQuestion(q, true); else signaler(false);
+                }, 2000);
+            }
         };
-        r.onend = () => { reco.current = null; setEcoute(false); };
-        r.onerror = () => { reco.current = null; setEcoute(false); };
+        const fin = () => { reco.current = null; setEcoute(false); if (!silence.current) signaler(false); };
+        r.onend = fin;
+        r.onerror = fin;
         reco.current = r;
         setEcoute(true);
-        try { r.start(); } catch { arreterDictee(); }
+        signaler(true);
+        try { r.start(); } catch { arreterDictee(); signaler(false); }
     };
+    const dicter = () => {
+        if (ecoute) { arreterDictee(); signaler(false); return; }
+        demarrerDictee(false, texte);
+    };
+
+    // « Question » dit à voix haute : le panneau s'ouvre et la dictée démarre seule.
+    const dernierDeclencheur = useRef(declencheur);
+    useEffect(() => {
+        if (declencheur === dernierDeclencheur.current) return;
+        dernierDeclencheur.current = declencheur;
+        arreterDictee();
+        taireVoix(); setLecture(false);
+        setEchange(null); setTexte(''); setOuvert(true);
+        setTimeout(() => demarrerDictee(true, ''), 150);
+    }, [declencheur]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (ouvert && !echange) setTimeout(() => champ.current?.focus(), 120);
@@ -70,32 +111,33 @@ export default function QuestionCuisine({ titre, etape = '', ingredients, grand 
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ouvert]);
 
-    const fermer = () => { taireVoix(); setLecture(false); setOuvert(false); };
+    const fermer = () => { arreterDictee(); signaler(false); taireVoix(); setLecture(false); setOuvert(false); };
 
-    const envoyer = async () => {
-        const question = texte.trim();
+    const lireReponse = async (texteReponse: string) => {
+        debloquerVoix();
+        setLecture(true);
+        try { await direNaturel(pourLaVoix(texteReponse)); } catch { /* pas de voix robot en repli (logique Pilvoice) */ }
+        setLecture(false);
+    };
+
+    const envoyerQuestion = async (question: string, lire = false) => {
         if (!question || charge) return;
         debloquerVoix(); // dans le geste : la réponse pourra être lue ensuite
         setCharge(true);
         const rep = await demanderAssistant({ question, titre, etape, ingredients });
-        setEchange({
-            question,
-            reponse: rep || "Je n'ai pas pu répondre pour l'instant. Réessayez dans un instant.",
-        });
+        const reponse = rep || "Je n'ai pas pu répondre pour l'instant. Réessayez dans un instant.";
+        setEchange({ question, reponse });
         setTexte('');
         setCharge(false);
+        if (lire) await lireReponse(reponse);
+        signaler(false); // la réponse est finie : le mode vocal reprend la main
     };
+    const envoyer = () => { arreterDictee(); void envoyerQuestion(texte.trim()); };
 
     const ecouter = async () => {
         if (!echange) return;
         if (lecture) { taireVoix(); setLecture(false); return; }
-        debloquerVoix();
-        setLecture(true);
-        const dit = pourLaVoix(echange.reponse);
-        let ok = false;
-        try { ok = await direNaturel(dit); } catch { ok = false; }
-        // Pas de voix robot en repli (logique Pilvoice).
-        setLecture(false);
+        await lireReponse(echange.reponse);
     };
 
     return (
@@ -117,7 +159,7 @@ export default function QuestionCuisine({ titre, etape = '', ingredients, grand 
             <AnimatePresence>
                 {ouvert && (
                     <motion.div
-                        className={styles.panneau}
+                        className={`${styles.panneau} ${grand ? styles.panneauGrand : ''}`}
                         role="dialog"
                         aria-label="Poser une question"
                         initial={{ opacity: 0, y: -10, scale: 0.97 }}

@@ -35,6 +35,7 @@ import { useAjusterTitre } from '@/lib/useAjusterTitre';
 import PrixMoyen from '@/components/PrixMoyen/PrixMoyen';
 import { prixRecette } from '@/lib/recipe-price';
 import Portal from '@/components/Portal';
+import RecipeSheet from '@/components/RecipeSheet/RecipeSheet';
 import SmartText from '@/components/SmartText/SmartText';
 import MagicConverter from '@/components/MagicConverter/MagicConverter';
 import PortionsControl from '@/components/PortionsControl/PortionsControl';
@@ -729,6 +730,21 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     useEffect(() => { if (!focusMode) { setVideoPlein(false); setVideoMonte(false); } }, [focusMode]);
 
     const recognitionRef = useRef<any>(null);
+    // Fiche de la recette ouverte par-dessus la préparation (photo ou titre du bandeau).
+    const [ficheOuverte, setFicheOuverte] = useState(false);
+    // Question vocale : pendant la dictée, la question a le micro pour elle seule.
+    const questionMicRef = useRef(false);
+    const [questionDeclencheur, setQuestionDeclencheur] = useState(0);
+    const signalerMicroQuestion = (actif: boolean) => {
+        questionMicRef.current = actif;
+        if (actif && recognitionRef.current) { try { recognitionRef.current.stop(); } catch (e) { /* noop */ } }
+    };
+    // « Question » dit à voix haute : coupe la lecture, ouvre la question et lance la dictée.
+    const ouvrirQuestionVocale = () => {
+        taireVoix();
+        signalerMicroQuestion(true);
+        setQuestionDeclencheur((n) => n + 1);
+    };
 
     const handleNextStep = () => {
         if (!checkedSteps[activeStepIndex]) toggleStep(activeStepIndex);
@@ -808,14 +824,14 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     });
 
     // Refs pour accéder aux handlers frais dans les closures de l'écoute vocale
-    const handlersRef = useRef({ handleNextStep, handlePrevStep, handleRepeatStep, lireIngredientsEtape, piloterMinuteur });
-    handlersRef.current = { handleNextStep, handlePrevStep, handleRepeatStep, lireIngredientsEtape, piloterMinuteur };
+    const handlersRef = useRef({ handleNextStep, handlePrevStep, handleRepeatStep, lireIngredientsEtape, piloterMinuteur, ouvrirQuestionVocale });
+    handlersRef.current = { handleNextStep, handlePrevStep, handleRepeatStep, lireIngredientsEtape, piloterMinuteur, ouvrirQuestionVocale };
 
     // Voice recognition logic moved to stable scope
     const startRecognition = useCallback(() => {
         if (typeof window !== 'undefined') {
             const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-            if (SpeechRecognition && !recognitionRef.current && focusModeRef.current && !isSpeakingRef.current) {
+            if (SpeechRecognition && !recognitionRef.current && focusModeRef.current && !isSpeakingRef.current && !questionMicRef.current) {
                 const recognition = new SpeechRecognition();
                 recognition.lang = 'fr-FR';
                 recognition.continuous = true;
@@ -828,7 +844,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                 recognition.onend = () => {
                     setIsListening(false);
                     recognitionRef.current = null;
-                    if (focusModeRef.current && !isSpeakingRef.current) {
+                    if (focusModeRef.current && !isSpeakingRef.current && !questionMicRef.current) {
                         setTimeout(() => startRecognitionRef.current(), 250);
                     }
                 };
@@ -851,6 +867,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                     else if (ordre === 'minuteur') h.piloterMinuteur('lancer');
                     else if (ordre === 'stop-minuteur') h.piloterMinuteur('arreter');
                     else if (ordre === 'quitter') setFocusMode(false);
+                    else if (ordre === 'question') h.ouvrirQuestionVocale();
                 };
 
                 recognition.onerror = (err: any) => {
@@ -879,7 +896,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
     useEffect(() => {
         if (!focusMode) return;
         const id = setInterval(() => {
-            if (!recognitionRef.current && !isSpeakingRef.current) startRecognitionRef.current();
+            if (!recognitionRef.current && !isSpeakingRef.current && !questionMicRef.current) startRecognitionRef.current();
         }, 1500);
         return () => clearInterval(id);
     }, [focusMode]);
@@ -1564,6 +1581,7 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                 <div
                     className={styles.focusOverlay}
                     style={{
+                        display: ficheOuverte ? 'none' : undefined,
                         // @ts-ignore
                         '--dynamic-accent': theme.accent,
                         '--dynamic-accent-glow': theme.glow,
@@ -1575,9 +1593,11 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                     <div className={styles.focusHeader}>
                         {/* Miniature + titre : savoir d'un coup d'œil quelle recette tourne. */}
                         {recipe.image && (
-                            <img src={recipe.image} alt="" className={styles.focusThumb} draggable={false} />
+                            <img src={recipe.image} alt="Voir la recette" className={`${styles.focusThumb} ${styles.focusLien}`} draggable={false} onClick={() => setFicheOuverte(true)} />
                         )}
-                        <div className={styles.focusTitle}>{decodeHtml(recipe.title)}</div>
+                        <div className={`${styles.focusTitle} ${styles.focusLien}`} role="button" tabIndex={0} title="Voir la recette"
+                            onClick={() => setFicheOuverte(true)}
+                            onKeyDown={(e) => { if (e.key === 'Enter') setFicheOuverte(true); }}>{decodeHtml(recipe.title)}</div>
                         {/* Taille du texte, Question, Quitter : trois tuiles de même hauteur,
                             alignées en haut à droite avec le même écart entre elles. */}
                         <div className={styles.focusOutils}>
@@ -1587,6 +1607,8 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                             <div className={styles.focusQuestion}>
                                 <QuestionCuisine
                                     grand
+                                    declencheur={questionDeclencheur}
+                                    onMicro={signalerMicroQuestion}
                                     titre={decodeHtml(recipe.title)}
                                     etape={stripHtml(recipe.steps[activeStepIndex] || '')}
                                     ingredients={recipe.ingredients.map((i) => `${i.quantity || ''} ${i.name}`.trim())}
@@ -1804,6 +1826,9 @@ export default function RecipeDetails({ recipe: rawRecipe, prevId, nextId, isMod
                         )}
                     </div>
                 </div>
+                {ficheOuverte && (
+                    <RecipeSheet recipe={rawRecipe} isOpen={true} onClose={() => setFicheOuverte(false)} />
+                )}
                 </Portal>
             )}
         </div>

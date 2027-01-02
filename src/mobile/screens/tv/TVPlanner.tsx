@@ -735,6 +735,29 @@ export default function TVPlanner({ embedded = false }: { embedded?: boolean }) 
         return () => clearTimeout(t);
     }, [mode]);
 
+    /*
+     * Retour du choix d'une recette : sur téléphone et en panneau, le choix prend toute la
+     * place et le carrousel des jours est démonté ; en revenant, il repart sur lundi alors que
+     * l'onglet du jour (samedi…) est toujours allumé — la recette changée semblait ne pas l'être,
+     * il fallait changer de jour et revenir. On recale le carrousel sur le jour sélectionné.
+     */
+    const indexRef = useRef(index);
+    indexRef.current = index;
+    const pickerOuvert = !!picker;
+    const pickerOuvertAvant = useRef(false);
+    useEffect(() => {
+        const etaitOuvert = pickerOuvertAvant.current;
+        pickerOuvertAvant.current = pickerOuvert;
+        if (!etaitOuvert || pickerOuvert || mode !== 'semaine') return;
+        const recaler = () => {
+            const el = pagerRef.current;
+            if (el) el.scrollLeft = indexRef.current * largeurPage(el);
+        };
+        recaler();
+        const t = setTimeout(recaler, 60);
+        return () => clearTimeout(t);
+    }, [pickerOuvert, mode]);
+
     const planned = useMemo(() => (mode === 'jourj'
         ? Object.keys(plan[JOUR_J] || {}).length
         : DAYS.reduce((n, d) => n + Object.keys(plan[d] || {}).length, 0)), [plan, mode]);
