@@ -2,10 +2,10 @@ import { Recipe } from '../types';
     
 /**
  * Recettes synchronisées depuis WordPress
- * Dernière mise à jour: 01/01/2027 10:47:30
+ * Dernière mise à jour: 02/01/2027 09:49:17
  * Total: 1019 recettes
  */
-export const exportSyncId = "1798800450269";
+export const exportSyncId = "1798883357207";
 export const mockRecipes: Recipe[] = [
     {
         "id": "8711",
@@ -302,7 +302,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧂\n             1/2 cuillère à café (3 g) de sel marin fin"
+                "name": "🧂 3 g de sel marin fin"
             },
             {
                 "quantity": "",
@@ -310,7 +310,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             6 cuillères à soupe (85 g) de beurre non salé, divisé"
+                "name": "🧈 85 g de beurre non salé, divisé"
             },
             {
                 "quantity": "",
@@ -20471,7 +20471,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍦\n             1 cuillère à café (5ml) d'extrait de vanille"
+                "name": "🍦 5 ml d'extrait de vanille"
             },
             {
                 "quantity": "",
@@ -24177,7 +24177,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🍅\n             1 boîte (225 g) de sauce tomate"
+                "name": "🍅 225 g de sauce tomate"
             },
             {
                 "quantity": "",
@@ -46141,7 +46141,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             400g (14oz) de fromage frais (type Philadelphia), à température ambiante"
+                "name": "🥣 400g de fromage frais (type Philadelphia), à température ambiante"
             },
             {
                 "quantity": "",
@@ -64576,7 +64576,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🧈\n             7 cuillères à soupe (100 g) de beurre non salé, ramolli (pour la garniture)"
+                "name": "🧈 100 g de beurre non salé, ramolli (pour la garniture)"
             },
             {
                 "quantity": "",
@@ -75034,7 +75034,7 @@ export const mockRecipes: Recipe[] = [
             },
             {
                 "quantity": "",
-                "name": "🥣\n             1/2 sachet (3,5 g) levure sèche de boulanger"
+                "name": "🥣 3,5 g levure sèche de boulanger"
             },
             {
                 "quantity": "",
